@@ -14,43 +14,14 @@ Traceability: FR-2.2, FR-2.3, FR-2.4, FR-2.5, FR-2.11
 Build Plan: Step 7
 """
 
-import time
-import hashlib
-import numpy as np
-from datetime import datetime
+import threading
 
 from app.db.connection import get_db
 from config.config import load_config
 from app.embeddings.embedder import Embedder
 from app.cache.faiss_index import FaissIndex
 from app.cache.metadata_store import MetadataStore
-from app.cache.models import CacheCandidate, Provenance, RequestContext
-
-
-def _context_hash(context: RequestContext) -> str:
-    """
-    Deterministic hash of context for cache key matching (FR-2.4).
-    
-    Fix 1.6: Now includes conversation history to prevent wrong-context hits.
-    Normalizes inputs to increase cache hit rate while preventing
-    functionally different contexts from colliding.
-    """
-    import json
-    
-    # Normalize system prompt: strip whitespace, lowercase for fuzzy matching
-    sys_prompt = (context.system_prompt or "").strip().lower()
-    
-    # Round temperature to 2 decimal places to avoid float precision issues
-    temp_normalized = round(context.temperature, 2)
-    
-    # Hash conversation history (Fix 1.6)
-    history_str = ""
-    if context.conversation_history:
-        # Serialize history deterministically (sorted keys for stability)
-        history_str = json.dumps(context.conversation_history, sort_keys=True)
-    
-    content = f"{sys_prompt}|{temp_normalized}|{history_str}"
-    return hashlib.sha256(content.encode()).hexdigest()[:16]
+from app.cache.models import CacheCandidate, Provenance, RequestContext, context_hash
 
 
 def cache_zone(similarity: float, t_low: float, t_high: float) -> str:
@@ -165,7 +136,7 @@ class CacheManager:
             return None, embed_ms, faiss_ms
 
         # ── Filter by context compatibility (FR-2.4) ──
-        ctx_hash = _context_hash(context)
+        ctx_hash = context_hash(context)
         compatible = []
         for entry_id, score in results:
             if entry_id not in candidates:
@@ -212,19 +183,15 @@ class CacheManager:
         # ── Embed ──
         vector = self.embedder.embed(query)
 
-        # ── Assign embedding ID ──
-        embedding_id = self._next_embedding_id
-        self._next_embedding_id += 1
+        ttl = (
+            self.config.cache.ttl_seconds_temporal
+            if has_temporal_risk
+            else self.config.cache.ttl_seconds
+        )
 
-        # ── Choose TTL ──
-        ttl = (self.config.cache.ttl_seconds_temporal if has_temporal_risk
-               else self.config.cache.ttl_seconds)
-
-        # ── Store metadata in SQLite ──
         entry_id = self.metadata.put(
             query=query,
             answer=answer,
-            embedding_id=embedding_id,
             context=context,
             provenance=provenance,
             ttl_seconds=ttl,

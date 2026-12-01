@@ -28,7 +28,7 @@ def test_cache_thresholds_ordered():
 
 def test_risk_features_valid():
     cfg = load_config()
-    valid = {"numbers", "negation", "entities", "code", "math", "temporal"}
+    valid = {"numbers", "negation", "entities", "code", "math", "temporal", "comparison"}
     for f in cfg.risk.features:
         assert f in valid, f"Unknown risk feature: {f}"
 

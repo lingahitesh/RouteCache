@@ -60,7 +60,7 @@ class RouterFeatures:
 
 # Reasoning keywords that suggest multistep thinking
 REASONING_KEYWORDS = re.compile(
-    r'\b(?:explain|why|how|compare|contrast|analyze|evaluate|'
+    r'\b(?:explain|why|compare|contrast|analyze|evaluate|'
     r'what\s+(?:are|is)\s+the\s+(?:difference|relationship|impact)|'
     r'step\s+by\s+step|pros?\s+and\s+cons?|trade-?off|'
     r'design|implement|architect|debug|optimize)\b',

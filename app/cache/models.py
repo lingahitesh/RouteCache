@@ -8,9 +8,23 @@ decision engine, and the API layer. They are NOT Pydantic models
 Build Plan: Step 7
 """
 
+import hashlib
+import json
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Literal
+
+
+def context_hash(context: "RequestContext") -> str:
+    """Return the canonical cache-context hash used for storage and lookup."""
+    system_prompt = (context.system_prompt or "").strip().lower()
+    history = json.dumps(
+        context.conversation_history or [],
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    content = f"{system_prompt}|{round(context.temperature, 2)}|{history}"
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()[:16]
 
 
 @dataclass

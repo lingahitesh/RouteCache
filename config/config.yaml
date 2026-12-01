@@ -59,8 +59,8 @@ cache:
 # policy: "adaptive" -> thresholds tightened per query based on risk features (C2)
 
 risk:
-    policy: "adaptive"               # adaptive thresholds (C2) — tightens for risky queries
-    adaptive_slope: 0.15             # aggressively tighten for Tokyo 2020/2021 test case
+    policy: "adaptive"
+    adaptive_slope: 0.05             # tune on development data only; do not tune against eval stress sets
     features:                        # which risk detectors are active (Fix 1.7: added comparison)
       - "numbers"
       - "negation"
@@ -85,19 +85,20 @@ verifier:
 # threshold: if P(large) >= threshold, route to large model
 
 router:
-    model: "logistic_regression"         # "logistic_regression" or "lightgbm"
-    threshold: 0.40                      # tune — P(large) decision boundary
-    model_path: "data/router_model.pkl"  # where the trained model is saved/loaded
+    model: "logistic_regression"
+    threshold: 0.40
+    model_path: "data/router_model_v2.pkl"  # generated only by the corrected label pipeline
 
 # ─── Decision Engine Settings ───────────────────────────────────────
 # penalty_lambda: weight on wrong-hit risk in the expected-cost formula (C3)
 # wrong_hit_ceiling: NFR-3 target — monitored, not enforced at request time
 
 decision:
-    penalty_lambda: 0.5              # MUST be tuned — never trust this default
-    wrong_hit_ceiling: 0.02          # 2% answer-level wrong-hit rate target
-    hard_query_threshold: 0.70       # P(large) above which a query is "hard"
-                                     # — triggers provenance override (Step 11)
+    policy: "expected_cost"          # expected_cost | fixed_rule
+    penalty_lambda: 0.5               # calibrate on development labels only
+    wrong_hit_ceiling: 0.02
+    hard_query_threshold: 0.70
+    verifier_cost_usd: 0.0            # replace with a measured estimate if verifier compute is billed
 
 # ─── Logging ─────────────────────────────────────────────────────────
 logging:

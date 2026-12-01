@@ -1,5 +1,5 @@
 """
-Pure threshold-optimisation maths. No I/O and no heavy imports, so it is
+Pure threshold-optimization maths. No I/O and no heavy imports, so it is
 fast to unit-test and safe to call from a background thread.
 
 Vocabulary

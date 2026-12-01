@@ -50,7 +50,7 @@ HINGLISH_SEED_PAIRS = [
      "Is Python good for beginners?",
      "equivalent"),
 
-    ("Kya Python beginners ke liye accha NAHI hai?",
+    ("Kya Python beginners ke liye accha nahi hai?",
      "Is Python NOT good for beginners?",
      "equivalent"),   # both are negation queries — same meaning
 

@@ -1,45 +1,17 @@
-﻿"""
-ExpectedCostPolicy — the joint cache-router decision engine (C3).
+﻿"""Cost-aware cache/router policy with mandatory verification in the VERIFY band."""
 
-This is the core algorithmic contribution (FR-3.9): instead of treating
-the cache and router as independent stages, it compares the expected cost
-of all four possible actions (SERVE, VERIFY, SMALL, LARGE) and picks
-the cheapest one, with a penalty for wrong-hit risk.
-
-Expected cost of action A:
-    E[cost(A)] = dollar_cost(A) + penalty_lambda * P(wrong_hit | A)
-
-The penalty_lambda parameter controls the cost-vs-safety trade-off.
-High lambda = conservative (prefers verification / large model).
-Low lambda = aggressive (serves from cache more often).
-
-This is Detailed Design Document Section 4.6 — the FULL algorithm
-with every branch explicit, including the provenance override.
-
-Traceability: FR-3.9 (C3)
-Build Plan: Step 11
-"""
-
-from config.config import load_config
-from app.decision.base import Action, DecisionTrace
 from app.cache.models import CacheCandidate
+from app.cost import compute_cost
+from app.decision.base import Action, DecisionTrace
 from app.risk.risk import RiskFeatures
+from app.router import create_router
 from app.router.features import RouterFeatures
 from app.verifier import create_verifier
-from app.router import create_router
-from app.cost import compute_cost
+from config.config import load_config
 
 
 class ExpectedCostPolicy:
-    """
-    Cost-aware joint decision policy (C3).
-
-    Compares expected cost across all four actions:
-      SERVE:  ~$0 cost, but risk of serving a wrong cached answer
-      VERIFY: ~$0 + verifier latency cost, lower wrong-hit risk
-      SMALL:  cheap model call, quality depends on query difficulty
-      LARGE:  expensive model call, highest quality
-    """
+    """Joint policy that preserves the three-zone cache safety contract."""
 
     def __init__(self):
         config = load_config()
@@ -49,82 +21,62 @@ class ExpectedCostPolicy:
         self.router_threshold = config.router.threshold
         self.verifier = create_verifier()
         self.router = create_router()
+        self.C_verify = config.decision.verifier_cost_usd
+        self.C_small = compute_cost(500, 200, config.models["small"].price_in, config.models["small"].price_out)
+        self.C_large = compute_cost(500, 200, config.models["large"].price_in, config.models["large"].price_out)
 
-        # Cost constants (approximate, from config)
-        # These are per-request estimates used in the expected-cost formula
-        self.C_serve = 0.0        # serving from cache costs nothing
-        self.C_verify = 0.0001    # verifier compute cost (CPU time, negligible $)
-        self.C_small = (
-            config.models["small"].price_in * 500 +
-            config.models["small"].price_out * 200
-        )  # estimate for ~500 in, ~200 out tokens
-        self.C_large = (
-            config.models["large"].price_in * 500 +
-            config.models["large"].price_out * 200
-        )
+    def _route_action(self, p_large: float) -> Action:
+        return Action.LARGE if p_large >= self.router_threshold else Action.SMALL
 
-    def _estimate_wrong_prob_serve(self, similarity: float, t_low: float, 
-                                    t_high: float, risk_score: float,
-                                    provenance_tier: str) -> float:
-        """
-        Estimate P(wrong hit | SERVE) — serving cached answer without verification.
-
-        Primary driver: similarity (closeness to t_high boundary).
-        Secondary factors: risk flags (small additive), provenance tier.
-        
-        Risk contributes but is not the dominant factor - similarity matters most.
-        Risk captures answer volatility (temporal, numerical) which is orthogonal
-        to semantic similarity.
-        """
+    def _estimate_wrong_prob_verify(
+        self,
+        similarity: float,
+        t_low: float,
+        t_high: float,
+        risk_score: float,
+        provenance_tier: str,
+    ) -> float:
+        """Conservative, documented placeholder until calibrated development data exists."""
         span = max(t_high - t_low, 1e-6)
         closeness = min(max((t_high - similarity) / span, 0.0), 1.0)
-        
-        # Similarity is the main signal (0.5% base + up to 10% from closeness)
-        base = 0.005 + 0.10 * closeness
-        
-        # Risk adds small penalty (0.5% per flag, keeps answer volatility signal)
-        base += 0.005 * risk_score
-        
-        # Small-model provenance adds fixed offset
+        probability = 0.001 + 0.02 * closeness + 0.001 * risk_score
         if provenance_tier == "small":
-            base += 0.03
-            
-        return min(base, 1.0)
-
-    def _estimate_wrong_prob_verify(self, similarity: float, t_low: float,
-                                     t_high: float, risk_score: float,
-                                     provenance_tier: str) -> float:
-        """
-        Estimate P(wrong hit | VERIFY) — serving after verification.
-
-        Much lower than SERVE, because the verifier catches most wrong hits.
-        Still depends on similarity (verifier is not perfect) and risk (volatility).
-        """
-        span = max(t_high - t_low, 1e-6)
-        closeness = min(max((t_high - similarity) / span, 0.0), 1.0)
-        
-        # Lower base + range than SERVE (verifier helps significantly)
-        base = 0.001 + 0.02 * closeness
-        
-        # Risk still matters slightly (verifier doesn't catch temporal staleness)
-        base += 0.001 * risk_score
-        
-        if provenance_tier == "small":
-            base += 0.005
-            
-        return min(base, 1.0)
+            probability += 0.005
+        return min(probability, 1.0)
 
     def _estimate_wrong_prob_route(self, action: Action, p_large: float) -> float:
-        """
-        Estimate P(wrong answer | routing to this model).
+        return p_large * 0.1 if action == Action.SMALL else 0.005
 
-        If routing to SMALL when P(large needed) is high, the wrong
-        probability is higher.
-        """
-        if action == Action.SMALL:
-            return p_large * 0.1   # higher p_large = more likely small fails
-        else:  # LARGE
-            return 0.005           # large model rarely wrong
+    def _expected_costs(
+        self,
+        candidate: CacheCandidate,
+        p_large: float,
+        risk_score: float,
+        t_low: float,
+        t_high: float,
+    ) -> dict[str, float]:
+        """Expose the current cost model for observability, not zone bypassing."""
+        verify_risk = self._estimate_wrong_prob_verify(
+            candidate.similarity, t_low, t_high, risk_score, candidate.provenance.source_model
+        )
+        values = {
+            Action.VERIFY: self.C_verify + self.penalty_lambda * verify_risk,
+            Action.SMALL: self.C_small + self.penalty_lambda * self._estimate_wrong_prob_route(Action.SMALL, p_large),
+            Action.LARGE: self.C_large + self.penalty_lambda * self._estimate_wrong_prob_route(Action.LARGE, p_large),
+        }
+        return {action.value: round(value, 8) for action, value in values.items()}
+
+    def _verify_or_route(
+        self,
+        candidate: CacheCandidate,
+        router_features: RouterFeatures,
+        p_large: float,
+    ) -> tuple[Action, object]:
+        result = self.verifier.check(
+            new_query=router_features.raw_query,
+            cached_query=candidate.query,
+        )
+        return (Action.SERVE if result.verdict == "SAFE" else self._route_action(p_large)), result
 
     def decide(
         self,
@@ -136,104 +88,48 @@ class ExpectedCostPolicy:
         effective_t_low: float,
         effective_t_high: float,
     ) -> DecisionTrace:
-        """
-        The full C3 algorithm from Detailed Design Doc Section 4.6.
-
-        Every branch is explicit, including the provenance override.
-        
-        Fix 1.1: Zone as hard constraint, similarity enters P(wrong),
-        risk kept but de-weighted to avoid over-conservative behavior.
-        """
-
-        # ── MISS: no cache candidate, go straight to routing ──
         if zone == "MISS" or candidate is None:
             p_large = self.router.predict(router_features)
-            action = Action.LARGE if p_large >= self.router_threshold else Action.SMALL
-
             return DecisionTrace(
-                action=action,
-                zone="MISS",
-                similarity=None,
-                risk_score=risk_score,
-                risk_flags=risk_features.active_flags,
+                action=self._route_action(p_large), zone="MISS", similarity=None,
+                risk_score=risk_score, risk_flags=risk_features.active_flags,
                 router_score=p_large,
             )
 
-        # ── SERVE zone: high similarity, serve directly (no verification) ──
-        if zone == "SERVE":
+        provenance_override = False
+        p_large = None
+        if zone == "SERVE" and candidate.provenance.source_model != "small":
             return DecisionTrace(
-                action=Action.SERVE,
-                zone="SERVE",
-                similarity=candidate.similarity,
-                risk_score=risk_score,
-                risk_flags=risk_features.active_flags,
-                router_score=None,  # Router not consulted in SERVE zone
+                action=Action.SERVE, zone="SERVE", similarity=candidate.similarity,
+                risk_score=risk_score, risk_flags=risk_features.active_flags,
+                thresholds={"t_low": effective_t_low, "t_high": effective_t_high},
             )
 
-        # ── VERIFY zone: MUST verify before serving or route to model ──
-        # In VERIFY zone, only compare VERIFY vs routing (SERVE is not an option)
-        provenance_tier = candidate.provenance.source_model
-        p_large = self.router.predict(router_features)
-
-        # Estimate wrong-hit probabilities (only for VERIFY, SMALL, LARGE)
-        # Fix 1.1: Pass similarity and thresholds so P(wrong) depends on position in zone
-        p_wrong = {
-            Action.VERIFY: self._estimate_wrong_prob_verify(
-                candidate.similarity, effective_t_low, effective_t_high,
-                risk_score, provenance_tier
-            ),
-            Action.SMALL: self._estimate_wrong_prob_route(Action.SMALL, p_large),
-            Action.LARGE: self._estimate_wrong_prob_route(Action.LARGE, p_large),
-        }
-
-        # Dollar costs (only for VERIFY, SMALL, LARGE)
-        costs = {
-            Action.VERIFY: self.C_serve + self.C_verify,
-            Action.SMALL: self.C_small,
-            Action.LARGE: self.C_large,
-        }
-
-        # Expected cost = dollar cost + lambda * P(wrong)
-        expected = {
-            a: costs[a] + self.penalty_lambda * p_wrong[a]
-            for a in [Action.VERIFY, Action.SMALL, Action.LARGE]
-        }
-
-        # Pick the action with the lowest expected cost (SERVE excluded)
-        best = min(expected, key=expected.get)
-
-        # ── Provenance override (Lesson 8, Section 19) ──
-        # Never SERVE a small-tier entry the router flags as hard.
-        # This runs BEFORE the verifier fallback below.
-        provenance_override = False
-        if (best == Action.SERVE
-                and provenance_tier == "small"
-                and p_large > self.hard_query_threshold):
-            best = Action.VERIFY
+        # A hard new query must not directly reuse a SMALL-tier answer. This
+        # is the provenance rule that was previously unreachable.
+        if zone == "SERVE":
+            p_large = self.router.predict(router_features)
+            if p_large < self.hard_query_threshold:
+                return DecisionTrace(
+                    action=Action.SERVE, zone="SERVE", similarity=candidate.similarity,
+                    risk_score=risk_score, risk_flags=risk_features.active_flags,
+                    thresholds={"t_low": effective_t_low, "t_high": effective_t_high},
+                    router_score=p_large,
+                )
             provenance_override = True
 
-        # ── If VERIFY was chosen, actually run the verifier ──
-        verifier_result = None
-        if best == Action.VERIFY:
-            verifier_result = self.verifier.check(
-                new_query=router_features.raw_query,
-                cached_query=candidate.query,
-            )
-            if verifier_result.verdict == "SAFE":
-                best = Action.SERVE  # verification passed
-            else:
-                # Verification failed — route to model
-                best = Action.LARGE if p_large >= self.router_threshold else Action.SMALL
-
+        # VERIFY is intentionally mandatory: an answer can only be served
+        # from this band after the verifier explicitly declares it safe.
+        if p_large is None:
+            p_large = self.router.predict(router_features)
+        action, verifier_result = self._verify_or_route(candidate, router_features, p_large)
         return DecisionTrace(
-            action=best,
-            zone=zone,
-            similarity=candidate.similarity,
-            risk_score=risk_score,
-            risk_flags=risk_features.active_flags,
+            action=action, zone=zone, similarity=candidate.similarity,
+            risk_score=risk_score, risk_flags=risk_features.active_flags,
             thresholds={"t_low": effective_t_low, "t_high": effective_t_high},
-            router_score=p_large,
-            verifier_result=verifier_result,
-            expected_costs={a.value: round(v, 8) for a, v in expected.items()},
+            router_score=p_large, verifier_result=verifier_result,
+            expected_costs=self._expected_costs(
+                candidate, p_large, risk_score, effective_t_low, effective_t_high
+            ),
             provenance_override=provenance_override,
         )

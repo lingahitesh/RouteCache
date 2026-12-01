@@ -21,7 +21,7 @@ Construction procedure:
   3. Label each pair as "equivalent" or "non_equivalent"
   4. For non-equivalent pairs, note WHICH category it tests
 
-Traceability: FR-8.9 (C4), Lesson 11 Section 6
+Traceability: FR-8.9 (C4), Lesson 11, Section 6
 Build Plan: Step 14
 """
 

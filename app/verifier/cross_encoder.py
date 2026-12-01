@@ -1,148 +1,86 @@
-"""
-Cross-encoder verifier for borderline cache hits.
+"""Cross-encoder verifier for borderline semantic-cache hits."""
 
-Uses a sentence-transformers CrossEncoder model fine-tuned on
-paraphrase data (QQP/STS-B). Takes a (query_a, query_b) pair and
-produces a single similarity score.
-
-This is the primary verifier — NLI is the comparison variant.
-
-How it works:
-  1. Concatenate [new_query, cached_query] as a single input
-  2. The cross-encoder processes both simultaneously (unlike bi-encoder
-     which processes them separately)
-  3. Output: a single score between 0 and 1
-  4. If score >= pass_threshold -> SAFE (serve the cached answer)
-  5. If score < pass_threshold -> UNSAFE (don't serve, call a model)
-
-Why cross-encoder and not bi-encoder:
-  The bi-encoder (Step 6's embedder) already did the fast, approximate
-  matching. The cross-encoder is the slow, precise second opinion.
-  This two-stage design (fast recall, then precise verification) is the
-  "bi-encoder for recall, cross-encoder for precision" pattern from
-  Sentence-BERT (Reimers & Gurevych, 2019).
-
-Traceability: FR-2.6 (C1)
-Build Plan: Step 8
-"""
-
+from concurrent.futures import ThreadPoolExecutor, TimeoutError
 import time
+
 from sentence_transformers import CrossEncoder as STCrossEncoder
 
-from config.config import load_config
-from app.risk.risk import (
-    NUMBER_PATTERN,
-    TEMPORAL_PATTERN,
-    NEGATION_PATTERN,
-    ENTITY_PATTERN,
-    MATH_PATTERN,
-)
+from app.errors import VerifierUnavailableError
+from app.risk.risk import NEGATION_PATTERN, NUMBER_PATTERN, TEMPORAL_PATTERN
 from app.verifier.base import VerifierResult
+from config.config import load_config
 
 
 class CrossEncoderVerifier:
-    """
-    Cross-encoder paraphrase verifier.
+    """Verify query equivalence, reserving deterministic rejection for exact high-risk changes."""
 
-    Usage:
-        verifier = CrossEncoderVerifier()
-        result = verifier.check("How do I reverse a list?", "How can I reverse a Python list?")
-        # result.verdict = "SAFE", result.score = 0.94
-    """
-
-    def __init__(self, model_name: str | None = None, pass_threshold: float | None = None):
-        """
-        Args:
-            model_name:     HuggingFace model ID. Defaults to config value.
-            pass_threshold: Score above which a pair is considered SAFE.
-                            Defaults to config value.
-
-        The model downloads on first use (~50-100MB depending on model).
-        Subsequent calls use the cached model.
-        """
+    def __init__(
+        self,
+        model_name: str | None = None,
+        pass_threshold: float | None = None,
+        timeout_ms: int | None = None,
+    ):
         config = load_config()
         self.model_name = model_name or config.verifier.model_name
         self.pass_threshold = pass_threshold or config.verifier.pass_threshold
-
-        # Load the cross-encoder model
-        # max_length=512 covers most query pairs; longer truncates
-        self.model = STCrossEncoder(self.model_name, max_length=512)
+        self.timeout_seconds = (timeout_ms or config.verifier.timeout_ms) / 1000
+        try:
+            self.model = STCrossEncoder(self.model_name, max_length=512)
+        except Exception as exc:
+            raise VerifierUnavailableError(
+                f"Unable to load verifier model {self.model_name}."
+            ) from exc
 
     @staticmethod
     def _normalized_matches(pattern, text: str) -> list[str]:
-        """Extract normalized ordered signals for deterministic mismatch checks."""
-        return [match.group().strip().lower().replace(",", "") for match in pattern.finditer(text)]
+        values = [match.group().strip().lower().replace(",", "") for match in pattern.finditer(text)]
+        # Equivalent English negation spellings should not trigger a mismatch.
+        return ["not" if value in {"not", "n't", "cannot", "can't", "won't", "don't", "doesn't", "didn't", "isn't", "aren't", "wasn't", "weren't", "hasn't", "haven't", "hadn't", "wouldn't", "shouldn't", "couldn't"} else value for value in values]
 
     def _deterministic_mismatch(self, new_query: str, cached_query: str) -> str | None:
-        """
-        Catch exact high-risk differences before semantic scoring.
+        """Reject only exact numeric, temporal, and negation changes before model scoring.
 
-        Paraphrase models often rate "Tokyo in 2020" and "Tokyo in 2021" as
-        very similar, but the cache must treat changed numbers, dates, negation,
-        entities, and math operators as unsafe.
-        
-        These deterministic checks prevent the cross-encoder from rating
-        queries as similar when they have different factual components.
+        Entity and general math-word matching are deliberately left to the
+        cross-encoder: regexes cannot distinguish Japan/China reliably or
+        tell `calculate` from `compute` without creating false rejections.
         """
-        checks = [
+        for reason, pattern in (
             ("number_mismatch", NUMBER_PATTERN),
             ("temporal_mismatch", TEMPORAL_PATTERN),
             ("negation_mismatch", NEGATION_PATTERN),
-            ("entity_mismatch", ENTITY_PATTERN),
-            ("math_mismatch", MATH_PATTERN),
-        ]
-        for reason, pattern in checks:
+        ):
             if self._normalized_matches(pattern, new_query) != self._normalized_matches(pattern, cached_query):
                 return reason
         return None
 
     def check(self, new_query: str, cached_query: str) -> VerifierResult:
-        """
-        Check whether two queries are semantically equivalent.
-
-        The cross-encoder sees both queries at once (concatenated with [SEP]),
-        which is why it's more accurate than the bi-encoder — it can attend
-        across both queries simultaneously.
-
-        Args:
-            new_query:    The incoming user query.
-            cached_query: The query from the cache entry.
-
-        Returns:
-            VerifierResult:
-              - verdict: "SAFE" if score >= pass_threshold, "UNSAFE" otherwise
-              - score: raw cross-encoder similarity score
-              - detail: {"paraphrase_score": <score>}
-              - latency_ms: time taken for the cross-encoder forward pass
-        """
+        """Return SAFE only when deterministic checks and model scoring agree."""
         start = time.time()
-
         mismatch_reason = self._deterministic_mismatch(new_query, cached_query)
         if mismatch_reason:
-            latency_ms = (time.time() - start) * 1000
             return VerifierResult(
                 verdict="UNSAFE",
-                score=0.0,
-                detail={
-                    "paraphrase_score": 0.0,
-                    "mismatch_type": mismatch_reason,
-                    "deterministic_check": True,
-                },
-                latency_ms=latency_ms,
+                score=None,
+                detail={"source": "deterministic", "mismatch_type": mismatch_reason},
+                latency_ms=(time.time() - start) * 1000,
             )
 
-        # Cross-encoder predict: takes a list of (sentence_a, sentence_b) pairs
-        # Returns a list of scores
-        scores = self.model.predict([(new_query, cached_query)])
+        executor = ThreadPoolExecutor(max_workers=1)
+        future = executor.submit(self.model.predict, [(new_query, cached_query)])
+        try:
+            scores = future.result(timeout=self.timeout_seconds)
+        except TimeoutError as exc:
+            future.cancel()
+            raise VerifierUnavailableError("Verifier prediction timed out.") from exc
+        except Exception as exc:
+            raise VerifierUnavailableError("Verifier prediction failed.") from exc
+        finally:
+            executor.shutdown(wait=False, cancel_futures=True)
+
         score = float(scores[0])
-
-        latency_ms = (time.time() - start) * 1000
-
-        verdict = "SAFE" if score >= self.pass_threshold else "UNSAFE"
-
         return VerifierResult(
-            verdict=verdict,
+            verdict="SAFE" if score >= self.pass_threshold else "UNSAFE",
             score=score,
-            detail={"paraphrase_score": score},
-            latency_ms=latency_ms,
+            detail={"source": "model", "paraphrase_score": score},
+            latency_ms=(time.time() - start) * 1000,
         )

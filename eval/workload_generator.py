@@ -1,115 +1,90 @@
-"""
-Synthetic workload generator for evaluation.
-
-Generates a stream of queries with controllable:
-  - Repeat rate (same query appears multiple times, Zipf distribution)
-  - Paraphrase rate (semantically equivalent but differently worded)
-  - Query type distribution (factual, code, math, reasoning, etc.)
-
-SRS FR-8.2: "The harness shall include a workload generator that
-produces repeats and paraphrases at controllable rates."
-
-Build Plan: Step 13
-"""
+"""Reproducible workloads with genuine repeats and non-identity paraphrases."""
 
 import json
 import random
+from dataclasses import asdict, dataclass
 from pathlib import Path
-from dataclasses import dataclass
 
 
 @dataclass
 class WorkloadConfig:
-    """Configuration for workload generation."""
-    n_unique_queries: int = 100      # base query set size
-    total_requests: int = 500        # total requests in the workload
-    exact_repeat_rate: float = 0.3   # fraction that are exact repeats
-    paraphrase_rate: float = 0.2     # fraction that are paraphrases
-    zipf_exponent: float = 1.2       # Zipf skew (higher = more concentrated)
-    seed: int = 42                   # reproducibility
+    n_unique_queries: int = 100
+    total_requests: int = 500
+    exact_repeat_rate: float = 0.3
+    paraphrase_rate: float = 0.2
+    zipf_exponent: float = 1.2
+    seed: int = 42
 
 
-# Paraphrase templates — simple text transformations
 PARAPHRASE_TEMPLATES = [
-    lambda q: f"Can you tell me: {q.lower().rstrip('?')}?",
-    lambda q: f"{q.rstrip('?')} — explain please.",
-    lambda q: f"I want to know: {q.lower()}",
-    lambda q: q.replace("What is", "What's").replace("How do I", "How can I"),
-    lambda q: q.replace("?", "? Please be concise."),
-    lambda q: f"Quick question: {q.lower()}",
+    ("ask", lambda query: f"Can you tell me: {query.lower().rstrip('?')}?"),
+    ("explain", lambda query: f"{query.rstrip('?')}. Please explain."),
+    ("want_to_know", lambda query: f"I want to know: {query.lower()}"),
+    ("contraction", lambda query: query.replace("What is", "What's").replace("How do I", "How can I")),
+    ("quick_question", lambda query: f"Quick question: {query.lower()}"),
 ]
 
 
-def generate_workload(
-    base_queries: list[str],
-    config: WorkloadConfig | None = None,
-) -> list[dict]:
-    """
-    Generate a synthetic workload from a base query set.
+def _paraphrase(query: str, rng: random.Random) -> tuple[str, str] | None:
+    """Return a non-identical candidate or None when no template changes it."""
+    templates = list(PARAPHRASE_TEMPLATES)
+    rng.shuffle(templates)
+    for template_id, transform in templates:
+        candidate = transform(query)
+        if candidate != query:
+            return candidate, template_id
+    return None
 
-    Args:
-        base_queries: List of unique queries to build from.
-        config: Workload parameters.
 
-    Returns:
-        List of {"query": str, "type": "original"|"repeat"|"paraphrase", "source_idx": int}
-    """
-    if config is None:
-        config = WorkloadConfig()
+def generate_workload(base_queries: list[str], config: WorkloadConfig | None = None) -> list[dict]:
+    """Generate a workload where every repeat/paraphrase follows its original."""
+    config = config or WorkloadConfig()
+    if config.total_requests < 1:
+        return []
+    queries = base_queries[: config.n_unique_queries]
+    if not queries:
+        raise ValueError("base_queries must contain at least one query")
+    if not 0 <= config.exact_repeat_rate <= 1 or not 0 <= config.paraphrase_rate <= 1:
+        raise ValueError("repeat and paraphrase rates must be between 0 and 1")
+    if config.exact_repeat_rate + config.paraphrase_rate > 1:
+        raise ValueError("repeat and paraphrase rates cannot sum above 1")
 
     rng = random.Random(config.seed)
-    queries = base_queries[:config.n_unique_queries]
-    n = config.total_requests
+    weights = [1 / (index + 1) ** config.zipf_exponent for index in range(len(queries))]
+    total = sum(weights)
+    weights = [weight / total for weight in weights]
+    seen: dict[int, int] = {}
+    workload: list[dict] = []
 
-    # Zipf distribution for query selection
-    weights = [1.0 / (i + 1) ** config.zipf_exponent for i in range(len(queries))]
-    total_weight = sum(weights)
-    weights = [w / total_weight for w in weights]
+    # Seed originals so derived requests always have a preceding parent.
+    for index in range(min(len(queries), config.total_requests)):
+        workload.append({"query": queries[index], "type": "original", "source_idx": index, "parent_request_id": None})
+        seen[index] = len(workload) - 1
 
-    workload = []
-
-    for _ in range(n):
-        # Pick a base query (Zipf-weighted)
-        idx = rng.choices(range(len(queries)), weights=weights, k=1)[0]
-        base = queries[idx]
-
-        # Decide type
+    while len(workload) < config.total_requests:
+        index = rng.choices(range(len(queries)), weights=weights, k=1)[0]
         roll = rng.random()
-        if roll < config.exact_repeat_rate:
-            # Exact repeat
-            workload.append({
-                "query": base,
-                "type": "repeat",
-                "source_idx": idx,
-            })
-        elif roll < config.exact_repeat_rate + config.paraphrase_rate:
-            # Paraphrase
-            template = rng.choice(PARAPHRASE_TEMPLATES)
-            paraphrased = template(base)
-            workload.append({
-                "query": paraphrased,
-                "type": "paraphrase",
-                "source_idx": idx,
-            })
+        parent = seen.get(index)
+        if parent is not None and roll < config.exact_repeat_rate:
+            item = {"query": queries[index], "type": "repeat", "source_idx": index, "parent_request_id": parent}
+        elif parent is not None and roll < config.exact_repeat_rate + config.paraphrase_rate:
+            transformed = _paraphrase(queries[index], rng)
+            if transformed is None:
+                item = {"query": queries[index], "type": "repeat", "source_idx": index, "parent_request_id": parent}
+            else:
+                text, template_id = transformed
+                item = {"query": text, "type": "paraphrase", "source_idx": index, "parent_request_id": parent, "transformation": template_id}
         else:
-            # Original (first occurrence or novel)
-            workload.append({
-                "query": base,
-                "type": "original",
-                "source_idx": idx,
-            })
-
+            item = {"query": queries[index], "type": "original", "source_idx": index, "parent_request_id": None}
+            seen[index] = len(workload)
+        workload.append(item)
     return workload
 
 
 def save_workload(workload: list[dict], path: str = "eval/workloads/default.json") -> None:
-    """Save a generated workload to disk for reproducibility."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w") as f:
-        json.dump(workload, f, indent=2)
+    Path(path).write_text(json.dumps(workload, indent=2), encoding="utf-8")
 
 
 def load_workload(path: str = "eval/workloads/default.json") -> list[dict]:
-    """Load a previously saved workload."""
-    with open(path) as f:
-        return json.load(f)
+    return json.loads(Path(path).read_text(encoding="utf-8"))

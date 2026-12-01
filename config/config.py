@@ -81,9 +81,11 @@ class RouterConfig(BaseModel):
 
 class DecisionConfig(BaseModel):
     """Joint cache-router decision settings (SRS FR-3.9, C3)."""
+    policy: Literal["expected_cost", "fixed_rule"] = "expected_cost"
     penalty_lambda: float              # weight on wrong-hit risk
     wrong_hit_ceiling: float           # NFR-3 target
     hard_query_threshold: float = 0.70 # provenance override trigger
+    verifier_cost_usd: float = 0.0     # measured/injected verifier compute cost estimate
 
 
 # ─── Logging ──────────────────────────────────────────────────────────
@@ -109,12 +111,13 @@ class EmbeddingConfig(BaseModel):
 class TuningConfig(BaseModel):
     """Self-optimizing cache thresholds (see app/tuning)."""
     mode: Literal["off", "shadow", "auto"] = "off"
-    audit_rate: float = 0.10          # share of directly-served hits re-checked in the background
-    explore_rate: float = 0.05        # share of just-below-t_low candidates re-checked
+    audit_rate: float = 0.10
+    explore_rate: float = 0.05
     explore_margin: float = 0.05
-    retune_every: int = 50            # new labels between optimisation passes
-    window: int = 3000                # most recent labels used (handles drift)
+    retune_every: int = 50
+    window: int = 3000
     use_canary: bool = True
+    canary_path: str | None = None     # development-only labelled pairs; never eval/test data
     min_n_eff: float = 30.0
     min_pass_rate: float = 0.25
     alpha: float = 0.30
@@ -147,7 +150,7 @@ def load_config(path: str = "config.yaml") -> Config:
     """
     Load and validate the YAML config file.
     
-    Fix 2.5: Cached with lru_cache to avoid re-parsing YAML on every call.
+    Fix 2.5: Cached with lru_cache to avoid reparsing YAML on every call.
 
     Args:
         path: Filename relative to the config/ directory.

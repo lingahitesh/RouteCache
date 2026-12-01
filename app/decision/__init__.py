@@ -19,7 +19,10 @@ def create_decision_policy() -> DecisionPolicy:
     handles all requests in a given run. To compare policies, change
     the config and re-run the evaluation harness.
     """
-    # For now, default to ExpectedCostPolicy (C3).
-    # FixedRulePolicy is used by explicitly importing it for baseline runs.
-    from app.decision.expected_cost import ExpectedCostPolicy
-    return ExpectedCostPolicy()
+    if config.decision.policy == "expected_cost":
+        from app.decision.expected_cost import ExpectedCostPolicy
+        return ExpectedCostPolicy()
+    if config.decision.policy == "fixed_rule":
+        from app.decision.fixed_rule import FixedRulePolicy
+        return FixedRulePolicy()
+    raise ValueError(f"Unknown decision policy: {config.decision.policy}")

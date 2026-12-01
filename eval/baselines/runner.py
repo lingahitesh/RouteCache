@@ -1,28 +1,11 @@
 """
-Baseline runner — runs the full SRS Section 8.3 baseline list.
+Proxy workload runner used by baseline-specific configurations.
 
-9 required baselines:
-  1. Always-large model
-  2. Always-small model
-  3. Random routing at matched small-model share
-  4. Exact-match cache
-  5. Unverified semantic cache at a single tuned global threshold
-  6. Verified cache, fixed thresholds, no risk adaptation
-  7. Router only, without cache
-  8. Full system: verified + risk-adaptive + cache-aware routing
-  9. (stretch) Full system + cascade
-
-Each baseline runs the same workload and produces:
-  - Total cost
-  - Cost saved vs always-large
-  - Wrong-hit rate (both definitions from NFR-3)
-  - Latency percentiles
-  - Hit rate (where applicable)
-
-All runs replay from recorded outputs (NFR-8) — zero additional API spend.
-
-Traceability: FR-8.3
-Build Plan: Step 13
+This module deliberately transports a supplied workload and records every
+successful response. Baseline selection belongs to an explicit run
+configuration (policy, cache mode and router mode) so runs cannot silently
+claim a comparison they did not execute. Any non-2xx proxy response aborts the
+run instead of biasing metrics by omission.
 """
 
 import json
@@ -90,14 +73,14 @@ def run_baseline_through_proxy(
             payload["x_routecache"] = override
 
         resp = client.post("/v1/chat/completions", json=payload)
-        if resp.status_code == 200:
-            data = resp.json()
-            results.append({
-                "query": item["query"],
-                "query_type": item.get("type", "unknown"),
-                "answer": data["choices"][0]["message"]["content"],
-                "x_routecache": data["x_routecache"],
-            })
+        resp.raise_for_status()
+        data = resp.json()
+        results.append({
+            "query": item["query"],
+            "query_type": item.get("type", "unknown"),
+            "answer": data["choices"][0]["message"]["content"],
+            "x_routecache": data["x_routecache"],
+        })
 
         if (i + 1) % 50 == 0:
             print(f"  [{i + 1}/{len(workload)}] processed...")

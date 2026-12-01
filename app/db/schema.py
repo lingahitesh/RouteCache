@@ -16,11 +16,12 @@ Detailed Design Document: Section 5.1
 Build Plan: Step 5
 """
 
+import shutil
 import sqlite3
 from pathlib import Path
 
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 CREATE_TABLES = """
 -- ─── Request Logs ────────────────────────────────────────────────────
@@ -69,7 +70,7 @@ CREATE INDEX IF NOT EXISTS idx_logs_query_hash ON request_logs(query_hash);
 CREATE TABLE IF NOT EXISTS cache_entries (
     id                     INTEGER PRIMARY KEY AUTOINCREMENT,
     query                  TEXT NOT NULL,
-    embedding_id           INTEGER NOT NULL UNIQUE,  -- matches the FAISS internal ID
+    embedding_id           INTEGER NOT NULL UNIQUE,  -- retained for compatibility; equals cache_entries.id
     answer                 TEXT NOT NULL,
     source_model           TEXT NOT NULL CHECK (source_model IN ('small', 'large')),
     route_decision         TEXT NOT NULL CHECK (route_decision IN ('small', 'large', 'cache')),
@@ -103,6 +104,43 @@ CREATE TABLE IF NOT EXISTS wrong_hit_labels (
 );
 
 -- ─── Schema Version ─────────────────────────────────────────────────
+
+-- ─── Tuning Observations ──────────────────────────────────────────────
+-- Labeled examples for threshold optimization (adaptive tuning system).
+-- Populated by verifier feedback, human labels, and offline evaluation.
+
+CREATE TABLE IF NOT EXISTS tuning_observations (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    ts             TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    request_id     TEXT,                    -- live request linkage only; nullable for offline labels
+    observation_key TEXT NOT NULL UNIQUE,   -- deduplication key for live and offline evidence
+    dataset_split  TEXT NOT NULL DEFAULT 'live' CHECK (dataset_split IN ('live', 'development', 'test', 'legacy')),
+    similarity     REAL NOT NULL,
+    ok             INTEGER NOT NULL,
+    source         TEXT NOT NULL,
+    propensity     REAL NOT NULL DEFAULT 1.0,
+    risk_flags     INTEGER NOT NULL DEFAULT 0,
+    verifier_score REAL
+);
+CREATE INDEX IF NOT EXISTS idx_tuning_obs_sim ON tuning_observations(similarity);
+CREATE INDEX IF NOT EXISTS idx_tuning_obs_ts ON tuning_observations(ts);
+
+-- ─── Threshold History ──────────────────────────────────────────────────
+-- Audit trail of threshold changes (for rollback and analysis).
+
+CREATE TABLE IF NOT EXISTS threshold_history (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    ts         TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    t_low      REAL NOT NULL,
+    t_high     REAL NOT NULL,
+    mode       TEXT NOT NULL,              -- fixed | adaptive | tuned
+    reason     TEXT NOT NULL,              -- why this change was made
+    stats_json TEXT,                       -- JSON: optimization metrics
+    applied    INTEGER NOT NULL            -- 1 = applied to running system, 0 = proposed/rejected
+);
+CREATE INDEX IF NOT EXISTS idx_threshold_history_ts ON threshold_history(ts);
+
+
 CREATE TABLE IF NOT EXISTS schema_meta (
     key   TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -143,9 +181,54 @@ def init_db(db_path: str = "data/routecache.db") -> sqlite3.Connection:
         conn.commit()
     else:
         existing = int(row[0])
-        if existing != SCHEMA_VERSION:
+        if existing == 1 and SCHEMA_VERSION == 2:
+            _backup_before_migration(Path(db_path))
+            _migrate_v1_to_v2(conn)
+            conn.execute(
+                "UPDATE schema_meta SET value = ? WHERE key = 'schema_version'",
+                (str(SCHEMA_VERSION),),
+            )
+            conn.commit()
+        elif existing != SCHEMA_VERSION:
             raise RuntimeError(
-                f"Schema version mismatch: DB has v{existing}, code expects v{SCHEMA_VERSION}. "
-                f"Run migrations or delete {db_path} to recreate."
+                f"Schema version mismatch: DB has v{existing}, code expects v{SCHEMA_VERSION}."
             )
     return conn
+
+
+def _backup_before_migration(db_path: Path) -> None:
+    """Create a one-time v1 backup before rebuilding the tuning table."""
+    backup_path = db_path.with_suffix(f"{db_path.suffix}.v1-backup")
+    if db_path.exists() and not backup_path.exists():
+        shutil.copy2(db_path, backup_path)
+
+
+def _migrate_v1_to_v2(conn: sqlite3.Connection) -> None:
+    """Replace the tuning table so offline labels are valid and isolated."""
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(tuning_observations)")}
+    if "observation_key" in columns:
+        return
+    conn.executescript("""
+        CREATE TABLE tuning_observations_v2 (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ts TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            request_id TEXT,
+            observation_key TEXT NOT NULL UNIQUE,
+            dataset_split TEXT NOT NULL DEFAULT 'legacy'
+                CHECK (dataset_split IN ('live', 'development', 'test', 'legacy')),
+            similarity REAL NOT NULL,
+            ok INTEGER NOT NULL,
+            source TEXT NOT NULL,
+            propensity REAL NOT NULL DEFAULT 1.0,
+            risk_flags INTEGER NOT NULL DEFAULT 0,
+            verifier_score REAL
+        );
+        INSERT INTO tuning_observations_v2
+            (id, ts, request_id, observation_key, dataset_split, similarity, ok, source, propensity, risk_flags, verifier_score)
+        SELECT id, ts, request_id, 'legacy:' || id, 'legacy', similarity, ok, source, propensity, risk_flags, verifier_score
+        FROM tuning_observations;
+        DROP TABLE tuning_observations;
+        ALTER TABLE tuning_observations_v2 RENAME TO tuning_observations;
+        CREATE INDEX IF NOT EXISTS idx_tuning_obs_sim ON tuning_observations(similarity);
+        CREATE INDEX IF NOT EXISTS idx_tuning_obs_ts ON tuning_observations(ts);
+    """)

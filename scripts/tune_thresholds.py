@@ -61,15 +61,24 @@ def main():
             store.save_history(nl, nh, "manual", "cli_apply", prop.info, True)
             print("recorded as applied; restart the server with tuning.mode=auto to load it")
     elif a.cmd == "seed-pairs":
+        if not a.path:
+            raise ValueError("seed-pairs requires an explicit development dataset path")
+        pairs_path = Path(a.path)
+        if "eval/stress_sets" in pairs_path.as_posix():
+            raise ValueError("The held-out eval stress set cannot seed tuning observations")
         from app.embeddings.embedder import Embedder
         from app.verifier import create_verifier
         emb, ver = Embedder(), create_verifier()
-        pairs = json.load(open(a.path or "eval/stress_sets/adversarial_pairs.json", encoding="utf-8"))
+        pairs = json.load(open(pairs_path, encoding="utf-8"))
         import numpy as np
         for i, p in enumerate(pairs):
             sim = float(np.dot(emb.embed(p["query_a"]), emb.embed(p["query_b"])))
-            store.add_observation(sim, p["label"] == "equivalent", "offline", 1.0, request_id=f"offline-pair-{i}")
-        print(f"seeded {len(pairs)} gold-labelled pairs")
+            store.add_observation(
+                sim, p["label"] == "equivalent", "offline", 1.0,
+                observation_key=f"development:{pairs_path.name}:{i}",
+                dataset_split="development",
+            )
+        print(f"seeded {len(pairs)} development labels")
     elif a.cmd == "router":
         from app.risk.risk import extract
         from app.router.features import extract_router_features

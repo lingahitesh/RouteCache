@@ -27,6 +27,7 @@ from app.adapters.adapters import GroqAdapter, GeminiAdapter, RetryingAdapter
 from app.router.features import extract_router_features
 from app.risk.risk import extract as extract_risk
 from app.router.logistic import LogisticRouter
+from app.router.labels import parse_verdict, resolve_label
 from app.utils.paths import get_data_dir
 from app.adapters.adapters import ResponseDiskCache
 
@@ -35,15 +36,16 @@ disk_cache = ResponseDiskCache()
 
 small_adapter = RetryingAdapter(GroqAdapter(config.models["small"], disk_cache))
 large_adapter = RetryingAdapter(GroqAdapter(config.models["large"], disk_cache))
-judge1_adapter = RetryingAdapter(GeminiAdapter(config.models["judge1"], disk_cache))
-judge2_adapter = RetryingAdapter(GeminiAdapter(config.models["judge2"], disk_cache))
+# Use the same judge for both orderings so disagreement measures order bias,
+# not differences between judge models.
+judge_adapter = RetryingAdapter(GeminiAdapter(config.models["judge1"], disk_cache))
 
 # Load training queries (you need to prepare this file)
 queries_path = get_data_dir() / "router_training_queries.json"
 if not queries_path.exists():
     print("ERROR: Create data/router_training_queries.json first.")
     print("It should be a JSON list of query strings.")
-    print('\''Example: ["How do I reverse a list?", "Explain quantum computing.", ...]'\'')
+    print('Example: ["How do I reverse a list?", "Explain quantum computing.", ...]')
     exit(1)
 
 with open(queries_path) as f:
@@ -52,6 +54,8 @@ with open(queries_path) as f:
 print(f"Generating labels for {len(queries)} queries...")
 print(f"This calls 3 models per query. Total API calls: ~{len(queries) * 3}")
 print(f"Estimated time with rate limiting: ~{len(queries) * 2 / 60:.1f} minutes")
+
+
 
 # Judge prompt (SRS Appendix C)
 JUDGE_PROMPT = """You are comparing two answers to the same question.
@@ -76,36 +80,25 @@ for i, query in enumerate(queries):
     r_small = small_adapter.call(messages)
     r_large = large_adapter.call(messages)
     
-    # Judge: order A=small, B=large (use judge1)
+    # Judge order A=small/B=large, then reverse with the same judge.
     judge_msg_1 = [{"role": "user", "content": JUDGE_PROMPT.format(
         question=query, answer_a=r_small.text, answer_b=r_large.text
     )}]
-    j1 = judge1_adapter.call(judge_msg_1, temperature=0.0)
+    j1 = judge_adapter.call(judge_msg_1, temperature=0.0)
     time.sleep(1)
-    
-    # Judge: order A=large, B=small (use judge2 for second opinion)
+
     judge_msg_2 = [{"role": "user", "content": JUDGE_PROMPT.format(
         question=query, answer_a=r_large.text, answer_b=r_small.text
     )}]
-    j2 = judge2_adapter.call(judge_msg_2, temperature=0.0)
+    j2 = judge_adapter.call(judge_msg_2, temperature=0.0)
     time.sleep(1)
-    
-    # Parse verdicts
-    v1 = j1.text.strip().upper()
-    v2 = j2.text.strip().upper()
 
-    # Determine label
-    # v1: A=small, B=large. v2: A=large, B=small
-    small_wins = (v1 == "A" and v2 == "B")  # small won in both orderings
-    tie = (v1 == "TIE" and v2 == "TIE")
-    large_wins = (v1 == "B" and v2 == "A")  # large won in both orderings
-
-    if small_wins or tie:
-        label = 0  # small is good enough
-    elif large_wins:
-        label = 1  # large needed
-    else:
-        label = 1  # disagreement — default to large (conservative)
+    raw_v1, raw_v2 = j1.text.strip(), j2.text.strip()
+    v1, v2 = parse_verdict(raw_v1), parse_verdict(raw_v2)
+    label = resolve_label(v1, v2)
+    if label is None:
+        print("       unresolved judge output; skipped for manual adjudication")
+        continue
 
     # Extract features
     risk = extract_risk(query)
@@ -116,29 +109,25 @@ for i, query in enumerate(queries):
     results.append({
         "query": query, "label": label,
         "judge_v1": v1, "judge_v2": v2,
+        "judge_raw_v1": raw_v1, "judge_raw_v2": raw_v2,
+        "judge_model": config.models["judge1"].name,
         "small_answer": r_small.text[:100], "large_answer": r_large.text[:100],
     })
-    print(f"       label={label} ('\''large needed'\'' if label else '\''small ok'\'')")
+    print(f"       label={label} ('large needed' if label else 'small ok')")
 
     # Rate limit mitigation
     if i < len(queries) - 1:
         time.sleep(2)
 
-# Save raw results (append to existing)
-output_path = get_data_dir() / "router_labels.json"
-existing_results = []
-
-if output_path.exists():
-    with open(output_path, "r") as f:
-        existing_results = json.load(f)
-    print(f"\nLoaded {len(existing_results)} existing labels")
-
-existing_results.extend(results)
+# A corrected run replaces legacy labels rather than mixing them with the
+# known-biased dataset. Keep the old file separately if it is needed for audit.
+output_path = get_data_dir() / "router_labels_v2.json"
+existing_results = results
 
 with open(output_path, "w") as f:
     json.dump(existing_results, f, indent=2)
 
-print(f"Labels saved to {output_path} ({len(existing_results)} total)")
+print(f"Labels saved to {output_path} ({len(existing_results)} accepted labels)")
 
 # Fix 1.3: Extract features from ALL labels (existing + new)
 print(f"\nExtracting features from all {len(existing_results)} labels...")
@@ -178,9 +167,9 @@ metrics = router.train(X_train, y_train)
 router.save()
 
 print(f"\n✓ Router trained:")
-print(f"  Training accuracy: {metrics['\''accuracy'\'']:.2%}")
-print(f"  Samples: {metrics['\''n_samples'\'']}")
-print(f"  Features: {metrics['\''n_features'\'']}")
+print(f"  Training accuracy: {metrics['accuracy']:.2%}")
+print(f"  Samples: {metrics['n_samples']}")
+print(f"  Features: {metrics['n_features']}")
 
 # Held-out evaluation
 if X_test is not None:

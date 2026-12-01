@@ -17,6 +17,7 @@ Build Plan: Step 14
 """
 
 import json
+import uuid
 from collections import defaultdict
 from pathlib import Path
 
@@ -50,16 +51,21 @@ def run_adversarial_evaluation(
         label = pair["label"]
         category = pair["category"]
 
-        # Step 1: Cache query_a's answer
+        # A per-pair namespace prevents prior pairs or previous runs from
+        # contributing cache entries. Both requests in this pair share it.
+        namespace = f"routecache-eval-{uuid.uuid4()}"
+        payload_context = {"role": "system", "content": namespace}
+
         resp_a = client.post("/v1/chat/completions", json={
-            "messages": [{"role": "user", "content": qa}],
+            "messages": [payload_context, {"role": "user", "content": qa}],
         })
+        resp_a.raise_for_status()
         data_a = resp_a.json()
 
-        # Step 2: Send query_b — does it serve from cache?
         resp_b = client.post("/v1/chat/completions", json={
-            "messages": [{"role": "user", "content": qb}],
+            "messages": [payload_context, {"role": "user", "content": qb}],
         })
+        resp_b.raise_for_status()
         data_b = resp_b.json()
 
         meta_b = data_b["x_routecache"]

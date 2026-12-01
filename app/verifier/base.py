@@ -27,8 +27,8 @@ class VerifierResult:
     latency_ms: How long verification took (for NFR-1a reporting).
     """
     verdict: Literal["SAFE", "UNSAFE"]
-    score: float
-    detail: dict[str, float]
+    score: float | None
+    detail: dict[str, object]
     latency_ms: float = 0.0
 
 

@@ -8,16 +8,21 @@ Traceability: FR-2.3, FR-2.4, FR-2.5, FR-2.11, FR-2.12
 Build Plan: Step 7
 """
 
-import hashlib
-from datetime import datetime, timedelta,timezone
+from datetime import datetime, timedelta, timezone
+
 from app.db.connection import get_db
-from app.cache.models import CacheCandidate, Provenance, RequestContext
+from app.cache.models import CacheCandidate, Provenance, RequestContext, context_hash
 
 
-def _hash_context(system_prompt: str | None, temperature: float) -> str:
-    """Hash system prompt + temperature for context-aware cache keys (FR-2.4)."""
-    content = f"{system_prompt or ''}|{temperature}"
-    return hashlib.sha256(content.encode()).hexdigest()[:16]
+def _parse_timestamp(ts_str: str) -> datetime:
+    """
+    Parse ISO timestamp string to datetime with timezone awareness.
+    Fix 2.7: Handles both naive and aware timestamps from database.
+    """
+    dt = datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
 
 
 class MetadataStore:
@@ -54,23 +59,34 @@ class MetadataStore:
         db = get_db()
         now = datetime.now(timezone.utc)
         expires = now + timedelta(seconds=ttl_seconds)
-        context_hash = _context_hash(context)
+        context_key = context_hash(context)
 
+        # `embedding_id` is retained for schema compatibility, but FAISS now
+        # indexes directly by cache entry ID. Allocate both IDs atomically in
+        # the INSERT so this works with existing NOT NULL database schemas.
         cursor = db.execute("""
             INSERT INTO cache_entries (
-                query, embedding_id, answer,
+                id, query, embedding_id, answer,
                 source_model, route_decision, from_cache,
                 system_context_hash, temperature,
                 created_at, last_accessed_at, access_count,
                 verification_status, ttl_expires_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'unverified', ?)
+            )
+            SELECT next_id, ?, next_id, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'unverified', ?
+            FROM (
+                SELECT COALESCE(
+                    (SELECT seq FROM sqlite_sequence WHERE name = 'cache_entries'),
+                    0
+                ) + 1 AS next_id
+            )
         """, (
-            query, embedding_id, answer,
+            query, answer,
             provenance.source_model, provenance.route_decision, provenance.from_cache,
-            context_hash, context.temperature,
+            context_key, context.temperature,
             now.isoformat(), now.isoformat(),
             expires.isoformat(),
         ))
+        entry_id = cursor.lastrowid
         db.commit()
         return entry_id
 
@@ -128,13 +144,11 @@ class MetadataStore:
         """, (datetime.now(timezone.utc).isoformat(), entry_id))
         db.commit()
 
-    def refresh(self, entry_id: int, answer: str, provenance, ttl_seconds: int) -> None:
+    def refresh(self, entry_id: int, answer: str, provenance: Provenance, ttl_seconds: int) -> None:
         """
         Refresh an existing entry with new answer and updated metadata.
         Fix 1.5: Used to upsert near-duplicates instead of creating new entries.
         """
-        from datetime import datetime, timezone, timedelta
-        
         now = datetime.now(timezone.utc)
         expires = now + timedelta(seconds=ttl_seconds)
         

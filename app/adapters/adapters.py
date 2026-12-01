@@ -38,7 +38,7 @@ class ProviderResponse:
     cost_usd: float
     latency_ms: float
     model_name: str
-    tokens_estimated: bool = False
+    replayed: bool = False
     timestamp: str = field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat()
     )
@@ -100,9 +100,10 @@ class ResponseDiskCache:
             try:
                 with open(path, "r") as f:
                     data = json.load(f)
-                # Fix 2.3: Mark as replay (cost=0)
+                # A replay has zero incremental billing, but experimental
+                # comparisons must retain the originally recorded model cost.
                 response = ProviderResponse(**data)
-                response.cost_usd = 0.0  # Replay is free
+                response.replayed = True
                 return response
             except json.JSONDecodeError:
                 # Corrupted file - ignore and proceed to real call
