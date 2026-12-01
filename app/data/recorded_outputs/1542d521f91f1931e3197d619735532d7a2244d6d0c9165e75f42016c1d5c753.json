@@ -1,0 +1,10 @@
+{
+  "text": "The capital of France is **Paris**.",
+  "tokens_in": 78,
+  "tokens_out": 32,
+  "cost_usd": 3.09e-05,
+  "latency_ms": 822.9970932006836,
+  "model_name": "openai/gpt-oss-120b",
+  "tokens_estimated": false,
+  "timestamp": "2026-10-02T15:43:26.165471"
+}

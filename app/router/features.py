@@ -13,7 +13,7 @@ Features:
   - token_count: approximate token count (words / 0.75)
   - has_code: presence of code tokens
   - has_math: presence of math expressions
-  - reasoning_signal: heuristic for multi-step reasoning
+  - reasoning_signal: heuristic for multistep reasoning
   - entity_count: number of named entities
   - risk_feature_count: from Step 9's extraction
 
@@ -58,7 +58,7 @@ class RouterFeatures:
         ], dtype=np.float32)
 
 
-# Reasoning keywords that suggest multi-step thinking
+# Reasoning keywords that suggest multistep thinking
 REASONING_KEYWORDS = re.compile(
     r'\b(?:explain|why|how|compare|contrast|analyze|evaluate|'
     r'what\s+(?:are|is)\s+the\s+(?:difference|relationship|impact)|'

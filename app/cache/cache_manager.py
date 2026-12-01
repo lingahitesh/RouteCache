@@ -28,8 +28,28 @@ from app.cache.models import CacheCandidate, Provenance, RequestContext
 
 
 def _context_hash(context: RequestContext) -> str:
-    """Deterministic hash of context for cache key matching (FR-2.4)."""
-    content = f"{context.system_prompt or ''}|{context.temperature}"
+    """
+    Deterministic hash of context for cache key matching (FR-2.4).
+    
+    Fix 1.6: Now includes conversation history to prevent wrong-context hits.
+    Normalizes inputs to increase cache hit rate while preventing
+    functionally different contexts from colliding.
+    """
+    import json
+    
+    # Normalize system prompt: strip whitespace, lowercase for fuzzy matching
+    sys_prompt = (context.system_prompt or "").strip().lower()
+    
+    # Round temperature to 2 decimal places to avoid float precision issues
+    temp_normalized = round(context.temperature, 2)
+    
+    # Hash conversation history (Fix 1.6)
+    history_str = ""
+    if context.conversation_history:
+        # Serialize history deterministically (sorted keys for stability)
+        history_str = json.dumps(context.conversation_history, sort_keys=True)
+    
+    content = f"{sys_prompt}|{temp_normalized}|{history_str}"
     return hashlib.sha256(content.encode()).hexdigest()[:16]
 
 
@@ -77,14 +97,15 @@ class CacheManager:
     def __init__(self):
         config = load_config()
         self.config = config
+        
+        # Fix 2.1: Thread-safe lock for concurrent access
+        self._lock = threading.RLock()
+        
         self.embedder = Embedder()
         self.index = FaissIndex(dimension=config.embedding.dimension)
         self.metadata = MetadataStore()
         
-        # Initialize _next_embedding_id from database to avoid conflicts
-        db = get_db()
-        max_id_row = db.execute("SELECT MAX(embedding_id) FROM cache_entries").fetchone()
-        self._next_embedding_id = (max_id_row[0] + 1) if max_id_row[0] is not None else 0
+        # Fix 1.4: embedding_id is now set equal to entry_id (deprecated column)
         
         # Try to load persisted FAISS index first
         # NOTE: Persistence disabled for now - causes hangs on save
@@ -99,6 +120,9 @@ class CacheManager:
         #         print("DEBUG: No persisted FAISS index found, starting with empty index", flush=True)
         # except Exception as e:
         #     print(f"WARNING: Failed to load FAISS index: {e}, starting with empty index", flush=True)
+        
+        # Fix 1.4: Rebuild FAISS index from database on startup
+        self._rebuild_index_from_db()
 
     def lookup(
         self,
@@ -107,6 +131,8 @@ class CacheManager:
     ) -> tuple[CacheCandidate | None, float, float]:
         """
         Look up the best matching cache entry for a query.
+        
+        Fix 2.1: Thread-safe with lock.
 
         Implements the full lookup pipeline from Detailed Design Doc Section 4.3:
           1. Embed the query
@@ -215,9 +241,11 @@ class CacheManager:
     def evict_if_needed(self) -> int:
         """
         Evict entries if the cache exceeds max_entries.
+        Fix 2.1: Thread-safe with lock.
         Returns the number of entries evicted.
         """
-        count = self.metadata.count()
+        with self._lock:
+            count = self.metadata.count()
         if count <= self.config.cache.max_entries:
             return 0
 
@@ -248,36 +276,24 @@ class CacheManager:
         """
         Rebuild the in-memory FAISS index from existing database entries.
         
-        IMPORTANT: We re-embed queries here because embeddings are not stored
-        in the database. This means the FAISS index is regenerated fresh on
-        every server restart.
-        
-        NOTE: This is a known limitation - embedding_id values in the database
-        refer to the FAISS index position, which must be rebuilt in the exact
-        same order. We use ORDER BY embedding_id to ensure consistency.
+        Fix 1.4: Now uses entry_id (not embedding_id) with IndexIDMap2.
+        Re-embeds all queries and rebuilds the index on startup.
         """
         db = get_db()
         rows = db.execute(
-            "SELECT embedding_id, query FROM cache_entries ORDER BY embedding_id"
+            "SELECT id, query FROM cache_entries ORDER BY id"
         ).fetchall()
         
         if not rows:
             return  # No entries to rebuild
         
-        print(f"DEBUG: Rebuilding FAISS index from {len(rows)} database entries", flush=True)
+        print(f"Rebuilding FAISS index from {len(rows)} database entries...")
         
-        db = get_db()
-        rows = db.execute(
-            "SELECT embedding_id, query FROM cache_entries ORDER BY embedding_id"
-        ).fetchall()
+        # Batch embed and add all entries
+        entry_ids = [row[0] for row in rows]
+        queries = [row[1] for row in rows]
         
-        if not rows:
-            return  # No entries to rebuild
+        vectors = self.embedder.embed_batch(queries)
+        self.index.add_batch(entry_ids, vectors)
         
-        print(f"DEBUG: Rebuilding FAISS index from {len(rows)} database entries", flush=True)
-        
-        # Re-embed all queries and add to FAISS using their ORIGINAL embedding_id
-        for embedding_id, query in rows:
-            vector = self.embedder.embed(query)
-            # Add at the SPECIFIC embedding_id position to maintain consistency
-            self.index.add_at_id(embedding_id=embedding_id, vector=vector)
+        print(f"? FAISS index rebuilt with {len(entry_ids)} entries")

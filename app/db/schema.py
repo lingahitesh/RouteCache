@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS request_logs (
     thresholds_json        TEXT,                   -- JSON: {"t_low": 0.82, "t_high": 0.93}
     verifier_verdict       TEXT,                   -- SAFE / UNSAFE / NULL
     verifier_score         REAL,
+    verifier_ran           BOOLEAN NOT NULL DEFAULT 0,  -- TRUE if verifier was invoked
     route                  TEXT,                   -- small-model / large-model / cache
     router_score           REAL,
     served_entry_id        INTEGER,                -- FK to cache_entries.id if served from cache
@@ -51,7 +52,8 @@ CREATE TABLE IF NOT EXISTS request_logs (
     latency_verify_ms      REAL,
     latency_route_ms       REAL,
     latency_model_ms       REAL,
-    latency_total_ms       REAL NOT NULL DEFAULT 0
+    latency_total_ms       REAL NOT NULL DEFAULT 0,
+    FOREIGN KEY (served_entry_id) REFERENCES cache_entries(id) ON DELETE SET NULL
 );
 CREATE INDEX IF NOT EXISTS idx_logs_timestamp ON request_logs(timestamp);
 CREATE INDEX IF NOT EXISTS idx_logs_query_hash ON request_logs(query_hash);
@@ -95,7 +97,9 @@ CREATE TABLE IF NOT EXISTS wrong_hit_labels (
     served_entry_id        INTEGER NOT NULL,
     pair_level_label       TEXT CHECK (pair_level_label IN ('equivalent', 'non_equivalent', 'unlabeled')),
     answer_level_verdict   TEXT CHECK (answer_level_verdict IN ('correct', 'wrong', 'insufficient', 'unjudged')),
-    labeled_at             TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    labeled_at             TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (request_id) REFERENCES request_logs(request_id) ON DELETE CASCADE,
+    FOREIGN KEY (served_entry_id) REFERENCES cache_entries(id) ON DELETE CASCADE
 );
 
 -- ─── Schema Version ─────────────────────────────────────────────────

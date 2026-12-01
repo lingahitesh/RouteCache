@@ -38,6 +38,7 @@ def log_request(
     thresholds: dict | None = None,
     verifier_verdict: str | None = None,
     verifier_score: float | None = None,
+    verifier_ran: bool = False,
     route: str | None = None,
     router_score: float | None = None,
     served_entry_id: int | None = None,
@@ -68,20 +69,20 @@ def log_request(
                 request_id, query_text, query_hash,
                 cache_zone, similarity,
                 risk_features_json, risk_score, thresholds_json,
-                verifier_verdict, verifier_score,
+                verifier_verdict, verifier_score, verifier_ran,
                 route, router_score, served_entry_id, model_used,
                 cost_usd, baseline_cost_usd,
                 latency_embed_ms, latency_faiss_ms, latency_risk_ms,
                 latency_verify_ms, latency_route_ms, latency_model_ms,
                 latency_total_ms
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             request_id, query_text, query_hash,
             cache_zone, similarity,
             json.dumps(risk_features) if risk_features else None,
             risk_score,
             json.dumps(thresholds) if thresholds else None,
-            verifier_verdict, verifier_score,
+            verifier_verdict, verifier_score, verifier_ran,
             route, router_score, served_entry_id, model_used,
             cost_usd, baseline_cost_usd,
             latency_embed_ms, latency_faiss_ms, latency_risk_ms,

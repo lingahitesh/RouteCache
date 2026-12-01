@@ -1,0 +1,10 @@
+{
+  "text": "The boiling point of pure water at **standard atmospheric pressure** (1\u202fatm\u202f\u2248\u202f101.3\u202fkPa) is **100\u202f\u00b0C** (212\u202f\u00b0F).  \n\n- **At higher altitudes** (lower pressure), water boils at a lower temperature (e.g., ~90\u202f\u00b0C at 2,000\u202fm).  \n- **At higher pressures** (e.g., in a pressure cooker), the boiling point rises above 100\u202f\u00b0C.  \n\nSo, under typical sea\u2011level conditions, you can expect water to start boiling at 100\u202f\u00b0C.",
+  "tokens_in": 79,
+  "tokens_out": 174,
+  "cost_usd": 0.00011624999999999999,
+  "latency_ms": 880.6459903717041,
+  "model_name": "openai/gpt-oss-120b",
+  "tokens_estimated": false,
+  "timestamp": "2026-10-02T15:45:39.361874"
+}

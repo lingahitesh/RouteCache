@@ -1,0 +1,10 @@
+{
+  "text": "The **Mona\u202fLisa** was painted by the Italian Renaissance master **Leonardo\u202fda\u202fVinci**. He began work on the portrait around 1503 and continued refining it for several years.",
+  "tokens_in": 77,
+  "tokens_out": 71,
+  "cost_usd": 5.415e-05,
+  "latency_ms": 591.4101600646973,
+  "model_name": "openai/gpt-oss-120b",
+  "tokens_estimated": false,
+  "timestamp": "2026-10-02T15:43:55.808454"
+}

@@ -1,4 +1,4 @@
-"""
+﻿"""
 API route handlers for RouteCache.
 
 Step 4 starts with a bare pass-through to the large model.
@@ -19,7 +19,7 @@ Build Plan: Step 4, Step 12, Step 13, Step 14.6
 import uuid
 import time
 import logging
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, BackgroundTasks
 from datetime import datetime, timezone
 from config.config import load_config
 from app.adapters.adapters import GroqAdapter, RetryingAdapter
@@ -39,6 +39,7 @@ from app.errors import (
     VerifierUnavailableError, RouterUnavailableError, ProviderError,
 )
 from app.metrics.recorder import MetricsRecorder
+from app.tuning.wiring import build_tuner
 
 logger = logging.getLogger(__name__)
 
@@ -51,10 +52,11 @@ router = APIRouter()
 config = load_config()
 large_adapter = RetryingAdapter(GroqAdapter(config.models["large"]))
 small_adapter = RetryingAdapter(GroqAdapter(config.models["small"]))
+tuner = build_tuner(config, cache_manager.embedder.embed, decision_policy.verifier)
 
-
+# noinspection DuplicatedCode
 @router.post("/v1/chat/completions", response_model=ChatResponse)
-def chat_completions(request: ChatRequest):
+def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
     """
     OpenAI-compatible chat completion endpoint.
 
@@ -105,10 +107,22 @@ def chat_completions(request: ChatRequest):
     query_text = request.messages[-1].content  # last user message
 
     # ── Build context for cache key matching (FR-2.4) ──
+    # Fix 1.6: Include conversation history in cache key
+    # Extract history (all messages except the last user message)
+    conversation_history = []
+    if len(request.messages) > 1:
+        # Include all but the last message (which is the current query)
+        conversation_history = [
+            {"role": m.role, "content": m.content}
+            for m in request.messages[:-1]
+            if m.role in ["user", "assistant"]  # Exclude system from history
+        ]
+    
     context = RequestContext(
         system_prompt=next(
             (m.content for m in request.messages if m.role == "system"), None
         ),
+        conversation_history=conversation_history if conversation_history else None,
         temperature=request.temperature,
         model_override=force_model,
         bypass_cache=request.x_routecache.bypass_cache,
@@ -124,13 +138,11 @@ def chat_completions(request: ChatRequest):
     risk_ms = (time.time() - risk_start) * 1000
 
     # ── Step 9: Resolve thresholds (C2) ──
+    base_low, base_high = tuner.thresholds()
     effective_t_low, effective_t_high = resolve_thresholds(
-        features=risk_features,
-        risk_score=risk_score,
-        base_t_low=config.cache.t_low,
-        base_t_high=config.cache.t_high,
-        policy=config.risk.policy,
-        adaptive_slope=config.risk.adaptive_slope,
+        features=risk_features, risk_score=risk_score,
+        base_t_low=base_low, base_t_high=base_high,
+        policy=config.risk.policy, adaptive_slope=config.risk.adaptive_slope,
     )
 
     candidate = None
@@ -208,6 +220,18 @@ def chat_completions(request: ChatRequest):
                 risk_score=risk_score, risk_flags=risk_features.active_flags,
             )
         decision_ms = (time.time() - decision_start) * 1000
+        if tuner.enabled and candidate is not None:
+            n_flags = len(risk_features.active_flags)
+            vr = trace.verifier_result
+            if vr is not None:  # free label: verifier already ran
+                background_tasks.add_task(tuner.record_verification, request_id,
+                                          candidate.similarity, vr.verdict, vr.score, n_flags)
+            else:
+                p = tuner.audit_propensity(candidate.similarity, trace.action == Action.SERVE,
+                                           effective_t_low, effective_t_high)
+                if p:  # sampled: check it after the response
+                    background_tasks.add_task(tuner.audit, request_id, query_text, candidate.query,
+                                              candidate.similarity, n_flags, p)
 
     # ── Execute the decision ──
     answer_text = None
@@ -257,15 +281,17 @@ def chat_completions(request: ChatRequest):
             try:
                 model_start = time.time()
                 response = fallback_adapter.call(messages_dicts, temperature=request.temperature)
-                model_latency_ms = (time.time() - model_start) * 1000
+                model_latency_ms += (time.time() - model_start) * 1000  # Add fallback latency to total
 
                 answer_text = response.text
                 cost_usd = response.cost_usd
                 tokens_in = response.tokens_in
                 tokens_out = response.tokens_out
+                # Fix 2.4: Record failure for PRIMARY model (before reassigning model_key)
+                primary_model = model_key
                 model_key = fallback_key
                 model_used = config.models[fallback_key].name
-                metrics_recorder.record_failure(f"provider_{model_key}", fallback=True)
+                metrics_recorder.record_failure(f"provider_{primary_model}", fallback=True)
 
             except ProviderError as fallback_err:
                 logger.error(
@@ -316,13 +342,13 @@ def chat_completions(request: ChatRequest):
         baseline_cost = compute_baseline_cost(500, 200, config)
 
     # ── cache status for the response: distinguish a direct SERVE-zone
-    # hit from one that was verified first (SRS §4.2, Design Doc §6.2) ──
+    # hit from one that was verified first (SRS ?4.2, Design Doc ?6.2) ??
+    # Fix 1.2: Use verifier_result to determine if verification happened, not zone
+    vr = trace.verifier_result
     if trace.action == Action.SERVE:
-        cache_status = "verified_hit" if zone == "VERIFY" else "hit"
+        cache_status = "verified_hit" if (vr and vr.verdict == "SAFE") else "hit"
     else:
         cache_status = "miss"
-
-    # ── Build response with full metadata ──
     resp = ChatResponse(
         id=request_id,
         choices=[
@@ -351,7 +377,8 @@ def chat_completions(request: ChatRequest):
             baseline_cost_usd=baseline_cost,
             latency_ms=LatencyBreakdown(
                 embed=embed_ms,
-                faiss=faiss_ms,
+                lookup=embed_ms + faiss_ms if embed_ms and faiss_ms else None,
+                risk=risk_ms,
                 verify=trace.verifier_result.latency_ms if trace.verifier_result else None,
                 route=decision_ms,
                 model=model_latency_ms,
@@ -384,6 +411,7 @@ def chat_completions(request: ChatRequest):
         thresholds={"t_low": effective_t_low, "t_high": effective_t_high},
         verifier_verdict=trace.verifier_result.verdict if trace.verifier_result else None,
         verifier_score=trace.verifier_result.score if trace.verifier_result else None,
+        verifier_ran=bool(trace.verifier_result),
         route=f"{model_key}-model" if model_key != "cache" else "cache",
         router_score=trace.router_score,
         served_entry_id=candidate.entry_id if (trace.action == Action.SERVE and candidate) else None,
@@ -418,4 +446,6 @@ def get_metrics():
 @router.get("/health")
 def health():
     """Lightweight health check for container orchestrators."""
-    return {"status": "ok", "cache": "disabled", "models": list(config.models.keys())}
+    # Fix 2.4: Show actual cache status
+    cache_status = "enabled" if cache_manager.index.size > 0 else "empty"
+    return {"status": "ok", "cache": cache_status, "models": list(config.models.keys())}

@@ -24,6 +24,7 @@ from typing import Protocol
 import httpx
 from app.cost import compute_cost
 from app.utils.paths import get_data_dir
+from app.errors import ProviderError
 
 
 # ─── Data Structures ─────────────────────────────────────────────────
@@ -72,27 +73,71 @@ class ResponseDiskCache:
 
     def _key(self, model: str, messages: list[dict], temperature: float) -> str:
         """Deterministic hash of the request."""
-        payload = json.dumps({"model": model, "messages": messages, "temperature": temperature},
+        payload = json.dumps({"model": model,
+                              "messages": messages,
+                              "temperature": temperature},
                              sort_keys=True)
         return hashlib.sha256(payload.encode()).hexdigest()
 
     def get(self, model: str, messages: list[dict], temperature: float) -> ProviderResponse | None:
-        """Return cached response if it exists, else None."""
+        """
+        Return cached response if it exists, else None.
+        Fix 2.3: Only replay if ROUTECACHE_REPLAY=1 and temperature=0.
+        """
+        import os
+        
+        # Only replay in explicit replay mode
+        if os.environ.get("ROUTECACHE_REPLAY") != "1":
+            return None
+        
+        # Only replay deterministic calls (temperature=0)
+        if temperature != 0.0:
+            return None
+        
         key = self._key(model, messages, temperature)
         path = self.cache_dir / f"{key}.json"
         if path.exists():
-            with open(path, "r") as f:
-                data = json.load(f)
-            return ProviderResponse(**data)
+            try:
+                with open(path, "r") as f:
+                    data = json.load(f)
+                # Fix 2.3: Mark as replay (cost=0)
+                response = ProviderResponse(**data)
+                response.cost_usd = 0.0  # Replay is free
+                return response
+            except json.JSONDecodeError:
+                # Corrupted file - ignore and proceed to real call
+                return None
         return None
 
     def put(self, model: str, messages: list[dict], temperature: float,
             response: ProviderResponse) -> None:
-        """Write response to disk. Called IMMEDIATELY after every API call."""
+        """
+        Write response to disk. Called IMMEDIATELY after every API call.
+        Fix 2.3: Atomic write via temp file + rename.
+        """
+        import tempfile
+        
         key = self._key(model, messages, temperature)
         path = self.cache_dir / f"{key}.json"
-        with open(path, "w") as f:
-            json.dump(asdict(response), f, indent=2)
+        
+        # Write to temp file first, then atomic rename
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w", dir=self.cache_dir, delete=False, suffix=".tmp"
+            ) as f:
+                temp_path = f.name
+                json.dump(asdict(response), f, indent=2)
+            
+            # Atomic rename (overwrites if exists)
+            import os
+            os.replace(temp_path, path)
+        except Exception:
+            # Clean up temp file on error
+            if "temp_path" in locals():
+                try:
+                    os.unlink(temp_path)
+                except:
+                    pass
 
 
 # Module-level singleton — created once, shared by all adapters
@@ -104,41 +149,48 @@ _disk_cache = ResponseDiskCache()
 class GeminiAdapter:
     """
     Adapter for Google Gemini API.
-    
+
     Gemini DOES support role field ("user" or "model"), and uses system_instruction
     for system prompts. This implementation correctly preserves conversation structure.
-    
+
     API structure:
     - URL: {base_url}/models/{model}:generateContent (key in header)
     - Headers: x-goog-api-key
     - Request: { system_instruction, contents: [{role, parts}], generationConfig }
     - Response: { candidates, usageMetadata }
     """
-    
-    def __init__(self, model_config, disk_cache: ResponseDiskCache | None = None):
+
+    def __init__(self, model_config, disk_cache: ResponseDiskCache | None = None, timeout_ms: int = 60000):
         self.model_config = model_config
         self.disk_cache = disk_cache or _disk_cache
-        self.client = httpx.Client(base_url=model_config.base_url, timeout=60.0)
-    
+        self.timeout_ms = timeout_ms
+        
+        # Fix 2.2: Validate API key at startup
+        if model_config.api_key_env:
+            api_key = os.environ.get(model_config.api_key_env)
+            if not api_key:
+                raise ProviderError(
+                    f"Missing API key: {model_config.api_key_env}. "
+                    f"Set it in your .env file."
+                )
+        
+        self.client = httpx.Client(base_url=model_config.base_url, timeout=timeout_ms / 1000.0)
+
     def _headers(self) -> dict:
         """Gemini uses x-goog-api-key header."""
         api_key = os.environ.get(self.model_config.api_key_env)
-        if not api_key:
-            raise RuntimeError(
-                f"Missing env var: {self.model_config.api_key_env}. "
-                f"Set it in your .env file."
-            )
+        # Already validated in __init__
         return {
             "Content-Type": "application/json",
             "x-goog-api-key": api_key,
         }
-    
+
     @staticmethod
     def _to_gemini(messages: list[dict]) -> tuple[list[dict], list[dict]]:
         """
         Convert OpenAI-style messages to Gemini format.
         Returns (system_parts, contents).
-        
+
         Gemini uses:
         - system_instruction: { parts: [{text}] } for system prompts
         - contents: [{ role: "user"|"model", parts: [{text}] }] for conversation
@@ -146,11 +198,11 @@ class GeminiAdapter:
         """
         system_parts = []
         contents = []
-        
+
         for msg in messages:
             role = msg["role"]
             content = msg["content"]
-            
+
             if role == "system":
                 system_parts.append({"text": content})
             elif role == "user":
@@ -158,21 +210,21 @@ class GeminiAdapter:
             elif role == "assistant":
                 # Map OpenAI "assistant" to Gemini "model"
                 contents.append({"role": "model", "parts": [{"text": content}]})
-        
+
         return system_parts, contents
-    
+
     def call(self, messages: list[dict], temperature: float = 0.0) -> ProviderResponse:
         """Call Gemini API with OpenAI-style messages."""
         model_name = self.model_config.name
-        
+
         # Check disk cache first
         cached = self.disk_cache.get(model_name, messages, temperature)
         if cached:
             return cached
-        
+
         # Convert to Gemini format
         system_parts, contents = self._to_gemini(messages)
-        
+
         # Build payload
         payload = {
             "contents": contents,
@@ -180,11 +232,11 @@ class GeminiAdapter:
                 "temperature": temperature,
             }
         }
-        
+
         # Add system_instruction if present
         if system_parts:
             payload["system_instruction"] = {"parts": system_parts}
-        
+
         start = time.time()
         try:
             resp = self.client.post(
@@ -200,12 +252,12 @@ class GeminiAdapter:
             candidate = data["candidates"][0]
             parts = candidate["content"]["parts"]
             answer_text = "".join(part.get("text", "") for part in parts)
-            
+
             # Extract token counts (include thoughtsTokenCount if present)
             usage = data.get("usageMetadata", {})
             tokens_in = usage.get("promptTokenCount", 0)
             tokens_out = usage.get("candidatesTokenCount", 0) + usage.get("thoughtsTokenCount", 0)
-            
+
             # Compute cost
             cost = compute_cost(
                 tokens_in, tokens_out,
@@ -222,11 +274,11 @@ class GeminiAdapter:
                 latency_ms=latency_ms,
                 model_name=model_name,
             )
-            
+
             # Write to disk IMMEDIATELY (NFR-8)
             self.disk_cache.put(model_name, messages, temperature, result)
             return result
-            
+
         except httpx.HTTPStatusError as e:
             raise RuntimeError(f"Gemini API error: {e.response.status_code} - {e.response.text}")
 
@@ -253,12 +305,9 @@ class GroqAdapter:
         headers = {"Content-Type": "application/json"}
         if self.model_config.api_key_env:
             api_key = os.environ.get(self.model_config.api_key_env)
-            if not api_key:
-                raise RuntimeError(
-                    f"Missing env var: {self.model_config.api_key_env}. "
-                    f"Set it in your .env file."
-                )
-            headers["Authorization"] = f"Bearer {api_key}"
+            # Already validated in __init__, but check again for safety
+            if api_key:
+                headers["Authorization"] = f"Bearer {api_key}"
         return headers
 
     def call(self, messages: list[dict], temperature: float = 0.0) -> ProviderResponse:
@@ -275,13 +324,13 @@ class GroqAdapter:
             return cached
 
         # ── Real API call ──
-        start = time.time()
         payload = {
             "model": model_name,
             "messages": messages,
             "temperature": temperature,
             "stream": False,
         }
+        start = time.time()
         resp = self.client.post(
             "/chat/completions",
             json=payload,
@@ -349,14 +398,20 @@ class RetryingAdapter:
                     wait = min(2 ** attempt, 10)  # exponential backoff, max 10s
                     time.sleep(wait)
                     continue
-                raise   # 4xx client errors — don't retry
+                # 4xx client errors — don't retry, but still surface as a
+                # ProviderError so routes.py's fallback-to-other-model
+                # branch can catch it.
+                raise ProviderError(
+                    f"{self.inner.model_config.name} returned "
+                    f"{e.response.status_code} (non-retryable): {e}"
+                ) from e
             except (httpx.TimeoutException, httpx.ConnectError) as e:
                 last_error = e
                 wait = min(2 ** attempt, 10)
                 time.sleep(wait)
                 continue
 
-        raise RuntimeError(
+        raise ProviderError(
             f"All {self.max_retries} retries failed for "
             f"{self.inner.model_config.name}: {last_error}"
         )

@@ -61,13 +61,14 @@ cache:
 risk:
     policy: "adaptive"               # adaptive thresholds (C2) — tightens for risky queries
     adaptive_slope: 0.15             # aggressively tighten for Tokyo 2020/2021 test case
-    features:                        # which risk detectors are active
+    features:                        # which risk detectors are active (Fix 1.7: added comparison)
       - "numbers"
       - "negation"
       - "entities"
       - "code"
       - "math"
       - "temporal"
+      - "comparison"
 
 # ─── Verifier Settings ──────────────────────────────────────────────
 # type: "cross_encoder" -> sentence-transformers CrossEncoder on paraphrase data
@@ -109,3 +110,10 @@ embedding:
     model_name: "all-MiniLM-L6-v2"   # sentence-transformers, CPU, ~80MB
     dimension: 384                   # output vector size for this model
     normalize: true                  # L2-normalize embeddings (required for cosine sim with IndexFlat)
+
+# ─── Tuning ────────────────────────────────────────────────
+tuning:
+    mode: "shadow"          # off | shadow | auto  -- start with shadow
+    audit_rate: 0.10
+    explore_rate: 0.05
+    retune_every: 50

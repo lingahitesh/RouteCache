@@ -1,4 +1,4 @@
-"""
+﻿"""
 ExpectedCostPolicy — the joint cache-router decision engine (C3).
 
 This is the core algorithmic contribution (FR-3.9): instead of treating
@@ -63,30 +63,55 @@ class ExpectedCostPolicy:
             config.models["large"].price_out * 200
         )
 
-    def _estimate_wrong_prob_serve(self, risk_score: float,
+    def _estimate_wrong_prob_serve(self, similarity: float, t_low: float, 
+                                    t_high: float, risk_score: float,
                                     provenance_tier: str) -> float:
         """
         Estimate P(wrong hit | SERVE) — serving cached answer without verification.
 
-        Higher risk = higher chance of wrong hit.
-        Small-model provenance = higher chance than large-model provenance.
+        Primary driver: similarity (closeness to t_high boundary).
+        Secondary factors: risk flags (small additive), provenance tier.
+        
+        Risk contributes but is not the dominant factor - similarity matters most.
+        Risk captures answer volatility (temporal, numerical) which is orthogonal
+        to semantic similarity.
         """
-        base = 0.05 * risk_score  # risk contribution
+        span = max(t_high - t_low, 1e-6)
+        closeness = min(max((t_high - similarity) / span, 0.0), 1.0)
+        
+        # Similarity is the main signal (0.5% base + up to 10% from closeness)
+        base = 0.005 + 0.10 * closeness
+        
+        # Risk adds small penalty (0.5% per flag, keeps answer volatility signal)
+        base += 0.005 * risk_score
+        
+        # Small-model provenance adds fixed offset
         if provenance_tier == "small":
-            base += 0.03  # small-model answers are less reliable
+            base += 0.03
+            
         return min(base, 1.0)
 
-    def _estimate_wrong_prob_verify(self, risk_score: float,
+    def _estimate_wrong_prob_verify(self, similarity: float, t_low: float,
+                                     t_high: float, risk_score: float,
                                      provenance_tier: str) -> float:
         """
         Estimate P(wrong hit | VERIFY) — serving after verification.
 
         Much lower than SERVE, because the verifier catches most wrong hits.
-        But not zero — verifiers have false-positive rates.
+        Still depends on similarity (verifier is not perfect) and risk (volatility).
         """
-        base = 0.01 * risk_score
+        span = max(t_high - t_low, 1e-6)
+        closeness = min(max((t_high - similarity) / span, 0.0), 1.0)
+        
+        # Lower base + range than SERVE (verifier helps significantly)
+        base = 0.001 + 0.02 * closeness
+        
+        # Risk still matters slightly (verifier doesn't catch temporal staleness)
+        base += 0.001 * risk_score
+        
         if provenance_tier == "small":
             base += 0.005
+            
         return min(base, 1.0)
 
     def _estimate_wrong_prob_route(self, action: Action, p_large: float) -> float:
@@ -115,6 +140,9 @@ class ExpectedCostPolicy:
         The full C3 algorithm from Detailed Design Doc Section 4.6.
 
         Every branch is explicit, including the provenance override.
+        
+        Fix 1.1: Zone as hard constraint, similarity enters P(wrong),
+        risk kept but de-weighted to avoid over-conservative behavior.
         """
 
         # ── MISS: no cache candidate, go straight to routing ──
@@ -131,21 +159,35 @@ class ExpectedCostPolicy:
                 router_score=p_large,
             )
 
-        # ── SERVE or VERIFY: build the expected-cost table ──
+        # ── SERVE zone: high similarity, serve directly (no verification) ──
+        if zone == "SERVE":
+            return DecisionTrace(
+                action=Action.SERVE,
+                zone="SERVE",
+                similarity=candidate.similarity,
+                risk_score=risk_score,
+                risk_flags=risk_features.active_flags,
+                router_score=None,  # Router not consulted in SERVE zone
+            )
+
+        # ── VERIFY zone: MUST verify before serving or route to model ──
+        # In VERIFY zone, only compare VERIFY vs routing (SERVE is not an option)
         provenance_tier = candidate.provenance.source_model
         p_large = self.router.predict(router_features)
 
-        # Estimate wrong-hit probabilities for each action
+        # Estimate wrong-hit probabilities (only for VERIFY, SMALL, LARGE)
+        # Fix 1.1: Pass similarity and thresholds so P(wrong) depends on position in zone
         p_wrong = {
-            Action.SERVE: self._estimate_wrong_prob_serve(risk_score, provenance_tier),
-            Action.VERIFY: self._estimate_wrong_prob_verify(risk_score, provenance_tier),
+            Action.VERIFY: self._estimate_wrong_prob_verify(
+                candidate.similarity, effective_t_low, effective_t_high,
+                risk_score, provenance_tier
+            ),
             Action.SMALL: self._estimate_wrong_prob_route(Action.SMALL, p_large),
             Action.LARGE: self._estimate_wrong_prob_route(Action.LARGE, p_large),
         }
 
-        # Dollar costs for each action
+        # Dollar costs (only for VERIFY, SMALL, LARGE)
         costs = {
-            Action.SERVE: self.C_serve,
             Action.VERIFY: self.C_serve + self.C_verify,
             Action.SMALL: self.C_small,
             Action.LARGE: self.C_large,
@@ -154,10 +196,10 @@ class ExpectedCostPolicy:
         # Expected cost = dollar cost + lambda * P(wrong)
         expected = {
             a: costs[a] + self.penalty_lambda * p_wrong[a]
-            for a in Action
+            for a in [Action.VERIFY, Action.SMALL, Action.LARGE]
         }
 
-        # Pick the action with lowest expected cost
+        # Pick the action with the lowest expected cost (SERVE excluded)
         best = min(expected, key=expected.get)
 
         # ── Provenance override (Lesson 8, Section 19) ──

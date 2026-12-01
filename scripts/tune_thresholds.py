@@ -1,0 +1,88 @@
+"""
+Offline front-end for the threshold tuner. Run from the project root.
+
+  python scripts/tune_thresholds.py status
+  python scripts/tune_thresholds.py propose [--window 3000]       # dry run, changes nothing
+  python scripts/tune_thresholds.py apply                          # records an applied row; server restores it on restart (mode=auto)
+  python scripts/tune_thresholds.py seed-pairs eval/stress_sets/adversarial_pairs.json   # needs the embedding + verifier models
+  python scripts/tune_thresholds.py router [--miss-penalty 0.001]  # router threshold from data/router_labels.json
+
+Use --db/--t-low/--t-high to skip loading config.yaml.
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from app.tuning.optimizer import TuneParams, next_thresholds, optimize_router_threshold, propose  # noqa: E402
+from app.tuning.store import TuningStore  # noqa: E402
+
+
+def load_base(a):
+    if a.db and a.t_low is not None and a.t_high is not None:
+        return a.db, a.t_low, a.t_high, 0.02, None
+    from config.config import load_config
+    cfg = load_config()
+    return a.db or cfg.logging.db_path, cfg.cache.t_low, cfg.cache.t_high, cfg.decision.wrong_hit_ceiling, cfg
+
+
+def current(store, low, high):
+    return store.latest_applied() or (low, high)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["status", "propose", "apply", "seed-pairs", "router"])
+    ap.add_argument("path", nargs="?")
+    ap.add_argument("--db"); ap.add_argument("--t-low", type=float); ap.add_argument("--t-high", type=float)
+    ap.add_argument("--window", type=int, default=3000)
+    ap.add_argument("--miss-penalty", type=float, default=0.001)
+    a = ap.parse_args()
+    db, low0, high0, ceiling, cfg = load_base(a)
+    store = TuningStore(db)
+    P = TuneParams(ceiling=ceiling)
+    low, high = current(store, low0, high0)
+
+    if a.cmd == "status":
+        print("current  t_low=%.3f t_high=%.3f  (config: %.3f / %.3f)" % (low, high, low0, high0))
+        print("labels by source:", store.counts_by_source() or "none yet")
+        for h in store.history(10):
+            print("  ", h)
+    elif a.cmd in ("propose", "apply"):
+        obs = store.observations(a.window)
+        prop = propose(obs, low, high, P)
+        nl, nh = next_thresholds(prop, low, high, P)
+        print(json.dumps(prop.info, indent=2))
+        print("target   t_low=%.3f t_high=%.3f" % (prop.t_low, prop.t_high))
+        print("one step t_low=%.3f t_high=%.3f  (rate-limited)" % (nl, nh))
+        if a.cmd == "apply":
+            store.save_history(nl, nh, "manual", "cli_apply", prop.info, True)
+            print("recorded as applied; restart the server with tuning.mode=auto to load it")
+    elif a.cmd == "seed-pairs":
+        from app.embeddings.embedder import Embedder
+        from app.verifier import create_verifier
+        emb, ver = Embedder(), create_verifier()
+        pairs = json.load(open(a.path or "eval/stress_sets/adversarial_pairs.json", encoding="utf-8"))
+        import numpy as np
+        for i, p in enumerate(pairs):
+            sim = float(np.dot(emb.embed(p["query_a"]), emb.embed(p["query_b"])))
+            store.add_observation(sim, p["label"] == "equivalent", "offline", 1.0, request_id=f"offline-pair-{i}")
+        print(f"seeded {len(pairs)} gold-labelled pairs")
+    elif a.cmd == "router":
+        from app.risk.risk import extract
+        from app.router.features import extract_router_features
+        from app.router import create_router
+        rows = json.load(open("data/router_labels.json", encoding="utf-8"))
+        rows = rows if isinstance(rows, list) else rows.get("labels", [])
+        r = create_router()
+        scores = [r.predict(extract_router_features(x["query"], extract(x["query"]))) for x in rows]
+        m = cfg.models
+        cs = m["small"].price_in * 500 + m["small"].price_out * 200
+        cl = m["large"].price_in * 500 + m["large"].price_out * 200
+        print(json.dumps(optimize_router_threshold(scores, [int(x["label"]) for x in rows], cs, cl, a.miss_penalty), indent=2))
+
+
+if __name__ == "__main__":
+    main()

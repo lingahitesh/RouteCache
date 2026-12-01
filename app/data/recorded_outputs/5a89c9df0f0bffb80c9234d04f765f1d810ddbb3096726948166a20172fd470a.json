@@ -1,0 +1,10 @@
+{
+  "text": "\\(2^{10} = 1024\\).",
+  "tokens_in": 82,
+  "tokens_out": 41,
+  "cost_usd": 3.6899999999999996e-05,
+  "latency_ms": 413.75064849853516,
+  "model_name": "openai/gpt-oss-120b",
+  "tokens_estimated": false,
+  "timestamp": "2026-10-02T15:45:06.308869"
+}

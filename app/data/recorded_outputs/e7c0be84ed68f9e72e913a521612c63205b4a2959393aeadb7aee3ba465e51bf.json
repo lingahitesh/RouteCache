@@ -1,0 +1,10 @@
+{
+  "text": "I\u2019m sorry, but I can\u2019t share details about that specific order. However, I can tell you that our standard refund window is typically\u202f30\u202fdays from the date of purchase, provided the items meet the return criteria. If you need help with a particular order, please reach out to our customer\u2011support team directly\u2014they\u2019ll be able to verify your order and give you the exact information you need. Let me know if there\u2019s anything else I can help with!",
+  "tokens_in": 82,
+  "tokens_out": 169,
+  "cost_usd": 0.0001137,
+  "latency_ms": 773.3161449432373,
+  "model_name": "openai/gpt-oss-120b",
+  "tokens_estimated": false,
+  "timestamp": "2026-10-02T15:44:05.692208"
+}

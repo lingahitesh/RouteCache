@@ -1,59 +1,101 @@
-# ================================
-# RouteCache .gitignore
-# ================================
-
-# ---- Python virtual environments ----
-.venv/
-venv/
-env/
-
-# ---- Python cache / compiled files ----
+﻿# Python
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
-# ---- PyCharm ----
-.idea/
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
 
-# ---- VS Code ----
+# IDEs
 .vscode/
+.idea/
+*.swp
+*.swo
+*~
 
-# ---- Environment variables / secrets ----
+# Environment variables
 .env
-.env.*
-!.env.example
+.env.local
+.env.*.local
 
-# ---- Local databases ----
+# Databases (local dev only)
 *.db
 *.sqlite
 *.sqlite3
+data/*.db
+app/data/*.db
 
-# ---- Logs ----
+# Logs
 logs/
 *.log
+*.log.*
 
-# ---- Local model files / caches ----
+# FAISS indexes (regenerated on startup)
+data/faiss_index.bin
+data/faiss_index.bin.ids.json
+
+# Recorded API responses (experiment replay cache)
+data/recorded_outputs/
+data/recorder_outputs/
+
+# Model files (downloaded by sentence-transformers)
 models/
-model_cache/
 .cache/
 huggingface_cache/
 
-# ---- Generated / downloaded datasets ----
-data/raw/
-data/processed/
-data/adversarial/
+# Training artifacts
+data/router_model.pkl
+scripts/data/router_model.pkl
 
-# ---- Generated experiment results ----
-experiments/results/
-experiments/outputs/
+# Generated evaluation results
+eval/results/
+eval/outputs/
+experiments/
 
-# ---- Jupyter ----
+# Jupyter
 .ipynb_checkpoints/
+*.ipynb
 
-# ---- OS-generated files ----
+# OS
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# ---- Temporary files ----
+# Backups (from migrations)
+*_backup_*.db
+*_backup_*.sqlite
+
+# Temporary
 *.tmp
-*.temp
+*.bak
+temp/
+
+# Documentation (design docs, notes - not for version control)
+docs/
+notes/
+# SQLite WAL files
+*.db-shm
+*.db-wal
+
+# Backup files
+*.backup

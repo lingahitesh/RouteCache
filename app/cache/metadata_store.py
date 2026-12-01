@@ -10,7 +10,6 @@ Build Plan: Step 7
 
 import hashlib
 from datetime import datetime, timedelta,timezone
-
 from app.db.connection import get_db
 from app.cache.models import CacheCandidate, Provenance, RequestContext
 
@@ -37,7 +36,6 @@ class MetadataStore:
         self,
         query: str,
         answer: str,
-        embedding_id: int,
         context: RequestContext,
         provenance: Provenance,
         ttl_seconds: int,
@@ -48,7 +46,7 @@ class MetadataStore:
         Args:
             query: The original query text.
             answer: The model's answer.
-            embedding_id: Matches the FAISS internal position.
+            (embedding_id removed - Fix 1.4: now set equal to entry_id)
             context: Request context for cache key matching.
             provenance: Which model produced this answer (FR-2.11).
             ttl_seconds: Time-to-live in seconds.
@@ -56,7 +54,7 @@ class MetadataStore:
         db = get_db()
         now = datetime.now(timezone.utc)
         expires = now + timedelta(seconds=ttl_seconds)
-        context_hash = _hash_context(context.system_prompt, context.temperature)
+        context_hash = _context_hash(context)
 
         cursor = db.execute("""
             INSERT INTO cache_entries (
@@ -74,7 +72,7 @@ class MetadataStore:
             expires.isoformat(),
         ))
         db.commit()
-        return cursor.lastrowid
+        return entry_id
 
     def get(self, entry_id: int) -> CacheCandidate | None:
         """
@@ -91,7 +89,7 @@ class MetadataStore:
 
         # Check TTL expiry
         if row[13] is not None:   # ttl_expires_at
-            expires = datetime.fromisoformat(row[13])
+            expires = _parse_timestamp(row[13])
             if datetime.now(timezone.utc) > expires:
                 self.delete(entry_id)
                 return None
@@ -105,7 +103,7 @@ class MetadataStore:
                 source_model=row[4],
                 route_decision=row[5],
                 from_cache=bool(row[6]),
-                created_at=datetime.fromisoformat(row[9]),
+                created_at=_parse_timestamp(row[9]),
             ),
             system_context_hash=row[7],
             temperature=row[8],
@@ -128,6 +126,38 @@ class MetadataStore:
             SET last_accessed_at = ?, access_count = access_count + 1
             WHERE id = ?
         """, (datetime.now(timezone.utc).isoformat(), entry_id))
+        db.commit()
+
+    def refresh(self, entry_id: int, answer: str, provenance, ttl_seconds: int) -> None:
+        """
+        Refresh an existing entry with new answer and updated metadata.
+        Fix 1.5: Used to upsert near-duplicates instead of creating new entries.
+        """
+        from datetime import datetime, timezone, timedelta
+        
+        now = datetime.now(timezone.utc)
+        expires = now + timedelta(seconds=ttl_seconds)
+        
+        db = get_db()
+        db.execute("""
+            UPDATE cache_entries
+            SET answer = ?,
+                source_model = ?,
+                route_decision = ?,
+                from_cache = ?,
+                last_accessed_at = ?,
+                access_count = access_count + 1,
+                ttl_expires_at = ?
+            WHERE id = ?
+        """, (
+            answer,
+            provenance.source_model,
+            provenance.route_decision,
+            provenance.from_cache,
+            now.isoformat(),
+            expires.isoformat(),
+            entry_id,
+        ))
         db.commit()
 
     def update_verification_status(self, entry_id: int, status: str) -> None:

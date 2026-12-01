@@ -1,0 +1,714 @@
+[
+  {
+    "query": "How do I reverse a list in Python?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "### Quick answer\n\n```python\n# 1\ufe0f\u20e3  Create a *new* reversed list (does **not** modify the original)\nr",
+    "large_answer": "You can reverse a list in Python in several ways, depending on whether you want to **modify the orig"
+  },
+  {
+    "query": "What is the capital of France?",
+    "label": 0,
+    "judge_v1": "TIE",
+    "judge_v2": "TIE",
+    "small_answer": "The capital of France is **Paris**.",
+    "large_answer": "The capital of France is **Paris**."
+  },
+  {
+    "query": "Explain quantum computing simply.",
+    "label": 1,
+    "judge_v1": "A",
+    "judge_v2": "A",
+    "small_answer": "### Quantum computing in plain English\n\n| Classical computer | Quantum computer |\n|-----------------",
+    "large_answer": "**Quantum Computing in a Nutshell**\n\n| Classical Computer | Quantum Computer |\n|--------------------"
+  },
+  {
+    "query": "Write a function to check palindromes.",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "Below is a compact, self\u2011contained Python function that tells you whether a given string is a palind",
+    "large_answer": "Below is a quick\u2011reference cheat\u2011sheet that shows how to write a **palindrome\u2011checking** function in"
+  },
+  {
+    "query": "What is machine learning?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "**Machine learning (ML)** is a branch of artificial intelligence that focuses on building systems th",
+    "large_answer": "**Machine learning (ML)** is a subfield of artificial intelligence (AI) that focuses on building sys"
+  },
+  {
+    "query": "How do I sort a dictionary by value in Python?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "### Quick answer\n\n```python\n# Original dictionary\nd = {'apple': 5, 'banana': 2, 'cherry': 9, 'date':",
+    "large_answer": "Below is a quick\u2011reference guide for sorting a dictionary **by its values** in modern Python (3.7+)."
+  },
+  {
+    "query": "What is the difference between a list and a tuple?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "TIE",
+    "small_answer": "### Quick Summary\n\n| Feature | **List** | **Tuple** |\n|---------|----------|-----------|\n| **Mutabil",
+    "large_answer": "**Short answer**\n\n| Feature | List | Tuple |\n|---------|------|-------|\n| **Mutability** | Mutable \u2013"
+  },
+  {
+    "query": "How does garbage collection work in Python?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "TIE",
+    "small_answer": "## Overview\n\nPython\u2019s memory management is a two\u2011layer system:\n\n| Layer | What it does | How it work",
+    "large_answer": "### Overview\n\nPython\u2019s memory\u2011management system is a combination of **reference counting** and a **g"
+  },
+  {
+    "query": "Explain Python decorators with an example.",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "## What is a Python decorator?\n\nA **decorator** is a callable (usually a function or a class) that t",
+    "large_answer": "## What a decorator **is**\n\nIn Python a *decorator* is just a callable (usually a function) that\n\n1."
+  },
+  {
+    "query": "How do I read a CSV file using Python?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "Below is a quick\u2011start guide to reading CSV files in Python.  \nIt covers the most common ways you\u2019ll",
+    "large_answer": "Reading a CSV (Comma\u2011Separated Values) file is one of the most common tasks in Python.  \nBelow are a"
+  },
+  {
+    "query": "What is object-oriented programming?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "**Object\u2011oriented programming (OOP)** is a programming paradigm that organizes software around *obje",
+    "large_answer": "**Object\u2011oriented programming (OOP)** is a programming paradigm that organizes software around **obj"
+  },
+  {
+    "query": "Explain inheritance in Java.",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "",
+    "large_answer": "## Inheritance in Java \u2013 A Complete Overview  \n\nInheritance is one of the core pillars of **object\u2011o"
+  },
+  {
+    "query": "What is the difference between an interface and an abstract class?",
+    "label": 1,
+    "judge_v1": "A",
+    "judge_v2": "TIE",
+    "small_answer": "## Interface vs. Abstract Class  \n*(The discussion is framed around the most common OO languages\u2014Jav",
+    "large_answer": "**Short answer**\n\n|                     | **Interface** | **Abstract class** |\n|--------------------"
+  },
+  {
+    "query": "How does Java garbage collection work?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "## Java Garbage Collection \u2013 The Big Picture\n\nJava\u2019s memory management is handled automatically by t",
+    "large_answer": "## Java Garbage Collection \u2013 A High\u2011Level Overview  \n\nJava\u2019s **garbage collector (GC)** is an automa"
+  },
+  {
+    "query": "Write a Java program to find the largest element in an array.",
+    "label": 1,
+    "judge_v1": "**B**",
+    "judge_v2": "A",
+    "small_answer": "Below is a **complete, self\u2011contained Java program** that:\n\n1. Reads an integer `n` \u2013 the size of th",
+    "large_answer": "Below is a complete, self\u2011contained Java program that finds the largest (maximum) element in an arra"
+  },
+  {
+    "query": "What is method overloading in Java?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "",
+    "large_answer": "**Method Overloading** is a feature of Java (and many other object\u2011oriented languages) that allows a"
+  },
+  {
+    "query": "Explain exception handling in Java.",
+    "label": 1,
+    "judge_v1": "A",
+    "judge_v2": "TIE",
+    "small_answer": "## Exception Handling in Java \u2013 A Comprehensive Guide\n\nException handling is the mechanism Java prov",
+    "large_answer": "## Exception Handling in Java \u2013 A Complete Overview  \n\nException handling is Java\u2019s built\u2011in mechani"
+  },
+  {
+    "query": "What is the difference between ArrayList and LinkedList?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "**ArrayList vs. LinkedList \u2013 the essentials**\n\n| Feature | ArrayList | LinkedList |\n|---------|-----",
+    "large_answer": "**Short answer**\n\n| Feature | **ArrayList** | **LinkedList** |\n|---------|---------------|----------"
+  },
+  {
+    "query": "How does a HashMap work internally?",
+    "label": 1,
+    "judge_v1": "ANSWER A IS MISSING ENTIRELY, MAKING **ANSWER B** THE ONLY VALID AND COMPLETE RESPONSE. \n\nB",
+    "judge_v2": "A",
+    "small_answer": "",
+    "large_answer": "## Overview  \n\nA **HashMap** (or hash table) is a data structure that provides *average\u2011case* O(1) t"
+  },
+  {
+    "query": "What is polymorphism in object-oriented programming?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "## Polymorphism in Object\u2011Oriented Programming (OOP)\n\n**Polymorphism** (Greek: *poly* \u201cmany\u201d + *morp",
+    "large_answer": "**Polymorphism** (from the Greek\u202f*poly* \u201cmany\u201d and *morph* \u201cforms\u201d) is one of the core concepts of o"
+  },
+  {
+    "query": "What is SQL normalization?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "TIE",
+    "small_answer": "## SQL Normalization \u2013 The \u201cWhy\u201d and the \u201cHow\u201d\n\nNormalization is the systematic process of designing",
+    "large_answer": "**SQL normalization** is the systematic process of organizing the data in a relational database to r"
+  },
+  {
+    "query": "Explain the difference between primary key and foreign key.",
+    "label": 0,
+    "judge_v1": "A",
+    "judge_v2": "B",
+    "small_answer": "### Primary Key vs. Foreign Key  \nBoth are *constraints* that help keep a relational database consis",
+    "large_answer": "**Primary Key vs. Foreign Key**\n\n| Aspect | Primary Key | Foreign Key |\n|--------|-------------|----"
+  },
+  {
+    "query": "What is a database index?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "TIE",
+    "small_answer": "## In a nutshell\n\nA **database index** is a data structure that lets the database engine find rows i",
+    "large_answer": "A **database index** is a data structure that the database management system (DBMS) maintains to spe"
+  },
+  {
+    "query": "Write a SQL query to find the second highest salary.",
+    "label": 1,
+    "judge_v1": "**B**\n\n**REASONING:** ANSWER B CORRECTLY USES `DENSE_RANK()` FOR THE WINDOW FUNCTION APPROACH, WHICH IS THE STANDARD AND MOST ROBUST WAY TO FIND THE SECOND HIGHEST *DISTINCT* SALARY WHEN HANDLING DUPLICATE VALUES. ANSWER A USES `ROW_NUMBER()`, WHICH FAILS TO HANDLE TIES CORRECTLY IF MULTIPLE EMPLOYEES SHARE THE HIGHEST SALARY (IT WOULD RETURN THE HIGHEST SALARY AGAIN AS THE SECOND ROW). ADDITIONALLY, ANSWER B INCLUDES HELPFUL BONUS QUERIES FOR RETURNING THE ENTIRE EMPLOYEE ROW FOR THE SECOND-HIGHEST SALARY.",
+    "judge_v2": "A",
+    "small_answer": "Below are a few ways to get the **second\u2011highest salary** from a table called `employees` that has a",
+    "large_answer": "Below are a few common ways to return the **second\u2011highest salary** from a table called `employees` "
+  },
+  {
+    "query": "What is the difference between WHERE and HAVING?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "**WHERE vs. HAVING \u2013 the big picture**\n\n| Feature | `WHERE` | `HAVING` |\n|---------|---------|------",
+    "large_answer": "**Short answer**\n\n- **`WHERE`** filters **individual rows** *before* any grouping or aggregation tak"
+  },
+  {
+    "query": "Explain INNER JOIN and LEFT JOIN.",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "## Quick Reference\n\n| Join Type | What it returns | Typical use case |\n|-----------|----------------",
+    "large_answer": "## SQL JOINS IN A NUTSHELL  \n\nA **join** combines rows from two (or more) tables based on a related "
+  },
+  {
+    "query": "What is database transaction isolation?",
+    "label": 1,
+    "judge_v1": "ANSWER A IS COMPLETELY BLANK (EMPTY). THEREFORE, ANSWER B IS INFINITELY MORE CORRECT AND HELPFUL.\n\nB",
+    "judge_v2": "A",
+    "small_answer": "",
+    "large_answer": "**Database transaction isolation** is one of the four core properties of a reliable transaction (the"
+  },
+  {
+    "query": "What does ACID mean in databases?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "**ACID** is an acronym that describes the four key properties that a database transaction must satis",
+    "large_answer": "**ACID** is an acronym that describes the four key properties a reliable database transaction should"
+  },
+  {
+    "query": "How does a B-tree index work?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "TIE",
+    "small_answer": "## The B\u2011Tree Index \u2013 A Quick\u2011Start Guide\n\nA **B\u2011Tree** (short for *balanced tree*) is the workhorse",
+    "large_answer": "## Overview\n\nA **B\u2011tree index** is a balanced, multi\u2011way search tree that databases (and many file s"
+  },
+  {
+    "query": "What is database normalization up to 3NF?",
+    "label": 1,
+    "judge_v1": "TIE",
+    "judge_v2": "B",
+    "small_answer": "## Database Normalization \u2013 Up to 3NF\n\nNormalization is the systematic process of organizing data in",
+    "large_answer": "**Database normalization** is a systematic way of organizing data in a relational database so that:\n"
+  },
+  {
+    "query": "What is an operating system?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "An **operating system (OS)** is the core software that manages a computer\u2019s hardware resources and p",
+    "large_answer": "An **operating system (OS)** is the fundamental software layer that manages a computer\u2019s hardware re"
+  },
+  {
+    "query": "Explain the difference between a process and a thread.",
+    "label": 1,
+    "judge_v1": "TIE",
+    "judge_v2": "A",
+    "small_answer": "### Short answer  \n- **Process** \u2013 an *independent* program instance that has its own memory space, ",
+    "large_answer": "**Process vs. Thread \u2013 What\u2019s the Difference?**\n\n| Aspect | Process | Thread |\n|--------|---------|-"
+  },
+  {
+    "query": "What is virtual memory?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "**Virtual memory** is a memory\u2011management capability of modern operating systems that gives each pro",
+    "large_answer": "**Virtual memory** is a memory\u2011management technique that makes a computer\u2019s physical RAM appear larg"
+  },
+  {
+    "query": "How does CPU scheduling work?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "## CPU Scheduling \u2013 The \u201cWhat, Why, and How\u201d\n\nCPU scheduling is the core mechanism that an operating",
+    "large_answer": "## CPU Scheduling \u2013 A High\u2011Level Overview\n\nCPU scheduling is the **decision\u2011making process** an oper"
+  },
+  {
+    "query": "Explain deadlock in operating systems.",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "## What is a Deadlock?\n\nA **deadlock** is a situation in which two or more processes (or threads) ar",
+    "large_answer": "**Deadlock in Operating Systems \u2013 A Complete Overview**\n\n---\n\n## 1. What Is a Deadlock?\n\nA **deadloc"
+  },
+  {
+    "query": "What are the four necessary conditions for deadlock?",
+    "label": 0,
+    "judge_v1": "TIE",
+    "judge_v2": "TIE",
+    "small_answer": "**The four necessary conditions for a deadlock (also called the Coffman conditions)**\n\n| # | Conditi",
+    "large_answer": "The classic four conditions that must **all** be present for a deadlock to occur (often called the C"
+  },
+  {
+    "query": "What is a context switch?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "### In a nutshell\n\nA **context switch** is the act of the operating system (OS) stopping one task (p",
+    "large_answer": "**Context Switch \u2013 A Quick Overview**\n\nA **context switch** is the act of saving the state (or \u201ccont"
+  },
+  {
+    "query": "Explain paging in operating systems.",
+    "label": 1,
+    "judge_v1": "ANSWER A IS COMPLETELY MISSING FROM THE PROMPT, SO **ANSWER B** IS THE ONLY VALID AND HELPFUL CHOICE PROVIDED.",
+    "judge_v2": "A",
+    "small_answer": "",
+    "large_answer": "## Paging \u2013 A Core Virtual\u2011Memory Technique  \n\nPaging is the most common way modern operating system"
+  },
+  {
+    "query": "What is a semaphore?",
+    "label": 1,
+    "judge_v1": "A",
+    "judge_v2": "A",
+    "small_answer": "### In a nutshell\n\nA **semaphore** is a low\u2011level synchronization primitive that controls access to ",
+    "large_answer": "**Semaphore \u2013 a concise definition**\n\nA **semaphore** is a synchronization primitive used in concurr"
+  },
+  {
+    "query": "What is the difference between a mutex and a semaphore?",
+    "label": 1,
+    "judge_v1": "A",
+    "judge_v2": "A",
+    "small_answer": "### Short answer  \n| Feature | **Mutex** | **Semaphore** |\n|---------|-----------|---------------|\n|",
+    "large_answer": "**Short answer**\n\n| Feature | Mutex (mutual\u2011exclusion lock) | Semaphore |\n|---------|---------------"
+  },
+  {
+    "query": "What is TCP?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "**TCP (Transmission Control Protocol)** is the most widely used transport\u2011layer protocol in the Inte",
+    "large_answer": "**TCP (Transmission Control Protocol)** is one of the core protocols of the Internet protocol suite."
+  },
+  {
+    "query": "Explain the TCP three-way handshake.",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "## The TCP Three\u2011Way Handshake \u2013 A Step\u2011by\u2011Step Guide\n\nTCP (Transmission Control Protocol) is a **co",
+    "large_answer": "**TCP\u2019s three\u2011way handshake** is the process that two hosts use to establish a reliable, full\u2011duplex"
+  },
+  {
+    "query": "What is the difference between TCP and UDP?",
+    "label": 1,
+    "judge_v1": "A",
+    "judge_v2": "TIE",
+    "small_answer": "### TCP vs. UDP \u2013 The Big Picture\n\n| Feature | TCP (Transmission Control Protocol) | UDP (User Datag",
+    "large_answer": "**TCP (Transmission Control Protocol) vs. UDP (User\u2011Datagram Protocol)**  \n\n| Feature | TCP | UDP |\n"
+  },
+  {
+    "query": "How does DNS resolution work?",
+    "label": 1,
+    "judge_v1": "**B**",
+    "judge_v2": "A",
+    "small_answer": "## DNS Resolution 101  \n> \u201cDNS\u201d (Domain Name System) is the phone book of the Internet.  \n> It trans",
+    "large_answer": "## DNS Resolution \u2013 From \u201cexample.com\u201d to an IP address\n\nBelow is a step\u2011by\u2011step walk\u2011through of wha"
+  },
+  {
+    "query": "What is an IP address?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "An **IP address** (Internet Protocol address) is a unique numeric label assigned to each device that",
+    "large_answer": "An **IP address** (Internet Protocol address) is a numerical label assigned to each device that part"
+  },
+  {
+    "query": "Explain IPv4 versus IPv6.",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "## IPv4 vs. IPv6 \u2013 A Quick\u2011and\u2011Clear Comparison\n\n| Feature | IPv4 | IPv6 |\n|---------|------|------|",
+    "large_answer": "## IPv4 vs. IPv6 \u2013 A Side\u2011by\u2011Side Overview  \n\n| Feature | IPv4 (Internet Protocol version\u202f4) | IPv6 "
+  },
+  {
+    "query": "What is HTTP?",
+    "label": 1,
+    "judge_v1": "TIE",
+    "judge_v2": "B",
+    "small_answer": "**HTTP \u2013 Hypertext Transfer Protocol**\n\n| What it is | How it works | Why it matters |\n|------------",
+    "large_answer": "**HTTP (Hypertext Transfer Protocol)** is the foundational protocol used for communication on the Wo"
+  },
+  {
+    "query": "What is the difference between HTTP and HTTPS?",
+    "label": 1,
+    "judge_v1": "TIE",
+    "judge_v2": "A",
+    "small_answer": "**HTTP vs. HTTPS \u2013 the big picture**\n\n| Feature | HTTP (Hyper\u2011Text Transfer Protocol) | HTTPS (HTTP\u202f",
+    "large_answer": "**HTTP vs. HTTPS \u2013 the key differences**\n\n| Feature | HTTP (Hypertext Transfer Protocol) | HTTPS (Hy"
+  },
+  {
+    "query": "How does a router forward packets?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "### In a nutshell\n\nA router is a **Layer\u20113 (network\u2011layer) device** that receives an IP packet, deci",
+    "large_answer": "### In a nutshell  \nA router\u2019s job is to take an incoming IP packet, decide **where it should go nex"
+  },
+  {
+    "query": "What is network congestion control?",
+    "label": 1,
+    "judge_v1": "TIE",
+    "judge_v2": "A",
+    "small_answer": "**Network congestion control** is the set of techniques, protocols, and algorithms that manage traff",
+    "large_answer": "**Network congestion control** is a set of techniques and algorithms used to prevent, detect, and al"
+  },
+  {
+    "query": "What is a binary search tree?",
+    "label": 1,
+    "judge_v1": "TIE",
+    "judge_v2": "A",
+    "small_answer": "",
+    "large_answer": "A **binary search tree (BST)** is a type of binary tree that stores elements (usually keys) in a way"
+  },
+  {
+    "query": "Explain depth-first search.",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "## Depth\u2011First Search (DFS)\n\nDFS is a fundamental graph\u2011traversal algorithm that explores a graph (o",
+    "large_answer": "**Depth\u2011First Search (DFS)** is a fundamental graph\u2011traversal algorithm.  \nIt explores a graph (or t"
+  },
+  {
+    "query": "Explain breadth-first search.",
+    "label": 1,
+    "judge_v1": "A",
+    "judge_v2": "TIE",
+    "small_answer": "## Breadth\u2011First Search (BFS)\n\nBreadth\u2011First Search is a fundamental graph\u2011traversal algorithm that ",
+    "large_answer": "**Breadth\u2011First Search (BFS)** is a classic graph\u2011traversal algorithm that explores vertices (or nod"
+  },
+  {
+    "query": "What is the time complexity of binary search?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "**Binary search** runs in logarithmic time.\n\n| Scenario | Time complexity | Reason |\n|----------|---",
+    "large_answer": "**Binary search** works by repeatedly halving the search interval until the target value is found (o"
+  },
+  {
+    "query": "How does merge sort work?",
+    "label": 1,
+    "judge_v1": "**B**",
+    "judge_v2": "A",
+    "small_answer": "## Merge Sort \u2013 The \u201cDivide\u2011and\u2011Conquer\u201d Sorting Algorithm\n\nMerge sort is a classic sorting algorith",
+    "large_answer": "**Merge sort** is a classic *divide\u2011and\u2011conquer* sorting algorithm.  \nIt works by repeatedly breakin"
+  },
+  {
+    "query": "Explain quicksort.",
+    "label": 1,
+    "judge_v1": "**B**\n\n**REASONING:** ANSWER A CUTS OFF ABRUPTLY MID-SENTENCE IN THE CODE SNIPPET AND IS INCOMPLETE. ANSWER B PROVIDES A COMPLETE, WELL-STRUCTURED, AND FULLY WORKING EXPLANATION ALONG WITH CLEAN PYTHON CODE AND COMPLEXITY ANALYSIS.",
+    "judge_v2": "A",
+    "small_answer": "## QuickSort \u2013 the \u201cdivide\u2011and\u2011conquer\u201d sorting algorithm\n\nQuickSort is one of the most widely used ",
+    "large_answer": "**Quicksort** is a classic \u201cdivide\u2011and\u2011conquer\u201d sorting algorithm.  \nIt works by repeatedly partitio"
+  },
+  {
+    "query": "What is dynamic programming?",
+    "label": 1,
+    "judge_v1": "A",
+    "judge_v2": "A",
+    "small_answer": "**Dynamic programming (DP)** is a problem\u2011solving paradigm that turns a complex problem into a colle",
+    "large_answer": "**Dynamic programming (DP)** is a problem\u2011solving technique used when a problem can be broken down i"
+  },
+  {
+    "query": "Explain the difference between BFS and DFS.",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "## Breadth\u2011First Search (BFS) vs. Depth\u2011First Search (DFS)\n\n| Feature | BFS | DFS |\n|---------|-----",
+    "large_answer": "**Breadth\u2011First Search (BFS) vs. Depth\u2011First Search (DFS)**  \n\nBoth BFS and DFS are fundamental grap"
+  },
+  {
+    "query": "What is Dijkstra's shortest path algorithm?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "**Dijkstra\u2019s Shortest\u2011Path Algorithm**  \n\u2014 a classic method for finding the shortest path from a sin",
+    "large_answer": "**Dijkstra\u2019s shortest\u2011path algorithm** is a classic graph\u2011search method for finding the minimum\u2011cost"
+  },
+  {
+    "query": "How does a hash table work?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "",
+    "large_answer": "## What a Hash Table Is\n\nA **hash table** (also called a hash map or dictionary) is a data\u2011structure"
+  },
+  {
+    "query": "What is Docker?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "**Docker** is a platform that lets you package an application and all of its dependencies into a lig",
+    "large_answer": "**Docker** is an open\u2011source platform that makes it easy to build, ship, and run applications inside"
+  },
+  {
+    "query": "Explain the difference between a Docker image and container.",
+    "label": 1,
+    "judge_v1": "TIE",
+    "judge_v2": "A",
+    "small_answer": "### Quick answer\n\n| **Docker image** | **Docker container** |\n|-------------------|-----------------",
+    "large_answer": "**Docker Image vs. Docker Container \u2013 What\u2019s the Difference?**\n\n| Aspect | Docker Image | Docker Con"
+  },
+  {
+    "query": "How do I create a Dockerfile?",
+    "label": 1,
+    "judge_v1": "A",
+    "judge_v2": "A",
+    "small_answer": "## How to Create a Dockerfile \u2013 A Step\u2011by\u2011Step Guide\n\nA **Dockerfile** is a plain\u2011text script that t",
+    "large_answer": "## Quick Overview\n\nA **Dockerfile** is a plain\u2011text script that tells Docker how to build an image. "
+  },
+  {
+    "query": "What is Kubernetes used for?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "**Kubernetes is an open\u2011source platform for automating the deployment, scaling, and operation of con",
+    "large_answer": "Kubernetes (often abbreviated **K8s**) is an open\u2011source platform for **automating the deployment, s"
+  },
+  {
+    "query": "What is a REST API?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "### In a nutshell\n\nA **REST API** (Representational State Transfer Application Programming Interface",
+    "large_answer": "**REST API (Representational State Transfer Application Programming Interface)**  \n\nA REST API is a "
+  },
+  {
+    "query": "Explain the difference between GET and POST requests.",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "### GET vs. POST \u2013 the essentials\n\n| Feature | GET | POST |\n|---------|-----|------|\n| **Purpose** |",
+    "large_answer": "**GET vs. POST \u2013 the two most common HTTP request methods**\n\n| Aspect | **GET** | **POST** |\n|------"
+  },
+  {
+    "query": "What is FastAPI?",
+    "label": 0,
+    "judge_v1": "A",
+    "judge_v2": "B",
+    "small_answer": "## FastAPI \u2013 A Quick Overview\n\n| Feature | What it means | Why it matters |\n|---------|-------------",
+    "large_answer": "**FastAPI** is a modern, high\u2011performance web framework for building APIs with Python\u202f3.6+.\n\n| Featu"
+  },
+  {
+    "query": "How do I create an endpoint in FastAPI?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "TIE",
+    "small_answer": "Below is a \u201ccookbook\u201d style guide that walks you through every step you\u2019ll need to create a FastAPI ",
+    "large_answer": "Below is a quick\u2011start guide that walks you through creating a **FastAPI** endpoint (also called a *"
+  },
+  {
+    "query": "What is middleware in a web application?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "### Middleware in a Web Application \u2013 The \u201cGlue\u201d Layer\n\n**Middleware** is a software component that ",
+    "large_answer": "**Middleware** is a piece of software that sits between the incoming HTTP request and the final requ"
+  },
+  {
+    "query": "What is an API gateway?",
+    "label": 1,
+    "judge_v1": "TIE",
+    "judge_v2": "A",
+    "small_answer": "### In a nutshell\n\nAn **API gateway** is a dedicated server (or service) that sits between clients (",
+    "large_answer": "**API Gateway \u2013 at a glance**\n\n| Aspect | Description |\n|--------|-------------|\n| **Definition** | "
+  },
+  {
+    "query": "What is artificial intelligence?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "**Artificial Intelligence (AI)** is a field of computer science that focuses on creating systems cap",
+    "large_answer": "**Artificial intelligence (AI)** is a branch of computer science that focuses on creating systems ca"
+  },
+  {
+    "query": "What is deep learning?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "**Deep learning** is a subfield of machine learning that uses artificial neural networks with many l",
+    "large_answer": "**Deep learning** is a subfield of machine learning that focuses on algorithms called **artificial n"
+  },
+  {
+    "query": "Explain the difference between supervised and unsupervised learning.",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "**Supervised vs. Unsupervised Learning**\n\n| Aspect | Supervised Learning | Unsupervised Learning |\n|",
+    "large_answer": "**Supervised Learning vs. Unsupervised Learning**\n\n| Aspect | Supervised Learning | Unsupervised Lea"
+  },
+  {
+    "query": "What is a neural network?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "A **neural network** is a computational model inspired by the way biological brains process informat",
+    "large_answer": "A **neural network** is a type of computer model inspired by the way biological brains work. It\u2019s ma"
+  },
+  {
+    "query": "What is a transformer model?",
+    "label": 0,
+    "judge_v1": "TIE",
+    "judge_v2": "TIE",
+    "small_answer": "### In a nutshell  \nA **transformer** is a neural\u2011network architecture that processes sequences (tex",
+    "large_answer": "A **transformer model** is a type of deep\u2011learning architecture that has become the dominant approac"
+  },
+  {
+    "query": "How does attention work in transformers?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "## Attention in Transformers \u2013 the \u201cwhy\u201d and the \u201chow\u201d\n\nAt its core, a transformer learns **which pa",
+    "large_answer": "## Attention in Transformers \u2013 A Step\u2011by\u2011Step Walkthrough  \n\nTransformers (Vaswani *et\u202fal.*, 2017) r"
+  },
+  {
+    "query": "What is an embedding?",
+    "label": 1,
+    "judge_v1": "**B**\n\n**REASONING:** ANSWER B PROVIDES A MUCH MORE COMPREHENSIVE, ACCURATE, AND PROPERLY CONTEXTUALIZED DEFINITION OF AN \"EMBEDDING.\" WHILE ANSWER A ABRUPTLY CUTS OFF MID-SENTENCE AT THE END OF THE PYTHON CODE SNIPPET AND FOCUSES ALMOST EXCLUSIVELY ON MACHINE LEARNING, ANSWER B CORRECTLY IDENTIFIES THAT THE TERM \"EMBEDDING\" IS A FOUNDATIONAL CONCEPT ACROSS MATHEMATICS, TOPOLOGY, COMPUTER SCIENCE, AND LINGUISTICS. FURTHERMORE, ANSWER B IS COMPLETE, WELL-STRUCTURED, AND DOES NOT SUFFER FROM TRUNCATION ISSUES.",
+    "judge_v2": "TIE",
+    "small_answer": "### In a nutshell\n\nAn **embedding** is a learned, continuous\u2011valued vector representation of an obje",
+    "large_answer": "**Embedding** is a term that shows up in several fields\u2014mathematics, computer science, linguistics, "
+  },
+  {
+    "query": "What are vector databases?",
+    "label": 1,
+    "judge_v1": "TIE",
+    "judge_v2": "A",
+    "small_answer": "## Vector Databases \u2013 The \u201cNew\u2011Age\u201d Data Store for AI\n\nA **vector database** is a specialized data s",
+    "large_answer": "### What a Vector Database Is\n\nA **vector database** is a specialized data\u2011store designed to efficie"
+  },
+  {
+    "query": "What is semantic search?",
+    "label": 1,
+    "judge_v1": "A",
+    "judge_v2": "A",
+    "small_answer": "**Semantic search** is a search paradigm that goes beyond simple keyword matching to understand the ",
+    "large_answer": "**Semantic search** is a way of retrieving information that tries to understand the *meaning* behind"
+  },
+  {
+    "query": "How does retrieval augmented generation work?",
+    "label": 1,
+    "judge_v1": "A",
+    "judge_v2": "A",
+    "small_answer": "## Retrieval\u2011Augmented Generation (RAG) \u2013 A Quick\u2011Start Guide\n\n**RAG** is a paradigm that blends *in",
+    "large_answer": "**Retrieval\u2011Augmented Generation (RAG)** is a technique that combines two classic AI ideas\u2014*informat"
+  },
+  {
+    "query": "What is FAISS?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "## FAISS \u2013 Fast Approximate Nearest\u2011Neighbor Search\n\n**FAISS** (pronounced \u201cfais\u201d) is an open\u2011source",
+    "large_answer": "**FAISS (Facebook AI Similarity Search)** is an open\u2011source library\u2014originally developed at Facebook"
+  },
+  {
+    "query": "How does approximate nearest neighbor search work?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "## Approximate Nearest\u2011Neighbour (ANN) Search \u2013 The Big Picture\n\n| Stage | What happens | Why it mat",
+    "large_answer": "## Approximate Nearest\u2011Neighbor (ANN) Search \u2013 A High\u2011Level Overview  \n\nFinding the *nearest neighbo"
+  },
+  {
+    "query": "What is cosine similarity?",
+    "label": 1,
+    "judge_v1": "BOTH ANSWERS ARE EXCEPTIONALLY WELL-WRITTEN, ACCURATE, AND STRUCTURED. THEY BOTH COVER THE DEFINITION, MATHEMATICAL FORMULA, INTUITION, USE CASES, A PYTHON/NUMERIC EXAMPLE, AND PRACTICAL TIPS. \n\n**ANSWER B** IS SLIGHTLY BETTER STRUCTURED AS A COMPREHENSIVE REFERENCE:\n1. THE MATHEMATICAL BREAKDOWN IN ANSWER B EXPLICITLY EXPANDS THE DOT PRODUCT AND NORMS INTO SUMMATION NOTATION, WHICH IS HELPFUL FOR CLARITY.\n2. THE PRACTICAL TIPS IN ANSWER B INCLUDE A CRUCIAL PERFORMANCE INSIGHT FOR MACHINE LEARNING PIPELINES: **PRE-NORMALIZATION** (WHERE COSINE SIMILARITY SIMPLIFIES TO A MERE DOT PRODUCT), AS WELL AS A HELPFUL NOTE ON THE DISTINCTION BETWEEN *COSINE DISTANCE* ($1 - \\TEXT{SIMILARITY}$) AND *ANGULAR DISTANCE* ($\\ARCCOS$).\n3. ANSWER A INCLUDES A PYTHON CODE SNIPPET, WHICH IS NICE, BUT ANSWER B'S NUMERICAL WALKTHROUGH IS CLEANER TO READ INLINE.\n\nBOTH ARE FANTASTIC, BUT **B** EDGES OUT SLIGHTLY IN TECHNICAL DEPTH AND PRACTICAL NUANCE.\n\nB",
+    "judge_v2": "B",
+    "small_answer": "### Cosine similarity \u2013 the quick\u2011look\n\n**Cosine similarity** is a measure of how \u201caligned\u201d two vect",
+    "large_answer": "**Cosine similarity** is a measure of how similar two non\u2011zero vectors are, based on the angle betwe"
+  },
+  {
+    "query": "Explain Euclidean distance.",
+    "label": 0,
+    "judge_v1": "A",
+    "judge_v2": "B",
+    "small_answer": "## Euclidean Distance \u2013 The \u201cStraight\u2011Line\u201d Distance\n\nEuclidean distance is the most familiar notion",
+    "large_answer": "**Euclidean distance** is the \u201cordinary\u201d straight\u2011line distance you measure with a ruler between two"
+  },
+  {
+    "query": "What is a vector embedding?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "### In a nutshell\n\nA **vector embedding** is a way of turning an object\u2014words, images, users, items,",
+    "large_answer": "### In a nutshell  \nA **vector embedding** is a way of representing a piece of data (a word, a sente"
+  },
+  {
+    "query": "How do recommendation systems use embeddings?",
+    "label": 1,
+    "judge_v1": "**A**",
+    "judge_v2": "A",
+    "small_answer": "## 1.  What are embeddings in a recommendation context?\n\nAn **embedding** is a dense, low\u2011dimensiona",
+    "large_answer": "## Overview  \n\n**Embeddings** are dense, low\u2011dimensional vector representations of objects (users, i"
+  },
+  {
+    "query": "What is cache invalidation?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "A",
+    "small_answer": "## Cache Invalidation \u2013 The \u201cClean\u2011Up\u201d Problem of Caching\n\nWhen you cache data you\u2019re trading **spee",
+    "large_answer": "**Cache invalidation** is the process of removing or updating stale (out\u2011of\u2011date) data that\u2019s stored"
+  },
+  {
+    "query": "What is a cache hit?",
+    "label": 1,
+    "judge_v1": "B",
+    "judge_v2": "TIE",
+    "small_answer": "### In a nutshell\n\nA **cache hit** occurs when the data you\u2019re looking for is already stored in a ca",
+    "large_answer": "A **cache hit** occurs when a requested piece of data is found in a cache\u2014a smaller, faster storage "
+  },
+  {
+    "query": "What is a cache miss?",
+    "label": 0,
+    "judge_v1": "A",
+    "judge_v2": "B",
+    "small_answer": "### In a nutshell\n\nA **cache miss** happens when a processor (or any system that uses a cache) looks",
+    "large_answer": "A **cache miss** occurs when the processor (or any system that uses a cache) looks for a piece of da"
+  }
+]

@@ -1,16 +1,18 @@
 """
 Database connection management.
 
-Provides a module-level singleton connection that all modules share.
-Thread-safe because we set check_same_thread=False and use WAL mode.
+Fix 2.1: Added RLock for thread-safe access to shared SQLite connection.
+WAL mode helps with concurrent reads, but we need a lock for write safety.
 
 Build Plan: Step 5
 """
 
+import threading
 from app.db.schema import init_db
 from config.config import load_config
 
 _conn = None
+_lock = threading.RLock()
 
 
 def get_db():

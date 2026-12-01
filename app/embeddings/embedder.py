@@ -72,7 +72,7 @@ class Embedder:
             convert_to_numpy=True,
             normalize_embeddings=self.normalize,
             batch_size=32,
-            show_progress_bar=False,
+            show_progress_bar=True,
         )
         return vectors.astype(np.float32)
 
@@ -85,3 +85,23 @@ class Embedder:
         vector = self.embed(text)
         latency_ms = (time.time() - start) * 1000
         return vector, latency_ms
+
+
+    def embed_batch_timed(self, texts: list[str]) -> tuple[np.ndarray, float]:
+        """
+        Embed a batch of queries and return (vectors, latency_ms).
+        
+        Useful for offline evaluation, bulk operations, and performance testing.
+        
+        Args:
+            texts: List of query strings to embed.
+            
+        Returns:
+            Tuple of (vectors, latency_ms) where:
+            - vectors: 2-D numpy array of shape (len(texts), dimension)
+            - latency_ms: Total time taken in milliseconds
+        """
+        start = time.time()
+        vectors = self.embed_batch(texts)
+        latency_ms = (time.time() - start) * 1000
+        return vectors, latency_ms

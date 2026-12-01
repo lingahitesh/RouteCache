@@ -30,7 +30,13 @@ import time
 from sentence_transformers import CrossEncoder as STCrossEncoder
 
 from config.config import load_config
-from app.risk.risk import NUMBER_PATTERN, TEMPORAL_PATTERN, NEGATION_PATTERN
+from app.risk.risk import (
+    NUMBER_PATTERN,
+    TEMPORAL_PATTERN,
+    NEGATION_PATTERN,
+    ENTITY_PATTERN,
+    MATH_PATTERN,
+)
 from app.verifier.base import VerifierResult
 
 
@@ -72,13 +78,18 @@ class CrossEncoderVerifier:
         Catch exact high-risk differences before semantic scoring.
 
         Paraphrase models often rate "Tokyo in 2020" and "Tokyo in 2021" as
-        very similar, but the cache must treat changed numbers, dates, and
-        negation as unsafe.
+        very similar, but the cache must treat changed numbers, dates, negation,
+        entities, and math operators as unsafe.
+        
+        These deterministic checks prevent the cross-encoder from rating
+        queries as similar when they have different factual components.
         """
         checks = [
             ("number_mismatch", NUMBER_PATTERN),
             ("temporal_mismatch", TEMPORAL_PATTERN),
             ("negation_mismatch", NEGATION_PATTERN),
+            ("entity_mismatch", ENTITY_PATTERN),
+            ("math_mismatch", MATH_PATTERN),
         ]
         for reason, pattern in checks:
             if self._normalized_matches(pattern, new_query) != self._normalized_matches(pattern, cached_query):
@@ -114,7 +125,8 @@ class CrossEncoderVerifier:
                 score=0.0,
                 detail={
                     "paraphrase_score": 0.0,
-                    mismatch_reason: 1.0,
+                    "mismatch_type": mismatch_reason,
+                    "deterministic_check": True,
                 },
                 latency_ms=latency_ms,
             )

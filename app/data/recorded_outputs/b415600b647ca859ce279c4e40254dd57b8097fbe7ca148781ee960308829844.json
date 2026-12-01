@@ -1,0 +1,10 @@
+{
+  "text": "Code whispers at night,  \nlogic blooms in silent loops\u2014  \nbugs fade with sunrise.",
+  "tokens_in": 78,
+  "tokens_out": 74,
+  "cost_usd": 5.6099999999999995e-05,
+  "latency_ms": 569.3883895874023,
+  "model_name": "openai/gpt-oss-120b",
+  "tokens_estimated": false,
+  "timestamp": "2026-10-02T15:43:45.884788"
+}

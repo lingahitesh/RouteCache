@@ -10,6 +10,7 @@ Build Plan: Step 1
 
 import os
 import yaml
+from functools import lru_cache
 from dotenv import load_dotenv
 from pydantic import BaseModel, field_validator
 from typing import Literal
@@ -103,6 +104,26 @@ class EmbeddingConfig(BaseModel):
     normalize: bool = True
 
 
+# ─── Tuning ────────────────────────────────────────────────────────
+
+class TuningConfig(BaseModel):
+    """Self-optimizing cache thresholds (see app/tuning)."""
+    mode: Literal["off", "shadow", "auto"] = "off"
+    audit_rate: float = 0.10          # share of directly-served hits re-checked in the background
+    explore_rate: float = 0.05        # share of just-below-t_low candidates re-checked
+    explore_margin: float = 0.05
+    retune_every: int = 50            # new labels between optimisation passes
+    window: int = 3000                # most recent labels used (handles drift)
+    use_canary: bool = True
+    min_n_eff: float = 30.0
+    min_pass_rate: float = 0.25
+    alpha: float = 0.30
+    max_tighten: float = 0.03
+    max_loosen: float = 0.005
+    t_high_bounds: tuple[float, float] = (0.85, 0.99)
+    t_low_bounds: tuple[float, float] = (0.70, 0.95)
+
+
 # ─── Top-Level Config ────────────────────────────────────────────────
 
 class Config(BaseModel):
@@ -118,11 +139,15 @@ class Config(BaseModel):
     decision: DecisionConfig
     logging: LoggingConfig = LoggingConfig()
     embedding: EmbeddingConfig = EmbeddingConfig()
+    tuning: TuningConfig = TuningConfig()
 
 
+@lru_cache(maxsize=1)
 def load_config(path: str = "config.yaml") -> Config:
     """
     Load and validate the YAML config file.
+    
+    Fix 2.5: Cached with lru_cache to avoid re-parsing YAML on every call.
 
     Args:
         path: Filename relative to the config/ directory.
