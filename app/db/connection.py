@@ -1,8 +1,9 @@
 """
 Database connection management.
 
-Fix 2.1: Added RLock for thread-safe access to shared SQLite connection.
-WAL mode helps with concurrent reads, but we need a lock for write safety.
+The singleton lock protects connection initialization only. Callers that need
+multi-statement transaction isolation must provide their own operation lock or
+use a dedicated connection.
 
 Build Plan: Step 5
 """
@@ -21,7 +22,8 @@ def get_db():
     Initializes on first call (creates tables if needed).
     """
     global _conn
-    if _conn is None:
-        config = load_config()
-        _conn = init_db(config.logging.db_path)
-    return _conn
+    with _lock:
+        if _conn is None:
+            config = load_config()
+            _conn = init_db(config.logging.db_path)
+        return _conn

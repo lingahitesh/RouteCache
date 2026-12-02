@@ -44,6 +44,8 @@ class MetadataStore:
         context: RequestContext,
         provenance: Provenance,
         ttl_seconds: int,
+        generation_tokens_in: int | None = None,
+        generation_tokens_out: int | None = None,
     ) -> int:
         """
         Store a new cache entry. Returns the new entry_id.
@@ -70,9 +72,10 @@ class MetadataStore:
                 source_model, route_decision, from_cache,
                 system_context_hash, temperature,
                 created_at, last_accessed_at, access_count,
-                verification_status, ttl_expires_at
+                verification_status, ttl_expires_at,
+                generation_tokens_in, generation_tokens_out
             )
-            SELECT next_id, ?, next_id, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'unverified', ?
+            SELECT next_id, ?, next_id, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'unverified', ?, ?, ?
             FROM (
                 SELECT COALESCE(
                     (SELECT seq FROM sqlite_sequence WHERE name = 'cache_entries'),
@@ -84,7 +87,7 @@ class MetadataStore:
             provenance.source_model, provenance.route_decision, provenance.from_cache,
             context_key, context.temperature,
             now.isoformat(), now.isoformat(),
-            expires.isoformat(),
+            expires.isoformat(), generation_tokens_in, generation_tokens_out,
         ))
         entry_id = cursor.lastrowid
         db.commit()
@@ -123,6 +126,8 @@ class MetadataStore:
             ),
             system_context_hash=row[7],
             temperature=row[8],
+            generation_tokens_in=row[14],
+            generation_tokens_out=row[15],
         )
 
     def get_by_ids(self, entry_ids: list[int]) -> dict[int, CacheCandidate]:
@@ -240,6 +245,36 @@ class MetadataStore:
         cursor = db.execute(
             "DELETE FROM cache_entries WHERE ttl_expires_at IS NOT NULL AND ttl_expires_at < ?",
             (now,)
+        )
+        db.commit()
+        return cursor.rowcount
+
+    def ids_by_tier(self, tier: str) -> list[int]:
+        """Return IDs before tier invalidation so FAISS can be kept in sync."""
+        db = get_db()
+        rows = db.execute(
+            "SELECT id FROM cache_entries WHERE source_model = ?", (tier,)
+        ).fetchall()
+        return [row[0] for row in rows]
+
+    def expired_ids(self) -> list[int]:
+        """Return expired IDs before deletion so FAISS can be kept in sync."""
+        db = get_db()
+        now = datetime.now(timezone.utc).isoformat()
+        rows = db.execute(
+            "SELECT id FROM cache_entries WHERE ttl_expires_at IS NOT NULL AND ttl_expires_at < ?",
+            (now,),
+        ).fetchall()
+        return [row[0] for row in rows]
+
+    def delete_ids(self, entry_ids: list[int]) -> int:
+        """Delete a known set of entries and return the affected count."""
+        if not entry_ids:
+            return 0
+        db = get_db()
+        placeholders = ",".join("?" for _ in entry_ids)
+        cursor = db.execute(
+            f"DELETE FROM cache_entries WHERE id IN ({placeholders})", entry_ids
         )
         db.commit()
         return cursor.rowcount

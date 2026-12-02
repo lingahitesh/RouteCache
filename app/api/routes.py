@@ -26,7 +26,7 @@ from app.adapters.adapters import GroqAdapter, RetryingAdapter
 from app.cost import compute_baseline_cost
 from app.api.models import (
     ChatRequest, ChatResponse, ChatResponseChoice, ChatMessage,
-    RouteCacheResponseMeta, LatencyBreakdown, VerifierInfo,
+    RouteCacheResponseMeta, LatencyBreakdown, VerifierInfo, EntryProvenance,
 )
 from app.cache.models import RequestContext, Provenance
 from app.cache.cache_manager import cache_zone, CacheManager
@@ -43,16 +43,78 @@ from app.tuning.wiring import build_tuner
 
 logger = logging.getLogger(__name__)
 
-cache_manager = CacheManager()
-decision_policy = create_decision_policy()
-metrics_recorder = MetricsRecorder()
 router = APIRouter()
-
-# ── Load config and build adapters once at import time ──
+metrics_recorder = MetricsRecorder()
 config = load_config()
 large_adapter = RetryingAdapter(GroqAdapter(config.models["large"]))
 small_adapter = RetryingAdapter(GroqAdapter(config.models["small"]))
-tuner = build_tuner(config, cache_manager.embedder.embed, decision_policy.verifier)
+
+class _DisabledCacheManager:
+    """No-op cache facade used after a cache/model initialization failure."""
+
+    class _Index:
+        size = 0
+
+    index = _Index()
+
+    def lookup(self, query, context):
+        return None, 0.0, 0.0
+
+    def store(self, *args, **kwargs):
+        return None
+
+
+class _FallbackDecisionPolicy:
+    """Conservative route choice when the real policy/verifier is unavailable."""
+
+    verifier = None
+
+    def decide(self, candidate, risk_features, router_features, zone, risk_score, effective_t_low, effective_t_high):
+        return DecisionTrace(
+            action=Action.LARGE,
+            zone=zone,
+            similarity=candidate.similarity if candidate else None,
+            risk_score=risk_score,
+            risk_flags=risk_features.active_flags,
+            thresholds={"t_low": effective_t_low, "t_high": effective_t_high},
+        )
+
+
+# Heavy ML components are intentionally deferred. A missing Hugging Face
+# cache/network must degrade requests to the large provider, not prevent ASGI
+# import or server startup.
+cache_manager: CacheManager | None = None
+decision_policy = None
+tuner = None
+_runtime_initialized = False
+_component_errors: dict[str, str] = {}
+
+
+def initialize_runtime() -> None:
+    """Attempt heavyweight component setup once without making startup fatal."""
+    global cache_manager, decision_policy, tuner, _runtime_initialized
+    if _runtime_initialized:
+        return
+    _runtime_initialized = True
+    try:
+        cache_manager = CacheManager()
+    except Exception as exc:
+        _component_errors["cache"] = str(exc)
+        cache_manager = _DisabledCacheManager()
+        logger.exception("Semantic cache disabled during runtime initialization")
+    try:
+        decision_policy = create_decision_policy()
+    except Exception as exc:
+        _component_errors["decision"] = str(exc)
+        decision_policy = _FallbackDecisionPolicy()
+        logger.exception("Decision policy disabled during runtime initialization")
+    if not isinstance(cache_manager, _DisabledCacheManager) and not isinstance(decision_policy, _FallbackDecisionPolicy):
+        try:
+            tuner = build_tuner(config, cache_manager.embedder.embed, decision_policy.verifier)
+        except Exception as exc:
+            _component_errors["tuner"] = str(exc)
+            logger.exception("Threshold tuner disabled during runtime initialization")
+
 
 # noinspection DuplicatedCode
 @router.post("/v1/chat/completions", response_model=ChatResponse)
@@ -79,13 +141,17 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
          not lose the answer the user is about to receive
       10. Log everything (Step 5)
     """
+    initialize_runtime()
     request_id = str(uuid.uuid4())
     start_time = time.time()
 
     # ── Step 0: Validate ──
-    if not request.messages:
+    if not request.messages or request.messages[-1].role != "user":
         raise HTTPException(status_code=400, detail={
-            "error": {"type": "invalid_request", "message": "messages list is empty"}
+            "error": {
+                "type": "invalid_request",
+                "message": "messages must end with a user message",
+            }
         })
 
     # ── Step 0b: Validate x_routecache.force_model, if given (FR-1.2) ──
@@ -138,7 +204,9 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
     risk_ms = (time.time() - risk_start) * 1000
 
     # ── Step 9: Resolve thresholds (C2) ──
-    base_low, base_high = tuner.thresholds()
+    base_low, base_high = (
+        tuner.thresholds() if tuner is not None else (config.cache.t_low, config.cache.t_high)
+    )
     effective_t_low, effective_t_high = resolve_thresholds(
         features=risk_features, risk_score=risk_score,
         base_t_low=base_low, base_t_high=base_high,
@@ -163,7 +231,7 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
 
     else:
         # ── Step 7: Cache lookup — WRAPPED (NFR-5) ──
-        if not context.bypass_cache:
+        if not context.bypass_cache and cache_manager is not None:
             try:
                 candidate, embed_ms, faiss_ms = cache_manager.lookup(query_text, context)
                 if candidate:
@@ -220,7 +288,7 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
                 risk_score=risk_score, risk_flags=risk_features.active_flags,
             )
         decision_ms = (time.time() - decision_start) * 1000
-        if tuner.enabled and candidate is not None:
+        if tuner is not None and tuner.enabled and candidate is not None:
             n_flags = len(risk_features.active_flags)
             vr = trace.verifier_result
             if vr is not None:  # free label: verifier already ran
@@ -320,6 +388,8 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
                 context=context,
                 provenance=provenance,
                 has_temporal_risk=risk_features.has_temporal,
+                generation_tokens_in=tokens_in,
+                generation_tokens_out=tokens_out,
             )
         except Exception as store_err:
             metrics_recorder.record_failure("cache_store", fallback=True)
@@ -327,19 +397,22 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
 
     total_latency = (time.time() - start_time) * 1000
 
-    # ── Baseline cost for comparison (NFR-2) ──
-    # A real model call: use its actual token counts. A cache hit: we
-    # don't yet store token counts on CacheEntry (see audit §2.1 / Open
-    # Decision 2), so compute_baseline_cost(0, 0, ...) would report $0
-    # savings for every hit, which contradicts the SRS §4.2 example.
-    # Using the same 500/200 estimate already used as a rough constant
-    # elsewhere (app/decision/expected_cost.py) is a stopgap, not the
-    # final fix — it gives hits a non-zero, non-misleading baseline
-    # without inventing a schema change inside this merge.
-    if trace.action != Action.SERVE:
-        baseline_cost = compute_baseline_cost(tokens_in, tokens_out, config)
+    # Cache entries created by current code retain their source generation
+    # usage. Legacy entries with unknown usage report a zero baseline rather
+    # than inventing a 500/200-token estimate.
+    if trace.action == Action.SERVE and candidate is not None:
+        baseline_cost = (
+            compute_baseline_cost(
+                candidate.generation_tokens_in,
+                candidate.generation_tokens_out,
+                config,
+            )
+            if candidate.generation_tokens_in is not None
+            and candidate.generation_tokens_out is not None
+            else 0.0
+        )
     else:
-        baseline_cost = compute_baseline_cost(500, 200, config)
+        baseline_cost = compute_baseline_cost(tokens_in, tokens_out, config)
 
     # ── cache status for the response: distinguish a direct SERVE-zone
     # hit from one that was verified first (SRS ?4.2, Design Doc ?6.2) ??
@@ -369,6 +442,14 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
                 type=config.verifier.type,
                 verdict=trace.verifier_result.verdict if trace.verifier_result else None,
                 score=trace.verifier_result.score if trace.verifier_result else None,
+            ),
+            entry_provenance=(
+                EntryProvenance(
+                    tier=candidate.provenance.source_model,
+                    created_at=candidate.provenance.created_at.isoformat(),
+                )
+                if trace.action == Action.SERVE and candidate is not None
+                else None
             ),
             decision=trace.action.value,
             route=f"{model_key}-model" if model_key != "cache" else "cache",
@@ -446,6 +527,13 @@ def get_metrics():
 @router.get("/health")
 def health():
     """Lightweight health check for container orchestrators."""
-    # Fix 2.4: Show actual cache status
-    cache_status = "enabled" if cache_manager.index.size > 0 else "empty"
-    return {"status": "ok", "cache": cache_status, "models": list(config.models.keys())}
+    initialize_runtime()
+    cache_status = "disabled" if isinstance(cache_manager, _DisabledCacheManager) else (
+        "enabled" if cache_manager.index.size > 0 else "empty"
+    )
+    return {
+        "status": "degraded" if _component_errors else "ok",
+        "cache": cache_status,
+        "components": {"errors": _component_errors},
+        "models": list(config.models.keys()),
+    }

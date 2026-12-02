@@ -15,6 +15,7 @@ Build Plan: Step 7
 """
 
 import threading
+from datetime import datetime, timezone
 
 from app.db.connection import get_db
 from config.config import load_config
@@ -122,8 +123,11 @@ class CacheManager:
         # ── Embed ──
         vector, embed_ms = self.embedder.embed_timed(query)
 
-        # ── FAISS search ──
-        results, faiss_ms = self.index.search_timed(vector, top_k=self.config.cache.top_k)
+        # FAISS is mutable and not safe for concurrent search/add/remove.
+        with self._lock:
+            results, faiss_ms = self.index.search_timed(
+                vector, top_k=self.config.cache.top_k
+            )
 
         if not results:
             return None, embed_ms, faiss_ms
@@ -131,6 +135,14 @@ class CacheManager:
         # ── Retrieve metadata for all candidates ──
         entry_ids = [eid for eid, _ in results]
         candidates = self.metadata.get_by_ids(entry_ids)
+
+        # Metadata is authoritative. Remove legacy/expired vectors that
+        # no longer have a backing row before they can exhaust top-k slots.
+        stale_ids = [entry_id for entry_id, _ in results if entry_id not in candidates]
+        if stale_ids:
+            with self._lock:
+                for entry_id in stale_ids:
+                    self.index.remove(entry_id)
 
         if not candidates:
             return None, embed_ms, faiss_ms
@@ -166,6 +178,8 @@ class CacheManager:
         context: RequestContext,
         provenance: Provenance,
         has_temporal_risk: bool = False,
+        generation_tokens_in: int | None = None,
+        generation_tokens_out: int | None = None,
     ) -> int:
         """
         Store a new (query, answer) pair in the cache.
@@ -195,10 +209,13 @@ class CacheManager:
             context=context,
             provenance=provenance,
             ttl_seconds=ttl,
+            generation_tokens_in=generation_tokens_in,
+            generation_tokens_out=generation_tokens_out,
         )
 
         # ── Add vector to FAISS ──
-        self.index.add(entry_id=entry_id, vector=vector)
+        with self._lock:
+            self.index.add(entry_id=entry_id, vector=vector)
 
         # ── Evict if needed ──
         self.evict_if_needed()
@@ -228,8 +245,22 @@ class CacheManager:
         return len(candidates)
 
     def invalidate_by_tier(self, tier: str) -> int:
-        """Invalidate all entries from a specific model tier (FR-2.12)."""
-        return self.metadata.invalidate_by_tier(tier)
+        """Invalidate metadata and its corresponding FAISS vectors by model tier."""
+        with self._lock:
+            entry_ids = self.metadata.ids_by_tier(tier)
+            deleted = self.metadata.delete_ids(entry_ids)
+            for entry_id in entry_ids:
+                self.index.remove(entry_id)
+            return deleted
+
+    def sweep_expired(self) -> int:
+        """Remove expired entries from both SQLite metadata and FAISS."""
+        with self._lock:
+            entry_ids = self.metadata.expired_ids()
+            deleted = self.metadata.delete_ids(entry_ids)
+            for entry_id in entry_ids:
+                self.index.remove(entry_id)
+            return deleted
 
     def save(self) -> None:
         """Persist FAISS index to disk (FR-2.8)."""
@@ -247,8 +278,11 @@ class CacheManager:
         Re-embeds all queries and rebuilds the index on startup.
         """
         db = get_db()
+        now = datetime.now(timezone.utc).isoformat()
         rows = db.execute(
-            "SELECT id, query FROM cache_entries ORDER BY id"
+            "SELECT id, query FROM cache_entries "
+            "WHERE ttl_expires_at IS NULL OR ttl_expires_at >= ? ORDER BY id",
+            (now,),
         ).fetchall()
         
         if not rows:
@@ -261,6 +295,7 @@ class CacheManager:
         queries = [row[1] for row in rows]
         
         vectors = self.embedder.embed_batch(queries)
-        self.index.add_batch(entry_ids, vectors)
+        with self._lock:
+            self.index.add_batch(entry_ids, vectors)
         
         print(f"? FAISS index rebuilt with {len(entry_ids)} entries")

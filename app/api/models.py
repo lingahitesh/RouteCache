@@ -8,8 +8,9 @@ Traceability: FR-1.1, FR-1.2, FR-1.4
 Build Plan: Step 4
 """
 
-from pydantic import BaseModel, Field
 from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
 
 
 # ─── Request Models ───────────────────────────────────────────────────
@@ -21,14 +22,13 @@ class ChatMessage(BaseModel):
 
 
 class RouteCacheRequestOptions(BaseModel):
-    """
-    Optional per-request overrides (FR-1.4).
-    Sent as x_routecache in the request body.
-    """
-    quality_target: float | None = None       # hint for FR-3.7
-    bypass_cache: bool = False                 # forces MISS zone unconditionally
-    force_model: str | None = None            # skip routing, use this model
-    risk_level: str = "default"               # override risk policy
+    """Supported per-request controls. Other planned controls are rejected."""
+
+    model_config = ConfigDict(extra="forbid")
+    quality_target: None = None
+    bypass_cache: bool = False
+    force_model: Literal["small", "large"] | None = None
+    risk_level: Literal["default"] = "default"
 
 
 class ChatRequest(BaseModel):
@@ -43,10 +43,11 @@ class ChatRequest(BaseModel):
             "x_routecache": {"bypass_cache": false}
         }
     """
-    model: str = "auto"                        # "auto" = RouteCache-managed routing
+    model_config = ConfigDict(extra="forbid")
+    model: Literal["auto"] = "auto"
     messages: list[ChatMessage]
-    temperature: float = 0.0
-    x_routecache: RouteCacheRequestOptions = RouteCacheRequestOptions()
+    temperature: float = Field(default=0.0, ge=0.0, le=2.0)
+    x_routecache: RouteCacheRequestOptions = Field(default_factory=RouteCacheRequestOptions)
 
 
 # ─── Response Models ──────────────────────────────────────────────────

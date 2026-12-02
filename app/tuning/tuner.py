@@ -42,7 +42,7 @@ class ThresholdTuner:
         self._rng = rng or random.Random()
         self._lock = threading.RLock()
         self._low, self._high = base_t_low, base_t_high
-        self._last_id = store.max_id()
+        self._last_eligible_id = store.latest_eligible_id()
         if mode == "auto":                                   # survive restarts
             saved = store.latest_applied()
             if saved:
@@ -112,7 +112,7 @@ class ThresholdTuner:
 
     # ── optimisation ─────────────────────────────────────────────────
     def _maybe_retune(self) -> None:
-        if self.store.max_id() - self._last_id >= self.retune_every:
+        if self.store.latest_eligible_id() - self._last_eligible_id >= self.retune_every:
             try:
                 self.retune()
             except Exception as e:
@@ -122,8 +122,8 @@ class ThresholdTuner:
         if self.mode == "off":
             return None
         with self._lock:
-            max_id = self.store.max_id()
-            if not force and max_id - self._last_id < self.retune_every:
+            max_eligible_id = self.store.latest_eligible_id()
+            if not force and max_eligible_id - self._last_eligible_id < self.retune_every:
                 return None
             obs = self.store.observations(self.window)
             low, high = self._low, self._high
@@ -144,7 +144,7 @@ class ThresholdTuner:
             if applied:
                 self._low, self._high = cand_low, cand_high
                 log.info("Thresholds t_low %.3f->%.3f  t_high %.3f->%.3f", low, cand_low, high, cand_high)
-            self._last_id = max_id
+            self._last_eligible_id = max_eligible_id
             return {"t_low": cand_low, "t_high": cand_high, "applied": applied, "reason": reason, "info": prop.info}
 
 

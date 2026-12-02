@@ -19,6 +19,7 @@ def create_decision_policy() -> DecisionPolicy:
     handles all requests in a given run. To compare policies, change
     the config and re-run the evaluation harness.
     """
+    config = load_config()
     if config.decision.policy == "expected_cost":
         from app.decision.expected_cost import ExpectedCostPolicy
         return ExpectedCostPolicy()

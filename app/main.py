@@ -1,10 +1,11 @@
 ﻿from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from app.api.routes import router
+from app.api.routes import initialize_runtime, router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Lifespan context for startup/shutdown. Fix 2.5."""
+    """Initialize optional components without making ASGI startup fatal."""
+    initialize_runtime()
     print("RouteCache startup complete")
     yield
     print("RouteCache shutdown")

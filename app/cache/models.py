@@ -58,6 +58,8 @@ class CacheCandidate:
     provenance: Provenance
     system_context_hash: str | None = None
     temperature: float | None = None
+    generation_tokens_in: int | None = None
+    generation_tokens_out: int | None = None
 
 
 @dataclass

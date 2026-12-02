@@ -70,8 +70,13 @@ class LogisticRouter:
             pickle.dump(self.model, file)
 
     def load(self) -> None:
-        """Load a router artifact, mapping malformed artifacts to a typed error."""
-        path = Path(self.model_path)
+        """Load a deployment-trusted local pickle; never use user/downloaded artifacts."""
+        path = Path(self.model_path).resolve()
+        project_root = Path(__file__).resolve().parents[2]
+        if project_root not in path.parents:
+            raise RouterUnavailableError("Router model path must remain inside the project directory.")
+        if path.is_symlink():
+            raise RouterUnavailableError("Refusing to load a router model through a symlink.")
         if not path.exists():
             raise FileNotFoundError(
                 f"Router model not found at {self.model_path}. "

@@ -71,9 +71,18 @@ class TuningStore:
             rows = self._db.execute(query, args).fetchall()
         return [Obs(similarity, bool(ok), SOURCE_CONFIDENCE.get(source, 0.5) / propensity) for similarity, ok, source, propensity in rows]
 
-    def max_id(self) -> int:
+    def latest_eligible_id(self, max_flags: int | None = None) -> int:
+        """Return the latest ID from the same population used by observations()."""
+        query = (
+            "SELECT COALESCE(MAX(id), 0) FROM tuning_observations "
+            "WHERE dataset_split IN ('live', 'development')"
+        )
+        args: list[object] = []
+        if max_flags is not None:
+            query += " AND risk_flags <= ?"
+            args.append(max_flags)
         with self._lock:
-            return self._db.execute("SELECT COALESCE(MAX(id), 0) FROM tuning_observations").fetchone()[0]
+            return self._db.execute(query, args).fetchone()[0]
 
     def counts_by_source(self) -> dict:
         with self._lock:

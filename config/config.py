@@ -12,15 +12,19 @@ import os
 import yaml
 from functools import lru_cache
 from dotenv import load_dotenv
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 from typing import Literal
 
 load_dotenv()
 
 
+class StrictBaseModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
 # ─── Model Definitions ───────────────────────────────────────────────
 
-class ModelConfig(BaseModel):
+class ModelConfig(StrictBaseModel):
     """One LLM provider entry (small, large, or judge)."""
     name: str                          # model name as the provider expects it
     price_in: float                    # USD per input token
@@ -31,7 +35,7 @@ class ModelConfig(BaseModel):
 
 # ─── Cache ────────────────────────────────────────────────────────────
 
-class CacheConfig(BaseModel):
+class CacheConfig(StrictBaseModel):
     """Three-zone cache settings (SRS FR-2.2, FR-2.5)."""
     t_low: float                       # lower similarity threshold
     t_high: float                      # upper similarity threshold
@@ -51,7 +55,7 @@ class CacheConfig(BaseModel):
 
 # ─── Risk ─────────────────────────────────────────────────────────────
 
-class RiskConfig(BaseModel):
+class RiskConfig(StrictBaseModel):
     """Risk-adaptive threshold settings (SRS FR-2.10, C2)."""
     policy: Literal["fixed", "adaptive"]
     adaptive_slope: float = 0.05       # how much risk_score shifts thresholds
@@ -60,7 +64,7 @@ class RiskConfig(BaseModel):
 
 # ─── Verifier ─────────────────────────────────────────────────────────
 
-class VerifierConfig(BaseModel):
+class VerifierConfig(StrictBaseModel):
     """Verification settings for borderline cache hits (SRS FR-2.6, C1)."""
     type: Literal["cross_encoder", "nli"]
     model_name: str                    # HuggingFace model identifier
@@ -70,7 +74,7 @@ class VerifierConfig(BaseModel):
 
 # ─── Router ───────────────────────────────────────────────────────────
 
-class RouterConfig(BaseModel):
+class RouterConfig(StrictBaseModel):
     """Model routing settings (SRS FR-3.1–FR-3.5)."""
     model: Literal["logistic_regression", "lightgbm"]
     threshold: float                   # P(large) decision boundary
@@ -79,7 +83,7 @@ class RouterConfig(BaseModel):
 
 # ─── Decision Engine ─────────────────────────────────────────────────
 
-class DecisionConfig(BaseModel):
+class DecisionConfig(StrictBaseModel):
     """Joint cache-router decision settings (SRS FR-3.9, C3)."""
     policy: Literal["expected_cost", "fixed_rule"] = "expected_cost"
     penalty_lambda: float              # weight on wrong-hit risk
@@ -90,7 +94,7 @@ class DecisionConfig(BaseModel):
 
 # ─── Logging ──────────────────────────────────────────────────────────
 
-class LoggingConfig(BaseModel):
+class LoggingConfig(StrictBaseModel):
     """Logging and database settings (SRS FR-6.4, NFR-9)."""
     level: str = "INFO"
     db_path: str = "data/routecache.db"  # relative to project root
@@ -99,7 +103,7 @@ class LoggingConfig(BaseModel):
 
 # ─── Embedding ────────────────────────────────────────────────────────
 
-class EmbeddingConfig(BaseModel):
+class EmbeddingConfig(StrictBaseModel):
     """Local embedding model settings (SRS FR-2.1)."""
     model_name: str = "all-MiniLM-L6-v2"
     dimension: int = 384
@@ -108,7 +112,7 @@ class EmbeddingConfig(BaseModel):
 
 # ─── Tuning ────────────────────────────────────────────────────────
 
-class TuningConfig(BaseModel):
+class TuningConfig(StrictBaseModel):
     """Self-optimizing cache thresholds (see app/tuning)."""
     mode: Literal["off", "shadow", "auto"] = "off"
     audit_rate: float = 0.10
@@ -129,7 +133,7 @@ class TuningConfig(BaseModel):
 
 # ─── Top-Level Config ────────────────────────────────────────────────
 
-class Config(BaseModel):
+class Config(StrictBaseModel):
     """
     Top-level configuration object. Loaded once at process start.
     Every module receives this (or a slice of it) via dependency injection.
@@ -143,6 +147,28 @@ class Config(BaseModel):
     logging: LoggingConfig = LoggingConfig()
     embedding: EmbeddingConfig = EmbeddingConfig()
     tuning: TuningConfig = TuningConfig()
+
+    @model_validator(mode="after")
+    def validate_operational_ranges(self):
+        if not {"small", "large"}.issubset(self.models):
+            raise ValueError("models must define small and large entries")
+        if any(model.price_in < 0 or model.price_out < 0 for model in self.models.values()):
+            raise ValueError("model prices must be non-negative")
+        if not 0 <= self.cache.t_low < self.cache.t_high <= 1:
+            raise ValueError("cache thresholds must satisfy 0 <= t_low < t_high <= 1")
+        if min(self.cache.ttl_seconds, self.cache.ttl_seconds_temporal, self.cache.max_entries, self.cache.top_k, self.verifier.timeout_ms, self.embedding.dimension, self.tuning.retune_every, self.tuning.window) <= 0:
+            raise ValueError("TTLs, cache capacity, top-k, timeout, dimension and tuning counts must be positive")
+        probabilities = (self.risk.adaptive_slope, self.verifier.pass_threshold, self.router.threshold, self.decision.wrong_hit_ceiling, self.decision.hard_query_threshold, self.tuning.audit_rate, self.tuning.explore_rate, self.tuning.min_pass_rate, self.tuning.alpha)
+        if any(not 0 <= value <= 1 for value in probabilities):
+            raise ValueError("configured probabilities and rates must be in [0, 1]")
+        if self.decision.penalty_lambda < 0 or self.decision.verifier_cost_usd < 0:
+            raise ValueError("decision cost parameters must be non-negative")
+        valid_features = {"numbers", "negation", "entities", "code", "math", "temporal", "comparison"}
+        if not set(self.risk.features).issubset(valid_features):
+            raise ValueError("risk.features contains an unsupported detector")
+        if not self.embedding.normalize:
+            raise ValueError("embedding.normalize must be true for cosine similarity with IndexFlatIP")
+        return self
 
 
 @lru_cache(maxsize=1)

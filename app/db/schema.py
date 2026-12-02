@@ -16,12 +16,11 @@ Detailed Design Document: Section 5.1
 Build Plan: Step 5
 """
 
-import shutil
 import sqlite3
 from pathlib import Path
 
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 CREATE_TABLES = """
 -- ─── Request Logs ────────────────────────────────────────────────────
@@ -82,7 +81,9 @@ CREATE TABLE IF NOT EXISTS cache_entries (
     access_count           INTEGER NOT NULL DEFAULT 0,
     verification_status    TEXT NOT NULL DEFAULT 'unverified'
                                 CHECK (verification_status IN ('unverified', 'safe', 'unsafe')),
-    ttl_expires_at         TIMESTAMP
+    ttl_expires_at         TIMESTAMP,
+    generation_tokens_in   INTEGER CHECK (generation_tokens_in IS NULL OR generation_tokens_in >= 0),
+    generation_tokens_out  INTEGER CHECK (generation_tokens_out IS NULL OR generation_tokens_out >= 0)
 );
 CREATE INDEX IF NOT EXISTS idx_cache_last_accessed ON cache_entries(last_accessed_at);
 CREATE INDEX IF NOT EXISTS idx_cache_access_count ON cache_entries(access_count);
@@ -181,26 +182,37 @@ def init_db(db_path: str = "data/routecache.db") -> sqlite3.Connection:
         conn.commit()
     else:
         existing = int(row[0])
-        if existing == 1 and SCHEMA_VERSION == 2:
-            _backup_before_migration(Path(db_path))
-            _migrate_v1_to_v2(conn)
+        while existing < SCHEMA_VERSION:
+            _backup_before_migration(conn, Path(db_path), existing)
+            if existing == 1:
+                _migrate_v1_to_v2(conn)
+            elif existing == 2:
+                _migrate_v2_to_v3(conn)
+            else:
+                raise RuntimeError(f"No migration defined from schema v{existing}.")
+            existing += 1
             conn.execute(
                 "UPDATE schema_meta SET value = ? WHERE key = 'schema_version'",
-                (str(SCHEMA_VERSION),),
+                (str(existing),),
             )
             conn.commit()
-        elif existing != SCHEMA_VERSION:
+        if existing != SCHEMA_VERSION:
             raise RuntimeError(
                 f"Schema version mismatch: DB has v{existing}, code expects v{SCHEMA_VERSION}."
             )
     return conn
 
 
-def _backup_before_migration(db_path: Path) -> None:
-    """Create a one-time v1 backup before rebuilding the tuning table."""
-    backup_path = db_path.with_suffix(f"{db_path.suffix}.v1-backup")
-    if db_path.exists() and not backup_path.exists():
-        shutil.copy2(db_path, backup_path)
+def _backup_before_migration(source: sqlite3.Connection, db_path: Path, version: int) -> None:
+    """Create a transactionally consistent standalone snapshot before a migration."""
+    backup_path = db_path.with_suffix(f"{db_path.suffix}.v{version}-backup")
+    if not db_path.exists() or backup_path.exists():
+        return
+    destination = sqlite3.connect(backup_path)
+    try:
+        source.backup(destination)
+    finally:
+        destination.close()
 
 
 def _migrate_v1_to_v2(conn: sqlite3.Connection) -> None:
@@ -232,3 +244,13 @@ def _migrate_v1_to_v2(conn: sqlite3.Connection) -> None:
         CREATE INDEX IF NOT EXISTS idx_tuning_obs_sim ON tuning_observations(similarity);
         CREATE INDEX IF NOT EXISTS idx_tuning_obs_ts ON tuning_observations(ts);
     """)
+
+
+
+def _migrate_v2_to_v3(conn: sqlite3.Connection) -> None:
+    """Add nullable generation token metadata for newly cached responses."""
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(cache_entries)")}
+    if "generation_tokens_in" not in columns:
+        conn.execute("ALTER TABLE cache_entries ADD COLUMN generation_tokens_in INTEGER")
+    if "generation_tokens_out" not in columns:
+        conn.execute("ALTER TABLE cache_entries ADD COLUMN generation_tokens_out INTEGER")

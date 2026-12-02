@@ -24,7 +24,7 @@ from typing import Protocol
 import httpx
 from app.cost import compute_cost
 from app.utils.paths import get_data_dir
-from app.errors import ProviderError
+from app.errors import ProviderError, ProviderRateLimitError, ProviderTimeoutError
 
 
 # ─── Data Structures ─────────────────────────────────────────────────
@@ -38,6 +38,7 @@ class ProviderResponse:
     cost_usd: float
     latency_ms: float
     model_name: str
+    tokens_estimated: bool = False
     replayed: bool = False
     timestamp: str = field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat()
@@ -280,8 +281,10 @@ class GeminiAdapter:
             self.disk_cache.put(model_name, messages, temperature, result)
             return result
 
-        except httpx.HTTPStatusError as e:
-            raise RuntimeError(f"Gemini API error: {e.response.status_code} - {e.response.text}")
+        except httpx.HTTPStatusError:
+            raise
+        except (json.JSONDecodeError, KeyError, IndexError, TypeError, ValueError) as exc:
+            raise ProviderError(f"Malformed Gemini response from {model_name}.") from exc
 
 
 class GroqAdapter:
@@ -381,38 +384,50 @@ class RetryingAdapter:
     built in Step 12).
     """
 
-    def __init__(self, inner: GroqAdapter, max_retries: int = 3,
+    def __init__(self, inner: ProviderAdapterProtocol, max_retries: int = 3,
                  timeout_ms: int = 30000):
         self.inner = inner
         self.max_retries = max_retries
         self.timeout_ms = timeout_ms
 
     def call(self, messages: list[dict], temperature: float = 0.0) -> ProviderResponse:
-        last_error = None
+        """Retry transient failures and normalize expected provider faults."""
+        last_error: Exception | None = None
+        last_status: int | None = None
         for attempt in range(1, self.max_retries + 1):
             try:
                 return self.inner.call(messages, temperature)
-            except httpx.HTTPStatusError as e:
-                last_error = e
-                # 429 = rate limited, 5xx = server error — retry
-                if e.response.status_code in (429, 500, 502, 503):
-                    wait = min(2 ** attempt, 10)  # exponential backoff, max 10s
-                    time.sleep(wait)
-                    continue
-                # 4xx client errors — don't retry, but still surface as a
-                # ProviderError so routes.py's fallback-to-other-model
-                # branch can catch it.
+            except ProviderError:
+                # Concrete adapters already normalized malformed responses.
+                raise
+            except httpx.HTTPStatusError as exc:
+                last_error = exc
+                last_status = exc.response.status_code
+                retryable = last_status == 429 or 500 <= last_status < 600
+                if not retryable:
+                    raise ProviderError(
+                        f"{self.inner.model_config.name} returned non-retryable HTTP {last_status}."
+                    ) from exc
+            except httpx.TimeoutException as exc:
+                last_error = exc
+            except httpx.RequestError as exc:
+                last_error = exc
+            except (json.JSONDecodeError, KeyError, IndexError, TypeError, ValueError) as exc:
                 raise ProviderError(
-                    f"{self.inner.model_config.name} returned "
-                    f"{e.response.status_code} (non-retryable): {e}"
-                ) from e
-            except (httpx.TimeoutException, httpx.ConnectError) as e:
-                last_error = e
-                wait = min(2 ** attempt, 10)
-                time.sleep(wait)
-                continue
+                    f"Malformed response from {self.inner.model_config.name}."
+                ) from exc
 
+            if attempt < self.max_retries:
+                time.sleep(min(2 ** attempt, 10))
+
+        if isinstance(last_error, httpx.TimeoutException):
+            raise ProviderTimeoutError(
+                f"All {self.max_retries} attempts timed out for {self.inner.model_config.name}."
+            ) from last_error
+        if last_status == 429:
+            raise ProviderRateLimitError(
+                f"{self.inner.model_config.name} remained rate limited after {self.max_retries} attempts."
+            ) from last_error
         raise ProviderError(
-            f"All {self.max_retries} retries failed for "
-            f"{self.inner.model_config.name}: {last_error}"
-        )
+            f"All {self.max_retries} attempts failed for {self.inner.model_config.name}: {last_error}"
+        ) from last_error
