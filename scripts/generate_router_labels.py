@@ -27,7 +27,8 @@ from app.adapters.adapters import GroqAdapter, GeminiAdapter, RetryingAdapter
 from app.router.features import extract_router_features
 from app.risk.risk import extract as extract_risk
 from app.router.logistic import LogisticRouter
-from app.router.labels import parse_verdict, resolve_label
+from app.router.labels import ANSWER_STYLE_PROMPT, JUDGE_PROMPT, LABEL_VERSION, merge_results, parse_verdict, resolve_label
+from app.errors import ProviderError
 from app.utils.paths import get_data_dir
 from app.adapters.adapters import ResponseDiskCache
 
@@ -48,37 +49,44 @@ if not queries_path.exists():
     print('Example: ["How do I reverse a list?", "Explain quantum computing.", ...]')
     exit(1)
 
-with open(queries_path) as f:
-    queries = json.load(f)
+with open(queries_path, encoding="utf-8-sig") as f:
+    queries = list(dict.fromkeys(q.strip() for q in json.load(f) if q.strip()))      # drop duplicates, keep order
 
-print(f"Generating labels for {len(queries)} queries...")
-print(f"This calls 3 models per query. Total API calls: ~{len(queries) * 3}")
-print(f"Estimated time with rate limiting: ~{len(queries) * 2 / 60:.1f} minutes")
+# Labels accumulate across runs: queries already labelled with THIS judge prompt / label rule are not asked again, so you can
+# label 100 queries at a time. Rows from an older prompt or rule are dropped (they are not comparable).
+output_path = get_data_dir() / "router_labels_v2.json"
+previous = []
+if output_path.exists():
+    with open(output_path, encoding="utf-8") as f:
+        previous = merge_results(json.load(f), [])
+done = {r["query"] for r in previous}
+todo = [q for q in queries if q not in done]
+print(f"{len(previous)} labels from earlier runs kept; {len(todo)} of {len(queries)} queries still to label.")
+print(f"This calls 3 models per query. Total API calls: ~{len(todo) * 3}")
+print(f"Estimated time with rate limiting: ~{len(todo) * 2 / 60:.1f} minutes")
 
 
 
-# Judge prompt (SRS Appendix C)
-JUDGE_PROMPT = """You are comparing two answers to the same question.
-
-QUESTION: {question}
-ANSWER A: {answer_a}
-ANSWER B: {answer_b}
-
-Which answer is more correct and helpful? Respond with exactly one of:
-A, B, TIE.
-Do not favour longer answers."""
+# The judge prompt and the label rule live in app/router/labels.py (JUDGE_PROMPT, resolve_label) so they are tested and versioned.
 
 features_list = []
 labels = []
 results = []
+incomplete = []
 
-for i, query in enumerate(queries):
-    print(f"[{i + 1}/{len(queries)}] {query[:50]}...")
+for i, query in enumerate(todo):
+    print(f"[{i + 1}/{len(todo)}] {query[:50]}...")
 
-    # Get both answers
-    messages = [{"role": "user", "content": query}]
-    r_small = small_adapter.call(messages)
-    r_large = large_adapter.call(messages)
+    # Get both answers. A cut-off or empty answer (IncompleteResponseError) must not become a label.
+    messages = [{"role": "system", "content": ANSWER_STYLE_PROMPT}, {"role": "user", "content": query}]
+    try:
+        r_small = small_adapter.call(messages)
+        r_large = large_adapter.call(messages)
+    except ProviderError as exc:
+        print(f"       skipped: {exc}")
+        incomplete.append({"query": query, "reason": str(exc)})
+        time.sleep(2)
+        continue
     
     # Judge order A=small/B=large, then reverse with the same judge.
     judge_msg_1 = [{"role": "user", "content": JUDGE_PROMPT.format(
@@ -107,11 +115,14 @@ for i, query in enumerate(queries):
     labels.append(label)
 
     results.append({
-        "query": query, "label": label,
+        "query": query, "label": label, "label_version": LABEL_VERSION,
         "judge_v1": v1, "judge_v2": v2,
         "judge_raw_v1": raw_v1, "judge_raw_v2": raw_v2,
         "judge_model": config.models["judge1"].name,
-        "small_answer": r_small.text[:100], "large_answer": r_large.text[:100],
+        # Full answers, so a label can be audited later (the judge saw all of this text).
+        "small_answer": r_small.text, "large_answer": r_large.text,
+        "small_chars": len(r_small.text), "large_chars": len(r_large.text),
+        "small_tokens_out": r_small.tokens_out, "large_tokens_out": r_large.tokens_out,
     })
     print(f"       label={label} ('large needed' if label else 'small ok')")
 
@@ -121,13 +132,16 @@ for i, query in enumerate(queries):
 
 # A corrected run replaces legacy labels rather than mixing them with the
 # known-biased dataset. Keep the old file separately if it is needed for audit.
-output_path = get_data_dir() / "router_labels_v2.json"
-existing_results = results
+existing_results = merge_results(previous, results)
 
-with open(output_path, "w") as f:
-    json.dump(existing_results, f, indent=2)
+with open(output_path, "w", encoding="utf-8") as f:
+    json.dump(existing_results, f, indent=2, ensure_ascii=False)
 
-print(f"Labels saved to {output_path} ({len(existing_results)} accepted labels)")
+print(f"Labels saved to {output_path} ({len(existing_results)} accepted labels, {len(results)} new this run)")
+unresolved = len(todo) - len(results) - len(incomplete)
+print(f"Skipped this run: {len(incomplete)} incomplete/failed model answers, {unresolved} ambiguous judge results.")
+if incomplete:
+    print("Incomplete answers mean a model hit its output limit: raise models.<name>.max_tokens or set reasoning_effort: low in config.yaml.")
 
 # Fix 1.3: Extract features from ALL labels (existing + new)
 print(f"\nExtracting features from all {len(existing_results)} labels...")
@@ -209,4 +223,4 @@ if X_test is not None:
         print(f"  ⚠ WARNING: Low score variance ({score_std:.3f} < 0.10)")
         print(f"  Router may not differentiate between queries!")
 
-print(f"\n✓ Model saved to: {config.router.model_path}")
+print(f"\n✓ Model saved to: {config.router.model_path}")

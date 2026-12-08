@@ -68,7 +68,7 @@ def test_router_labels_require_order_invariant_agreement():
     assert parse_verdict("A or B") is None
     assert resolve_label("A", "B") == 0
     assert resolve_label("B", "A") == 1
-    assert resolve_label("A", "A") is None
+    assert resolve_label("A", "A") == 0       # verdict follows position: the judge cannot separate the answers, so small is enough
 
 
 def test_verify_zone_always_verifies_before_serving():

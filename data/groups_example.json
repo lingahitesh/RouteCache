@@ -1,0 +1,11 @@
+[
+  {"topic": "reverse a list",
+   "same": ["How do I reverse a list in Python?", "Python: how to reverse a list?", "What is the way to reverse a list in Python?"],
+   "different": ["How do I sort a list in Python?", "How do I reverse a string in Python?", "How do I reverse a list in JavaScript?"]},
+  {"topic": "capital negation",
+   "same": ["What is the capital of France?", "Which city is France's capital?"],
+   "different": ["Is Paris not the capital of France?", "What is the capital of Germany?", "What is the population of France?"]},
+  {"topic": "order update",
+   "same": ["Can I update order 1234 after it has shipped?", "Is it possible to change order 1234 once it has shipped?"],
+   "different": ["Can I update order 1235 after it has shipped?", "Can I cancel order 1234 after it has shipped?", "Can I update order 1234 before it has shipped?"]}
+]

@@ -117,3 +117,22 @@ def test_request_model_rejects_unsupported_controls():
         ChatRequest.model_validate({"model": "other", "messages": [{"role": "user", "content": "q"}]})
     with pytest.raises(ValidationError):
         ChatRequest.model_validate({"messages": [{"role": "user", "content": "q"}], "x_routecache": {"quality_target": 0.9}})
+
+
+def test_metrics_latency_samples_are_bounded():
+    from app.metrics.recorder import LATENCY_SAMPLE_CAP, MetricsRecorder
+
+    recorder = MetricsRecorder()
+    for _ in range(LATENCY_SAMPLE_CAP + 5):
+        recorder.record_request("small", "MISS", 0.0, 0.0, None, 1.0)
+    assert len(recorder._metrics.latency_totals) == LATENCY_SAMPLE_CAP
+
+
+def test_request_model_enforces_message_count_and_content_limits():
+    from pydantic import ValidationError
+    from app.api.models import ChatRequest
+
+    with pytest.raises(ValidationError):
+        ChatRequest.model_validate({"messages": [{"role": "user", "content": "x"}] * 101})
+    with pytest.raises(ValidationError):
+        ChatRequest.model_validate({"messages": [{"role": "user", "content": "x" * 20_001}]})

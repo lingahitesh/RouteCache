@@ -44,6 +44,14 @@ class ProviderTimeoutError(ProviderError):
     component = "provider"
 
 
+class IncompleteResponseError(ProviderError):
+    """
+    The model stopped before finishing (finish_reason "length") or returned no text. A cut-off answer must never be cached,
+    served or used as a label, so it is treated as a failed call: the API tries the other model, and the label script skips it.
+    """
+    component = "provider"
+
+
 class ProviderRateLimitError(ProviderError):
     """LLM provider returned 429 after all retries."""
     component = "provider"
@@ -55,4 +63,4 @@ class InvalidRequestError(RouteCacheError):
     This is the ONLY exception that becomes a 4xx — all others
     trigger graceful degradation, not client-visible errors.
     """
-    component = "api"
+    component = "api"

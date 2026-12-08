@@ -31,7 +31,9 @@ from app.api.models import (
 from app.cache.models import RequestContext, Provenance
 from app.cache.cache_manager import cache_zone, CacheManager
 from app.risk.risk import extract, compute_risk_score, resolve_thresholds
+from app.risk.parity import candidate_conflict, normalize_query
 from app.router.features import extract_router_features
+from app.router.health import router_problem
 from app.decision import create_decision_policy
 from app.decision.base import Action, DecisionTrace
 from app.logging_utils import log_request
@@ -108,6 +110,18 @@ def initialize_runtime() -> None:
         _component_errors["decision"] = str(exc)
         decision_policy = _FallbackDecisionPolicy()
         logger.exception("Decision policy disabled during runtime initialization")
+    warm_start = getattr(decision_policy, "warm_start_tokens", None)
+    if warm_start is not None and not isinstance(cache_manager, _DisabledCacheManager):
+        try:
+            warm_start(cache_manager.metadata.token_usage_summary())     # real token usage from stored entries
+        except Exception:
+            logger.warning("Could not warm-start token estimates from the cache", exc_info=True)
+    if not isinstance(decision_policy, _FallbackDecisionPolicy):
+        # A router that is missing or gives every query the same score silently turns RouteCache into "always large".
+        problem = router_problem(getattr(decision_policy, "router", None), config.router.model_path)
+        if problem:
+            _component_errors["router"] = problem
+            logger.warning("Router problem: %s", problem)
     if not isinstance(cache_manager, _DisabledCacheManager) and not isinstance(decision_policy, _FallbackDecisionPolicy):
         try:
             tuner = build_tuner(config, cache_manager.embedder.embed, decision_policy.verifier)
@@ -170,7 +184,13 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
                                  f"'small', 'large'."}
         })
 
-    query_text = request.messages[-1].content  # last user message
+    # Trim/collapse whitespace once, here, so the embedding, the risk flags, the cache entry and the log all see
+    # the same text ("delhi is the capital of india?\n" must equal "delhi is the capital of india?").
+    query_text = normalize_query(request.messages[-1].content)  # last user message
+    if not query_text:
+        raise HTTPException(status_code=400, detail={
+            "error": {"type": "invalid_request", "message": "The last user message is empty."}
+        })
 
     # ── Build context for cache key matching (FR-2.4) ──
     # Fix 1.6: Include conversation history in cache key
@@ -216,6 +236,7 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
     candidate = None
     zone = "MISS"
     decision_ms = 0.0
+    guard_reason = None   # set when the cached candidate cannot be the same question (see app/risk/parity.py)
 
     if force_model:
         # FR-1.4 / Design Doc §6.1: force_model "skips routing entirely" —
@@ -244,6 +265,16 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
                 zone = "MISS"
                 logger.warning(f"[{request_id}] Cache unavailable: {e}. Proceeding as MISS.")
 
+        # ── Parity guard: runs in EVERY zone, before any decision ──
+        # An embedding cannot tell "is X Y?" from "is X NOT Y?", and the verifier only ever sees VERIFY-zone
+        # candidates. A candidate whose text differs from the new query in a number, date, negation, opposite
+        # word or named thing is never served: the request is decided as if there were no candidate.
+        if candidate is not None:
+            guard_reason = candidate_conflict(query_text, candidate.query)
+            if guard_reason:
+                logger.info(f"[{request_id}] Candidate rejected by parity guard: {guard_reason} "
+                            f"(similarity {candidate.similarity:.3f}, zone {zone})")
+
         # ── Step 10: Extract router features ──
         router_features = extract_router_features(query_text, risk_features)
 
@@ -251,10 +282,10 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
         decision_start = time.time()
         try:
             trace = decision_policy.decide(
-                candidate=candidate,
+                candidate=None if guard_reason else candidate,
                 risk_features=risk_features,
                 router_features=router_features,
-                zone=zone,
+                zone="MISS" if guard_reason else zone,
                 risk_score=risk_score,
                 effective_t_low=effective_t_low,
                 effective_t_high=effective_t_high,
@@ -288,7 +319,7 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
                 risk_score=risk_score, risk_flags=risk_features.active_flags,
             )
         decision_ms = (time.time() - decision_start) * 1000
-        if tuner is not None and tuner.enabled and candidate is not None:
+        if tuner is not None and tuner.enabled and candidate is not None and not guard_reason:
             n_flags = len(risk_features.active_flags)
             vr = trace.verifier_result
             if vr is not None:  # free label: verifier already ran
@@ -311,6 +342,8 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
     model_key = None
 
     if trace.action == Action.SERVE:
+        if guard_reason or candidate is None:   # defence in depth: a rejected candidate must never be served
+            raise RuntimeError("Refusing to serve a cache candidate that failed the parity guard.")
         # Serve from cache.
         answer_text = candidate.answer
         model_key = "cache"
@@ -371,6 +404,13 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
                     "error": {"type": "model_unavailable",
                               "message": "All model providers are unreachable."}
                 })
+
+        observe_usage = getattr(decision_policy, "observe_usage", None)
+        if observe_usage is not None:
+            try:
+                observe_usage(model_key, tokens_in, tokens_out)      # keeps the policy's cost estimates real
+            except Exception:
+                logger.warning("Could not record token usage", exc_info=True)
 
         # ── Store in cache (FR-2.3) — WRAPPED ──
         # A failed cache write must not cost the user the answer they
@@ -438,6 +478,8 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
                 {"t_low": effective_t_low, "t_high": effective_t_high}
                 if effective_t_low is not None else None
             ),
+            candidate_conflict=guard_reason,
+            candidate_query=candidate.query if candidate else None,
             verifier=VerifierInfo(
                 type=config.verifier.type,
                 verdict=trace.verifier_result.verdict if trace.verifier_result else None,
@@ -487,7 +529,10 @@ def chat_completions(request: ChatRequest, background_tasks: BackgroundTasks):
         query_text=query_text,
         cache_zone=zone,
         similarity=candidate.similarity if candidate else None,
-        risk_features=risk_features.to_dict(),
+        # matched_candidate: which cached question this request was compared with, whether or not it was served. Without it the
+        # log keeps only a similarity number, and scripts/mine_pairs.py cannot rebuild (new query, cached query) pairs for labelling.
+        risk_features={**risk_features.to_dict(), **({"candidate_conflict": guard_reason} if guard_reason else {}),
+                       **({"matched_candidate": {"entry_id": candidate.entry_id, "query": candidate.query}} if candidate else {})},
         risk_score=risk_score,
         thresholds={"t_low": effective_t_low, "t_high": effective_t_high},
         verifier_verdict=trace.verifier_result.verdict if trace.verifier_result else None,
@@ -536,4 +581,4 @@ def health():
         "cache": cache_status,
         "components": {"errors": _component_errors},
         "models": list(config.models.keys()),
-    }
+    }

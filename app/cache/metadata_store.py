@@ -139,6 +139,14 @@ class MetadataStore:
                 results[eid] = candidate
         return results
 
+    def token_usage_summary(self) -> dict[str, tuple[int, float, float]]:
+        """{source_model: (entries, mean tokens in, mean tokens out)} over entries whose real usage was recorded."""
+        rows = get_db().execute(
+            "SELECT source_model, COUNT(*), AVG(generation_tokens_in), AVG(generation_tokens_out) FROM cache_entries "
+            "WHERE generation_tokens_in IS NOT NULL AND generation_tokens_out IS NOT NULL GROUP BY source_model"
+        ).fetchall()
+        return {r[0]: (int(r[1]), float(r[2]), float(r[3])) for r in rows}
+
     def touch(self, entry_id: int) -> None:
         """Update last_accessed_at and increment access_count (for LRU/LFU)."""
         db = get_db()

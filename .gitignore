@@ -58,6 +58,7 @@ data/faiss_index.bin.ids.json
 # Recorded API responses (experiment replay cache)
 data/recorded_outputs/
 data/recorder_outputs/
+data/query_upload_results/
 
 # Model files (downloaded by sentence-transformers)
 models/

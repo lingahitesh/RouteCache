@@ -24,7 +24,9 @@ from typing import Protocol
 import httpx
 from app.cost import compute_cost
 from app.utils.paths import get_data_dir
-from app.errors import ProviderError, ProviderRateLimitError, ProviderTimeoutError
+from app.errors import IncompleteResponseError, ProviderError, ProviderRateLimitError, ProviderTimeoutError
+
+DEFAULT_MAX_OUTPUT_TOKENS = 8192   # a reasoning model spends part of this thinking; too small a cap leaves an empty or cut-off answer
 
 
 # ─── Data Structures ─────────────────────────────────────────────────
@@ -333,7 +335,11 @@ class GroqAdapter:
             "messages": messages,
             "temperature": temperature,
             "stream": False,
+            "max_completion_tokens": getattr(self.model_config, "max_tokens", None) or DEFAULT_MAX_OUTPUT_TOKENS,
         }
+        effort = getattr(self.model_config, "reasoning_effort", None)
+        if effort:
+            payload["reasoning_effort"] = effort
         start = time.time()
         resp = self.client.post(
             "/chat/completions",
@@ -345,7 +351,16 @@ class GroqAdapter:
         latency_ms = (time.time() - start) * 1000
 
         # ── Extract response fields ──
-        text = data["choices"][0]["message"]["content"]
+        choice = data["choices"][0]
+        text = choice["message"]["content"]
+        finish_reason = choice.get("finish_reason")
+        if finish_reason == "length" or text is None or not str(text).strip():
+            # Not written to the disk cache, not returned: the caller sees a failed call (and the API tries the other model).
+            raise IncompleteResponseError(
+                f"{model_name} returned an incomplete answer (finish_reason={finish_reason!r}, "
+                f"{'empty' if not text or not str(text).strip() else len(text)} chars). "
+                f"Raise models.*.max_tokens or lower reasoning_effort."
+            )
         usage = data.get("usage", {})
         tokens_in = usage.get("prompt_tokens", 0)
         tokens_out = usage.get("completion_tokens", 0)
@@ -430,4 +445,4 @@ class RetryingAdapter:
             ) from last_error
         raise ProviderError(
             f"All {self.max_retries} attempts failed for {self.inner.model_config.name}: {last_error}"
-        ) from last_error
+        ) from last_error

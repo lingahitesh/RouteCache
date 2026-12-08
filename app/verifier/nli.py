@@ -1,53 +1,60 @@
 """
-NLI (Natural Language Inference) verifier — STUB.
+NLI verifier: bidirectional entailment between the new query and the cached query.
 
-This is built AFTER the cross-encoder path is fully working end-to-end
-(Build Plan Part C: "Add NLI once the cross-encoder path is fully
-working, so the comparison is apples-to-apples").
+    forward  = P(entailment | premise=new,    hypothesis=cached)
+    backward = P(entailment | premise=cached, hypothesis=new)
+    score    = min(forward, backward)            SAFE only if score >= pass_threshold
 
-The NLI verifier uses bidirectional entailment:
-  - Forward:  entailment(new_query -> cached_query)
-  - Backward: entailment(cached_query -> new_query)
-  - Combined: min(forward, backward)
-  - SAFE only if BOTH directions hold (Lesson 4, Section 8)
+It reuses the supervised worker process, the timeout/restart handling and the deterministic parity guard of
+CrossEncoderVerifier; only the model call and the scoring differ. NLI models are trained on statements, not questions,
+so whether this beats a similarity cross-encoder on YOUR pairs is an empirical question (RQ2): measure it with
+scripts/compare_verifiers.py before switching verifier.type.
 
-Using min(fwd, bwd) catches the asymmetric case:
-  "What is a car?" -> "What is a vehicle?" has high forward entailment
-  but low backward — the cached answer about vehicles may not fully
-  answer a question specifically about cars.
-
-KEY RISK (SRS Section 9): NLI models are trained on declarative
-statement pairs, not question pairs. Transfer to this task is an
-empirical question — this is exactly what RQ2 tests.
+To use it:   verifier:  type: "nli"   model_name: "cross-encoder/nli-MiniLM2-L6-H768"   pass_threshold: <from calibration>
 
 Traceability: FR-2.6 (C1), RQ2
 """
+from __future__ import annotations
+
+import time
 
 from app.verifier.base import VerifierResult
+from app.verifier.cross_encoder import CrossEncoderVerifier
+from app.verifier.nli_math import combined_score
+from config.config import load_config
+
+DEFAULT_NLI_MODEL = "cross-encoder/nli-MiniLM2-L6-H768"
 
 
-class NLIVerifier:
-    """
-    NLI-based verifier using bidirectional entailment.
+class NLIVerifier(CrossEncoderVerifier):
+    worker_mode = "nli"
 
-    NOT YET IMPLEMENTED — placeholder for Step 8's cross-encoder-first
-    approach. Build this once the cross-encoder path passes its
-    definition of done.
-    """
+    def __init__(self, model_name: str | None = None, pass_threshold: float | None = None, timeout_ms: int | None = None):
+        config = load_config()
+        if model_name is None:
+            # config.verifier.model_name only names an NLI model when the config says the verifier IS an NLI one
+            model_name = config.verifier.model_name if config.verifier.type == "nli" else DEFAULT_NLI_MODEL
+        super().__init__(model_name=model_name, pass_threshold=pass_threshold, timeout_ms=timeout_ms)
 
-    def __init__(self, model_name: str = "cross-encoder/nli-MiniLM2-L6-H768"):
-        raise NotImplementedError(
-            "NLI verifier is deferred per Build Plan Part C. "
-            "Build the cross-encoder path end-to-end first, then add NLI "
-            "so the comparison (FR-2.6) is apples-to-apples."
-        )
+    @staticmethod
+    def _decode(value) -> tuple[float, float]:
+        forward, backward = value
+        return float(forward), float(backward)
 
     def check(self, new_query: str, cached_query: str) -> VerifierResult:
-        """
-        When implemented, this will:
-          1. Run entailment(premise=new_query, hypothesis=cached_query) -> fwd
-          2. Run entailment(premise=cached_query, hypothesis=new_query) -> bwd
-          3. combined = min(fwd, bwd)   # both directions must hold
-          4. verdict = SAFE if combined >= pass_threshold
-        """
-        raise NotImplementedError
+        start = time.monotonic()
+        mismatch_reason = self._deterministic_mismatch(new_query, cached_query)
+        if mismatch_reason:
+            return VerifierResult(
+                verdict="UNSAFE", score=None,
+                detail={"source": "deterministic", "mismatch_type": mismatch_reason},
+                latency_ms=(time.monotonic() - start) * 1000,
+            )
+        forward, backward = self._predict_with_timeout(new_query, cached_query)
+        score = combined_score(forward, backward)
+        return VerifierResult(
+            verdict="SAFE" if score >= self.pass_threshold else "UNSAFE",
+            score=score,
+            detail={"source": "model", "forward": forward, "backward": backward},
+            latency_ms=(time.monotonic() - start) * 1000,
+        )

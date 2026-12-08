@@ -20,7 +20,6 @@ def create_verifier() -> Verifier:
         A Verifier implementation (CrossEncoderVerifier or NLIVerifier).
 
     Raises:
-        NotImplementedError: if NLI is selected but not yet built.
         ValueError: if the verifier type is unknown.
     """
     config = load_config()
@@ -32,6 +31,9 @@ def create_verifier() -> Verifier:
         )
     elif config.verifier.type == "nli":
         from app.verifier.nli import NLIVerifier
-        return NLIVerifier()
+        return NLIVerifier(
+            model_name=config.verifier.model_name,
+            pass_threshold=config.verifier.pass_threshold,
+        )
     else:
-        raise ValueError(f"Unknown verifier type: {config.verifier.type}")
+        raise ValueError(f"Unknown verifier type: {config.verifier.type}")

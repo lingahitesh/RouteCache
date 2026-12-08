@@ -10,7 +10,9 @@ Build Plan: Step 13
 
 import threading
 from dataclasses import dataclass, field
-from collections import defaultdict
+from collections import defaultdict, deque
+
+LATENCY_SAMPLE_CAP = 10_000
 
 
 @dataclass
@@ -33,10 +35,10 @@ class AggregateMetrics:
     failures: dict = field(default_factory=lambda: defaultdict(int))
     fallbacks: int = 0
 
-    latency_totals: list = field(default_factory=list)
-    latency_embeds: list = field(default_factory=list)
-    latency_verifies: list = field(default_factory=list)
-    latency_models: list = field(default_factory=list)
+    latency_totals: deque = field(default_factory=lambda: deque(maxlen=LATENCY_SAMPLE_CAP))
+    latency_embeds: deque = field(default_factory=lambda: deque(maxlen=LATENCY_SAMPLE_CAP))
+    latency_verifies: deque = field(default_factory=lambda: deque(maxlen=LATENCY_SAMPLE_CAP))
+    latency_models: deque = field(default_factory=lambda: deque(maxlen=LATENCY_SAMPLE_CAP))
 
 
 class MetricsRecorder:

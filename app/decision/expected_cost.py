@@ -3,6 +3,9 @@
 from app.cache.models import CacheCandidate
 from app.cost import compute_cost
 from app.decision.base import Action, DecisionTrace
+from app.decision.token_estimator import TokenEstimator
+from app.errors import RouterUnavailableError
+from app.risk.parity import normalize_query
 from app.risk.risk import RiskFeatures
 from app.router import create_router
 from app.router.features import RouterFeatures
@@ -22,8 +25,32 @@ class ExpectedCostPolicy:
         self.verifier = create_verifier()
         self.router = create_router()
         self.C_verify = config.decision.verifier_cost_usd
-        self.C_small = compute_cost(500, 200, config.models["small"].price_in, config.models["small"].price_out)
-        self.C_large = compute_cost(500, 200, config.models["large"].price_in, config.models["large"].price_out)
+        # Expected tokens come from real calls (observe_usage) and from the usage stored with cache entries
+        # (warm_start_tokens), not from a fixed 500/200 guess. Until data exists the estimator reports source "default".
+        self.tokens = TokenEstimator()
+
+        # Start-up snapshots kept for compatibility; the live, learned values come from model_cost().
+        self.C_small = self.model_cost("small")
+        self.C_large = self.model_cost("large")
+
+    def model_cost(self, model_key: str, entry_tokens_out: int | None = None) -> float:
+        """Expected USD for one call to model_key, from learned token counts."""
+        tokens, config = getattr(self, "tokens", None), getattr(self, "config", None)
+        if tokens is None or config is None:       # hand-built instances (tests) set C_small / C_large directly
+            return self.C_small if model_key == "small" else self.C_large
+        est = tokens.estimate(model_key, entry_tokens_out)
+        model = config.models[model_key]
+        return compute_cost(est.tokens_in, est.tokens_out, model.price_in, model.price_out)
+
+    def observe_usage(self, model_key: str, tokens_in, tokens_out) -> None:
+        """Called by the API after every successful model call."""
+        if getattr(self, "tokens", None) is not None:
+            self.tokens.observe(model_key, tokens_in, tokens_out)
+
+    def warm_start_tokens(self, summary: dict) -> None:
+        """summary: {model_key: (n, mean_in, mean_out)} read from the cache at start-up."""
+        if getattr(self, "tokens", None) is not None:
+            self.tokens.warm_start(summary)
 
     def _route_action(self, p_large: float) -> Action:
         return Action.LARGE if p_large >= self.router_threshold else Action.SMALL
@@ -59,10 +86,11 @@ class ExpectedCostPolicy:
         verify_risk = self._estimate_wrong_prob_verify(
             candidate.similarity, t_low, t_high, risk_score, candidate.provenance.source_model
         )
+        entry_out = candidate.generation_tokens_out       # a similar answer's real length predicts this answer's length
         values = {
             Action.VERIFY: self.C_verify + self.penalty_lambda * verify_risk,
-            Action.SMALL: self.C_small + self.penalty_lambda * self._estimate_wrong_prob_route(Action.SMALL, p_large),
-            Action.LARGE: self.C_large + self.penalty_lambda * self._estimate_wrong_prob_route(Action.LARGE, p_large),
+            Action.SMALL: self.model_cost("small", entry_out) + self.penalty_lambda * self._estimate_wrong_prob_route(Action.SMALL, p_large),
+            Action.LARGE: self.model_cost("large", entry_out) + self.penalty_lambda * self._estimate_wrong_prob_route(Action.LARGE, p_large),
         }
         return {action.value: round(value, 8) for action, value in values.items()}
 
@@ -77,6 +105,22 @@ class ExpectedCostPolicy:
             cached_query=candidate.query,
         )
         return (Action.SERVE if result.verdict == "SAFE" else self._route_action(p_large)), result
+
+    def _decide_without_router(self, candidate, risk_features, router_features, zone, risk_score, t_low, t_high) -> DecisionTrace:
+        """
+        The router is down, so neither the hard-query rule nor the small/large choice can be made. The cache decision must not
+        depend on it: the verifier still runs, so a good candidate is served (an identical question skips the verifier), and
+        a rejected one goes to the large model with the verdict recorded. Without this, a dead router also silenced the verifier.
+        """
+        thresholds = {"t_low": t_low, "t_high": t_high}
+        same = normalize_query(router_features.raw_query).lower() == normalize_query(candidate.query).lower()
+        result = None if same else self.verifier.check(new_query=router_features.raw_query, cached_query=candidate.query)
+        serve = same or result.verdict == "SAFE"
+        return DecisionTrace(
+            action=Action.SERVE if serve else Action.LARGE, zone=zone, similarity=candidate.similarity,
+            risk_score=risk_score, risk_flags=risk_features.active_flags, thresholds=thresholds,
+            router_score=None, verifier_result=result,
+        )
 
     def decide(
         self,
@@ -108,7 +152,11 @@ class ExpectedCostPolicy:
         # A hard new query must not directly reuse a SMALL-tier answer. This
         # is the provenance rule that was previously unreachable.
         if zone == "SERVE":
-            p_large = self.router.predict(router_features)
+            try:
+                p_large = self.router.predict(router_features)
+            except RouterUnavailableError:
+                return self._decide_without_router(candidate, risk_features, router_features, zone, risk_score,
+                                                   effective_t_low, effective_t_high)
             if p_large < self.hard_query_threshold:
                 return DecisionTrace(
                     action=Action.SERVE, zone="SERVE", similarity=candidate.similarity,
@@ -121,7 +169,11 @@ class ExpectedCostPolicy:
         # VERIFY is intentionally mandatory: an answer can only be served
         # from this band after the verifier explicitly declares it safe.
         if p_large is None:
-            p_large = self.router.predict(router_features)
+            try:
+                p_large = self.router.predict(router_features)
+            except RouterUnavailableError:
+                return self._decide_without_router(candidate, risk_features, router_features, zone, risk_score,
+                                                   effective_t_low, effective_t_high)
         action, verifier_result = self._verify_or_route(candidate, router_features, p_large)
         return DecisionTrace(
             action=action, zone=zone, similarity=candidate.similarity,

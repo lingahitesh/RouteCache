@@ -88,8 +88,15 @@ def main():
         r = create_router()
         scores = [r.predict(extract_router_features(x["query"], extract(x["query"]))) for x in rows]
         m = cfg.models
-        cs = m["small"].price_in * 500 + m["small"].price_out * 200
-        cl = m["large"].price_in * 500 + m["large"].price_out * 200
+        # real average usage recorded with cache entries; the old fixed 500/200 only if nothing has been recorded yet
+        from app.decision.token_estimator import TokenEstimator
+        from app.cache.metadata_store import MetadataStore
+        est = TokenEstimator()
+        est.warm_start(MetadataStore().token_usage_summary())
+        es, el = est.estimate("small"), est.estimate("large")
+        print(f"token estimates: small {es.tokens_in:.0f} in / {es.tokens_out:.0f} out ({es.source}); large {el.tokens_in:.0f} / {el.tokens_out:.0f} ({el.source})")
+        cs = m["small"].price_in * es.tokens_in + m["small"].price_out * es.tokens_out
+        cl = m["large"].price_in * el.tokens_in + m["large"].price_out * el.tokens_out
         print(json.dumps(optimize_router_threshold(scores, [int(x["label"]) for x in rows], cs, cl, a.miss_penalty), indent=2))
 
 

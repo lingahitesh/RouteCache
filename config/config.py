@@ -31,6 +31,8 @@ class ModelConfig(StrictBaseModel):
     price_out: float                   # USD per output token
     base_url: str                      # OpenAI-compatible API base URL
     api_key_env: str | None = None     # env var name holding the API key
+    max_tokens: int | None = None      # output cap per call; None = the adapter default (8192). A reply cut off by it is an error
+    reasoning_effort: Literal["low", "medium", "high"] | None = None   # reasoning models only (e.g. gpt-oss): less thinking leaves room for the answer
 
 
 # ─── Cache ────────────────────────────────────────────────────────────
@@ -194,4 +196,4 @@ def load_config(path: str = "config.yaml") -> Config:
     full_path = os.path.join(os.path.dirname(__file__), path)
     with open(full_path, "r") as f:
         raw = yaml.safe_load(f)
-    return Config(**raw)
+    return Config(**raw)

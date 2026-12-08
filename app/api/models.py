@@ -18,7 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field
 class ChatMessage(BaseModel):
     """A single message in the conversation."""
     role: Literal["system", "user", "assistant"]
-    content: str
+    content: str = Field(min_length=1, max_length=20_000)
 
 
 class RouteCacheRequestOptions(BaseModel):
@@ -45,7 +45,7 @@ class ChatRequest(BaseModel):
     """
     model_config = ConfigDict(extra="forbid")
     model: Literal["auto"] = "auto"
-    messages: list[ChatMessage]
+    messages: list[ChatMessage] = Field(min_length=1, max_length=100)
     temperature: float = Field(default=0.0, ge=0.0, le=2.0)
     x_routecache: RouteCacheRequestOptions = Field(default_factory=RouteCacheRequestOptions)
 
@@ -91,6 +91,8 @@ class RouteCacheResponseMeta(BaseModel):
     zone: str | None = None                    # "SERVE", "VERIFY", "MISS", None
     similarity: float | None = None
     risk_flags: list[str] = []                 # names of risk features that fired
+    candidate_conflict: str | None = None      # why a close cache candidate was NOT used (e.g. "negation_mismatch")
+    candidate_query: str | None = None         # the cached question this request was compared with (whether or not it was served)
     thresholds: dict[str, float] | None = None # {"t_low": 0.82, "t_high": 0.93}
     verifier: VerifierInfo = VerifierInfo()
     entry_provenance: EntryProvenance | None = None
@@ -117,4 +119,4 @@ class ChatResponse(BaseModel):
     id: str                                    # request ID (uuid)
     object: str = "chat.completion"
     choices: list[ChatResponseChoice]
-    x_routecache: RouteCacheResponseMeta
+    x_routecache: RouteCacheResponseMeta
