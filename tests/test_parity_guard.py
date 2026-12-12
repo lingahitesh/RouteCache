@@ -64,3 +64,43 @@ def test_verifier_uses_the_same_rule():
     from app.verifier.cross_encoder import CrossEncoderVerifier
     for new, cached, reason in MUST_BLOCK:
         assert CrossEncoderVerifier._deterministic_mismatch(new, cached) == reason
+
+
+# ---- Part 9: fewer false blocks, same protection against real differences ----
+import pytest as _pytest
+from app.risk.parity import candidate_conflict as _cc
+
+
+@_pytest.mark.parametrize("a,b", [
+    ("Python: slice the first five items of a list", "What's the syntax to take the first 5 items from a list in Python?"),
+    ("How do I undo my last git commit?", "Git: undo the most recent commit"),
+    ("What command takes back the latest commit I made in git?", "How do I undo my last git commit?"),
+    ("== vs === in JS: what's the difference?", "Explain loose versus strict equality in JavaScript. What is the difference between == and ===?"),
+    ("Does the CEO report to the board?", "Do the CEOs report to the board?"),
+    ("Can I have a drink if I'm on ibuprofen?", "Is it okay to mix ibuprofen and alcohol?"),
+    ("Monthly payment on a $300k loan at 6% for 30 years", "Monthly payment on a $300,000 loan at 6% for 30 years"),
+    ("What is 9 AM in London in Tokyo?", "What is 9:00 AM in London in Tokyo?"),
+])
+def test_same_thing_written_differently_is_not_blocked(a, b):
+    assert _cc(a, b) is None
+
+
+@_pytest.mark.parametrize("a,b,reason", [
+    ("first 5 items of a list in Python", "first six items of a list in Python", "number_mismatch"),
+    ("first 5 items of a list in Python", "first 50 items of a list in Python", "number_mismatch"),
+    ("a $300k loan at 6%", "a $350k loan at 6%", "number_mismatch"),
+    ("meeting at 9:00", "meeting at 9:30", "number_mismatch"),
+    ("sales last year", "sales this year", "temporal_mismatch"),
+    ("price in 2019", "price in 2020", "number_mismatch"),
+    ("how to undo the latest commit", "how to undo a commit", "temporal_mismatch"),
+    ("What is X in JavaScript?", "What is X in Java?", "entity_mismatch"),
+    ("What is the capital of France?", "What is the capital of Germany?", "entity_mismatch"),
+    ("Is the Earth flat?", "Is the Earth not flat?", "negation_mismatch"),
+])
+def test_real_differences_are_still_blocked(a, b, reason):
+    assert _cc(a, b) == reason
+
+
+def test_one_is_not_treated_as_a_number_and_i_am_is_not_a_named_thing():
+    assert _cc("Which one is faster?", "Which is faster?") is None
+    assert _cc("Is it safe if I'm on ibuprofen?", "Is it safe on ibuprofen?") is None

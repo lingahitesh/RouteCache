@@ -79,17 +79,17 @@ risk:
 # type: "nli"           -> bidirectional entailment (NLI model) — added later
 
 verifier:
-    type: "cross_encoder"
-    model_name: "cross-encoder/stsb-TinyBERT-L-4"   # small, CPU-friendly to start
+    type: "nli"
+    model_name: "cross-encoder/nli-MiniLM2-L6-H768"   # small, CPU-friendly to start
     pass_threshold: 0.85                            # tune — score above which candidate is SAFE
-    timeout_ms: 5000                                # max time before VerifierUnavailableError
+    timeout_ms: 1200000                                # max time before VerifierUnavailableError
 
 # ─── Router Settings ────────────────────────────────────────────────
 # model: which classifier predicts P(large_needed)
 # threshold: if P(large) >= threshold, route to large model
 
 router:
-    model: "logistic_regression"
+    model: "embedding_logistic"
     threshold: 0.40
     model_path: "data/router_model_v2.pkl"  # generated only by the corrected label pipeline
 

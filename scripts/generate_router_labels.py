@@ -17,6 +17,7 @@ Fix 1.3: Proper train/test split, held-out metrics, score variance guard
 """
 
 import json
+import sys
 import time
 from pathlib import Path
 import numpy as np
@@ -27,7 +28,7 @@ from app.adapters.adapters import GroqAdapter, GeminiAdapter, RetryingAdapter
 from app.router.features import extract_router_features
 from app.risk.risk import extract as extract_risk
 from app.router.logistic import LogisticRouter
-from app.router.labels import ANSWER_STYLE_PROMPT, JUDGE_PROMPT, LABEL_VERSION, merge_results, parse_verdict, resolve_label
+from app.router.labels import unresolved_reason, trainable, ANSWER_STYLE_PROMPT, JUDGE_PROMPT, LABEL_VERSION, merge_results, parse_verdict, resolve_label
 from app.errors import ProviderError
 from app.utils.paths import get_data_dir
 from app.adapters.adapters import ResponseDiskCache
@@ -62,7 +63,7 @@ if output_path.exists():
 done = {r["query"] for r in previous}
 todo = [q for q in queries if q not in done]
 print(f"{len(previous)} labels from earlier runs kept; {len(todo)} of {len(queries)} queries still to label.")
-print(f"This calls 3 models per query. Total API calls: ~{len(todo) * 3}")
+print(f"This calls 4 models per query. Total API calls: ~{len(todo) * 4}")
 print(f"Estimated time with rate limiting: ~{len(todo) * 2 / 60:.1f} minutes")
 
 
@@ -73,6 +74,8 @@ features_list = []
 labels = []
 results = []
 incomplete = []
+unresolved_rows = []      # judged but no usable label: saved to data/router_labels_unresolved.json so you can read and adjudicate them
+unresolved_path = get_data_dir() / "router_labels_unresolved.json"
 
 for i, query in enumerate(todo):
     print(f"[{i + 1}/{len(todo)}] {query[:50]}...")
@@ -92,20 +95,36 @@ for i, query in enumerate(todo):
     judge_msg_1 = [{"role": "user", "content": JUDGE_PROMPT.format(
         question=query, answer_a=r_small.text, answer_b=r_large.text
     )}]
-    j1 = judge_adapter.call(judge_msg_1, temperature=0.0)
-    time.sleep(1)
+    try:
+        j1 = judge_adapter.call(judge_msg_1, temperature=0.0)
+    except ProviderError as exc:
+        print(f"       judge failed: {exc}")
+        incomplete.append({"query": query, "reason": f"judge: {exc}"})
+        continue
 
     judge_msg_2 = [{"role": "user", "content": JUDGE_PROMPT.format(
         question=query, answer_a=r_large.text, answer_b=r_small.text
     )}]
-    j2 = judge_adapter.call(judge_msg_2, temperature=0.0)
-    time.sleep(1)
+    try:
+        j2 = judge_adapter.call(judge_msg_2, temperature=0.0)
+    except ProviderError as exc:
+        print(f"       judge failed: {exc}")
+        incomplete.append({"query": query, "reason": f"judge: {exc}"})
+        continue
 
     raw_v1, raw_v2 = j1.text.strip(), j2.text.strip()
     v1, v2 = parse_verdict(raw_v1), parse_verdict(raw_v2)
     label = resolve_label(v1, v2)
     if label is None:
-        print("       unresolved judge output; skipped for manual adjudication")
+        reason = unresolved_reason(v1, v2)
+        print(f"       unresolved: {reason}")
+        unresolved_rows.append({
+            "query": query, "reason": reason, "judge_v1": v1, "judge_v2": v2,
+            "judge_raw_v1": raw_v1, "judge_raw_v2": raw_v2,
+            "small_answer": r_small.text, "large_answer": r_large.text,
+            "manual_label": None,    # set to 0 (small is enough) or 1 (large needed) after reading both answers
+        })
+        time.sleep(2)
         continue
 
     # Extract features
@@ -138,8 +157,16 @@ with open(output_path, "w", encoding="utf-8") as f:
     json.dump(existing_results, f, indent=2, ensure_ascii=False)
 
 print(f"Labels saved to {output_path} ({len(existing_results)} accepted labels, {len(results)} new this run)")
-unresolved = len(todo) - len(results) - len(incomplete)
-print(f"Skipped this run: {len(incomplete)} incomplete/failed model answers, {unresolved} ambiguous judge results.")
+print(f"Skipped this run: {len(incomplete)} failed/incomplete calls, {len(unresolved_rows)} unresolved judge results.")
+if unresolved_rows:
+    labelled = {r["query"] for r in existing_results}
+    old = []
+    if unresolved_path.exists():
+        with open(unresolved_path, encoding="utf-8") as f:
+            old = [r for r in json.load(f) if r["query"] not in labelled and r["query"] not in {u["query"] for u in unresolved_rows}]
+    with open(unresolved_path, "w", encoding="utf-8") as f:
+        json.dump(old + unresolved_rows, f, indent=2, ensure_ascii=False)
+    print(f"Unresolved queries (with the judge's raw replies and both answers) saved to {unresolved_path}")
 if incomplete:
     print("Incomplete answers mean a model hit its output limit: raise models.<name>.max_tokens or set reasoning_effort: low in config.yaml.")
 
@@ -164,6 +191,11 @@ print(f"\nClass balance:")
 print(f"  Small OK: {n_small} ({n_small/len(y):.1%})")
 print(f"  Large needed: {n_large} ({n_large/len(y):.1%})")
 
+ok, reason = trainable(int(n_small), int(n_large))
+if not ok:
+    print(f"\n{reason}")
+    sys.exit(0)
+
 if len(y) < 30:
     print(f"\n⚠ WARNING: Only {len(y)} samples. Need >=30 for meaningful train/test split.")
     print("Training on all data (no held-out evaluation).")
@@ -178,7 +210,6 @@ else:
 # Train the router
 router = LogisticRouter()
 metrics = router.train(X_train, y_train)
-router.save()
 
 print(f"\n✓ Router trained:")
 print(f"  Training accuracy: {metrics['accuracy']:.2%}")
@@ -222,5 +253,16 @@ if X_test is not None:
     if score_std < 0.10:
         print(f"  ⚠ WARNING: Low score variance ({score_std:.3f} < 0.10)")
         print(f"  Router may not differentiate between queries!")
+    gate_ok = auc >= 0.70 and score_std >= 0.10
+else:
+    gate_ok = True    # nothing held out to judge by
 
-print(f"\n✓ Model saved to: {config.router.model_path}")
+# Only replace the router file with a model that earned it. A useless model on disk is worse than none:
+# it makes /health look fine while every query is routed on noise.
+if gate_ok:
+    router.save()
+    print(f"\n✓ Model saved to: {config.router.model_path}")
+else:
+    print(f"\n✗ NOT saved: held-out AUROC {auc:.3f} (need >= 0.70) and score std {score_std:.3f} (need >= 0.10).")
+    print(f"  {config.router.model_path} was left untouched.")
+    print("  Run scripts/router_experiment.py to see whether any input can predict these labels.")

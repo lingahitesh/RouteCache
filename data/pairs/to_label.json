@@ -1,0 +1,370 @@
+[
+ {
+  "query_a": "How do I reverse a list in Python?",
+  "query_b": "How can I reverse a Python list?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "5a17075e-102f-4f9c-8185-ecc92d38a5a7",
+   "similarity": 0.9792,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "What is the capital of France?",
+  "query_b": "What's the capital of France?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "1885fd61-320b-4a65-8af0-54024b3f45af",
+   "similarity": 0.9935,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "How do I reverse a list in Python?",
+  "query_b": "Reverse a list in Python how?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "88d11cad-4d5d-4fc2-b271-8c8d47230f63",
+   "similarity": 0.9906,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "What is the capital of France?",
+  "query_b": "France's capital is what?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "ea1ae604-8047-49e1-86c5-2647b1da5fb3",
+   "similarity": 0.9613,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "Explain machine learning simply.",
+  "query_b": "What is machine learning, explained simply?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "d8de1f22-ac08-4225-abab-aeafb2c48e93",
+   "similarity": 0.8837,
+   "zone": "VERIFY",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "Is Python faster than JavaScript?",
+  "query_b": "Is JavaScript faster than Python?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "c99b8ce7-284a-4f12-aa23-914042fb10c6",
+   "similarity": 0.9934,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "Is React better than Angular?",
+  "query_b": "Is Angular better than React?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "29e13884-48c4-421d-acae-f1083c761b41",
+   "similarity": 0.9941,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": "SAFE",
+   "verifier_score": 0.9693176746368408,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "Sort a list in ascending order in Python.",
+  "query_b": "Sort a list in descending order in Python.",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "f4bc7120-9430-48f1-b2bb-4e4fe3f7239a",
+   "similarity": 0.9521,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": "SAFE",
+   "verifier_score": 0.9716118574142456,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "What is the capital of France?",
+  "query_b": "What city is the capital of France?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "4645b332-3b42-47e2-b929-10b0b2c91c07",
+   "similarity": 0.9608,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "What is the population of Tokyo?",
+  "query_b": "What is the population of Osaka?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "5e8dd5cc-9378-44ab-934a-497e7f682e84",
+   "similarity": 0.8481,
+   "zone": "VERIFY",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "Is delhi not the capital of india?",
+  "query_b": "delhi is the capital of india?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "fb0b801f-be7a-4999-b3d6-b58af879f3d6",
+   "similarity": 0.9304,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "What is the difference between a list and a tuple in Python?",
+  "query_b": "What is the difference between a tuple and a list in Python?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "cb9ef32c-f4bd-456c-8773-52f95eb1188e",
+   "similarity": 0.9979,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "How do I create a Docker container from an image?",
+  "query_b": "How do I create a Docker image from a container?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "087ec46b-75a4-45f4-b30e-fa255590aea0",
+   "similarity": 0.9826,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "How do I undo the last Git commit but keep my changes?",
+  "query_b": "How do I undo the last Git commit and discard my changes?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "05bc6d27-420b-4b9f-8741-f8be2bf7e0c8",
+   "similarity": 0.9779,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "delhi is the capital of india?",
+  "query_b": "Is Delhi the capital of India?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "94fd52cd-4b25-4499-8d8a-c67884118920",
+   "similarity": 0.9874,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "How do I convert a string to an integer in Python?",
+  "query_b": "How do I convert an integer to a string in Python?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "844e1d8f-9ba1-487f-a93f-3c6984dc3733",
+   "similarity": 0.9961,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "How do I remove duplicate values from a Python list?",
+  "query_b": "How do I keep duplicate values in a Python list?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "792cf3c5-cd38-4a4c-98c9-20e7556bc25c",
+   "similarity": 0.9329,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "How do I add a row to a SQLite table?",
+  "query_b": "How do I add a column to a SQLite table?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "17bce84b-b91d-4f63-95b2-f963ba76ab9a",
+   "similarity": 0.9429,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "How do I calculate the maximum value in a list of numbers in Python?",
+  "query_b": "How do I find the maximum value in a Python list?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "87675b16-62b0-46d2-ad55-cc66ddd1ec0d",
+   "similarity": 0.9396,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "Is tokyo not the capital of japan?",
+  "query_b": "Is beijing not the capital of china?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "1fae7da4-a520-42cc-a7c9-495e01ae7e74",
+   "similarity": 0.6435,
+   "zone": "MISS",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "large-model"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "Is beijing not the capital of china?",
+  "query_b": "beijing is the capital of china?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "aa6ebd10-a5b0-4e16-94c3-66ecb8f3dce5",
+   "similarity": 0.9285,
+   "zone": "VERIFY",
+   "guard": "negation_mismatch",
+   "verifier": null,
+   "verifier_score": null,
+   "route": "large-model"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "beijing is the capital of china?",
+  "query_b": "what is the capital of china?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "a320af54-79e1-44f2-ab70-c9c60c9ef6f6",
+   "similarity": 0.9127,
+   "zone": "VERIFY",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "large-model"
+  },
+  "source": "log"
+ },
+ {
+  "query_a": "what is the capital of china?",
+  "query_b": "what city is the capital of china?",
+  "label": null,
+  "category": "",
+  "evidence": {
+   "request_id": "8110b495-5f17-4323-aa60-743fdfd44a5a",
+   "similarity": 0.9473,
+   "zone": "SERVE",
+   "guard": null,
+   "verifier": null,
+   "verifier_score": null,
+   "route": "cache"
+  },
+  "source": "log"
+ }
+]

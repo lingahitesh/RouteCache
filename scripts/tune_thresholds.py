@@ -83,8 +83,12 @@ def main():
         from app.risk.risk import extract
         from app.router.features import extract_router_features
         from app.router import create_router
-        rows = json.load(open("data/router_labels.json", encoding="utf-8"))
+        # The labels the current router was trained from (the old data/router_labels.json is the discarded 89-row set).
+        rows = json.load(open("data/router_labels_v2.json", encoding="utf-8-sig"))
         rows = rows if isinstance(rows, list) else rows.get("labels", [])
+        rows = [x for x in rows if x.get("label") in (0, 1)]
+        print(f"{len(rows)} labelled queries. Note: the router was trained on these, so its scores here are optimistic; "
+              "scripts/train_embedding_router.py prints the honest out-of-fold table.")
         r = create_router()
         scores = [r.predict(extract_router_features(x["query"], extract(x["query"]))) for x in rows]
         m = cfg.models
@@ -98,7 +102,6 @@ def main():
         cs = m["small"].price_in * es.tokens_in + m["small"].price_out * es.tokens_out
         cl = m["large"].price_in * el.tokens_in + m["large"].price_out * el.tokens_out
         print(json.dumps(optimize_router_threshold(scores, [int(x["label"]) for x in rows], cs, cl, a.miss_penalty), indent=2))
-
 
 if __name__ == "__main__":
     main()

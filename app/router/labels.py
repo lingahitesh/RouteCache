@@ -39,11 +39,12 @@ def resolve_label(first: str | None, second: str | None) -> int | None:
         large wins both orders (B, A)                      -> 1   the only evidence that the small answer was worse
         small wins both (A, B) / tie both / tie+small win  -> 0
         the verdict follows the POSITION (A, A) or (B, B)  -> 0   the judge cannot tell them apart, so the small one is enough
-        large ahead in one order and tied in the other     -> None (ambiguous: neither clearly needed nor clearly not)
+        large ahead in one order and tied in the other     -> 1   leans large and never leans small (mirror of "small ahead + tie" -> 0)
+        anything else, or a judge reply that could not be read -> None (the script saves these, with the raw replies, for you to read)
     """
     if first is None or second is None:
         return None
-    if (first, second) == ("B", "A"):
+    if (first, second) in (("B", "A"), ("B", "TIE"), ("TIE", "A")):
         return 1
     if (first, second) in (("A", "B"), ("TIE", "TIE"), ("A", "A"), ("B", "B"), ("A", "TIE"), ("TIE", "B")):
         return 0
@@ -56,3 +57,25 @@ def merge_results(existing: list[dict], new: list[dict]) -> list[dict]:
     for r in new:
         kept[r["query"]] = r
     return list(kept.values())
+
+
+MIN_PER_CLASS = 10   # fewer than this and a held-out score is noise (the trainer itself refuses fewer than 3 in the training part)
+
+
+def trainable(n_small: int, n_large: int, min_per_class: int = MIN_PER_CLASS) -> tuple[bool, str]:
+    """Whether there are enough labels of BOTH kinds to train a router, and a plain-language reason when there are not."""
+    short = [(name, n) for name, n in (("small is enough", n_small), ("large needed", n_large)) if n < min_per_class]
+    if not short:
+        return True, ""
+    kind, n = min(short, key=lambda s: s[1])
+    return False, (f"Not enough labels to train: only {n} labelled '{kind}' (need at least {min_per_class} of each kind). "
+                   f"Your {n_small + n_large} labels are {n_small} small-is-enough and {n_large} large-needed. "
+                   f"Nothing was trained and the existing router file was not touched. Add queries that the small model "
+                   f"is likely to get wrong (hard reasoning, long multi-part tasks), and run the script again; labels accumulate.")
+
+
+def unresolved_reason(first: str | None, second: str | None) -> str:
+    """Why resolve_label returned None, in words, for the file of skipped queries."""
+    if first is None or second is None:
+        return "judge reply was not a single A, B or TIE (empty, too long, or contradictory), so no verdict could be read"
+    return f"verdicts could not be combined (first order {first}, second order {second})"

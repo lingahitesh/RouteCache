@@ -78,7 +78,7 @@ class VerifierConfig(StrictBaseModel):
 
 class RouterConfig(StrictBaseModel):
     """Model routing settings (SRS FR-3.1–FR-3.5)."""
-    model: Literal["logistic_regression", "lightgbm"]
+    model: Literal["logistic_regression", "embedding_logistic", "lightgbm"]
     threshold: float                   # P(large) decision boundary
     model_path: str = "data/router_model.pkl"  # relative to project root
 
@@ -196,4 +196,4 @@ def load_config(path: str = "config.yaml") -> Config:
     full_path = os.path.join(os.path.dirname(__file__), path)
     with open(full_path, "r") as f:
         raw = yaml.safe_load(f)
-    return Config(**raw)
+    return Config(**raw)

@@ -1,0 +1,3803 @@
+[
+ {
+  "query_a": "How do I reverse a list in Python?",
+  "query_b": "Python: how to reverse a list?",
+  "label": "equivalent",
+  "category": "reverse a list",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I reverse a list in Python?",
+  "query_b": "What is the way to reverse a list in Python?",
+  "label": "equivalent",
+  "category": "reverse a list",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I reverse a list in Python?",
+  "query_b": "How do I sort a list in Python?",
+  "label": "different",
+  "category": "reverse a list",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I reverse a list in Python?",
+  "query_b": "How do I reverse a string in Python?",
+  "label": "different",
+  "category": "reverse a list",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I reverse a list in Python?",
+  "query_b": "How do I reverse a list in JavaScript?",
+  "label": "different",
+  "category": "reverse a list",
+  "source": "groups"
+ },
+ {
+  "query_a": "Python: how to reverse a list?",
+  "query_b": "What is the way to reverse a list in Python?",
+  "label": "equivalent",
+  "category": "reverse a list",
+  "source": "groups"
+ },
+ {
+  "query_a": "Python: how to reverse a list?",
+  "query_b": "How do I sort a list in Python?",
+  "label": "different",
+  "category": "reverse a list",
+  "source": "groups"
+ },
+ {
+  "query_a": "Python: how to reverse a list?",
+  "query_b": "How do I reverse a string in Python?",
+  "label": "different",
+  "category": "reverse a list",
+  "source": "groups"
+ },
+ {
+  "query_a": "Python: how to reverse a list?",
+  "query_b": "How do I reverse a list in JavaScript?",
+  "label": "different",
+  "category": "reverse a list",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the way to reverse a list in Python?",
+  "query_b": "How do I sort a list in Python?",
+  "label": "different",
+  "category": "reverse a list",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the way to reverse a list in Python?",
+  "query_b": "How do I reverse a string in Python?",
+  "label": "different",
+  "category": "reverse a list",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the way to reverse a list in Python?",
+  "query_b": "How do I reverse a list in JavaScript?",
+  "label": "different",
+  "category": "reverse a list",
+  "source": "groups"
+ },
+ {
+  "query_a": "Can I update order 1234 after it has shipped?",
+  "query_b": "Is it possible to change order 1234 once it has shipped?",
+  "label": "equivalent",
+  "category": "order update",
+  "source": "groups"
+ },
+ {
+  "query_a": "Can I update order 1234 after it has shipped?",
+  "query_b": "Can I update order 1235 after it has shipped?",
+  "label": "different",
+  "category": "order update",
+  "source": "groups"
+ },
+ {
+  "query_a": "Can I update order 1234 after it has shipped?",
+  "query_b": "Can I cancel order 1234 after it has shipped?",
+  "label": "different",
+  "category": "order update",
+  "source": "groups"
+ },
+ {
+  "query_a": "Can I update order 1234 after it has shipped?",
+  "query_b": "Can I update order 1234 before it has shipped?",
+  "label": "different",
+  "category": "order update",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is it possible to change order 1234 once it has shipped?",
+  "query_b": "Can I update order 1235 after it has shipped?",
+  "label": "different",
+  "category": "order update",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is it possible to change order 1234 once it has shipped?",
+  "query_b": "Can I cancel order 1234 after it has shipped?",
+  "label": "different",
+  "category": "order update",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is it possible to change order 1234 once it has shipped?",
+  "query_b": "Can I update order 1234 before it has shipped?",
+  "label": "different",
+  "category": "order update",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I check if a string is not empty in JavaScript?",
+  "query_b": "JS: how to verify that a string isn't empty",
+  "label": "equivalent",
+  "category": "js string not empty",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I check if a string is not empty in JavaScript?",
+  "query_b": "What's the way to test that a string has some content in JavaScript?",
+  "label": "equivalent",
+  "category": "js string not empty",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I check if a string is not empty in JavaScript?",
+  "query_b": "How do I check if a string is empty in JavaScript?",
+  "label": "different",
+  "category": "js string not empty",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I check if a string is not empty in JavaScript?",
+  "query_b": "How do I check if a string is not empty in Python?",
+  "label": "different",
+  "category": "js string not empty",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I check if a string is not empty in JavaScript?",
+  "query_b": "How do I check if an array is not empty in JavaScript?",
+  "label": "different",
+  "category": "js string not empty",
+  "source": "groups"
+ },
+ {
+  "query_a": "JS: how to verify that a string isn't empty",
+  "query_b": "What's the way to test that a string has some content in JavaScript?",
+  "label": "equivalent",
+  "category": "js string not empty",
+  "source": "groups"
+ },
+ {
+  "query_a": "JS: how to verify that a string isn't empty",
+  "query_b": "How do I check if a string is empty in JavaScript?",
+  "label": "different",
+  "category": "js string not empty",
+  "source": "groups"
+ },
+ {
+  "query_a": "JS: how to verify that a string isn't empty",
+  "query_b": "How do I check if a string is not empty in Python?",
+  "label": "different",
+  "category": "js string not empty",
+  "source": "groups"
+ },
+ {
+  "query_a": "JS: how to verify that a string isn't empty",
+  "query_b": "How do I check if an array is not empty in JavaScript?",
+  "label": "different",
+  "category": "js string not empty",
+  "source": "groups"
+ },
+ {
+  "query_a": "What's the way to test that a string has some content in JavaScript?",
+  "query_b": "How do I check if a string is empty in JavaScript?",
+  "label": "different",
+  "category": "js string not empty",
+  "source": "groups"
+ },
+ {
+  "query_a": "What's the way to test that a string has some content in JavaScript?",
+  "query_b": "How do I check if a string is not empty in Python?",
+  "label": "different",
+  "category": "js string not empty",
+  "source": "groups"
+ },
+ {
+  "query_a": "What's the way to test that a string has some content in JavaScript?",
+  "query_b": "How do I check if an array is not empty in JavaScript?",
+  "label": "different",
+  "category": "js string not empty",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I get the first 5 elements of a list in Python?",
+  "query_b": "Python: slice the first five items of a list",
+  "label": "equivalent",
+  "category": "python first 5 elements",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I get the first 5 elements of a list in Python?",
+  "query_b": "What's the syntax to take the first 5 items from a list in Python?",
+  "label": "equivalent",
+  "category": "python first 5 elements",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I get the first 5 elements of a list in Python?",
+  "query_b": "How do I get the last 5 elements of a list in Python?",
+  "label": "different",
+  "category": "python first 5 elements",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I get the first 5 elements of a list in Python?",
+  "query_b": "How do I get the first 10 elements of a list in Python?",
+  "label": "different",
+  "category": "python first 5 elements",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I get the first 5 elements of a list in Python?",
+  "query_b": "How do I get the first 5 characters of a string in Python?",
+  "label": "different",
+  "category": "python first 5 elements",
+  "source": "groups"
+ },
+ {
+  "query_a": "Python: slice the first five items of a list",
+  "query_b": "What's the syntax to take the first 5 items from a list in Python?",
+  "label": "equivalent",
+  "category": "python first 5 elements",
+  "source": "groups"
+ },
+ {
+  "query_a": "Python: slice the first five items of a list",
+  "query_b": "How do I get the last 5 elements of a list in Python?",
+  "label": "different",
+  "category": "python first 5 elements",
+  "source": "groups"
+ },
+ {
+  "query_a": "Python: slice the first five items of a list",
+  "query_b": "How do I get the first 10 elements of a list in Python?",
+  "label": "different",
+  "category": "python first 5 elements",
+  "source": "groups"
+ },
+ {
+  "query_a": "Python: slice the first five items of a list",
+  "query_b": "How do I get the first 5 characters of a string in Python?",
+  "label": "different",
+  "category": "python first 5 elements",
+  "source": "groups"
+ },
+ {
+  "query_a": "What's the syntax to take the first 5 items from a list in Python?",
+  "query_b": "How do I get the last 5 elements of a list in Python?",
+  "label": "different",
+  "category": "python first 5 elements",
+  "source": "groups"
+ },
+ {
+  "query_a": "What's the syntax to take the first 5 items from a list in Python?",
+  "query_b": "How do I get the first 10 elements of a list in Python?",
+  "label": "different",
+  "category": "python first 5 elements",
+  "source": "groups"
+ },
+ {
+  "query_a": "What's the syntax to take the first 5 items from a list in Python?",
+  "query_b": "How do I get the first 5 characters of a string in Python?",
+  "label": "different",
+  "category": "python first 5 elements",
+  "source": "groups"
+ },
+ {
+  "query_a": "Can my landlord enter my apartment without notice?",
+  "query_b": "Is a landlord allowed to walk into a tenant's flat without telling them first?",
+  "label": "equivalent",
+  "category": "landlord entry notice",
+  "source": "groups"
+ },
+ {
+  "query_a": "Can my landlord enter my apartment without notice?",
+  "query_b": "Does my landlord have to give me notice before coming into my rental?",
+  "label": "equivalent",
+  "category": "landlord entry notice",
+  "source": "groups"
+ },
+ {
+  "query_a": "Can my landlord enter my apartment without notice?",
+  "query_b": "Can my landlord raise my rent without notice?",
+  "label": "different",
+  "category": "landlord entry notice",
+  "source": "groups"
+ },
+ {
+  "query_a": "Can my landlord enter my apartment without notice?",
+  "query_b": "Can I, as a landlord, enter my tenant's apartment without notice?",
+  "label": "different",
+  "category": "landlord entry notice",
+  "source": "groups"
+ },
+ {
+  "query_a": "Can my landlord enter my apartment without notice?",
+  "query_b": "Can my landlord enter my apartment with 24 hours' notice?",
+  "label": "different",
+  "category": "landlord entry notice",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is a landlord allowed to walk into a tenant's flat without telling them first?",
+  "query_b": "Does my landlord have to give me notice before coming into my rental?",
+  "label": "equivalent",
+  "category": "landlord entry notice",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is a landlord allowed to walk into a tenant's flat without telling them first?",
+  "query_b": "Can my landlord raise my rent without notice?",
+  "label": "different",
+  "category": "landlord entry notice",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is a landlord allowed to walk into a tenant's flat without telling them first?",
+  "query_b": "Can I, as a landlord, enter my tenant's apartment without notice?",
+  "label": "different",
+  "category": "landlord entry notice",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is a landlord allowed to walk into a tenant's flat without telling them first?",
+  "query_b": "Can my landlord enter my apartment with 24 hours' notice?",
+  "label": "different",
+  "category": "landlord entry notice",
+  "source": "groups"
+ },
+ {
+  "query_a": "Does my landlord have to give me notice before coming into my rental?",
+  "query_b": "Can my landlord raise my rent without notice?",
+  "label": "different",
+  "category": "landlord entry notice",
+  "source": "groups"
+ },
+ {
+  "query_a": "Does my landlord have to give me notice before coming into my rental?",
+  "query_b": "Can I, as a landlord, enter my tenant's apartment without notice?",
+  "label": "different",
+  "category": "landlord entry notice",
+  "source": "groups"
+ },
+ {
+  "query_a": "Does my landlord have to give me notice before coming into my rental?",
+  "query_b": "Can my landlord enter my apartment with 24 hours' notice?",
+  "label": "different",
+  "category": "landlord entry notice",
+  "source": "groups"
+ },
+ {
+  "query_a": "How long do I have to return an item for a refund?",
+  "query_b": "What's the return window for getting my money back?",
+  "label": "equivalent",
+  "category": "return window for refund",
+  "source": "groups"
+ },
+ {
+  "query_a": "How long do I have to return an item for a refund?",
+  "query_b": "Within how many days can I send something back for a refund?",
+  "label": "equivalent",
+  "category": "return window for refund",
+  "source": "groups"
+ },
+ {
+  "query_a": "How long do I have to return an item for a refund?",
+  "query_b": "How long does it take to get a refund after I return an item?",
+  "label": "different",
+  "category": "return window for refund",
+  "source": "groups"
+ },
+ {
+  "query_a": "How long do I have to return an item for a refund?",
+  "query_b": "How long do I have to exchange an item?",
+  "label": "different",
+  "category": "return window for refund",
+  "source": "groups"
+ },
+ {
+  "query_a": "How long do I have to return an item for a refund?",
+  "query_b": "Can I return an item for a refund without a receipt?",
+  "label": "different",
+  "category": "return window for refund",
+  "source": "groups"
+ },
+ {
+  "query_a": "What's the return window for getting my money back?",
+  "query_b": "Within how many days can I send something back for a refund?",
+  "label": "equivalent",
+  "category": "return window for refund",
+  "source": "groups"
+ },
+ {
+  "query_a": "What's the return window for getting my money back?",
+  "query_b": "How long does it take to get a refund after I return an item?",
+  "label": "different",
+  "category": "return window for refund",
+  "source": "groups"
+ },
+ {
+  "query_a": "What's the return window for getting my money back?",
+  "query_b": "How long do I have to exchange an item?",
+  "label": "different",
+  "category": "return window for refund",
+  "source": "groups"
+ },
+ {
+  "query_a": "What's the return window for getting my money back?",
+  "query_b": "Can I return an item for a refund without a receipt?",
+  "label": "different",
+  "category": "return window for refund",
+  "source": "groups"
+ },
+ {
+  "query_a": "Within how many days can I send something back for a refund?",
+  "query_b": "How long does it take to get a refund after I return an item?",
+  "label": "different",
+  "category": "return window for refund",
+  "source": "groups"
+ },
+ {
+  "query_a": "Within how many days can I send something back for a refund?",
+  "query_b": "How long do I have to exchange an item?",
+  "label": "different",
+  "category": "return window for refund",
+  "source": "groups"
+ },
+ {
+  "query_a": "Within how many days can I send something back for a refund?",
+  "query_b": "Can I return an item for a refund without a receipt?",
+  "label": "different",
+  "category": "return window for refund",
+  "source": "groups"
+ },
+ {
+  "query_a": "If I cancel my subscription, do I keep access until the billing period ends?",
+  "query_b": "After cancelling, can I still use the service until my paid period runs out?",
+  "label": "equivalent",
+  "category": "cancel subscription keep access",
+  "source": "groups"
+ },
+ {
+  "query_a": "If I cancel my subscription, do I keep access until the billing period ends?",
+  "query_b": "Does cancelling a subscription cut off access right away or only at the end of the billing cycle?",
+  "label": "equivalent",
+  "category": "cancel subscription keep access",
+  "source": "groups"
+ },
+ {
+  "query_a": "If I cancel my subscription, do I keep access until the billing period ends?",
+  "query_b": "If I pause my subscription, do I keep access until the billing period ends?",
+  "label": "different",
+  "category": "cancel subscription keep access",
+  "source": "groups"
+ },
+ {
+  "query_a": "If I cancel my subscription, do I keep access until the billing period ends?",
+  "query_b": "If I cancel my subscription, do I get a refund for the unused part of the billing period?",
+  "label": "different",
+  "category": "cancel subscription keep access",
+  "source": "groups"
+ },
+ {
+  "query_a": "If I cancel my subscription, do I keep access until the billing period ends?",
+  "query_b": "If I cancel my free trial, do I keep access until the trial ends?",
+  "label": "different",
+  "category": "cancel subscription keep access",
+  "source": "groups"
+ },
+ {
+  "query_a": "After cancelling, can I still use the service until my paid period runs out?",
+  "query_b": "Does cancelling a subscription cut off access right away or only at the end of the billing cycle?",
+  "label": "equivalent",
+  "category": "cancel subscription keep access",
+  "source": "groups"
+ },
+ {
+  "query_a": "After cancelling, can I still use the service until my paid period runs out?",
+  "query_b": "If I pause my subscription, do I keep access until the billing period ends?",
+  "label": "different",
+  "category": "cancel subscription keep access",
+  "source": "groups"
+ },
+ {
+  "query_a": "After cancelling, can I still use the service until my paid period runs out?",
+  "query_b": "If I cancel my subscription, do I get a refund for the unused part of the billing period?",
+  "label": "different",
+  "category": "cancel subscription keep access",
+  "source": "groups"
+ },
+ {
+  "query_a": "After cancelling, can I still use the service until my paid period runs out?",
+  "query_b": "If I cancel my free trial, do I keep access until the trial ends?",
+  "label": "different",
+  "category": "cancel subscription keep access",
+  "source": "groups"
+ },
+ {
+  "query_a": "Does cancelling a subscription cut off access right away or only at the end of the billing cycle?",
+  "query_b": "If I pause my subscription, do I keep access until the billing period ends?",
+  "label": "different",
+  "category": "cancel subscription keep access",
+  "source": "groups"
+ },
+ {
+  "query_a": "Does cancelling a subscription cut off access right away or only at the end of the billing cycle?",
+  "query_b": "If I cancel my subscription, do I get a refund for the unused part of the billing period?",
+  "label": "different",
+  "category": "cancel subscription keep access",
+  "source": "groups"
+ },
+ {
+  "query_a": "Does cancelling a subscription cut off access right away or only at the end of the billing cycle?",
+  "query_b": "If I cancel my free trial, do I keep access until the trial ends?",
+  "label": "different",
+  "category": "cancel subscription keep access",
+  "source": "groups"
+ },
+ {
+  "query_a": "What time is it in Tokyo when it's 9 AM in London?",
+  "query_b": "If it's 9 AM in London, what's the time in Tokyo?",
+  "label": "equivalent",
+  "category": "time zone conversion",
+  "source": "groups"
+ },
+ {
+  "query_a": "What time is it in Tokyo when it's 9 AM in London?",
+  "query_b": "Convert 9:00 AM London time to Tokyo time",
+  "label": "equivalent",
+  "category": "time zone conversion",
+  "source": "groups"
+ },
+ {
+  "query_a": "What time is it in Tokyo when it's 9 AM in London?",
+  "query_b": "What time is it in London when it's 9 AM in Tokyo?",
+  "label": "different",
+  "category": "time zone conversion",
+  "source": "groups"
+ },
+ {
+  "query_a": "What time is it in Tokyo when it's 9 AM in London?",
+  "query_b": "What time is it in Tokyo when it's 9 PM in London?",
+  "label": "different",
+  "category": "time zone conversion",
+  "source": "groups"
+ },
+ {
+  "query_a": "What time is it in Tokyo when it's 9 AM in London?",
+  "query_b": "What time is it in Seoul when it's 9 AM in London?",
+  "label": "different",
+  "category": "time zone conversion",
+  "source": "groups"
+ },
+ {
+  "query_a": "If it's 9 AM in London, what's the time in Tokyo?",
+  "query_b": "Convert 9:00 AM London time to Tokyo time",
+  "label": "equivalent",
+  "category": "time zone conversion",
+  "source": "groups"
+ },
+ {
+  "query_a": "If it's 9 AM in London, what's the time in Tokyo?",
+  "query_b": "What time is it in London when it's 9 AM in Tokyo?",
+  "label": "different",
+  "category": "time zone conversion",
+  "source": "groups"
+ },
+ {
+  "query_a": "If it's 9 AM in London, what's the time in Tokyo?",
+  "query_b": "What time is it in Tokyo when it's 9 PM in London?",
+  "label": "different",
+  "category": "time zone conversion",
+  "source": "groups"
+ },
+ {
+  "query_a": "If it's 9 AM in London, what's the time in Tokyo?",
+  "query_b": "What time is it in Seoul when it's 9 AM in London?",
+  "label": "different",
+  "category": "time zone conversion",
+  "source": "groups"
+ },
+ {
+  "query_a": "Convert 9:00 AM London time to Tokyo time",
+  "query_b": "What time is it in London when it's 9 AM in Tokyo?",
+  "label": "different",
+  "category": "time zone conversion",
+  "source": "groups"
+ },
+ {
+  "query_a": "Convert 9:00 AM London time to Tokyo time",
+  "query_b": "What time is it in Tokyo when it's 9 PM in London?",
+  "label": "different",
+  "category": "time zone conversion",
+  "source": "groups"
+ },
+ {
+  "query_a": "Convert 9:00 AM London time to Tokyo time",
+  "query_b": "What time is it in Seoul when it's 9 AM in London?",
+  "label": "different",
+  "category": "time zone conversion",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is 15% of 240?",
+  "query_b": "Calculate 15 percent of 240",
+  "label": "equivalent",
+  "category": "percentage calculation",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is 15% of 240?",
+  "query_b": "15% of 240 = ?",
+  "label": "equivalent",
+  "category": "percentage calculation",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is 15% of 240?",
+  "query_b": "What is 15% of 420?",
+  "label": "different",
+  "category": "percentage calculation",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is 15% of 240?",
+  "query_b": "What percent of 240 is 15?",
+  "label": "different",
+  "category": "percentage calculation",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is 15% of 240?",
+  "query_b": "What is 240 increased by 15%?",
+  "label": "different",
+  "category": "percentage calculation",
+  "source": "groups"
+ },
+ {
+  "query_a": "Calculate 15 percent of 240",
+  "query_b": "15% of 240 = ?",
+  "label": "equivalent",
+  "category": "percentage calculation",
+  "source": "groups"
+ },
+ {
+  "query_a": "Calculate 15 percent of 240",
+  "query_b": "What is 15% of 420?",
+  "label": "different",
+  "category": "percentage calculation",
+  "source": "groups"
+ },
+ {
+  "query_a": "Calculate 15 percent of 240",
+  "query_b": "What percent of 240 is 15?",
+  "label": "different",
+  "category": "percentage calculation",
+  "source": "groups"
+ },
+ {
+  "query_a": "Calculate 15 percent of 240",
+  "query_b": "What is 240 increased by 15%?",
+  "label": "different",
+  "category": "percentage calculation",
+  "source": "groups"
+ },
+ {
+  "query_a": "15% of 240 = ?",
+  "query_b": "What is 15% of 420?",
+  "label": "different",
+  "category": "percentage calculation",
+  "source": "groups"
+ },
+ {
+  "query_a": "15% of 240 = ?",
+  "query_b": "What percent of 240 is 15?",
+  "label": "different",
+  "category": "percentage calculation",
+  "source": "groups"
+ },
+ {
+  "query_a": "15% of 240 = ?",
+  "query_b": "What is 240 increased by 15%?",
+  "label": "different",
+  "category": "percentage calculation",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the difference between a Roth IRA and a traditional IRA?",
+  "query_b": "How does a Roth IRA differ from a traditional IRA?",
+  "label": "equivalent",
+  "category": "roth vs traditional ira",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the difference between a Roth IRA and a traditional IRA?",
+  "query_b": "Roth vs traditional IRA: what are the differences?",
+  "label": "equivalent",
+  "category": "roth vs traditional ira",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the difference between a Roth IRA and a traditional IRA?",
+  "query_b": "What is the difference between a Roth IRA and a Roth 401(k)?",
+  "label": "different",
+  "category": "roth vs traditional ira",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the difference between a Roth IRA and a traditional IRA?",
+  "query_b": "What is the contribution limit for a Roth IRA?",
+  "label": "different",
+  "category": "roth vs traditional ira",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the difference between a Roth IRA and a traditional IRA?",
+  "query_b": "Which is better for me, a Roth IRA or a traditional IRA?",
+  "label": "different",
+  "category": "roth vs traditional ira",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does a Roth IRA differ from a traditional IRA?",
+  "query_b": "Roth vs traditional IRA: what are the differences?",
+  "label": "equivalent",
+  "category": "roth vs traditional ira",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does a Roth IRA differ from a traditional IRA?",
+  "query_b": "What is the difference between a Roth IRA and a Roth 401(k)?",
+  "label": "different",
+  "category": "roth vs traditional ira",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does a Roth IRA differ from a traditional IRA?",
+  "query_b": "What is the contribution limit for a Roth IRA?",
+  "label": "different",
+  "category": "roth vs traditional ira",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does a Roth IRA differ from a traditional IRA?",
+  "query_b": "Which is better for me, a Roth IRA or a traditional IRA?",
+  "label": "different",
+  "category": "roth vs traditional ira",
+  "source": "groups"
+ },
+ {
+  "query_a": "Roth vs traditional IRA: what are the differences?",
+  "query_b": "What is the difference between a Roth IRA and a Roth 401(k)?",
+  "label": "different",
+  "category": "roth vs traditional ira",
+  "source": "groups"
+ },
+ {
+  "query_a": "Roth vs traditional IRA: what are the differences?",
+  "query_b": "What is the contribution limit for a Roth IRA?",
+  "label": "different",
+  "category": "roth vs traditional ira",
+  "source": "groups"
+ },
+ {
+  "query_a": "Roth vs traditional IRA: what are the differences?",
+  "query_b": "Which is better for me, a Roth IRA or a traditional IRA?",
+  "label": "different",
+  "category": "roth vs traditional ira",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 a prime number?",
+  "query_b": "Is the number 97 prime?",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 a prime number?",
+  "query_b": "Is 97 prime?",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 a prime number?",
+  "query_b": "Check whether 97 is a prime number.",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 a prime number?",
+  "query_b": "97 prime or not?",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 a prime number?",
+  "query_b": "Is 97 a prime?",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 a prime number?",
+  "query_b": "Is 91 a prime number?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 a prime number?",
+  "query_b": "Is 97 not a prime number?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 a prime number?",
+  "query_b": "What are the prime factors of 97?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the number 97 prime?",
+  "query_b": "Is 97 prime?",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the number 97 prime?",
+  "query_b": "Check whether 97 is a prime number.",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the number 97 prime?",
+  "query_b": "97 prime or not?",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the number 97 prime?",
+  "query_b": "Is 97 a prime?",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the number 97 prime?",
+  "query_b": "Is 91 a prime number?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the number 97 prime?",
+  "query_b": "Is 97 not a prime number?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the number 97 prime?",
+  "query_b": "What are the prime factors of 97?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 prime?",
+  "query_b": "Check whether 97 is a prime number.",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 prime?",
+  "query_b": "97 prime or not?",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 prime?",
+  "query_b": "Is 97 a prime?",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 prime?",
+  "query_b": "Is 91 a prime number?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 prime?",
+  "query_b": "Is 97 not a prime number?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 prime?",
+  "query_b": "What are the prime factors of 97?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Check whether 97 is a prime number.",
+  "query_b": "97 prime or not?",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Check whether 97 is a prime number.",
+  "query_b": "Is 97 a prime?",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Check whether 97 is a prime number.",
+  "query_b": "Is 91 a prime number?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Check whether 97 is a prime number.",
+  "query_b": "Is 97 not a prime number?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Check whether 97 is a prime number.",
+  "query_b": "What are the prime factors of 97?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "97 prime or not?",
+  "query_b": "Is 97 a prime?",
+  "label": "equivalent",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "97 prime or not?",
+  "query_b": "Is 91 a prime number?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "97 prime or not?",
+  "query_b": "Is 97 not a prime number?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "97 prime or not?",
+  "query_b": "What are the prime factors of 97?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 a prime?",
+  "query_b": "Is 91 a prime number?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 a prime?",
+  "query_b": "Is 97 not a prime number?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is 97 a prime?",
+  "query_b": "What are the prime factors of 97?",
+  "label": "different",
+  "category": "prime_97",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the difference between REST and GraphQL?",
+  "query_b": "How does GraphQL differ from REST?",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the difference between REST and GraphQL?",
+  "query_b": "REST vs GraphQL",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the difference between REST and GraphQL?",
+  "query_b": "Compare REST and GraphQL APIs.",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the difference between REST and GraphQL?",
+  "query_b": "What distinguishes GraphQL from REST?",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the difference between REST and GraphQL?",
+  "query_b": "Explain the differences between REST and GraphQL.",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the difference between REST and GraphQL?",
+  "query_b": "What is the difference between REST and SOAP?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the difference between REST and GraphQL?",
+  "query_b": "What is the difference between GraphQL and gRPC?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the difference between REST and GraphQL?",
+  "query_b": "Which is better for mobile apps, REST or GraphQL?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does GraphQL differ from REST?",
+  "query_b": "REST vs GraphQL",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does GraphQL differ from REST?",
+  "query_b": "Compare REST and GraphQL APIs.",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does GraphQL differ from REST?",
+  "query_b": "What distinguishes GraphQL from REST?",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does GraphQL differ from REST?",
+  "query_b": "Explain the differences between REST and GraphQL.",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does GraphQL differ from REST?",
+  "query_b": "What is the difference between REST and SOAP?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does GraphQL differ from REST?",
+  "query_b": "What is the difference between GraphQL and gRPC?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does GraphQL differ from REST?",
+  "query_b": "Which is better for mobile apps, REST or GraphQL?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "REST vs GraphQL",
+  "query_b": "Compare REST and GraphQL APIs.",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "REST vs GraphQL",
+  "query_b": "What distinguishes GraphQL from REST?",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "REST vs GraphQL",
+  "query_b": "Explain the differences between REST and GraphQL.",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "REST vs GraphQL",
+  "query_b": "What is the difference between REST and SOAP?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "REST vs GraphQL",
+  "query_b": "What is the difference between GraphQL and gRPC?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "REST vs GraphQL",
+  "query_b": "Which is better for mobile apps, REST or GraphQL?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "Compare REST and GraphQL APIs.",
+  "query_b": "What distinguishes GraphQL from REST?",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "Compare REST and GraphQL APIs.",
+  "query_b": "Explain the differences between REST and GraphQL.",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "Compare REST and GraphQL APIs.",
+  "query_b": "What is the difference between REST and SOAP?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "Compare REST and GraphQL APIs.",
+  "query_b": "What is the difference between GraphQL and gRPC?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "Compare REST and GraphQL APIs.",
+  "query_b": "Which is better for mobile apps, REST or GraphQL?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "What distinguishes GraphQL from REST?",
+  "query_b": "Explain the differences between REST and GraphQL.",
+  "label": "equivalent",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "What distinguishes GraphQL from REST?",
+  "query_b": "What is the difference between REST and SOAP?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "What distinguishes GraphQL from REST?",
+  "query_b": "What is the difference between GraphQL and gRPC?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "What distinguishes GraphQL from REST?",
+  "query_b": "Which is better for mobile apps, REST or GraphQL?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain the differences between REST and GraphQL.",
+  "query_b": "What is the difference between REST and SOAP?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain the differences between REST and GraphQL.",
+  "query_b": "What is the difference between GraphQL and gRPC?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain the differences between REST and GraphQL.",
+  "query_b": "Which is better for mobile apps, REST or GraphQL?",
+  "label": "different",
+  "category": "rest_graphql",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does 'npm install' do?",
+  "query_b": "What does the npm install command do?",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does 'npm install' do?",
+  "query_b": "Explain npm install.",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does 'npm install' do?",
+  "query_b": "what does npm install do",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does 'npm install' do?",
+  "query_b": "What happens when I run npm install?",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does 'npm install' do?",
+  "query_b": "What is the purpose of npm install?",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does 'npm install' do?",
+  "query_b": "What does 'npm install -g' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does 'npm install' do?",
+  "query_b": "What does 'npm ci' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does 'npm install' do?",
+  "query_b": "What does 'npm uninstall' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the npm install command do?",
+  "query_b": "Explain npm install.",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the npm install command do?",
+  "query_b": "what does npm install do",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the npm install command do?",
+  "query_b": "What happens when I run npm install?",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the npm install command do?",
+  "query_b": "What is the purpose of npm install?",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the npm install command do?",
+  "query_b": "What does 'npm install -g' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the npm install command do?",
+  "query_b": "What does 'npm ci' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the npm install command do?",
+  "query_b": "What does 'npm uninstall' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain npm install.",
+  "query_b": "what does npm install do",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain npm install.",
+  "query_b": "What happens when I run npm install?",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain npm install.",
+  "query_b": "What is the purpose of npm install?",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain npm install.",
+  "query_b": "What does 'npm install -g' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain npm install.",
+  "query_b": "What does 'npm ci' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain npm install.",
+  "query_b": "What does 'npm uninstall' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "what does npm install do",
+  "query_b": "What happens when I run npm install?",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "what does npm install do",
+  "query_b": "What is the purpose of npm install?",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "what does npm install do",
+  "query_b": "What does 'npm install -g' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "what does npm install do",
+  "query_b": "What does 'npm ci' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "what does npm install do",
+  "query_b": "What does 'npm uninstall' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What happens when I run npm install?",
+  "query_b": "What is the purpose of npm install?",
+  "label": "equivalent",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What happens when I run npm install?",
+  "query_b": "What does 'npm install -g' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What happens when I run npm install?",
+  "query_b": "What does 'npm ci' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What happens when I run npm install?",
+  "query_b": "What does 'npm uninstall' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the purpose of npm install?",
+  "query_b": "What does 'npm install -g' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the purpose of npm install?",
+  "query_b": "What does 'npm ci' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the purpose of npm install?",
+  "query_b": "What does 'npm uninstall' do?",
+  "label": "different",
+  "category": "npm_install",
+  "source": "groups"
+ },
+ {
+  "query_a": "How far is Mumbai from Delhi?",
+  "query_b": "What is the distance between Mumbai and Delhi?",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How far is Mumbai from Delhi?",
+  "query_b": "How many kilometres is it from Mumbai to Delhi?",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How far is Mumbai from Delhi?",
+  "query_b": "distance mumbai delhi",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How far is Mumbai from Delhi?",
+  "query_b": "How far apart are Delhi and Mumbai?",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How far is Mumbai from Delhi?",
+  "query_b": "What is the distance from Delhi to Mumbai?",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How far is Mumbai from Delhi?",
+  "query_b": "How far is Mumbai from Pune?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How far is Mumbai from Delhi?",
+  "query_b": "How long does it take to travel from Mumbai to Delhi by train?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How far is Mumbai from Delhi?",
+  "query_b": "How far is Mumbai from Delhi in miles?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the distance between Mumbai and Delhi?",
+  "query_b": "How many kilometres is it from Mumbai to Delhi?",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the distance between Mumbai and Delhi?",
+  "query_b": "distance mumbai delhi",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the distance between Mumbai and Delhi?",
+  "query_b": "How far apart are Delhi and Mumbai?",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the distance between Mumbai and Delhi?",
+  "query_b": "What is the distance from Delhi to Mumbai?",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the distance between Mumbai and Delhi?",
+  "query_b": "How far is Mumbai from Pune?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the distance between Mumbai and Delhi?",
+  "query_b": "How long does it take to travel from Mumbai to Delhi by train?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the distance between Mumbai and Delhi?",
+  "query_b": "How far is Mumbai from Delhi in miles?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How many kilometres is it from Mumbai to Delhi?",
+  "query_b": "distance mumbai delhi",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How many kilometres is it from Mumbai to Delhi?",
+  "query_b": "How far apart are Delhi and Mumbai?",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How many kilometres is it from Mumbai to Delhi?",
+  "query_b": "What is the distance from Delhi to Mumbai?",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How many kilometres is it from Mumbai to Delhi?",
+  "query_b": "How far is Mumbai from Pune?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How many kilometres is it from Mumbai to Delhi?",
+  "query_b": "How long does it take to travel from Mumbai to Delhi by train?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How many kilometres is it from Mumbai to Delhi?",
+  "query_b": "How far is Mumbai from Delhi in miles?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "distance mumbai delhi",
+  "query_b": "How far apart are Delhi and Mumbai?",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "distance mumbai delhi",
+  "query_b": "What is the distance from Delhi to Mumbai?",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "distance mumbai delhi",
+  "query_b": "How far is Mumbai from Pune?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "distance mumbai delhi",
+  "query_b": "How long does it take to travel from Mumbai to Delhi by train?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "distance mumbai delhi",
+  "query_b": "How far is Mumbai from Delhi in miles?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How far apart are Delhi and Mumbai?",
+  "query_b": "What is the distance from Delhi to Mumbai?",
+  "label": "equivalent",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How far apart are Delhi and Mumbai?",
+  "query_b": "How far is Mumbai from Pune?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How far apart are Delhi and Mumbai?",
+  "query_b": "How long does it take to travel from Mumbai to Delhi by train?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How far apart are Delhi and Mumbai?",
+  "query_b": "How far is Mumbai from Delhi in miles?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the distance from Delhi to Mumbai?",
+  "query_b": "How far is Mumbai from Pune?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the distance from Delhi to Mumbai?",
+  "query_b": "How long does it take to travel from Mumbai to Delhi by train?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the distance from Delhi to Mumbai?",
+  "query_b": "How far is Mumbai from Delhi in miles?",
+  "label": "different",
+  "category": "mumbai_delhi",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I reverse a string in Python?",
+  "query_b": "How can I reverse a string in Python?",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I reverse a string in Python?",
+  "query_b": "python reverse a string",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I reverse a string in Python?",
+  "query_b": "What is the way to reverse a string in Python?",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I reverse a string in Python?",
+  "query_b": "Show me how to reverse a string in Python.",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I reverse a string in Python?",
+  "query_b": "How to reverse a string in python?",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I reverse a string in Python?",
+  "query_b": "How do I reverse a string in JavaScript?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I reverse a string in Python?",
+  "query_b": "How do I check if a string is a palindrome in Python?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How can I reverse a string in Python?",
+  "query_b": "python reverse a string",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How can I reverse a string in Python?",
+  "query_b": "What is the way to reverse a string in Python?",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How can I reverse a string in Python?",
+  "query_b": "Show me how to reverse a string in Python.",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How can I reverse a string in Python?",
+  "query_b": "How to reverse a string in python?",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How can I reverse a string in Python?",
+  "query_b": "How do I reverse a list in Python?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How can I reverse a string in Python?",
+  "query_b": "How do I reverse a string in JavaScript?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How can I reverse a string in Python?",
+  "query_b": "How do I check if a string is a palindrome in Python?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "python reverse a string",
+  "query_b": "What is the way to reverse a string in Python?",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "python reverse a string",
+  "query_b": "Show me how to reverse a string in Python.",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "python reverse a string",
+  "query_b": "How to reverse a string in python?",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "python reverse a string",
+  "query_b": "How do I reverse a list in Python?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "python reverse a string",
+  "query_b": "How do I reverse a string in JavaScript?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "python reverse a string",
+  "query_b": "How do I check if a string is a palindrome in Python?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the way to reverse a string in Python?",
+  "query_b": "Show me how to reverse a string in Python.",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the way to reverse a string in Python?",
+  "query_b": "How to reverse a string in python?",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the way to reverse a string in Python?",
+  "query_b": "How do I reverse a list in Python?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the way to reverse a string in Python?",
+  "query_b": "How do I reverse a string in JavaScript?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the way to reverse a string in Python?",
+  "query_b": "How do I check if a string is a palindrome in Python?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "Show me how to reverse a string in Python.",
+  "query_b": "How to reverse a string in python?",
+  "label": "equivalent",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "Show me how to reverse a string in Python.",
+  "query_b": "How do I reverse a list in Python?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "Show me how to reverse a string in Python.",
+  "query_b": "How do I reverse a string in JavaScript?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "Show me how to reverse a string in Python.",
+  "query_b": "How do I check if a string is a palindrome in Python?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How to reverse a string in python?",
+  "query_b": "How do I reverse a list in Python?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How to reverse a string in python?",
+  "query_b": "How do I reverse a string in JavaScript?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How to reverse a string in python?",
+  "query_b": "How do I check if a string is a palindrome in Python?",
+  "label": "different",
+  "category": "reverse_string_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi the capital of India?",
+  "query_b": "Is the capital of India Delhi?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi the capital of India?",
+  "query_b": "Is Delhi India's capital?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi the capital of India?",
+  "query_b": "Is the city of Delhi the capital of India?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi the capital of India?",
+  "query_b": "Would you say Delhi is the capital of India?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi the capital of India?",
+  "query_b": "Is Delhi the capital city of India?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi the capital of India?",
+  "query_b": "Is Delhi not the capital of India?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi the capital of India?",
+  "query_b": "Is Mumbai the capital of India?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi the capital of India?",
+  "query_b": "Is India the capital of Delhi?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the capital of India Delhi?",
+  "query_b": "Is Delhi India's capital?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the capital of India Delhi?",
+  "query_b": "Is the city of Delhi the capital of India?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the capital of India Delhi?",
+  "query_b": "Would you say Delhi is the capital of India?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the capital of India Delhi?",
+  "query_b": "Is Delhi the capital city of India?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the capital of India Delhi?",
+  "query_b": "Is Delhi not the capital of India?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the capital of India Delhi?",
+  "query_b": "Is Mumbai the capital of India?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the capital of India Delhi?",
+  "query_b": "Is India the capital of Delhi?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi India's capital?",
+  "query_b": "Is the city of Delhi the capital of India?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi India's capital?",
+  "query_b": "Would you say Delhi is the capital of India?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi India's capital?",
+  "query_b": "Is Delhi the capital city of India?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi India's capital?",
+  "query_b": "Is Delhi not the capital of India?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi India's capital?",
+  "query_b": "Is Mumbai the capital of India?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi India's capital?",
+  "query_b": "Is India the capital of Delhi?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the city of Delhi the capital of India?",
+  "query_b": "Would you say Delhi is the capital of India?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the city of Delhi the capital of India?",
+  "query_b": "Is Delhi the capital city of India?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the city of Delhi the capital of India?",
+  "query_b": "Is Delhi not the capital of India?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the city of Delhi the capital of India?",
+  "query_b": "Is Mumbai the capital of India?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is the city of Delhi the capital of India?",
+  "query_b": "Is India the capital of Delhi?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Would you say Delhi is the capital of India?",
+  "query_b": "Is Delhi the capital city of India?",
+  "label": "equivalent",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Would you say Delhi is the capital of India?",
+  "query_b": "Is Delhi not the capital of India?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Would you say Delhi is the capital of India?",
+  "query_b": "Is Mumbai the capital of India?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Would you say Delhi is the capital of India?",
+  "query_b": "Is India the capital of Delhi?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi the capital city of India?",
+  "query_b": "Is Delhi not the capital of India?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi the capital city of India?",
+  "query_b": "Is Mumbai the capital of India?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "Is Delhi the capital city of India?",
+  "query_b": "Is India the capital of Delhi?",
+  "label": "different",
+  "category": "delhi_capital",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is a hash table?",
+  "query_b": "Explain how a hash table works.",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is a hash table?",
+  "query_b": "What is a hash map?",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is a hash table?",
+  "query_b": "hash table definition",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is a hash table?",
+  "query_b": "What are hash tables?",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is a hash table?",
+  "query_b": "Can you explain hash tables?",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is a hash table?",
+  "query_b": "What is a hash function?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is a hash table?",
+  "query_b": "What is a binary search tree?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is a hash table?",
+  "query_b": "How do I implement a hash table in Python?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain how a hash table works.",
+  "query_b": "What is a hash map?",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain how a hash table works.",
+  "query_b": "hash table definition",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain how a hash table works.",
+  "query_b": "What are hash tables?",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain how a hash table works.",
+  "query_b": "Can you explain hash tables?",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain how a hash table works.",
+  "query_b": "What is a hash function?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain how a hash table works.",
+  "query_b": "What is a binary search tree?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain how a hash table works.",
+  "query_b": "How do I implement a hash table in Python?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is a hash map?",
+  "query_b": "hash table definition",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is a hash map?",
+  "query_b": "What are hash tables?",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is a hash map?",
+  "query_b": "Can you explain hash tables?",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is a hash map?",
+  "query_b": "What is a hash function?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is a hash map?",
+  "query_b": "What is a binary search tree?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is a hash map?",
+  "query_b": "How do I implement a hash table in Python?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "hash table definition",
+  "query_b": "What are hash tables?",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "hash table definition",
+  "query_b": "Can you explain hash tables?",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "hash table definition",
+  "query_b": "What is a hash function?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "hash table definition",
+  "query_b": "What is a binary search tree?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "hash table definition",
+  "query_b": "How do I implement a hash table in Python?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What are hash tables?",
+  "query_b": "Can you explain hash tables?",
+  "label": "equivalent",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What are hash tables?",
+  "query_b": "What is a hash function?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What are hash tables?",
+  "query_b": "What is a binary search tree?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What are hash tables?",
+  "query_b": "How do I implement a hash table in Python?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "Can you explain hash tables?",
+  "query_b": "What is a hash function?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "Can you explain hash tables?",
+  "query_b": "What is a binary search tree?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "Can you explain hash tables?",
+  "query_b": "How do I implement a hash table in Python?",
+  "label": "different",
+  "category": "hash_table",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is overfitting in machine learning?",
+  "query_b": "Explain overfitting in ML.",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is overfitting in machine learning?",
+  "query_b": "What does it mean for a model to overfit?",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is overfitting in machine learning?",
+  "query_b": "overfitting meaning machine learning",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is overfitting in machine learning?",
+  "query_b": "What is meant by overfitting in machine learning?",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is overfitting in machine learning?",
+  "query_b": "Define overfitting in the context of machine learning.",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is overfitting in machine learning?",
+  "query_b": "What is underfitting in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is overfitting in machine learning?",
+  "query_b": "How can I prevent overfitting in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is overfitting in machine learning?",
+  "query_b": "What is data leakage in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain overfitting in ML.",
+  "query_b": "What does it mean for a model to overfit?",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain overfitting in ML.",
+  "query_b": "overfitting meaning machine learning",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain overfitting in ML.",
+  "query_b": "What is meant by overfitting in machine learning?",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain overfitting in ML.",
+  "query_b": "Define overfitting in the context of machine learning.",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain overfitting in ML.",
+  "query_b": "What is underfitting in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain overfitting in ML.",
+  "query_b": "How can I prevent overfitting in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain overfitting in ML.",
+  "query_b": "What is data leakage in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does it mean for a model to overfit?",
+  "query_b": "overfitting meaning machine learning",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does it mean for a model to overfit?",
+  "query_b": "What is meant by overfitting in machine learning?",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does it mean for a model to overfit?",
+  "query_b": "Define overfitting in the context of machine learning.",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does it mean for a model to overfit?",
+  "query_b": "What is underfitting in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does it mean for a model to overfit?",
+  "query_b": "How can I prevent overfitting in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does it mean for a model to overfit?",
+  "query_b": "What is data leakage in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "overfitting meaning machine learning",
+  "query_b": "What is meant by overfitting in machine learning?",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "overfitting meaning machine learning",
+  "query_b": "Define overfitting in the context of machine learning.",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "overfitting meaning machine learning",
+  "query_b": "What is underfitting in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "overfitting meaning machine learning",
+  "query_b": "How can I prevent overfitting in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "overfitting meaning machine learning",
+  "query_b": "What is data leakage in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is meant by overfitting in machine learning?",
+  "query_b": "Define overfitting in the context of machine learning.",
+  "label": "equivalent",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is meant by overfitting in machine learning?",
+  "query_b": "What is underfitting in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is meant by overfitting in machine learning?",
+  "query_b": "How can I prevent overfitting in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is meant by overfitting in machine learning?",
+  "query_b": "What is data leakage in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "Define overfitting in the context of machine learning.",
+  "query_b": "What is underfitting in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "Define overfitting in the context of machine learning.",
+  "query_b": "How can I prevent overfitting in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "Define overfitting in the context of machine learning.",
+  "query_b": "What is data leakage in machine learning?",
+  "label": "different",
+  "category": "overfitting",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which river is the longest in the world?",
+  "query_b": "What is the longest river in the world?",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which river is the longest in the world?",
+  "query_b": "longest river on earth?",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which river is the longest in the world?",
+  "query_b": "Which is the world's longest river?",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which river is the longest in the world?",
+  "query_b": "Name the longest river in the world.",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which river is the longest in the world?",
+  "query_b": "Which river holds the title of longest in the world?",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which river is the longest in the world?",
+  "query_b": "Which river is the longest in Europe?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which river is the longest in the world?",
+  "query_b": "Which river carries the most water in the world?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which river is the longest in the world?",
+  "query_b": "Which mountain is the highest in the world?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the longest river in the world?",
+  "query_b": "longest river on earth?",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the longest river in the world?",
+  "query_b": "Which is the world's longest river?",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the longest river in the world?",
+  "query_b": "Name the longest river in the world.",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the longest river in the world?",
+  "query_b": "Which river holds the title of longest in the world?",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the longest river in the world?",
+  "query_b": "Which river is the longest in Europe?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the longest river in the world?",
+  "query_b": "Which river carries the most water in the world?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the longest river in the world?",
+  "query_b": "Which mountain is the highest in the world?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "longest river on earth?",
+  "query_b": "Which is the world's longest river?",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "longest river on earth?",
+  "query_b": "Name the longest river in the world.",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "longest river on earth?",
+  "query_b": "Which river holds the title of longest in the world?",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "longest river on earth?",
+  "query_b": "Which river is the longest in Europe?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "longest river on earth?",
+  "query_b": "Which river carries the most water in the world?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "longest river on earth?",
+  "query_b": "Which mountain is the highest in the world?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which is the world's longest river?",
+  "query_b": "Name the longest river in the world.",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which is the world's longest river?",
+  "query_b": "Which river holds the title of longest in the world?",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which is the world's longest river?",
+  "query_b": "Which river is the longest in Europe?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which is the world's longest river?",
+  "query_b": "Which river carries the most water in the world?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which is the world's longest river?",
+  "query_b": "Which mountain is the highest in the world?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Name the longest river in the world.",
+  "query_b": "Which river holds the title of longest in the world?",
+  "label": "equivalent",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Name the longest river in the world.",
+  "query_b": "Which river is the longest in Europe?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Name the longest river in the world.",
+  "query_b": "Which river carries the most water in the world?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Name the longest river in the world.",
+  "query_b": "Which mountain is the highest in the world?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which river holds the title of longest in the world?",
+  "query_b": "Which river is the longest in Europe?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which river holds the title of longest in the world?",
+  "query_b": "Which river carries the most water in the world?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "Which river holds the title of longest in the world?",
+  "query_b": "Which mountain is the highest in the world?",
+  "label": "different",
+  "category": "longest_river",
+  "source": "groups"
+ },
+ {
+  "query_a": "If I buy 3 items at 250 rupees each, what is the total cost?",
+  "query_b": "What is the total for 3 items priced at 250 rupees each?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "If I buy 3 items at 250 rupees each, what is the total cost?",
+  "query_b": "3 items at 250 rupees each cost how much in total?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "If I buy 3 items at 250 rupees each, what is the total cost?",
+  "query_b": "I buy three items at 250 rupees apiece; what do I pay in total?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "If I buy 3 items at 250 rupees each, what is the total cost?",
+  "query_b": "Total cost of 3 items at ₹250 each?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "If I buy 3 items at 250 rupees each, what is the total cost?",
+  "query_b": "How much do 3 items cost if each one is 250 rupees?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "If I buy 3 items at 250 rupees each, what is the total cost?",
+  "query_b": "If I buy 3 items at 250 rupees each and pay with a 1000 rupee note, how much change do I get?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "If I buy 3 items at 250 rupees each, what is the total cost?",
+  "query_b": "If I buy 4 items at 250 rupees each, what is the total cost?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "If I buy 3 items at 250 rupees each, what is the total cost?",
+  "query_b": "If I buy 3 items at 205 rupees each, what is the total cost?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the total for 3 items priced at 250 rupees each?",
+  "query_b": "3 items at 250 rupees each cost how much in total?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the total for 3 items priced at 250 rupees each?",
+  "query_b": "I buy three items at 250 rupees apiece; what do I pay in total?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the total for 3 items priced at 250 rupees each?",
+  "query_b": "Total cost of 3 items at ₹250 each?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the total for 3 items priced at 250 rupees each?",
+  "query_b": "How much do 3 items cost if each one is 250 rupees?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the total for 3 items priced at 250 rupees each?",
+  "query_b": "If I buy 3 items at 250 rupees each and pay with a 1000 rupee note, how much change do I get?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the total for 3 items priced at 250 rupees each?",
+  "query_b": "If I buy 4 items at 250 rupees each, what is the total cost?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the total for 3 items priced at 250 rupees each?",
+  "query_b": "If I buy 3 items at 205 rupees each, what is the total cost?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "3 items at 250 rupees each cost how much in total?",
+  "query_b": "I buy three items at 250 rupees apiece; what do I pay in total?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "3 items at 250 rupees each cost how much in total?",
+  "query_b": "Total cost of 3 items at ₹250 each?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "3 items at 250 rupees each cost how much in total?",
+  "query_b": "How much do 3 items cost if each one is 250 rupees?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "3 items at 250 rupees each cost how much in total?",
+  "query_b": "If I buy 3 items at 250 rupees each and pay with a 1000 rupee note, how much change do I get?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "3 items at 250 rupees each cost how much in total?",
+  "query_b": "If I buy 4 items at 250 rupees each, what is the total cost?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "3 items at 250 rupees each cost how much in total?",
+  "query_b": "If I buy 3 items at 205 rupees each, what is the total cost?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "I buy three items at 250 rupees apiece; what do I pay in total?",
+  "query_b": "Total cost of 3 items at ₹250 each?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "I buy three items at 250 rupees apiece; what do I pay in total?",
+  "query_b": "How much do 3 items cost if each one is 250 rupees?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "I buy three items at 250 rupees apiece; what do I pay in total?",
+  "query_b": "If I buy 3 items at 250 rupees each and pay with a 1000 rupee note, how much change do I get?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "I buy three items at 250 rupees apiece; what do I pay in total?",
+  "query_b": "If I buy 4 items at 250 rupees each, what is the total cost?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "I buy three items at 250 rupees apiece; what do I pay in total?",
+  "query_b": "If I buy 3 items at 205 rupees each, what is the total cost?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "Total cost of 3 items at ₹250 each?",
+  "query_b": "How much do 3 items cost if each one is 250 rupees?",
+  "label": "equivalent",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "Total cost of 3 items at ₹250 each?",
+  "query_b": "If I buy 3 items at 250 rupees each and pay with a 1000 rupee note, how much change do I get?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "Total cost of 3 items at ₹250 each?",
+  "query_b": "If I buy 4 items at 250 rupees each, what is the total cost?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "Total cost of 3 items at ₹250 each?",
+  "query_b": "If I buy 3 items at 205 rupees each, what is the total cost?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "How much do 3 items cost if each one is 250 rupees?",
+  "query_b": "If I buy 3 items at 250 rupees each and pay with a 1000 rupee note, how much change do I get?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "How much do 3 items cost if each one is 250 rupees?",
+  "query_b": "If I buy 4 items at 250 rupees each, what is the total cost?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "How much do 3 items cost if each one is 250 rupees?",
+  "query_b": "If I buy 3 items at 205 rupees each, what is the total cost?",
+  "label": "different",
+  "category": "three_items_250",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the 'with' statement do in Python?",
+  "query_b": "What is the purpose of the with statement in Python?",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the 'with' statement do in Python?",
+  "query_b": "python with statement explained",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the 'with' statement do in Python?",
+  "query_b": "How does Python's with statement work?",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the 'with' statement do in Python?",
+  "query_b": "Explain the 'with' keyword in Python.",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the 'with' statement do in Python?",
+  "query_b": "What is the with statement used for in Python?",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the 'with' statement do in Python?",
+  "query_b": "What does the 'yield' statement do in Python?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the 'with' statement do in Python?",
+  "query_b": "What does the 'with' statement do in JavaScript?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does the 'with' statement do in Python?",
+  "query_b": "How do I write my own context manager for the with statement in Python?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the purpose of the with statement in Python?",
+  "query_b": "python with statement explained",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the purpose of the with statement in Python?",
+  "query_b": "How does Python's with statement work?",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the purpose of the with statement in Python?",
+  "query_b": "Explain the 'with' keyword in Python.",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the purpose of the with statement in Python?",
+  "query_b": "What is the with statement used for in Python?",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the purpose of the with statement in Python?",
+  "query_b": "What does the 'yield' statement do in Python?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the purpose of the with statement in Python?",
+  "query_b": "What does the 'with' statement do in JavaScript?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the purpose of the with statement in Python?",
+  "query_b": "How do I write my own context manager for the with statement in Python?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "python with statement explained",
+  "query_b": "How does Python's with statement work?",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "python with statement explained",
+  "query_b": "Explain the 'with' keyword in Python.",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "python with statement explained",
+  "query_b": "What is the with statement used for in Python?",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "python with statement explained",
+  "query_b": "What does the 'yield' statement do in Python?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "python with statement explained",
+  "query_b": "What does the 'with' statement do in JavaScript?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "python with statement explained",
+  "query_b": "How do I write my own context manager for the with statement in Python?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does Python's with statement work?",
+  "query_b": "Explain the 'with' keyword in Python.",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does Python's with statement work?",
+  "query_b": "What is the with statement used for in Python?",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does Python's with statement work?",
+  "query_b": "What does the 'yield' statement do in Python?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does Python's with statement work?",
+  "query_b": "What does the 'with' statement do in JavaScript?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "How does Python's with statement work?",
+  "query_b": "How do I write my own context manager for the with statement in Python?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain the 'with' keyword in Python.",
+  "query_b": "What is the with statement used for in Python?",
+  "label": "equivalent",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain the 'with' keyword in Python.",
+  "query_b": "What does the 'yield' statement do in Python?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain the 'with' keyword in Python.",
+  "query_b": "What does the 'with' statement do in JavaScript?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "Explain the 'with' keyword in Python.",
+  "query_b": "How do I write my own context manager for the with statement in Python?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the with statement used for in Python?",
+  "query_b": "What does the 'yield' statement do in Python?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the with statement used for in Python?",
+  "query_b": "What does the 'with' statement do in JavaScript?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the with statement used for in Python?",
+  "query_b": "How do I write my own context manager for the with statement in Python?",
+  "label": "different",
+  "category": "python_with",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I check if a key exists in a Python dictionary?",
+  "query_b": "How can I test whether a key is in a Python dict?",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I check if a key exists in a Python dictionary?",
+  "query_b": "python check if key in dictionary",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I check if a key exists in a Python dictionary?",
+  "query_b": "What is the way to see if a dictionary has a given key in Python?",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I check if a key exists in a Python dictionary?",
+  "query_b": "How to check for a key in a dict in Python?",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I check if a key exists in a Python dictionary?",
+  "query_b": "How do I know if a Python dictionary contains a certain key?",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I check if a key exists in a Python dictionary?",
+  "query_b": "How do I check if a value exists in a Python dictionary?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I check if a key exists in a Python dictionary?",
+  "query_b": "How do I check if a key exists in a JavaScript object?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I check if a key exists in a Python dictionary?",
+  "query_b": "How do I delete a key from a Python dictionary?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How can I test whether a key is in a Python dict?",
+  "query_b": "python check if key in dictionary",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How can I test whether a key is in a Python dict?",
+  "query_b": "What is the way to see if a dictionary has a given key in Python?",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How can I test whether a key is in a Python dict?",
+  "query_b": "How to check for a key in a dict in Python?",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How can I test whether a key is in a Python dict?",
+  "query_b": "How do I know if a Python dictionary contains a certain key?",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How can I test whether a key is in a Python dict?",
+  "query_b": "How do I check if a value exists in a Python dictionary?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How can I test whether a key is in a Python dict?",
+  "query_b": "How do I check if a key exists in a JavaScript object?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How can I test whether a key is in a Python dict?",
+  "query_b": "How do I delete a key from a Python dictionary?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "python check if key in dictionary",
+  "query_b": "What is the way to see if a dictionary has a given key in Python?",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "python check if key in dictionary",
+  "query_b": "How to check for a key in a dict in Python?",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "python check if key in dictionary",
+  "query_b": "How do I know if a Python dictionary contains a certain key?",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "python check if key in dictionary",
+  "query_b": "How do I check if a value exists in a Python dictionary?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "python check if key in dictionary",
+  "query_b": "How do I check if a key exists in a JavaScript object?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "python check if key in dictionary",
+  "query_b": "How do I delete a key from a Python dictionary?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the way to see if a dictionary has a given key in Python?",
+  "query_b": "How to check for a key in a dict in Python?",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the way to see if a dictionary has a given key in Python?",
+  "query_b": "How do I know if a Python dictionary contains a certain key?",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the way to see if a dictionary has a given key in Python?",
+  "query_b": "How do I check if a value exists in a Python dictionary?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the way to see if a dictionary has a given key in Python?",
+  "query_b": "How do I check if a key exists in a JavaScript object?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "What is the way to see if a dictionary has a given key in Python?",
+  "query_b": "How do I delete a key from a Python dictionary?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How to check for a key in a dict in Python?",
+  "query_b": "How do I know if a Python dictionary contains a certain key?",
+  "label": "equivalent",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How to check for a key in a dict in Python?",
+  "query_b": "How do I check if a value exists in a Python dictionary?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How to check for a key in a dict in Python?",
+  "query_b": "How do I check if a key exists in a JavaScript object?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How to check for a key in a dict in Python?",
+  "query_b": "How do I delete a key from a Python dictionary?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I know if a Python dictionary contains a certain key?",
+  "query_b": "How do I check if a value exists in a Python dictionary?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I know if a Python dictionary contains a certain key?",
+  "query_b": "How do I check if a key exists in a JavaScript object?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "How do I know if a Python dictionary contains a certain key?",
+  "query_b": "How do I delete a key from a Python dictionary?",
+  "label": "different",
+  "category": "dict_key_py",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why do I get 'IndexError: list index out of range' in Python?",
+  "query_b": "What causes IndexError: list index out of range in Python?",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why do I get 'IndexError: list index out of range' in Python?",
+  "query_b": "python IndexError list index out of range cause",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why do I get 'IndexError: list index out of range' in Python?",
+  "query_b": "Why does Python say list index out of range?",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why do I get 'IndexError: list index out of range' in Python?",
+  "query_b": "What does 'list index out of range' mean in Python?",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why do I get 'IndexError: list index out of range' in Python?",
+  "query_b": "Why is Python raising IndexError: list index out of range?",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why do I get 'IndexError: list index out of range' in Python?",
+  "query_b": "Why do I get 'KeyError' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why do I get 'IndexError: list index out of range' in Python?",
+  "query_b": "How do I fix 'IndexError: list index out of range' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why do I get 'IndexError: list index out of range' in Python?",
+  "query_b": "Why do I get 'IndexError: string index out of range' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "What causes IndexError: list index out of range in Python?",
+  "query_b": "python IndexError list index out of range cause",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "What causes IndexError: list index out of range in Python?",
+  "query_b": "Why does Python say list index out of range?",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "What causes IndexError: list index out of range in Python?",
+  "query_b": "What does 'list index out of range' mean in Python?",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "What causes IndexError: list index out of range in Python?",
+  "query_b": "Why is Python raising IndexError: list index out of range?",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "What causes IndexError: list index out of range in Python?",
+  "query_b": "Why do I get 'KeyError' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "What causes IndexError: list index out of range in Python?",
+  "query_b": "How do I fix 'IndexError: list index out of range' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "What causes IndexError: list index out of range in Python?",
+  "query_b": "Why do I get 'IndexError: string index out of range' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "python IndexError list index out of range cause",
+  "query_b": "Why does Python say list index out of range?",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "python IndexError list index out of range cause",
+  "query_b": "What does 'list index out of range' mean in Python?",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "python IndexError list index out of range cause",
+  "query_b": "Why is Python raising IndexError: list index out of range?",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "python IndexError list index out of range cause",
+  "query_b": "Why do I get 'KeyError' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "python IndexError list index out of range cause",
+  "query_b": "How do I fix 'IndexError: list index out of range' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "python IndexError list index out of range cause",
+  "query_b": "Why do I get 'IndexError: string index out of range' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why does Python say list index out of range?",
+  "query_b": "What does 'list index out of range' mean in Python?",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why does Python say list index out of range?",
+  "query_b": "Why is Python raising IndexError: list index out of range?",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why does Python say list index out of range?",
+  "query_b": "Why do I get 'KeyError' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why does Python say list index out of range?",
+  "query_b": "How do I fix 'IndexError: list index out of range' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why does Python say list index out of range?",
+  "query_b": "Why do I get 'IndexError: string index out of range' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does 'list index out of range' mean in Python?",
+  "query_b": "Why is Python raising IndexError: list index out of range?",
+  "label": "equivalent",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does 'list index out of range' mean in Python?",
+  "query_b": "Why do I get 'KeyError' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does 'list index out of range' mean in Python?",
+  "query_b": "How do I fix 'IndexError: list index out of range' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "What does 'list index out of range' mean in Python?",
+  "query_b": "Why do I get 'IndexError: string index out of range' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why is Python raising IndexError: list index out of range?",
+  "query_b": "Why do I get 'KeyError' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why is Python raising IndexError: list index out of range?",
+  "query_b": "How do I fix 'IndexError: list index out of range' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ },
+ {
+  "query_a": "Why is Python raising IndexError: list index out of range?",
+  "query_b": "Why do I get 'IndexError: string index out of range' in Python?",
+  "label": "different",
+  "category": "index_error",
+  "source": "groups"
+ }
+]

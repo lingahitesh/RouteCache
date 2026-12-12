@@ -17,7 +17,7 @@ def test_parse_verdict(raw, expected):
     ("B", "A", 1),                                    # large wins in both orders: the only evidence it was needed
     ("A", "B", 0), ("TIE", "TIE", 0), ("A", "TIE", 0), ("TIE", "B", 0),
     ("A", "A", 0), ("B", "B", 0),                     # verdict follows the position: indistinguishable -> small is enough
-    ("B", "TIE", None), ("TIE", "A", None),           # large ahead in one order, tied in the other: ambiguous
+    ("B", "TIE", 1), ("TIE", "A", 1),                 # leans large, never leans small: the mirror of ("A","TIE") -> 0
     (None, "A", None), ("A", None, None),
 ])
 def test_resolve_label(first, second, expected):
@@ -48,3 +48,17 @@ def test_merge_keeps_current_version_replaces_by_query_and_drops_older_versions(
 
 def test_label_answers_are_asked_to_be_concise_so_hard_queries_are_not_cut_off():
     assert "350 words" in L.ANSWER_STYLE_PROMPT and L.LABEL_VERSION >= 4
+
+
+def test_trainable_needs_both_kinds_and_says_which_is_missing():
+    ok, why = L.trainable(86, 3)
+    assert not ok and "only 3 labelled 'large needed'" in why and "was not touched" in why
+    ok, why = L.trainable(2, 80)
+    assert not ok and "small is enough" in why
+    assert L.trainable(40, 12) == (True, "")
+    assert not L.trainable(9, 50)[0] and L.trainable(9, 50, min_per_class=5)[0]
+
+
+def test_unresolved_reason_names_the_cause():
+    assert "not a single A, B or TIE" in L.unresolved_reason(None, "A")
+    assert "first order A, second order TIE" in L.unresolved_reason("A", "TIE")

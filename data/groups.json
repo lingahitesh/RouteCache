@@ -1,0 +1,1359 @@
+[
+  {
+    "topic": "reverse a list",
+    "same": [
+      "How do I reverse a list in Python?",
+      "Python: how to reverse a list?",
+      "What is the way to reverse a list in Python?"
+    ],
+    "different": [
+      "How do I sort a list in Python?",
+      "How do I reverse a string in Python?",
+      "How do I reverse a list in JavaScript?"
+    ]
+  },
+  {
+    "topic": "capital negation",
+    "same": [
+      "What is the capital of France?",
+      "Which city is France's capital?"
+    ],
+    "different": [
+      "Is Paris not the capital of France?",
+      "What is the capital of Germany?",
+      "What is the population of France?"
+    ]
+  },
+  {
+    "topic": "order update",
+    "same": [
+      "Can I update order 1234 after it has shipped?",
+      "Is it possible to change order 1234 once it has shipped?"
+    ],
+    "different": [
+      "Can I update order 1235 after it has shipped?",
+      "Can I cancel order 1234 after it has shipped?",
+      "Can I update order 1234 before it has shipped?"
+    ]
+  },
+  {
+    "topic": "undo last git commit",
+    "same": [
+      "How do I undo my last git commit?",
+      "Git: undo the most recent commit",
+      "What command takes back the latest commit I made in git?"
+    ],
+    "different": [
+      "How do I undo my last git push?",
+      "How do I undo the last two git commits?",
+      "How do I edit the message of my last git commit?"
+    ]
+  },
+  {
+    "topic": "python class inheritance",
+    "same": [
+      "How do I make a Python class inherit from another class?",
+      "Python: how to subclass an existing class",
+      "What's the syntax for class inheritance in Python?"
+    ],
+    "different": [
+      "How do I check whether a Python class inherits from another class?",
+      "How do I make a Java class inherit from another class?",
+      "How do I make a Python class inherit from two classes at once?"
+    ]
+  },
+  {
+    "topic": "js string not empty",
+    "same": [
+      "How do I check if a string is not empty in JavaScript?",
+      "JS: how to verify that a string isn't empty",
+      "What's the way to test that a string has some content in JavaScript?"
+    ],
+    "different": [
+      "How do I check if a string is empty in JavaScript?",
+      "How do I check if a string is not empty in Python?",
+      "How do I check if an array is not empty in JavaScript?"
+    ]
+  },
+  {
+    "topic": "python first 5 elements",
+    "same": [
+      "How do I get the first 5 elements of a list in Python?",
+      "Python: slice the first five items of a list",
+      "What's the syntax to take the first 5 items from a list in Python?"
+    ],
+    "different": [
+      "How do I get the last 5 elements of a list in Python?",
+      "How do I get the first 10 elements of a list in Python?",
+      "How do I get the first 5 characters of a string in Python?"
+    ]
+  },
+  {
+    "topic": "js equality operators",
+    "same": [
+      "What is the difference between == and === in JavaScript?",
+      "== vs === in JS: what's the difference?",
+      "Explain loose versus strict equality in JavaScript"
+    ],
+    "different": [
+      "What is the difference between == and equals() in Java?",
+      "What is the difference between let and const in JavaScript?",
+      "What is the difference between != and !== in JavaScript?"
+    ]
+  },
+  {
+    "topic": "docker restart container",
+    "same": [
+      "How do I restart a Docker container?",
+      "What's the command to restart a running Docker container?",
+      "docker how to restart container"
+    ],
+    "different": [
+      "How do I stop a Docker container?",
+      "How do I restart all Docker containers at once?",
+      "How do I restart a Kubernetes pod?"
+    ]
+  },
+  {
+    "topic": "mumbai to pune train",
+    "same": [
+      "How do I get from Mumbai to Pune by train?",
+      "What's the best way to travel from Mumbai to Pune by rail?",
+      "mumbai to pune train options"
+    ],
+    "different": [
+      "How do I get from Pune to Mumbai by train?",
+      "How do I get from Mumbai to Pune by bus?",
+      "How do I get from Mumbai to Nashik by train?"
+    ]
+  },
+  {
+    "topic": "instagram acquisition",
+    "same": [
+      "Who acquired Instagram?",
+      "Which company bought Instagram?",
+      "Instagram was purchased by whom?"
+    ],
+    "different": [
+      "Who did Instagram acquire?",
+      "Who founded Instagram?",
+      "Who acquired WhatsApp?"
+    ]
+  },
+  {
+    "topic": "manager view salaries",
+    "same": [
+      "Can a manager see the salaries of their direct reports?",
+      "Are managers allowed to view the pay of the people who report to them?",
+      "Do managers get access to their team members' compensation details?"
+    ],
+    "different": [
+      "Can employees see their manager's salary?",
+      "Can a manager change the salaries of their direct reports?",
+      "Can a manager see the salaries of their peers?"
+    ]
+  },
+  {
+    "topic": "ceo reports to board",
+    "same": [
+      "Does the CEO report to the board of directors?",
+      "Is a company's CEO accountable to its board?",
+      "do CEOs answer to the board?"
+    ],
+    "different": [
+      "Does the board of directors report to the CEO?",
+      "Does the CFO report to the CEO?",
+      "Does the CEO report to the shareholders?"
+    ]
+  },
+  {
+    "topic": "landlord entry notice",
+    "same": [
+      "Can my landlord enter my apartment without notice?",
+      "Is a landlord allowed to walk into a tenant's flat without telling them first?",
+      "Does my landlord have to give me notice before coming into my rental?"
+    ],
+    "different": [
+      "Can my landlord raise my rent without notice?",
+      "Can I, as a landlord, enter my tenant's apartment without notice?",
+      "Can my landlord enter my apartment with 24 hours' notice?"
+    ]
+  },
+  {
+    "topic": "laptop not charging",
+    "same": [
+      "Why is my laptop not charging?",
+      "My laptop won't charge when plugged in - what's wrong?",
+      "What causes a laptop to stop charging?"
+    ],
+    "different": [
+      "Why is my laptop charging so slowly?",
+      "Why is my phone not charging?",
+      "How do I stop my laptop from charging past 80%?"
+    ]
+  },
+  {
+    "topic": "ibuprofen and alcohol",
+    "same": [
+      "Is it safe to drink alcohol while taking ibuprofen?",
+      "Can I have a drink if I'm on ibuprofen?",
+      "Is it okay to mix ibuprofen and alcohol?"
+    ],
+    "different": [
+      "Is it safe to drink alcohol while taking acetaminophen?",
+      "How long after taking ibuprofen can I safely drink alcohol?",
+      "Is it safe to take ibuprofen on an empty stomach?"
+    ]
+  },
+  {
+    "topic": "high blood pressure foods to avoid",
+    "same": [
+      "What foods should I avoid if I have high blood pressure?",
+      "Which foods are bad for someone with hypertension?",
+      "foods to stay away from with high blood pressure"
+    ],
+    "different": [
+      "What foods should I eat to lower my blood pressure?",
+      "What foods should I avoid if I have low blood pressure?",
+      "What foods should I avoid if I have high cholesterol?"
+    ]
+  },
+  {
+    "topic": "iphone notifications one app",
+    "same": [
+      "How do I turn off notifications for just one app on my iPhone?",
+      "How can I disable notifications for a single app on iPhone?",
+      "iphone mute notifications from one app only"
+    ],
+    "different": [
+      "How do I turn on notifications for one app on my iPhone?",
+      "How do I turn off notifications for all apps on my iPhone?",
+      "How do I turn off notifications for one app on Android?"
+    ]
+  },
+  {
+    "topic": "dehydration symptoms",
+    "same": [
+      "What are the symptoms of dehydration?",
+      "How can I tell if I'm dehydrated?",
+      "Signs that someone is dehydrated?"
+    ],
+    "different": [
+      "What are the causes of dehydration?",
+      "What are the symptoms of overhydration?",
+      "How do I treat dehydration at home?"
+    ]
+  },
+  {
+    "topic": "vitamin d timing",
+    "same": [
+      "Should I take vitamin D in the morning or at night?",
+      "What's the best time of day to take vitamin D, morning or evening?",
+      "Morning vs night: when should I take vitamin D?"
+    ],
+    "different": [
+      "Should I take vitamin D before or after a meal?",
+      "Should I take magnesium in the morning or at night?",
+      "Should I take vitamin D every day or once a week?"
+    ]
+  },
+  {
+    "topic": "annual leave by tenure",
+    "same": [
+      "How many days of annual leave do employees get after 5 years?",
+      "After five years of service, how many vacation days does an employee receive?",
+      "How much leave do I get once I've worked here for 5 years?"
+    ],
+    "different": [
+      "How many days of annual leave do employees get after 10 years?",
+      "How many sick days do employees get after 5 years?",
+      "How many days of annual leave do new hires get in their first year?"
+    ]
+  },
+  {
+    "topic": "return window for refund",
+    "same": [
+      "How long do I have to return an item for a refund?",
+      "What's the return window for getting my money back?",
+      "Within how many days can I send something back for a refund?"
+    ],
+    "different": [
+      "How long does it take to get a refund after I return an item?",
+      "How long do I have to exchange an item?",
+      "Can I return an item for a refund without a receipt?"
+    ]
+  },
+  {
+    "topic": "change delivery address on order",
+    "same": [
+      "Can I change the delivery address for order 8841 after placing it?",
+      "Is it possible to edit the shipping address on order 8841 now that it's been placed?",
+      "I placed order 8841 - can I still update where it's being delivered?"
+    ],
+    "different": [
+      "Can I change the delivery address for order 8814 after placing it?",
+      "Can I change the delivery date for order 8841 after placing it?",
+      "Can I change the delivery address for order 8841 after it has been delivered?"
+    ]
+  },
+  {
+    "topic": "flight cancellation refund 24h",
+    "same": [
+      "Can I get a refund if I cancel my flight 24 hours before departure?",
+      "Is a refund possible when cancelling a flight one day before it leaves?",
+      "If I cancel my flight a day before takeoff, will I get my money back?"
+    ],
+    "different": [
+      "Can I get a refund if I cancel my flight within 24 hours of booking?",
+      "Can I get a refund if the airline cancels my flight 24 hours before departure?",
+      "Can I get a refund if I cancel my flight 48 hours before departure?"
+    ]
+  },
+  {
+    "topic": "cancel subscription keep access",
+    "same": [
+      "If I cancel my subscription, do I keep access until the billing period ends?",
+      "After cancelling, can I still use the service until my paid period runs out?",
+      "Does cancelling a subscription cut off access right away or only at the end of the billing cycle?"
+    ],
+    "different": [
+      "If I pause my subscription, do I keep access until the billing period ends?",
+      "If I cancel my subscription, do I get a refund for the unused part of the billing period?",
+      "If I cancel my free trial, do I keep access until the trial ends?"
+    ]
+  },
+  {
+    "topic": "time zone conversion",
+    "same": [
+      "What time is it in Tokyo when it's 9 AM in London?",
+      "If it's 9 AM in London, what's the time in Tokyo?",
+      "Convert 9:00 AM London time to Tokyo time"
+    ],
+    "different": [
+      "What time is it in London when it's 9 AM in Tokyo?",
+      "What time is it in Tokyo when it's 9 PM in London?",
+      "What time is it in Seoul when it's 9 AM in London?"
+    ]
+  },
+  {
+    "topic": "percentage calculation",
+    "same": [
+      "What is 15% of 240?",
+      "Calculate 15 percent of 240",
+      "15% of 240 = ?"
+    ],
+    "different": [
+      "What is 15% of 420?",
+      "What percent of 240 is 15?",
+      "What is 240 increased by 15%?"
+    ]
+  },
+  {
+    "topic": "derivative of x squared",
+    "same": [
+      "What is the derivative of x squared?",
+      "d/dx of x^2?",
+      "Find the derivative of x^2 with respect to x"
+    ],
+    "different": [
+      "What is the integral of x squared?",
+      "What is the second derivative of x squared?",
+      "What is the derivative of x cubed?"
+    ]
+  },
+  {
+    "topic": "miles to kilometres",
+    "same": [
+      "How many kilometres are in a mile?",
+      "Convert 1 mile to kilometers",
+      "1 mi = how many km?"
+    ],
+    "different": [
+      "How many miles are in a kilometre?",
+      "How many kilometres are in a nautical mile?",
+      "How many kilometres are in 10 miles?"
+    ]
+  },
+  {
+    "topic": "mortgage monthly payment",
+    "same": [
+      "What is the monthly payment on a $300,000 mortgage at 6% over 30 years?",
+      "What would I pay each month for a 30-year, $300k loan at 6% interest?",
+      "Monthly mortgage payment for $300,000 at 6% for 30 years?"
+    ],
+    "different": [
+      "What is the monthly payment on a $300,000 mortgage at 6% over 15 years?",
+      "What is the monthly payment on a $300,000 mortgage at 5% over 30 years?",
+      "How much total interest will I pay on a $300,000 mortgage at 6% over 30 years?"
+    ]
+  },
+  {
+    "topic": "roth vs traditional ira",
+    "same": [
+      "What is the difference between a Roth IRA and a traditional IRA?",
+      "How does a Roth IRA differ from a traditional IRA?",
+      "Roth vs traditional IRA: what are the differences?"
+    ],
+    "different": [
+      "What is the difference between a Roth IRA and a Roth 401(k)?",
+      "What is the contribution limit for a Roth IRA?",
+      "Which is better for me, a Roth IRA or a traditional IRA?"
+    ]
+  },
+  {
+    "topic": "india itr due date salaried",
+    "same": [
+      "What is the due date for filing an income tax return for salaried individuals in India?",
+      "By when must a salaried person in India file their income tax return?",
+      "Last date for ITR filing for salaried employees in India?"
+    ],
+    "different": [
+      "What is the due date for filing an income tax return for companies in India?",
+      "What is the penalty for filing an income tax return late in India?",
+      "What is the due date for paying advance tax in India?"
+    ]
+  },
+  {
+    "topic": "boil egg runny yolk",
+    "same": [
+      "How long should I boil an egg for a runny yolk?",
+      "How many minutes do I boil an egg if I want the yolk soft and runny?",
+      "Boiling time for a soft-boiled egg?"
+    ],
+    "different": [
+      "How long should I boil an egg for a hard yolk?",
+      "How long should I poach an egg for a runny yolk?",
+      "How do I peel a boiled egg easily?"
+    ]
+  },
+  {
+    "topic": "baking soda substitute",
+    "same": [
+      "Can I use baking soda in place of baking powder?",
+      "Is it okay to substitute baking soda for baking powder?",
+      "Can baking soda replace baking powder in a recipe?"
+    ],
+    "different": [
+      "Can I use baking powder in place of baking soda?",
+      "What is the difference between baking soda and baking powder?",
+      "Can I use baking soda in place of cornstarch?"
+    ]
+  },
+  {
+    "topic": "why is the sky blue",
+    "same": [
+      "Why is the sky blue?",
+      "What makes the sky look blue during the day?",
+      "Explain why the daytime sky appears blue"
+    ],
+    "different": [
+      "Why is the sky red at sunset?",
+      "Why is the ocean blue?",
+      "Why is the sky dark at night?"
+    ]
+  },
+  {
+    "topic": "berlin wall fall",
+    "same": [
+      "What caused the fall of the Berlin Wall?",
+      "Why did the Berlin Wall come down?",
+      "What led to the collapse of the Berlin Wall?"
+    ],
+    "different": [
+      "What caused the construction of the Berlin Wall?",
+      "What happened after the fall of the Berlin Wall?",
+      "What caused the fall of the Soviet Union?"
+    ]
+  },
+  {
+    "topic": "world war 2 end",
+    "same": [
+      "When did World War II end?",
+      "In what year did the Second World War end?",
+      "WW2 end date?"
+    ],
+    "different": [
+      "When did World War II start?",
+      "When did World War I end?",
+      "How many people died in World War II?"
+    ]
+  },
+  {
+    "topic": "mumbai july rainfall",
+    "same": [
+      "What is the average rainfall in Mumbai in July?",
+      "How much rain does Mumbai usually get in July?",
+      "mumbai july rainfall average"
+    ],
+    "different": [
+      "What is the average rainfall in Mumbai in January?",
+      "What is the average rainfall in Delhi in July?",
+      "What is the average temperature in Mumbai in July?"
+    ]
+  },
+  {
+    "topic": "japan visa us citizen",
+    "same": [
+      "Do I need a visa to visit Japan as a US citizen?",
+      "Does a US passport holder need a visa to go to Japan?",
+      "Are American citizens required to get a visa before travelling to Japan?"
+    ],
+    "different": [
+      "Do I need a visa to visit Japan as an Indian citizen?",
+      "Do I need a visa to work in Japan as a US citizen?",
+      "Do I need a visa to visit the US as a Japanese citizen?"
+    ]
+  },
+  {
+    "topic": "2018 world cup winner",
+    "same": [
+      "Who won the 2018 FIFA World Cup?",
+      "Which team won the World Cup in 2018?",
+      "2018 World Cup winner?"
+    ],
+    "different": [
+      "Who won the 2022 FIFA World Cup?",
+      "Who finished second at the 2018 FIFA World Cup?",
+      "Who hosted the 2018 FIFA World Cup?"
+    ]
+  },
+  {
+    "topic": "dogs and grapes",
+    "same": [
+      "Can dogs eat grapes?",
+      "Are grapes bad for dogs?",
+      "Is it safe to give my dog grapes?"
+    ],
+    "different": [
+      "Can dogs eat raisins?",
+      "Can cats eat grapes?",
+      "How many grapes are toxic to a dog?"
+    ]
+  },
+  {
+    "topic": "decline job offer",
+    "same": [
+      "How do I politely decline a job offer?",
+      "What's a polite way to turn down a job offer?",
+      "How to say no to a job offer professionally"
+    ],
+    "different": [
+      "How do I politely decline a meeting invitation?",
+      "How do I negotiate a job offer?",
+      "How do I politely decline a job interview?"
+    ]
+  },
+  {
+    "topic": "unclog kitchen sink",
+    "same": [
+      "How do I unclog a kitchen sink?",
+      "What's the best way to clear a blocked kitchen sink?",
+      "My kitchen sink is clogged - how do I fix it?"
+    ],
+    "different": [
+      "How do I unclog a toilet?",
+      "How do I clean a kitchen sink?",
+      "How do I fix a leaking kitchen sink?"
+    ]
+  },
+  {
+    "topic": "capital_france",
+    "same": [
+      "What is the capital of France?",
+      "What city is the capital of France?",
+      "Which city is France's capital?",
+      "capital of france?",
+      "Name the capital city of France.",
+      "France's capital is which city?"
+    ],
+    "different": [
+      "What is the capital of Germany?",
+      "Is Paris not the capital of France?",
+      "What is the capital of the French region of Brittany?"
+    ]
+  },
+  {
+    "topic": "git_undo_commit",
+    "same": [
+      "How do I undo the last git commit but keep my changes?",
+      "How can I undo my last commit while keeping the changes?",
+      "git: undo last commit without losing changes",
+      "What's the command to uncommit the last commit but keep the work?",
+      "How do I remove my last commit but leave the changes in place?",
+      "undo last git commit keep changes"
+    ],
+    "different": [
+      "How do I undo the last git commit and discard the changes?",
+      "How do I undo the last two git commits but keep my changes?",
+      "How do I undo a git push that was already pushed to the remote?"
+    ]
+  },
+  {
+    "topic": "http_404",
+    "same": [
+      "What does HTTP status code 404 mean?",
+      "What is a 404 error?",
+      "What does a 404 status code mean in HTTP?",
+      "Explain HTTP 404.",
+      "http 404 meaning?",
+      "What does it mean when a server returns 404?"
+    ],
+    "different": [
+      "What does HTTP status code 403 mean?",
+      "What does HTTP status code 500 mean?",
+      "How do I fix a 404 error on my website?"
+    ]
+  },
+  {
+    "topic": "c_to_f",
+    "same": [
+      "Convert 100 degrees Celsius to Fahrenheit.",
+      "What is 100°C in Fahrenheit?",
+      "100 celsius in fahrenheit?",
+      "How many degrees Fahrenheit is 100 degrees Celsius?",
+      "Express 100 °C in degrees Fahrenheit.",
+      "What is 100 degrees C in F?"
+    ],
+    "different": [
+      "Convert 100 degrees Fahrenheit to Celsius.",
+      "Convert 10 degrees Celsius to Fahrenheit.",
+      "Convert 100 degrees Celsius to Kelvin."
+    ]
+  },
+  {
+    "topic": "stack_queue",
+    "same": [
+      "What is the difference between a stack and a queue?",
+      "How does a stack differ from a queue?",
+      "Stack vs queue: what's the difference?",
+      "stack and queue difference",
+      "Explain how stacks and queues differ.",
+      "What distinguishes a queue from a stack?"
+    ],
+    "different": [
+      "What is the difference between a stack and a heap in memory?",
+      "What is the difference between a queue and a deque?",
+      "When should I use a stack instead of a queue?"
+    ]
+  },
+  {
+    "topic": "docker_use",
+    "same": [
+      "What is Docker used for?",
+      "What is the purpose of Docker?",
+      "Why do people use Docker?",
+      "what is docker for",
+      "What problem does Docker solve?",
+      "What is Docker good for?"
+    ],
+    "different": [
+      "How do I install Docker on Ubuntu?",
+      "What is Docker Compose used for?",
+      "What is Kubernetes used for?"
+    ]
+  },
+  {
+    "topic": "timezone_london_ny",
+    "same": [
+      "If it is 3 pm in London, what time is it in New York?",
+      "What time is it in New York when it is 3 pm in London?",
+      "London is at 3 pm; what's the time in New York?",
+      "3 pm in London equals what time in New York?",
+      "When it's 15:00 in London, what is the local time in New York?",
+      "If London shows 3 pm, what does the clock in New York show?"
+    ],
+    "different": [
+      "If it is 3 pm in New York, what time is it in London?",
+      "If it is 3 pm in London, what time is it in Tokyo?",
+      "If it is 4 pm in London, what time is it in New York?"
+    ]
+  },
+  {
+    "topic": "binary_search_time",
+    "same": [
+      "What is the time complexity of binary search?",
+      "How fast is binary search in Big-O terms?",
+      "binary search big o",
+      "What is the Big-O of binary search?",
+      "What's binary search's time complexity?",
+      "Give the time complexity of binary search."
+    ],
+    "different": [
+      "What is the time complexity of linear search?",
+      "What is the space complexity of binary search?",
+      "What is the time complexity of binary search on a linked list?"
+    ]
+  },
+  {
+    "topic": "prime_97",
+    "same": [
+      "Is 97 a prime number?",
+      "Is the number 97 prime?",
+      "Is 97 prime?",
+      "Check whether 97 is a prime number.",
+      "97 prime or not?",
+      "Is 97 a prime?"
+    ],
+    "different": [
+      "Is 91 a prime number?",
+      "Is 97 not a prime number?",
+      "What are the prime factors of 97?"
+    ]
+  },
+  {
+    "topic": "percent_20_350",
+    "same": [
+      "What is 20% of 350?",
+      "Calculate 20 percent of 350.",
+      "20% of 350 equals what?",
+      "What is twenty percent of 350?",
+      "How much is 20 percent of 350?",
+      "Find 20% of 350."
+    ],
+    "different": [
+      "What is 20% of 530?",
+      "What is 25% of 350?",
+      "What percentage of 350 is 20?"
+    ]
+  },
+  {
+    "topic": "rest_graphql",
+    "same": [
+      "What is the difference between REST and GraphQL?",
+      "How does GraphQL differ from REST?",
+      "REST vs GraphQL",
+      "Compare REST and GraphQL APIs.",
+      "What distinguishes GraphQL from REST?",
+      "Explain the differences between REST and GraphQL."
+    ],
+    "different": [
+      "What is the difference between REST and SOAP?",
+      "What is the difference between GraphQL and gRPC?",
+      "Which is better for mobile apps, REST or GraphQL?"
+    ]
+  },
+  {
+    "topic": "npm_install",
+    "same": [
+      "What does 'npm install' do?",
+      "What does the npm install command do?",
+      "Explain npm install.",
+      "what does npm install do",
+      "What happens when I run npm install?",
+      "What is the purpose of npm install?"
+    ],
+    "different": [
+      "What does 'npm install -g' do?",
+      "What does 'npm ci' do?",
+      "What does 'npm uninstall' do?"
+    ]
+  },
+  {
+    "topic": "everest_height",
+    "same": [
+      "How tall is Mount Everest?",
+      "What is the height of Mount Everest?",
+      "mount everest height?",
+      "How high is Mount Everest?",
+      "What is Mount Everest's elevation?",
+      "Tell me the height of Everest."
+    ],
+    "different": [
+      "How tall is K2?",
+      "How tall is Mount Everest compared to Mount Kilimanjaro?",
+      "When was Mount Everest first climbed?"
+    ]
+  },
+  {
+    "topic": "python_static",
+    "same": [
+      "Is Python a statically typed language?",
+      "Is Python statically typed?",
+      "Is Python a statically typed programming language?",
+      "Would you call Python a statically typed language?",
+      "is python a statically typed language",
+      "Does Python count as a statically typed language?"
+    ],
+    "different": [
+      "Is Python not a statically typed language?",
+      "Is Java a statically typed language?",
+      "Is Python a compiled language?"
+    ]
+  },
+  {
+    "topic": "inner_left_join",
+    "same": [
+      "What is the difference between INNER JOIN and LEFT JOIN?",
+      "How does a LEFT JOIN differ from an INNER JOIN?",
+      "inner join vs left join",
+      "Explain INNER JOIN versus LEFT JOIN in SQL.",
+      "What's the difference between a left join and an inner join?",
+      "Compare INNER JOIN and LEFT JOIN."
+    ],
+    "different": [
+      "What is the difference between LEFT JOIN and RIGHT JOIN?",
+      "What is the difference between INNER JOIN and FULL JOIN?",
+      "When should I use LEFT JOIN instead of INNER JOIN?"
+    ]
+  },
+  {
+    "topic": "hours_in_days",
+    "same": [
+      "How many hours are there in 4 days?",
+      "How many hours is 4 days?",
+      "4 days equals how many hours?",
+      "Convert 4 days to hours.",
+      "how many hours in four days",
+      "What is 4 days in hours?"
+    ],
+    "different": [
+      "How many days are there in 4 hours?",
+      "How many hours are there in 5 days?",
+      "How many minutes are there in 4 days?"
+    ]
+  },
+  {
+    "topic": "mumbai_delhi",
+    "same": [
+      "How far is Mumbai from Delhi?",
+      "What is the distance between Mumbai and Delhi?",
+      "How many kilometres is it from Mumbai to Delhi?",
+      "distance mumbai delhi",
+      "How far apart are Delhi and Mumbai?",
+      "What is the distance from Delhi to Mumbai?"
+    ],
+    "different": [
+      "How far is Mumbai from Pune?",
+      "How long does it take to travel from Mumbai to Delhi by train?",
+      "How far is Mumbai from Delhi in miles?"
+    ]
+  },
+  {
+    "topic": "bayes",
+    "same": [
+      "What is Bayes' theorem?",
+      "Explain Bayes' theorem.",
+      "What does Bayes theorem state?",
+      "bayes theorem explained",
+      "Can you explain Bayes' rule?",
+      "What is Bayes' rule in probability?"
+    ],
+    "different": [
+      "What is the central limit theorem?",
+      "How do I apply Bayes' theorem to a medical test?",
+      "Who was Thomas Bayes?"
+    ]
+  },
+  {
+    "topic": "ww2_end",
+    "same": [
+      "What year did World War II end?",
+      "When did World War II end?",
+      "In which year did WW2 end?",
+      "what year did ww2 end",
+      "WWII ended in what year?",
+      "Which year saw the end of the Second World War?"
+    ],
+    "different": [
+      "What year did World War II start?",
+      "What year did World War I end?",
+      "What month did World War II end in Europe?"
+    ]
+  },
+  {
+    "topic": "reverse_string_py",
+    "same": [
+      "How do I reverse a string in Python?",
+      "How can I reverse a string in Python?",
+      "python reverse a string",
+      "What is the way to reverse a string in Python?",
+      "Show me how to reverse a string in Python.",
+      "How to reverse a string in python?"
+    ],
+    "different": [
+      "How do I reverse a list in Python?",
+      "How do I reverse a string in JavaScript?",
+      "How do I check if a string is a palindrome in Python?"
+    ]
+  },
+  {
+    "topic": "delhi_capital",
+    "same": [
+      "Is Delhi the capital of India?",
+      "Is the capital of India Delhi?",
+      "Is Delhi India's capital?",
+      "Is the city of Delhi the capital of India?",
+      "Would you say Delhi is the capital of India?",
+      "Is Delhi the capital city of India?"
+    ],
+    "different": [
+      "Is Delhi not the capital of India?",
+      "Is Mumbai the capital of India?",
+      "Is India the capital of Delhi?"
+    ]
+  },
+  {
+    "topic": "boil_egg_hard",
+    "same": [
+      "How long should I boil an egg for a hard-boiled result?",
+      "How many minutes to hard boil an egg?",
+      "How long does it take to hard-boil an egg?",
+      "hard boiled egg time?",
+      "For how long should eggs be boiled to be hard-boiled?",
+      "How long do I boil an egg to get it hard-boiled?"
+    ],
+    "different": [
+      "How long should I boil an egg for a soft-boiled result?",
+      "How long should I boil a potato?",
+      "How long should I boil an egg for hard-boiled results at high altitude?"
+    ]
+  },
+  {
+    "topic": "two_pow_ten",
+    "same": [
+      "What is 2 to the power of 10?",
+      "Calculate 2^10.",
+      "What is 2^10?",
+      "2 raised to the 10th power equals what?",
+      "What is two to the tenth power?",
+      "2**10 equals?"
+    ],
+    "different": [
+      "What is 10 to the power of 2?",
+      "What is 2 to the power of 11?",
+      "What is 2 to the power of -10?"
+    ]
+  },
+  {
+    "topic": "port_8080_linux",
+    "same": [
+      "How do I find which process is using port 8080 on Linux?",
+      "How can I see what process is listening on port 8080 in Linux?",
+      "linux find process using port 8080",
+      "Which command shows the process bound to port 8080 on Linux?",
+      "How to check what is running on port 8080 on Linux?",
+      "What process is using port 8080 on a Linux machine and how do I find it?"
+    ],
+    "different": [
+      "How do I find which process is using port 8080 on Windows?",
+      "How do I kill the process using port 8080 on Linux?",
+      "How do I find which process is using port 3306 on Linux?"
+    ]
+  },
+  {
+    "topic": "hash_table",
+    "same": [
+      "What is a hash table?",
+      "Explain how a hash table works.",
+      "What is a hash map?",
+      "hash table definition",
+      "What are hash tables?",
+      "Can you explain hash tables?"
+    ],
+    "different": [
+      "What is a hash function?",
+      "What is a binary search tree?",
+      "How do I implement a hash table in Python?"
+    ]
+  },
+  {
+    "topic": "overfitting",
+    "same": [
+      "What is overfitting in machine learning?",
+      "Explain overfitting in ML.",
+      "What does it mean for a model to overfit?",
+      "overfitting meaning machine learning",
+      "What is meant by overfitting in machine learning?",
+      "Define overfitting in the context of machine learning."
+    ],
+    "different": [
+      "What is underfitting in machine learning?",
+      "How can I prevent overfitting in machine learning?",
+      "What is data leakage in machine learning?"
+    ]
+  },
+  {
+    "topic": "days_jan_mar",
+    "same": [
+      "How many days are there between January 1 and March 1 in a non-leap year?",
+      "How many days from January 1 to March 1 in a non-leap year?",
+      "Number of days between 1 Jan and 1 Mar in a non-leap year?",
+      "In a common year, how many days lie between January 1st and March 1st?",
+      "days between jan 1 and mar 1 non leap year",
+      "How many days separate January 1 and March 1 in a year that is not a leap year?"
+    ],
+    "different": [
+      "How many days are there between January 1 and March 1 in a leap year?",
+      "How many days are there between January 1 and April 1 in a non-leap year?",
+      "How many days are there between March 1 and January 1 of the next year in a non-leap year?"
+    ]
+  },
+  {
+    "topic": "java_iface_abstract",
+    "same": [
+      "What is the difference between an interface and an abstract class in Java?",
+      "How does a Java interface differ from an abstract class?",
+      "Java interface vs abstract class",
+      "Explain interface versus abstract class in Java.",
+      "What distinguishes an abstract class from an interface in Java?",
+      "interface or abstract class: what's the difference in Java?"
+    ],
+    "different": [
+      "What is the difference between an interface and an abstract class in C#?",
+      "When should I use an abstract class instead of an interface in Java?",
+      "What is the difference between a class and an object in Java?"
+    ]
+  },
+  {
+    "topic": "water_adult",
+    "same": [
+      "How much water should an adult drink per day?",
+      "What is the recommended daily water intake for adults?",
+      "How many litres of water should an adult drink each day?",
+      "daily water intake for adults",
+      "How much water do adults need to drink daily?",
+      "What amount of water should an adult drink in a day?"
+    ],
+    "different": [
+      "How much water should a child drink per day?",
+      "How much water should an adult drink while exercising?",
+      "What are the benefits of drinking water daily?"
+    ]
+  },
+  {
+    "topic": "longest_river",
+    "same": [
+      "Which river is the longest in the world?",
+      "What is the longest river in the world?",
+      "longest river on earth?",
+      "Which is the world's longest river?",
+      "Name the longest river in the world.",
+      "Which river holds the title of longest in the world?"
+    ],
+    "different": [
+      "Which river is the longest in Europe?",
+      "Which river carries the most water in the world?",
+      "Which mountain is the highest in the world?"
+    ]
+  },
+  {
+    "topic": "excel_freeze_row",
+    "same": [
+      "How do I freeze the top row in Excel?",
+      "How can I freeze the first row in Excel?",
+      "excel freeze top row",
+      "What are the steps to freeze the top row of a spreadsheet in Excel?",
+      "How to lock the top row in Excel so it stays visible?",
+      "How do I keep the top row visible when scrolling in Excel?"
+    ],
+    "different": [
+      "How do I freeze the first column in Excel?",
+      "How do I freeze the top row in Google Sheets?",
+      "How do I unfreeze the top row in Excel?"
+    ]
+  },
+  {
+    "topic": "sql_injection",
+    "same": [
+      "What is SQL injection?",
+      "Explain SQL injection.",
+      "What does SQL injection mean?",
+      "sql injection explained",
+      "What is a SQL injection attack?",
+      "Can you explain what SQL injection is?"
+    ],
+    "different": [
+      "How do I prevent SQL injection in Python?",
+      "What is cross-site scripting?",
+      "What is NoSQL injection?"
+    ]
+  },
+  {
+    "topic": "three_items_250",
+    "same": [
+      "If I buy 3 items at 250 rupees each, what is the total cost?",
+      "What is the total for 3 items priced at 250 rupees each?",
+      "3 items at 250 rupees each cost how much in total?",
+      "I buy three items at 250 rupees apiece; what do I pay in total?",
+      "Total cost of 3 items at ₹250 each?",
+      "How much do 3 items cost if each one is 250 rupees?"
+    ],
+    "different": [
+      "If I buy 3 items at 250 rupees each and pay with a 1000 rupee note, how much change do I get?",
+      "If I buy 4 items at 250 rupees each, what is the total cost?",
+      "If I buy 3 items at 205 rupees each, what is the total cost?"
+    ]
+  },
+  {
+    "topic": "recursion",
+    "same": [
+      "What is recursion?",
+      "Explain recursion in programming.",
+      "What does recursion mean in programming?",
+      "recursion explained",
+      "What is a recursive function?",
+      "Can you explain recursion?"
+    ],
+    "different": [
+      "What is iteration?",
+      "What is tail recursion?",
+      "How do I convert recursion into iteration?"
+    ]
+  },
+  {
+    "topic": "compound_interest",
+    "same": [
+      "What is compound interest?",
+      "Explain compound interest.",
+      "What does compound interest mean?",
+      "compound interest definition",
+      "How does compound interest work?",
+      "Can you explain what compound interest is?"
+    ],
+    "different": [
+      "What is simple interest?",
+      "How do I calculate compound interest on 10,000 at 5% for 3 years?",
+      "What is compound annual growth rate?"
+    ]
+  },
+  {
+    "topic": "python_with",
+    "same": [
+      "What does the 'with' statement do in Python?",
+      "What is the purpose of the with statement in Python?",
+      "python with statement explained",
+      "How does Python's with statement work?",
+      "Explain the 'with' keyword in Python.",
+      "What is the with statement used for in Python?"
+    ],
+    "different": [
+      "What does the 'yield' statement do in Python?",
+      "What does the 'with' statement do in JavaScript?",
+      "How do I write my own context manager for the with statement in Python?"
+    ]
+  },
+  {
+    "topic": "circle_area_r5",
+    "same": [
+      "What is the area of a circle with radius 5?",
+      "Find the area of a circle whose radius is 5.",
+      "area of a circle radius 5",
+      "Calculate the area of a circle with a radius of 5 units.",
+      "What is the area of a circle if the radius is 5?",
+      "How large is the area of a circle of radius 5?"
+    ],
+    "different": [
+      "What is the circumference of a circle with radius 5?",
+      "What is the area of a circle with diameter 5?",
+      "What is the area of a circle with radius 6?"
+    ]
+  },
+  {
+    "topic": "http_https",
+    "same": [
+      "How does HTTPS differ from HTTP?",
+      "What is the difference between HTTP and HTTPS?",
+      "http vs https",
+      "Explain how HTTPS is different from HTTP.",
+      "What makes HTTPS different from HTTP?",
+      "HTTP versus HTTPS: what's the difference?"
+    ],
+    "different": [
+      "What is the difference between HTTP/1.1 and HTTP/2?",
+      "How do I enable HTTPS on Nginx?",
+      "What is the difference between HTTPS and SSH?"
+    ]
+  },
+  {
+    "topic": "ibuprofen_paracetamol",
+    "same": [
+      "Is it safe to take ibuprofen and paracetamol together?",
+      "Can I take ibuprofen and paracetamol at the same time?",
+      "Is combining ibuprofen with paracetamol safe?",
+      "Are ibuprofen and paracetamol safe to take together?",
+      "is it ok to take ibuprofen and paracetamol together",
+      "Is taking ibuprofen alongside paracetamol safe?"
+    ],
+    "different": [
+      "Is it unsafe to take ibuprofen and paracetamol together?",
+      "Is it safe to take ibuprofen and aspirin together?",
+      "How much ibuprofen can I take with paracetamol per day?"
+    ]
+  },
+  {
+    "topic": "dict_key_py",
+    "same": [
+      "How do I check if a key exists in a Python dictionary?",
+      "How can I test whether a key is in a Python dict?",
+      "python check if key in dictionary",
+      "What is the way to see if a dictionary has a given key in Python?",
+      "How to check for a key in a dict in Python?",
+      "How do I know if a Python dictionary contains a certain key?"
+    ],
+    "different": [
+      "How do I check if a value exists in a Python dictionary?",
+      "How do I check if a key exists in a JavaScript object?",
+      "How do I delete a key from a Python dictionary?"
+    ]
+  },
+  {
+    "topic": "ml_in_litre",
+    "same": [
+      "How many millilitres are in a litre?",
+      "How many ml are in 1 litre?",
+      "1 litre equals how many millilitres?",
+      "Convert 1 litre to millilitres.",
+      "millilitres in a litre?",
+      "How many millilitres make up one litre?"
+    ],
+    "different": [
+      "How many litres are in a millilitre?",
+      "How many millilitres are in a gallon?",
+      "How many millilitres are in 2 litres?"
+    ]
+  },
+  {
+    "topic": "dns",
+    "same": [
+      "What is DNS and what does it do?",
+      "Explain what DNS is.",
+      "What does DNS do?",
+      "what is dns",
+      "What is the Domain Name System used for?",
+      "How would you describe DNS?"
+    ],
+    "different": [
+      "What is DHCP and what does it do?",
+      "How do I flush the DNS cache on Windows?",
+      "What is DNS over HTTPS?"
+    ]
+  },
+  {
+    "topic": "hamlet_author",
+    "same": [
+      "Who wrote the play Hamlet?",
+      "Who is the author of Hamlet?",
+      "hamlet author",
+      "Who was the playwright of Hamlet?",
+      "Which writer wrote Hamlet?",
+      "Who is credited with writing Hamlet?"
+    ],
+    "different": [
+      "Who wrote the play Macbeth?",
+      "Who is the main character in Hamlet?",
+      "When was Hamlet first performed?"
+    ]
+  },
+  {
+    "topic": "mean_median",
+    "same": [
+      "What is the difference between mean and median?",
+      "How does the mean differ from the median?",
+      "mean vs median",
+      "Explain mean versus median.",
+      "What distinguishes the median from the mean?",
+      "Mean or median: what's the difference?"
+    ],
+    "different": [
+      "What is the difference between median and mode?",
+      "When should I use the median instead of the mean?",
+      "What is the difference between variance and standard deviation?"
+    ]
+  },
+  {
+    "topic": "index_error",
+    "same": [
+      "Why do I get 'IndexError: list index out of range' in Python?",
+      "What causes IndexError: list index out of range in Python?",
+      "python IndexError list index out of range cause",
+      "Why does Python say list index out of range?",
+      "What does 'list index out of range' mean in Python?",
+      "Why is Python raising IndexError: list index out of range?"
+    ],
+    "different": [
+      "Why do I get 'KeyError' in Python?",
+      "How do I fix 'IndexError: list index out of range' in Python?",
+      "Why do I get 'IndexError: string index out of range' in Python?"
+    ]
+  },
+  {
+    "topic": "vm_container",
+    "same": [
+      "What is the difference between a virtual machine and a container?",
+      "How does a container differ from a virtual machine?",
+      "VM vs container",
+      "Explain virtual machines versus containers.",
+      "What distinguishes containers from VMs?",
+      "container or virtual machine: what's the difference?"
+    ],
+    "different": [
+      "What is the difference between a container and an image?",
+      "When should I use a VM instead of a container?",
+      "What is the difference between Docker and Kubernetes?"
+    ]
+  },
+  {
+    "topic": "india_uk_time",
+    "same": [
+      "What is the time difference between India and the UK?",
+      "How many hours ahead is India of the UK?",
+      "India vs UK time difference",
+      "What is the time gap between the UK and India?",
+      "How many hours is the UK behind India?",
+      "By how many hours do India and the UK differ in time?"
+    ],
+    "different": [
+      "What is the time difference between India and the US?",
+      "What is the time difference between India and the UK during summer?",
+      "What is the current time in India?"
+    ]
+  },
+  {
+    "topic": "apple_calories",
+    "same": [
+      "How many calories are in an apple?",
+      "What is the calorie count of one apple?",
+      "calories in an apple",
+      "How many calories does an apple have?",
+      "How many calories are there in a medium apple?",
+      "What is the energy content of an apple in calories?"
+    ],
+    "different": [
+      "How many calories are in a banana?",
+      "How many grams of sugar are in an apple?",
+      "How many calories are in 3 apples?"
+    ]
+  },
+  {
+    "topic": "bfs_dfs",
+    "same": [
+      "What is the difference between BFS and DFS?",
+      "How does breadth-first search differ from depth-first search?",
+      "BFS vs DFS",
+      "Explain BFS versus DFS.",
+      "What is the difference between breadth first and depth first traversal?",
+      "compare bfs and dfs"
+    ],
+    "different": [
+      "What is the difference between BFS and Dijkstra's algorithm?",
+      "When should I use BFS instead of DFS?",
+      "What is the time complexity of BFS and DFS?"
+    ]
+  },
+  {
+    "topic": "git_stash",
+    "same": [
+      "What does 'git stash' do?",
+      "What is git stash used for?",
+      "Explain git stash.",
+      "git stash meaning",
+      "What happens when I run git stash?",
+      "What is the purpose of the git stash command?"
+    ],
+    "different": [
+      "What does 'git stash pop' do?",
+      "How do I delete a git stash?",
+      "What does 'git reset' do?"
+    ]
+  }
+]
