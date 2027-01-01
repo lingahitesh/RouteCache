@@ -1,5 +1,8 @@
 # RouteCache
 
+[![Release](https://img.shields.io/github/v/release/lingahitesh/RouteCache)](https://github.com/lingahitesh/RouteCache/releases/latest)
+[![Download checkpoint](https://img.shields.io/badge/Download-Trained%20Checkpoint-blue)](https://github.com/lingahitesh/RouteCache/releases/download/v1.0.0/RouteCache-v1.0.0-with-checkpoint.zip)
+
 **A research prototype for verified semantic caching and routing between language models.**
 
 RouteCache sits between a text-chat application and its model provider. It
