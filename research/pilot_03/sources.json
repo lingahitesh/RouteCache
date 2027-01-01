@@ -1,0 +1,14 @@
+{
+  "inputs": {
+    "pilot": "bdd23a17b9c808c993d1dd96ff1c49f313f7c6f74ef70269d1cacf3aa256dffd",
+    "hinglish": "ce948162293fa73f9e17211166b3a05c29825039236a0be742d7539bfd93fdb4",
+    "adversarial": "a5f73878eaea6628879a12565be34f0a1205460d4f53f4c8de81b95607763b7d"
+  },
+  "manifest": "42472db425f715c0a884172644dc18f704e1f0ce380e8c9156de5e2276072a00",
+  "script": "342aa22dbe73c3d8f421ef12902d49141b3c04173671db0f90449b6470f4d284",
+  "nli": "cross-encoder/nli-MiniLM2-L6-H768",
+  "nli_snapshot": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+  "entailment_index": 1,
+  "nli_weights": "ec9c5b6a08b60d7a01b465c7ed44b496244dfd1bed3274c95875a74cea89ab35",
+  "scope": "Supplied large-tier candidates. Raw scores bypass the guard. No answers generated."
+}

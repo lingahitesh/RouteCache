@@ -1,15 +1,5 @@
 """
-Stress test sets for adversarial and code-mixed evaluation.
-
-This package contains generators for:
-  - adversarial.py: Near-duplicate pairs across 6 adversarial categories
-  - code_mixed.py: Hinglish (Hindi+English) test queries
-  - error_analysis.py: Category-level error breakdown
-
-These are Contribution C4 from the Build Plan.
-
-Traceability: FR-9.1, FR-9.2, FR-9.3
-Build Plan: Step 14
+Generators and analysis helpers for adversarial and code-mixed query pairs.
 """
 
 from eval.stress_sets.adversarial import AdversarialPair

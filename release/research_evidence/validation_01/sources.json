@@ -1,0 +1,16 @@
+{
+  "eval/results/live_embedding_02_human_01/summary.json": "27f147a078b1b55dfe38774d70cff00927ac7a68e5ffd1831c76b677ff69665e",
+  "eval/results/live_embedding_02/summary.json": "328274aae0b118af339803b4d08e0536135145bed1881d8eabdf2c66ba254766",
+  "eval/results/review_closeout_01_human_01/summary.json": "d1df7298420a7c6e47ef55ca48c49b0661461d9ac539e351ad1df771d0bf7f9f",
+  "eval/results/live_embedding_02_human_01/invitations.json": "0773fec3d9e72ccb2bc9974d9c38c7103ed88b11f3170ce2a76caf2c4d709b88",
+  "experiments/evidence/semantic_ranking_01/metrics.json": "824a1bcfec111630f2c205abb1c2eea50f568836872700baabbc786774339325",
+  "experiments/evidence/router_refresh_01/holdout.json": "80ecac28314b6ad8d7025438e85ff7b40cfecaa27d1879e375ff16482d1d372c",
+  "experiments/evidence/live_embedding_01/candidate_ranking.json": "c6716267599ae1304301fc4ef2ab297ee84166baf8c4bcc67eca1c50ab9ecfe1",
+  "experiments/evidence/live_embedding_01/seed_ranking.json": "ebfbfc8eecf2ebda1670b1d00bc314b92f1e2009605d40dd51af1365f41d800b",
+  "experiments/evidence/live_embedding_01/comparison.json": "073b20c4a1e6b5eeba694bbaecfdf648999952c39fff8235dbc974a1f349fb55",
+  "eval/results/live_embedding_02/original/decisions.jsonl": "b127188233c6b8d05db8d4d59faa93da103a01a2166d0cd1997443d581e091b6",
+  "eval/results/live_embedding_02_human_01/original.json": "46a05e8eef3d321006560f24e114a269ad5b3633c4d8936075becad68edc881a",
+  "eval/results/live_embedding_02/retrained/decisions.jsonl": "fd2e1981aeb1d00a9cac17c34d6c9431e03bf5f73eb564b4495a1d3f1026bd12",
+  "eval/results/live_embedding_02_human_01/retrained.json": "9328d6acc3e570ec0c47d2a654ef179d49ec1f1c615ab21d9ceec781d5b04029",
+  "eval/results/review_closeout_01_human_01/comparison.csv": "0898e0349220722a70c0df06cf98cf994a585d561513a47f935f9a895a6bafe0"
+}

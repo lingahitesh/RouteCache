@@ -1,0 +1,2851 @@
+[
+  {
+    "query_a": "Who wrote the book The Old Man and the Sea?",
+    "query_b": "Who is the author of the book The Old Man and the Sea?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the population of Kochi in Kerala?",
+    "query_b": "What is the area of Kochi in Kerala?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I sort a spreadsheet by invoice date?",
+    "query_b": "How can I sort a spreadsheet by invoice date?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I copy a music playlist to another device without losing data?",
+    "query_b": "How can I copy a music playlist to another device without losing data?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What role does a librarian in a school library play?",
+    "query_b": "What is the role of a librarian in a school library?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I clean a stainless steel lunch box safely?",
+    "query_b": "How can I safely clean a stainless steel lunch box?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What are the main ingredients in a basic vinaigrette?",
+    "query_b": "Which ingredients are typically used in a basic vinaigrette?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the difference between an asteroid and a comet?",
+    "query_b": "How do an asteroid and a comet differ?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who wrote the book The Secret Garden?",
+    "query_b": "Who is the author of the book The Secret Garden?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is IMAP used for in computing?",
+    "query_b": "What does IMAP stand for in computing?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who directed the movie The Piano?",
+    "query_b": "Who produced the movie The Piano?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the main function of a chimney in a fireplace?",
+    "query_b": "Explain the main function of a chimney in a fireplace.",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the population of Pune in Maharashtra?",
+    "query_b": "What is the area of Pune in Maharashtra?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I demonstrate why an empty can collapses when cooled?",
+    "query_b": "Can you explain why an empty can collapses when cooled?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Why does a prism split sunlight into colours?",
+    "query_b": "Can you explain why a prism split sunlight into colours?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I round a float to three decimal places in Python?",
+    "query_b": "In Python how do I round a float to three decimal places?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does contralto mean in music?",
+    "query_b": "In music what does contralto mean?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which river flows through the city of Budapest?",
+    "query_b": "What river runs through the city of Budapest?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Give me an example of a liquid that floats on water.",
+    "query_b": "Can you give me one example of a liquid that floats on water?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I transfer contacts to a new phone without losing data?",
+    "query_b": "How can I transfer contacts to a new phone without losing data?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I clean a glass teapot safely?",
+    "query_b": "How can I safely clean a glass teapot?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I disable automatic screen rotation?",
+    "query_b": "How do I enable automatic screen rotation?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I move a photo library to another disk without losing data?",
+    "query_b": "How can I move a photo library to another disk without losing data?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What are the main ingredients in traditional miso soup?",
+    "query_b": "Which ingredients are typically used in traditional miso soup?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is a fountain pen feed made of?",
+    "query_b": "What is a fountain pen feed used for?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Give me an example of a musical instrument made of bamboo.",
+    "query_b": "Can you give me one example of a musical instrument made of bamboo?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the difference between latitude and longitude on a map?",
+    "query_b": "How do latitude and longitude on a map differ?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What causes waves on a pond during a breeze?",
+    "query_b": "Can you explain what causes waves on a pond during a breeze?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which river flows through the city of Ahmedabad?",
+    "query_b": "What river runs through the city of Ahmedabad?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is a badminton shuttlecock made of?",
+    "query_b": "What is a badminton shuttlecock used for?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "When was the practical telephone invented?",
+    "query_b": "Who invented the practical telephone?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does AJAX stand for in computing?",
+    "query_b": "What is the full form of AJAX in computing?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which city is home to the Indian Museum in West Bengal?",
+    "query_b": "In which city can I find the Indian Museum in West Bengal?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the chemical symbol for boron on the periodic table?",
+    "query_b": "What is the atomic number of boron on the periodic table?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How many minutes are there in 22 hours?",
+    "query_b": "How many seconds are there in 22 hours?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Japan ki purani rajdhani kya thi?",
+    "query_b": "Japan ki rajdhani kya hai?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Give me an example of a prime number between thirty and fifty.",
+    "query_b": "Can you give me one example of a prime number between thirty and fifty?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Kalam ka kya matlab hai?",
+    "query_b": "Kalam ka matlab kya hota hai?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What role does a scrum half in rugby play?",
+    "query_b": "What is the role of a scrum half in rugby?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Give me an example of a reversible physical change.",
+    "query_b": "Can you give me one example of a reversible physical change?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What causes mountain peaks to appear blue from far away?",
+    "query_b": "Can you explain what causes mountain peaks to appear blue from far away?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What are the main ingredients in Tamil pongal?",
+    "query_b": "Which ingredients are typically used in Tamil pongal?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Aaina ko English mein kya kehte hain?",
+    "query_b": "Aaina ko English mein kya bolte hain?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which city is home to the Acropolis Museum?",
+    "query_b": "In which city can I find the Acropolis Museum?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I clean a camera lens safely?",
+    "query_b": "How can I safely clean a camera lens?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Koyal ko English mein kya kehte hain?",
+    "query_b": "Koyal ko English mein kya bolte hain?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the purpose of a luggage scale?",
+    "query_b": "What is a luggage scale used for?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I split a sentence at the first comma in Python?",
+    "query_b": "In Python how do I split a sentence at the first comma?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the scientific name of the Bengal monitor?",
+    "query_b": "Can you tell me the scientific name of the Bengal monitor?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I remove a text box from a document?",
+    "query_b": "How do I insert a text box into a document?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which river flows through the city of Cairo?",
+    "query_b": "What river runs through the city of Cairo?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I change a file name without losing data?",
+    "query_b": "How can I change a file name without losing data?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is a puncture repair patch made of?",
+    "query_b": "What is a puncture repair patch used for?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I list the attributes of an object in Python?",
+    "query_b": "In Python how do I list the attributes of an object?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I switch to a new email client without losing data?",
+    "query_b": "How can I switch to a new email client without losing data?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which river flows through the city of Prague?",
+    "query_b": "What river runs through the city of Prague?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the main function of an alternator in a car?",
+    "query_b": "Explain the main function of an alternator in a car.",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I find the maximum value in a list of temperatures in Python?",
+    "query_b": "How do I find the minimum value in a list of temperatures in Python?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What causes the tides in coastal areas?",
+    "query_b": "Can you explain what causes the tides in coastal areas?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I disable captions on my television?",
+    "query_b": "How do I enable captions on my television?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I find the maximum value in a numeric vector in R?",
+    "query_b": "How do I find the minimum value in a numeric vector in R?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Laung ko English mein kya kehte hain?",
+    "query_b": "Laung ko English mein kya bolte hain?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Why does warm air rise above a radiator?",
+    "query_b": "Can you explain why warm air rise above a radiator?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What causes a rainbow around the Sun?",
+    "query_b": "Can you explain what causes a rainbow around the Sun?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I demonstrate why ink spreads in water?",
+    "query_b": "Can you explain why ink spreads in water?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the scientific name of the domestic rabbit?",
+    "query_b": "Can you tell me the scientific name of the domestic rabbit?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How many minutes are there in 37 hours?",
+    "query_b": "How many seconds are there in 37 hours?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What causes the Northern Lights?",
+    "query_b": "Can you explain what causes the Northern Lights?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I remove a copyright symbol from a document?",
+    "query_b": "How do I insert a copyright symbol into a document?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the duration of a city cycling tour?",
+    "query_b": "What is the distance covered in a city cycling tour?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How many minutes are there in 13 hours?",
+    "query_b": "How many seconds are there in 13 hours?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the population of the city of Vienna?",
+    "query_b": "What is the area of the city of Vienna?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the main function of a lens hood on a camera?",
+    "query_b": "Explain the main function of a lens hood on a camera.",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I find the maximum value in a range of cells in Excel?",
+    "query_b": "How do I find the minimum value in a range of cells in Excel?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is a tennis racket string made of?",
+    "query_b": "What is a tennis racket string used for?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who directed the movie The Imitation Game?",
+    "query_b": "Who produced the movie The Imitation Game?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I demonstrate why a candle goes out under a glass?",
+    "query_b": "Can you explain why a candle goes out under a glass?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the English translation of the French word chapeau?",
+    "query_b": "What is the Spanish translation of the French word chapeau?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I disable word suggestions on my phone?",
+    "query_b": "How do I enable word suggestions on my phone?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I find the maximum value in a list of student ages?",
+    "query_b": "How do I find the minimum value in a list of student ages?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Why does a shadow look longer at sunset?",
+    "query_b": "Can you explain why a shadow look longer at sunset?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Give me an example of a vegetable grown from a bulb.",
+    "query_b": "Can you give me one example of a vegetable grown from a bulb?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the purpose of a pressure relief valve on a boiler?",
+    "query_b": "What is a pressure relief valve on a boiler used for?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the duration of a standard rowing race?",
+    "query_b": "What is the distance covered in a standard rowing race?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What causes frost on a car windshield?",
+    "query_b": "Can you explain what causes frost on a car windshield?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I disable automatic photo backups?",
+    "query_b": "How do I enable automatic photo backups?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What role does a stage manager in a theatre production play?",
+    "query_b": "What is the role of a stage manager in a theatre production?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I demonstrate why water rises in a thin tube?",
+    "query_b": "Can you explain why water rises in a thin tube?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What are the main ingredients in classic falafel?",
+    "query_b": "Which ingredients are typically used in classic falafel?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is NVMe used for in computing?",
+    "query_b": "What does NVMe stand for in computing?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who directed the movie Arrival?",
+    "query_b": "Who produced the movie Arrival?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What are the main ingredients in Punjabi kadhi?",
+    "query_b": "Which ingredients are typically used in Punjabi kadhi?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is a bath sponge made of?",
+    "query_b": "What is a bath sponge used for?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the population of the city of Madrid?",
+    "query_b": "What is the area of the city of Madrid?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Turkey ki purani rajdhani kya thi?",
+    "query_b": "Turkey ki rajdhani kya hai?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which city is home to the Prado Museum?",
+    "query_b": "In which city can I find the Prado Museum?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Why does a pine cone close when wet?",
+    "query_b": "Can you explain why a pine cone close when wet?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I find the maximum value in an array of floats in C?",
+    "query_b": "How do I find the minimum value in an array of floats in C?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the purpose of a fountain pen converter?",
+    "query_b": "What is a fountain pen converter used for?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which city is home to the Mysore Palace?",
+    "query_b": "In which city can I find the Mysore Palace?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the scientific name of the common sunflower?",
+    "query_b": "Can you tell me the scientific name of the common sunflower?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I disable reader mode in my browser?",
+    "query_b": "How do I enable reader mode in my browser?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does vibrato mean in music?",
+    "query_b": "In music what does vibrato mean?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does staccato mean in music?",
+    "query_b": "In music what does staccato mean?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I find the maximum value in a spreadsheet column of exam marks?",
+    "query_b": "How do I find the minimum value in a spreadsheet column of exam marks?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the scientific name of the brown bear?",
+    "query_b": "Can you tell me the scientific name of the brown bear?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who directed the movie Rear Window?",
+    "query_b": "Who produced the movie Rear Window?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How many minutes are there in 27 hours?",
+    "query_b": "How many seconds are there in 27 hours?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who wrote the book The Wind in the Willows?",
+    "query_b": "Who is the author of the book The Wind in the Willows?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does ASCII stand for in computing?",
+    "query_b": "What is the full form of ASCII in computing?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I remove a page break after the title from a document?",
+    "query_b": "How do I insert a page break after the title into a document?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the difference between a trailer and a teaser for a movie?",
+    "query_b": "How do a trailer and a teaser for a movie differ?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who directed the movie The Lunchbox?",
+    "query_b": "Who produced the movie The Lunchbox?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I remove a numbered footnote from a document?",
+    "query_b": "How do I insert a numbered footnote into a document?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does SATA stand for in computing?",
+    "query_b": "What is the full form of SATA in computing?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the difference between an orchestra and a choir?",
+    "query_b": "How do an orchestra and a choir differ?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the difference between a debit note and a credit note?",
+    "query_b": "How do a debit note and a credit note differ?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who wrote the book The Martian?",
+    "query_b": "Who is the author of the book The Martian?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I demonstrate why a balloon expands when warmed?",
+    "query_b": "Can you explain why a balloon expands when warmed?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the difference between a biography and a memoir?",
+    "query_b": "How do a biography and a memoir differ?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Raasta ka kya matlab hai?",
+    "query_b": "Raasta ka matlab kya hota hai?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the chemical symbol for nickel on the periodic table?",
+    "query_b": "What is the atomic number of nickel on the periodic table?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the chemical symbol for thallium on the periodic table?",
+    "query_b": "What is the atomic number of thallium on the periodic table?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who directed the movie The Third Man?",
+    "query_b": "Who produced the movie The Third Man?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Kahani ka kya matlab hai?",
+    "query_b": "Kahani ka matlab kya hota hai?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I count the unique elements in a tuple in Python?",
+    "query_b": "In Python how do I count the unique elements in a tuple?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is FPGA used for in computing?",
+    "query_b": "What does FPGA stand for in computing?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Why does an empty bottle make a sound when blown across?",
+    "query_b": "Can you explain why an empty bottle make a sound when blown across?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What role does a wicketkeeper in a cricket match play?",
+    "query_b": "What is the role of a wicketkeeper in a cricket match?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I clean a silicone baking mat safely?",
+    "query_b": "How can I safely clean a silicone baking mat?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the English translation of the French word pomme?",
+    "query_b": "What is the Spanish translation of the French word pomme?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the duration of a full lap of a running track?",
+    "query_b": "What is the distance covered in a full lap of a running track?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Why does a garden hose twist when coiled?",
+    "query_b": "Can you explain why a garden hose twist when coiled?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does legato mean in music?",
+    "query_b": "In music what does legato mean?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What are the main ingredients in a traditional Greek salad?",
+    "query_b": "Which ingredients are typically used in a traditional Greek salad?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Myanmar ki purani rajdhani kya thi?",
+    "query_b": "Myanmar ki rajdhani kya hai?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is a carpenter's level made of?",
+    "query_b": "What is a carpenter's level used for?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the scientific name of the blackbuck?",
+    "query_b": "Can you tell me the scientific name of the blackbuck?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I rename a database table without losing data?",
+    "query_b": "How can I rename a database table without losing data?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "When was the printing press with movable type invented?",
+    "query_b": "Who invented the printing press with movable type?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What are the main ingredients in Gujarati thepla?",
+    "query_b": "Which ingredients are typically used in Gujarati thepla?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Give me an example of a word with a silent letter at the beginning.",
+    "query_b": "Can you give me one example of a word with a silent letter at the beginning?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the duration of a triathlon?",
+    "query_b": "What is the distance covered in a triathlon?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Malawi ki purani rajdhani kya thi?",
+    "query_b": "Malawi ki rajdhani kya hai?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which river flows through the city of Surat?",
+    "query_b": "What river runs through the city of Surat?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I demonstrate why a tuning fork produces sound?",
+    "query_b": "Can you explain why a tuning fork produces sound?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I remove a hidden comment from a document?",
+    "query_b": "How do I insert a hidden comment into a document?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Talaab ko English mein kya kehte hain?",
+    "query_b": "Talaab ko English mein kya bolte hain?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the difference between a peninsula and an isthmus?",
+    "query_b": "How do a peninsula and an isthmus differ?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Germany ki purani rajdhani kya thi?",
+    "query_b": "Germany ki rajdhani kya hai?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does BIOS stand for in computing?",
+    "query_b": "What is the full form of BIOS in computing?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I disable notifications for a single group chat?",
+    "query_b": "How do I enable notifications for a single group chat?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How many minutes are there in 41 hours?",
+    "query_b": "How many seconds are there in 41 hours?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Give me an example of a natural fibre used in carpets.",
+    "query_b": "Can you give me one example of a natural fibre used in carpets?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I get the name of the running script in Python?",
+    "query_b": "In Python how do I get the name of the running script?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Utsaah ka kya matlab hai?",
+    "query_b": "Utsaah ka matlab kya hota hai?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the English translation of the French word maison?",
+    "query_b": "What is the Spanish translation of the French word maison?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I resize a spreadsheet column without losing data?",
+    "query_b": "How can I resize a spreadsheet column without losing data?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which city is home to the Chhatrapati Shivaji Terminus?",
+    "query_b": "In which city can I find the Chhatrapati Shivaji Terminus?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I remove a background watermark from a document?",
+    "query_b": "How do I insert a background watermark into a document?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does fermata mean in music?",
+    "query_b": "In music what does fermata mean?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I remove a cross reference from a document?",
+    "query_b": "How do I insert a cross reference into a document?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does syncopation mean in music?",
+    "query_b": "In music what does syncopation mean?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which city is home to the Tower of London?",
+    "query_b": "In which city can I find the Tower of London?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the scientific name of the common raven?",
+    "query_b": "Can you tell me the scientific name of the common raven?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the purpose of a violin chin rest?",
+    "query_b": "What is a violin chin rest used for?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Why does bread go stale in a cupboard?",
+    "query_b": "Can you explain why bread go stale in a cupboard?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the scientific name of the neem tree?",
+    "query_b": "Can you tell me the scientific name of the neem tree?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who wrote the book The Room on the Roof?",
+    "query_b": "Who is the author of the book The Room on the Roof?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I append a pair to a list of tuples in Python?",
+    "query_b": "In Python how do I append a pair to a list of tuples?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the chemical symbol for argon on the periodic table?",
+    "query_b": "What is the atomic number of argon on the periodic table?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I strip blank lines from a text file in Python?",
+    "query_b": "In Python how do I strip blank lines from a text file?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I back up notes from my tablet without losing data?",
+    "query_b": "How can I back up notes from my tablet without losing data?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which river flows through the city of Florence?",
+    "query_b": "What river runs through the city of Florence?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Why does a paper boat float on water?",
+    "query_b": "Can you explain why a paper boat float on water?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I remove a section heading from a document?",
+    "query_b": "How do I insert a section heading into a document?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the chemical symbol for lanthanum on the periodic table?",
+    "query_b": "What is the atomic number of lanthanum on the periodic table?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the main function of a flywheel in an engine?",
+    "query_b": "Explain the main function of a flywheel in an engine.",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who directed the movie Jaws?",
+    "query_b": "Who produced the movie Jaws?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who wrote the book The Inheritance of Loss?",
+    "query_b": "Who is the author of the book The Inheritance of Loss?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Bartan ko English mein kya kehte hain?",
+    "query_b": "Bartan ko English mein kya bolte hain?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What role does a film editor in post production play?",
+    "query_b": "What is the role of a film editor in post production?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What role does a coxswain in a rowing crew play?",
+    "query_b": "What is the role of a coxswain in a rowing crew?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the chemical symbol for selenium on the periodic table?",
+    "query_b": "What is the atomic number of selenium on the periodic table?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is a pencil eraser made of?",
+    "query_b": "What is a pencil eraser used for?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What role does a curator in a museum play?",
+    "query_b": "What is the role of a curator in a museum?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which river flows through the city of Warsaw?",
+    "query_b": "What river runs through the city of Warsaw?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the scientific name of the domestic goat?",
+    "query_b": "Can you tell me the scientific name of the domestic goat?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who wrote the book The Catcher in the Rye?",
+    "query_b": "Who is the author of the book The Catcher in the Rye?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Why does sand cool quickly after sunset?",
+    "query_b": "Can you explain why sand cool quickly after sunset?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I freeze the header row of a worksheet?",
+    "query_b": "How can I freeze the header row of a worksheet?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the scientific name of the sweet orange?",
+    "query_b": "Can you tell me the scientific name of the sweet orange?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is SMTP used for in computing?",
+    "query_b": "What does SMTP stand for in computing?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the difference between a metaphor and an analogy?",
+    "query_b": "How do a metaphor and an analogy differ?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the main function of a rudder on an aircraft?",
+    "query_b": "Explain the main function of a rudder on an aircraft.",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Give me an example of a nocturnal mammal found in India.",
+    "query_b": "Can you give me one example of a nocturnal mammal found in India?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the duration of a double marathon?",
+    "query_b": "What is the distance covered in a double marathon?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does allegro mean in music?",
+    "query_b": "In music what does allegro mean?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the main function of a bookmark in a document?",
+    "query_b": "Explain the main function of a bookmark in a document.",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Give me an example of a renewable source of heat.",
+    "query_b": "Can you give me one example of a renewable source of heat?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is a climbing rope made of?",
+    "query_b": "What is a climbing rope used for?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is GPU used for in computing?",
+    "query_b": "What does GPU stand for in computing?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does UART stand for in computing?",
+    "query_b": "What is the full form of UART in computing?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I reorder columns in a worksheet without losing data?",
+    "query_b": "How can I reorder columns in a worksheet without losing data?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Saunf ko English mein kya kehte hain?",
+    "query_b": "Saunf ko English mein kya bolte hain?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Khushboo ka kya matlab hai?",
+    "query_b": "Khushboo ka matlab kya hota hai?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "When was the electric dishwasher invented?",
+    "query_b": "Who invented the electric dishwasher?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I join two paths using pathlib in Python?",
+    "query_b": "In Python how do I join two paths using pathlib?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the population of Calgary in Canada?",
+    "query_b": "What is the area of Calgary in Canada?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is a bridge bearing made of?",
+    "query_b": "What is a bridge bearing used for?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I disable line wrapping in a code editor?",
+    "query_b": "How do I enable line wrapping in a code editor?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What role does a drummer in a jazz trio play?",
+    "query_b": "What is the role of a drummer in a jazz trio?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I change the default printer on a laptop?",
+    "query_b": "How can I change the default printer on a laptop?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I mute a single browser tab?",
+    "query_b": "How can I mute a single browser tab?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What are the main ingredients in traditional lemon rice?",
+    "query_b": "Which ingredients are typically used in traditional lemon rice?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does crescendo mean in music?",
+    "query_b": "In music what does crescendo mean?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I clean a laptop screen safely?",
+    "query_b": "How can I safely clean a laptop screen?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the main function of a heat shield on a spacecraft?",
+    "query_b": "Explain the main function of a heat shield on a spacecraft.",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the difference between a snapshot and a backup in computing?",
+    "query_b": "How do a snapshot and a backup in computing differ?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I clean a fabric lampshade safely?",
+    "query_b": "How can I safely clean a fabric lampshade?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How many minutes are there in 25 hours?",
+    "query_b": "How many seconds are there in 25 hours?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the chemical symbol for gallium on the periodic table?",
+    "query_b": "What is the atomic number of gallium on the periodic table?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "When was the phonograph invented?",
+    "query_b": "Who invented the phonograph?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the English translation of the French word jardin?",
+    "query_b": "What is the Spanish translation of the French word jardin?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the main function of a tripod head in photography?",
+    "query_b": "Explain the main function of a tripod head in photography.",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the difference between a greenhouse and a cold frame?",
+    "query_b": "How do a greenhouse and a cold frame differ?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is VoIP used for in computing?",
+    "query_b": "What does VoIP stand for in computing?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I extract the suffix of a file path in Python?",
+    "query_b": "In Python how do I extract the suffix of a file path?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "When was the electric telegraph invented?",
+    "query_b": "Who invented the electric telegraph?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who wrote the book The Jungle Book?",
+    "query_b": "Who is the author of the book The Jungle Book?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I remove a table of figures from a document?",
+    "query_b": "How do I insert a table of figures into a document?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the difference between a rectangle and a rhombus?",
+    "query_b": "How do a rectangle and a rhombus differ?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Anar ko English mein kya kehte hain?",
+    "query_b": "Anar ko English mein kya bolte hain?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I create a new folder on a flash drive?",
+    "query_b": "How can I create a new folder on a flash drive?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Chidiya ko English mein kya kehte hain?",
+    "query_b": "Chidiya ko English mein kya bolte hain?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is SDK used for in computing?",
+    "query_b": "What does SDK stand for in computing?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Russia ki purani rajdhani kya thi?",
+    "query_b": "Russia ki rajdhani kya hai?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I find the maximum value in a sequence of sensor readings?",
+    "query_b": "How do I find the minimum value in a sequence of sensor readings?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Nigeria ki purani rajdhani kya thi?",
+    "query_b": "Nigeria ki rajdhani kya hai?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How many minutes are there in 19 hours?",
+    "query_b": "How many seconds are there in 19 hours?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who directed the movie The Truman Show?",
+    "query_b": "Who produced the movie The Truman Show?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the English translation of the French word soleil?",
+    "query_b": "What is the Spanish translation of the French word soleil?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who directed the movie The Matrix?",
+    "query_b": "Who produced the movie The Matrix?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Australia ki purani rajdhani kya thi?",
+    "query_b": "Australia ki rajdhani kya hai?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I demonstrate why oil and water separate?",
+    "query_b": "Can you explain why oil and water separate?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the purpose of a telescope finder scope?",
+    "query_b": "What is a telescope finder scope used for?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I remove a blank slide from a presentation?",
+    "query_b": "How can I remove a blank slide from a presentation?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What are the main ingredients in a plain sponge cake?",
+    "query_b": "Which ingredients are typically used in a plain sponge cake?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which river flows through the city of Vienna?",
+    "query_b": "What river runs through the city of Vienna?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Kachhua ko English mein kya kehte hain?",
+    "query_b": "Kachhua ko English mein kya bolte hain?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the purpose of a drain trap under a sink?",
+    "query_b": "What is a drain trap under a sink used for?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is a concrete paving block made of?",
+    "query_b": "What is a concrete paving block used for?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Why does a kettle whistle when boiling?",
+    "query_b": "Can you explain why a kettle whistle when boiling?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the population of Bhopal in India?",
+    "query_b": "What is the area of Bhopal in India?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the chemical symbol for sulphur on the periodic table?",
+    "query_b": "What is the atomic number of sulphur on the periodic table?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is CMOS used for in computing?",
+    "query_b": "What does CMOS stand for in computing?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the chemical symbol for zirconium on the periodic table?",
+    "query_b": "What is the atomic number of zirconium on the periodic table?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How many minutes are there in 34 hours?",
+    "query_b": "How many seconds are there in 34 hours?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What are the main ingredients in Kashmiri kahwa?",
+    "query_b": "Which ingredients are typically used in Kashmiri kahwa?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the English translation of the French word oiseau?",
+    "query_b": "What is the Spanish translation of the French word oiseau?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I find the maximum value in a linked list of integers?",
+    "query_b": "How do I find the minimum value in a linked list of integers?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Ganna ko English mein kya kehte hain?",
+    "query_b": "Ganna ko English mein kya bolte hain?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does XHTML stand for in computing?",
+    "query_b": "What is the full form of XHTML in computing?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which city is home to the Uffizi Gallery?",
+    "query_b": "In which city can I find the Uffizi Gallery?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does UTF stand for in computing?",
+    "query_b": "What is the full form of UTF in computing?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does MIME stand for in computing?",
+    "query_b": "What is the full form of MIME in computing?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the population of the city of Nairobi?",
+    "query_b": "What is the area of the city of Nairobi?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is FTP used for in computing?",
+    "query_b": "What does FTP stand for in computing?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the scientific name of the common myna?",
+    "query_b": "Can you tell me the scientific name of the common myna?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What causes a compass needle to point north?",
+    "query_b": "Can you explain what causes a compass needle to point north?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What are the main ingredients in classic basil pesto?",
+    "query_b": "Which ingredients are typically used in classic basil pesto?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I find the maximum value in a table of rainfall readings?",
+    "query_b": "How do I find the minimum value in a table of rainfall readings?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How many minutes are there in 43 hours?",
+    "query_b": "How many seconds are there in 43 hours?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does arpeggio mean in music?",
+    "query_b": "In music what does arpeggio mean?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the main function of a computer heat sink?",
+    "query_b": "Explain the main function of a computer heat sink.",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the purpose of a rain gauge in a school garden?",
+    "query_b": "What is a rain gauge in a school garden used for?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the purpose of a ceramic fuse?",
+    "query_b": "What is a ceramic fuse used for?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Azaadi ka kya matlab hai?",
+    "query_b": "Azaadi ka matlab kya hota hai?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who wrote the book The Colour of Magic?",
+    "query_b": "Who is the author of the book The Colour of Magic?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the chemical symbol for xenon on the periodic table?",
+    "query_b": "What is the atomic number of xenon on the periodic table?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the English translation of the French word fenêtre?",
+    "query_b": "What is the Spanish translation of the French word fenêtre?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does ostinato mean in music?",
+    "query_b": "In music what does ostinato mean?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I clean a wooden rolling pin safely?",
+    "query_b": "How can I safely clean a wooden rolling pin?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the population of the city of Oslo?",
+    "query_b": "What is the area of the city of Oslo?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I clean a cork yoga mat safely?",
+    "query_b": "How can I safely clean a cork yoga mat?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is a harmonica reed made of?",
+    "query_b": "What is a harmonica reed used for?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I clean a kitchen grater safely?",
+    "query_b": "How can I safely clean a kitchen grater?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which city is home to the Mehrangarh Fort?",
+    "query_b": "In which city can I find the Mehrangarh Fort?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the English translation of the French word papillon?",
+    "query_b": "What is the Spanish translation of the French word papillon?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I demonstrate why plants bend towards light?",
+    "query_b": "Can you explain why plants bend towards light?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Tanzania ki purani rajdhani kya thi?",
+    "query_b": "Tanzania ki rajdhani kya hai?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which city is home to the Gateway of India monument?",
+    "query_b": "In which city can I find the Gateway of India monument?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I disable dark mode in my file manager?",
+    "query_b": "How do I enable dark mode in my file manager?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the difference between porcelain and earthenware?",
+    "query_b": "How do porcelain and earthenware differ?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I remove a blank page at the end from a document?",
+    "query_b": "How do I insert a blank page at the end into a document?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I demonstrate why a magnet attracts iron filings?",
+    "query_b": "Can you explain why a magnet attracts iron filings?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the population of Bristol in England?",
+    "query_b": "What is the area of Bristol in England?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Sannata ka kya matlab hai?",
+    "query_b": "Sannata ka matlab kya hota hai?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I find the index of the last occurrence of a substring in Python?",
+    "query_b": "In Python how do I find the index of the last occurrence of a substring?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the purpose of a bicycle chain guard?",
+    "query_b": "What is a bicycle chain guard used for?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which city is home to the Sydney Opera House?",
+    "query_b": "In which city can I find the Sydney Opera House?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How many minutes are there in 16 hours?",
+    "query_b": "How many seconds are there in 16 hours?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "When was the steam turbine invented?",
+    "query_b": "Who invented the steam turbine?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "When was the first electronic calculator invented?",
+    "query_b": "Who invented the first electronic calculator?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the English translation of the French word lune?",
+    "query_b": "What is the Spanish translation of the French word lune?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I remove a scanned signature from a document?",
+    "query_b": "How do I insert a scanned signature into a document?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I remove a date field in the header from a document?",
+    "query_b": "How do I insert a date field in the header into a document?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What are the main ingredients in Keralan avial?",
+    "query_b": "Which ingredients are typically used in Keralan avial?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the scientific name of the banyan tree?",
+    "query_b": "Can you tell me the scientific name of the banyan tree?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What role does a referee in a boxing match play?",
+    "query_b": "What is the role of a referee in a boxing match?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the duration of a mountain bike race?",
+    "query_b": "What is the distance covered in a mountain bike race?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I check whether a string ends in a digit in Python?",
+    "query_b": "In Python how do I check whether a string ends in a digit?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the purpose of a sewing thimble?",
+    "query_b": "What is a sewing thimble used for?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I disable automatic spell checking?",
+    "query_b": "How do I enable automatic spell checking?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Pustakalaya ka kya matlab hai?",
+    "query_b": "Pustakalaya ka matlab kya hota hai?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Give me an example of a simple machine used in kitchens.",
+    "query_b": "Can you give me one example of a simple machine used in kitchens?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I clean a pair of canvas shoes safely?",
+    "query_b": "How can I safely clean a pair of canvas shoes?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What role does a conductor in a symphony orchestra play?",
+    "query_b": "What is the role of a conductor in a symphony orchestra?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I enable line numbering in a text editor?",
+    "query_b": "How can I enable line numbering in a text editor?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Galti ka kya matlab hai?",
+    "query_b": "Galti ka matlab kya hota hai?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the population of the city of Lima?",
+    "query_b": "What is the area of the city of Lima?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the duration of a school relay race?",
+    "query_b": "What is the distance covered in a school relay race?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Why does a metal lid loosen in hot water?",
+    "query_b": "Can you explain why a metal lid loosen in hot water?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does glissando mean in music?",
+    "query_b": "In music what does glissando mean?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Bachpan ka kya matlab hai?",
+    "query_b": "Bachpan ka matlab kya hota hai?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is RISC used for in computing?",
+    "query_b": "What does RISC stand for in computing?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the duration of a cross country run?",
+    "query_b": "What is the distance covered in a cross country run?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What role does a goalkeeper in field hockey play?",
+    "query_b": "What is the role of a goalkeeper in field hockey?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "When was the modern zipper invented?",
+    "query_b": "Who invented the modern zipper?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the duration of a walking race?",
+    "query_b": "What is the distance covered in a walking race?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What causes a bicycle tyre to lose air slowly?",
+    "query_b": "Can you explain what causes a bicycle tyre to lose air slowly?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Haldi ko English mein kya kehte hain?",
+    "query_b": "Haldi ko English mein kya bolte hain?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I move a project directory without losing data?",
+    "query_b": "How can I move a project directory without losing data?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I reset the margins in a word processor?",
+    "query_b": "How can I reset the margins in a word processor?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I change the date format in a workbook without losing data?",
+    "query_b": "How can I change the date format in a workbook without losing data?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I turn down the brightness of an external monitor?",
+    "query_b": "How can I turn down the brightness of an external monitor?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I disable the startup sound on my laptop?",
+    "query_b": "How do I enable the startup sound on my laptop?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I demonstrate why a straw can lift water?",
+    "query_b": "Can you explain why a straw can lift water?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the main function of an anchor on a ship?",
+    "query_b": "Explain the main function of an anchor on a ship.",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the purpose of a cello endpin?",
+    "query_b": "What is a cello endpin used for?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the English translation of the French word fromage?",
+    "query_b": "What is the Spanish translation of the French word fromage?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which river flows through the city of Bratislava?",
+    "query_b": "What river runs through the city of Bratislava?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Gilahari ko English mein kya kehte hain?",
+    "query_b": "Gilahari ko English mein kya bolte hain?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the chemical symbol for chromium on the periodic table?",
+    "query_b": "What is the atomic number of chromium on the periodic table?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Why does static electricity attract scraps of paper?",
+    "query_b": "Can you explain why static electricity attract scraps of paper?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does DHCP stand for in computing?",
+    "query_b": "What is the full form of DHCP in computing?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the English translation of the French word pain?",
+    "query_b": "What is the Spanish translation of the French word pain?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the population of Indore in Madhya Pradesh?",
+    "query_b": "What is the area of Indore in Madhya Pradesh?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the main function of a valve in a bicycle tyre?",
+    "query_b": "Explain the main function of a valve in a bicycle tyre.",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I find the maximum value in a pandas DataFrame column?",
+    "query_b": "How do I find the minimum value in a pandas DataFrame column?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I rotate a scanned document clockwise?",
+    "query_b": "How can I rotate a scanned document clockwise?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the main function of a spring in a mechanical clock?",
+    "query_b": "Explain the main function of a spring in a mechanical clock.",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I clean a woollen scarf safely?",
+    "query_b": "How can I safely clean a woollen scarf?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who wrote the book A Suitable Boy?",
+    "query_b": "Who is the author of the book A Suitable Boy?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How many minutes are there in 31 hours?",
+    "query_b": "How many seconds are there in 31 hours?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does DRAM stand for in computing?",
+    "query_b": "What is the full form of DRAM in computing?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What role does the narrator in a short story play?",
+    "query_b": "What is the role of the narrator in a short story?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Give me an example of a compound sentence about rain.",
+    "query_b": "Can you give me one example of a compound sentence about rain?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who wrote the book The Great Gatsby?",
+    "query_b": "Who is the author of the book The Great Gatsby?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the duration of a sprint swimming event?",
+    "query_b": "What is the distance covered in a sprint swimming event?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Pakistan ki purani rajdhani kya thi?",
+    "query_b": "Pakistan ki rajdhani kya hai?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I disable offline mode in a music player?",
+    "query_b": "How do I enable offline mode in a music player?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What causes the smell of soil after rain?",
+    "query_b": "Can you explain what causes the smell of soil after rain?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which river flows through the city of Patna?",
+    "query_b": "What river runs through the city of Patna?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the duration of a sprint canoe race?",
+    "query_b": "What is the distance covered in a sprint canoe race?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which city is home to the Louvre Pyramid?",
+    "query_b": "In which city can I find the Louvre Pyramid?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is a window gasket made of?",
+    "query_b": "What is a window gasket used for?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which river flows through the city of Varanasi?",
+    "query_b": "What river runs through the city of Varanasi?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "When was the ballpoint pen invented?",
+    "query_b": "Who invented the ballpoint pen?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Zaroorat ka kya matlab hai?",
+    "query_b": "Zaroorat ka matlab kya hota hai?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I demonstrate why a compass needle moves near a wire?",
+    "query_b": "Can you explain why a compass needle moves near a wire?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does RAID stand for in computing?",
+    "query_b": "What is the full form of RAID in computing?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who directed the movie The Grand Budapest Hotel?",
+    "query_b": "Who produced the movie The Grand Budapest Hotel?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Sabr ka kya matlab hai?",
+    "query_b": "Sabr ka matlab kya hota hai?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I disable the laptop touchpad?",
+    "query_b": "How do I enable the laptop touchpad?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does andante mean in music?",
+    "query_b": "In music what does andante mean?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the chemical symbol for vanadium on the periodic table?",
+    "query_b": "What is the atomic number of vanadium on the periodic table?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I find the maximum value in a column of invoice amounts?",
+    "query_b": "How do I find the minimum value in a column of invoice amounts?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Give me an example of a bird that cannot fly.",
+    "query_b": "Can you give me one example of a bird that cannot fly?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I demonstrate why a spoon appears bent in water?",
+    "query_b": "Can you explain why a spoon appears bent in water?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is DMA used for in computing?",
+    "query_b": "What does DMA stand for in computing?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the population of Jaipur in Rajasthan?",
+    "query_b": "What is the area of Jaipur in Rajasthan?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "When was the mechanical pencil invented?",
+    "query_b": "Who invented the mechanical pencil?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who directed the movie Inception?",
+    "query_b": "Who produced the movie Inception?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How many minutes are there in 11 hours?",
+    "query_b": "How many seconds are there in 11 hours?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How can I iterate over the rows of a CSV file in Python?",
+    "query_b": "In Python how do I iterate over the rows of a CSV file?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I clean a whiteboard eraser safely?",
+    "query_b": "How can I safely clean a whiteboard eraser?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the English translation of the French word étoile?",
+    "query_b": "What is the Spanish translation of the French word étoile?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What causes the fizz in sparkling water?",
+    "query_b": "Can you explain what causes the fizz in sparkling water?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the duration of a half marathon?",
+    "query_b": "What is the distance covered in a half marathon?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Kazakhstan ki purani rajdhani kya thi?",
+    "query_b": "Kazakhstan ki rajdhani kya hai?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which city is home to the Sabarmati Ashram?",
+    "query_b": "In which city can I find the Sabarmati Ashram?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who directed the movie The Sound of Music?",
+    "query_b": "Who produced the movie The Sound of Music?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I add captions to a recorded lecture?",
+    "query_b": "How can I add captions to a recorded lecture?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What does EEPROM stand for in computing?",
+    "query_b": "What is the full form of EEPROM in computing?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I find the maximum value in a Java array of integers?",
+    "query_b": "How do I find the minimum value in a Java array of integers?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Which river flows through the city of Lisbon?",
+    "query_b": "What river runs through the city of Lisbon?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I merge two calendars without losing data?",
+    "query_b": "How can I merge two calendars without losing data?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is ALU used for in computing?",
+    "query_b": "What does ALU stand for in computing?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the scientific name of the monarch butterfly?",
+    "query_b": "Can you tell me the scientific name of the monarch butterfly?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Brazil ki purani rajdhani kya thi?",
+    "query_b": "Brazil ki rajdhani kya hai?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "Who wrote the book The Hound of the Baskervilles?",
+    "query_b": "Who is the author of the book The Hound of the Baskervilles?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "How do I rename a bookmark in my browser?",
+    "query_b": "How can I rename a bookmark in my browser?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "When was the first practical typewriter invented?",
+    "query_b": "Who invented the first practical typewriter?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "When was the safety bicycle invented?",
+    "query_b": "Who invented the safety bicycle?",
+    "label": "different",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What causes a copper roof to turn green?",
+    "query_b": "Can you explain what causes a copper roof to turn green?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  },
+  {
+    "query_a": "What is the purpose of a tent groundsheet?",
+    "query_b": "What is a tent groundsheet used for?",
+    "label": "equivalent",
+    "dataset_split": "development",
+    "source": "semantic_canary_v1"
+  }
+]

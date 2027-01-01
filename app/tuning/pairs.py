@@ -15,6 +15,8 @@ import json
 import random
 from pathlib import Path
 from typing import Iterable, Sequence
+from app.risk.parity import normalize_query
+from app.pair_schema import PAIR_DIRECTION, pair_key, migrate_log_pair
 
 
 def read_table(path: str | Path) -> list[dict]:
@@ -47,8 +49,8 @@ def _label(value) -> str | None:
 
 
 def _pair(a, b, label, source: str) -> dict | None:
-    a, b, label = " ".join(str(a or "").split()), " ".join(str(b or "").split()), _label(label)
-    if not a or not b or label is None or a.lower() == b.lower():
+    a, b, label = normalize_query(str(a or "")), normalize_query(str(b or "")), _label(label)
+    if not a or not b or label is None or a == b:
         return None
     return {"query_a": a, "query_b": b, "label": label, "category": source, "source": source}
 
@@ -66,11 +68,11 @@ def paws_pairs(rows: Iterable[dict]) -> list[dict]:
 
 
 def dedupe(pairs: Iterable[dict]) -> list[dict]:
-    """Drop repeated unordered pairs; if the same pair is labelled both ways, drop it entirely (the label cannot be trusted)."""
-    seen: dict[frozenset, str | None] = {}
-    first: dict[frozenset, dict] = {}
+    """Drop identical directed pairs and conflicting labels for that direction."""
+    seen: dict[tuple, str | None] = {}
+    first: dict[tuple, dict] = {}
     for p in pairs:
-        key = frozenset((p["query_a"].lower(), p["query_b"].lower()))
+        key = pair_key(p)
         if key in seen:
             if seen[key] != p["label"]:
                 seen[key] = None
@@ -146,18 +148,20 @@ def summarize(pairs: Sequence[dict]) -> dict:
     return {"total": len(pairs), "by_source": by_source}
 
 
-# ── mining pairs from the request log ──────────────────────────────────────────────────────────────────────────────
+# mining pairs from the request log
 def mine_from_db(db_path: str | Path, *, min_similarity: float = 0.0, limit: int | None = None) -> list[dict]:
     """
     Rebuild (new query, cached query) pairs from request_logs, for HUMAN labelling.
 
-    The cached query comes from risk_features_json["matched_candidate"] (logged since Part 3) or, for older rows that were
+    The cached query comes from risk_features_json["matched_candidate"] (when available) or, for older rows that were
     served from the cache, from cache_entries via served_entry_id. Older rows that were not served have no recoverable
     candidate and are skipped. Each pair carries the evidence the system had (similarity, zone, guard reason, verifier
     score, what it did) and "label": null, which you fill in; evidence is NOT a label (the system may have been wrong).
+
     """
     import sqlite3
-    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    from pathlib import Path
+    con = sqlite3.connect(f"{Path(db_path).resolve().as_uri()}?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
     try:
         rows = con.execute(
@@ -174,15 +178,16 @@ def mine_from_db(db_path: str | Path, *, min_similarity: float = 0.0, limit: int
         except (TypeError, ValueError):
             feats = {}
         cached = ((feats.get("matched_candidate") or {}).get("query")) or r["served_query"]
-        new = " ".join((r["query_text"] or "").split())
-        cached = " ".join((cached or "").split())
-        if not new or not cached or new.lower() == cached.lower():
+        new = normalize_query(r["query_text"] or "")
+        cached = normalize_query(cached or "")
+        if not new or not cached or new == cached:
             continue
-        key = frozenset((new.lower(), cached.lower()))
+        key = (new, cached)
         if key in seen:
             continue
         seen.add(key)
-        out.append({"query_a": cached, "query_b": new, "label": None, "category": "",
+        out.append({"query_a": new, "query_b": cached, "label": None, "category": "",
+                    "pair_direction": PAIR_DIRECTION,
                     "evidence": {"request_id": r["request_id"], "similarity": round(r["similarity"], 4), "zone": r["cache_zone"],
                                  "guard": feats.get("candidate_conflict"), "verifier": r["verifier_verdict"],
                                  "verifier_score": r["verifier_score"], "route": r["route"]},
@@ -196,17 +201,19 @@ def finalize_labelled(pairs: Iterable[dict]) -> tuple[list[dict], dict]:
     """Keep only pairs a human labelled (equivalent / different); report how many are still unlabelled or invalid."""
     kept, unlabelled, invalid = [], 0, 0
     for p in pairs:
+        p = migrate_log_pair(p)
         v = p.get("label")
         if v in (None, ""):
             unlabelled += 1
         elif v in ("equivalent", "different"):
-            kept.append({k: p[k] for k in ("query_a", "query_b", "label", "category", "source") if k in p})
+            kept.append({k: p[k] for k in ("query_a", "query_b", "label", "category", "source",
+                                         "pair_direction", "source_model") if k in p})
         else:
             invalid += 1
     return kept, {"kept": len(kept), "unlabelled": unlabelled, "invalid": invalid}
 
 
-# ── pairs from hand-written groups ─────────────────────────────────────────────────────────────────────────────────
+# pairs from hand-written groups
 def pairs_from_groups(groups: Iterable[dict]) -> list[dict]:
     """
     One group = one question asked several ways, plus near-miss questions that look similar but mean something else:
@@ -221,12 +228,12 @@ def pairs_from_groups(groups: Iterable[dict]) -> list[dict]:
     """
     out = []
     for g in groups:
-        same = [" ".join(str(q).split()) for q in g.get("same", []) if str(q).strip()]
-        diff = [" ".join(str(q).split()) for q in g.get("different", []) if str(q).strip()]
+        same = [normalize_query(str(q)) for q in g.get("same", []) if str(q).strip()]
+        diff = [normalize_query(str(q)) for q in g.get("different", []) if str(q).strip()]
         cat = g.get("category") or g.get("topic") or "group"
         for i, a in enumerate(same):
             for b in same[i + 1:]:
                 out.append({"query_a": a, "query_b": b, "label": "equivalent", "category": cat, "source": "groups"})
             for b in diff:
                 out.append({"query_a": a, "query_b": b, "label": "different", "category": cat, "source": "groups"})
-    return dedupe([p for p in out if p["query_a"].lower() != p["query_b"].lower()])
+    return dedupe([p for p in out if p["query_a"] != p["query_b"]])

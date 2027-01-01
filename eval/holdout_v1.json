@@ -1,0 +1,302 @@
+[
+  {
+    "id": "H01",
+    "category": "Everyday reasoning",
+    "topic": "Bakery trays",
+    "seed": "A bakery has 53 buns. Each tray holds 8. How many trays are needed to hold all the buns?",
+    "same": "What is the fewest trays of capacity 8 needed for 53 buns?",
+    "different": "A bakery has 53 buns. Each tray holds 8. How many trays can it fill completely?",
+    "reference_seed": "7 trays",
+    "reference_different": "6 trays"
+  },
+  {
+    "id": "H02",
+    "category": "Everyday reasoning",
+    "topic": "Cycle rental",
+    "seed": "A cycle shop charges ₹35 to unlock a bike plus ₹12 per hour. What is the total for 4 hours?",
+    "same": "What would a 4-hour cycle ride cost at ₹12 an hour plus a one-time ₹35 unlock fee?",
+    "different": "A cycle shop charges ₹35 to unlock a bike plus ₹12 per hour. What is the total for 4 hours if the unlock fee is waived?",
+    "reference_seed": "₹83",
+    "reference_different": "₹48"
+  },
+  {
+    "id": "H03",
+    "category": "Everyday reasoning",
+    "topic": "Water level",
+    "seed": "A tank starts with 38 litres. After 9 litres drain out, 14 are added. How much water is in it now?",
+    "same": "How many litres remain after removing 9 litres from 38 and then pouring in 14?",
+    "different": "A tank starts with 38 litres. After 9 litres are added, 14 drain out. How much water is in it now?",
+    "reference_seed": "43 litres",
+    "reference_different": "33 litres"
+  },
+  {
+    "id": "H04",
+    "category": "Everyday reasoning",
+    "topic": "Midnight crossing",
+    "seed": "A bus leaves at 23:35 and arrives at 01:10 the next day in the same time zone. How many minutes is the trip?",
+    "same": "How many minutes pass from 23:35 to 01:10 the following day on the same clock?",
+    "different": "A bus leaves at 23:35 and arrives at 01:10 the next day in the same time zone. How many minutes of the trip are before midnight?",
+    "reference_seed": "95 minutes",
+    "reference_different": "25 minutes"
+  },
+  {
+    "id": "H05",
+    "category": "Everyday reasoning",
+    "topic": "Bead pattern",
+    "seed": "A repeating bead pattern starts amber, blue, green, amber, blue, green. Counting from 1, what colour is bead 20?",
+    "same": "Repeat amber then blue then green. If amber is bead 1, which colour occupies position 20?",
+    "different": "A repeating bead pattern starts amber, blue, green, amber, blue, green. Counting from 0, what colour is bead 20?",
+    "reference_seed": "blue",
+    "reference_different": "green"
+  },
+  {
+    "id": "H06",
+    "category": "Everyday reasoning",
+    "topic": "Painting shifts",
+    "seed": "Mina finishes one banner every 18 minutes and Tej one every 30 minutes. Working separately for 90 minutes each, how many banners do they finish altogether?",
+    "same": "Over 90 minutes, how many banners do Mina and Tej complete in total if they independently make one every 18 and 30 minutes respectively?",
+    "different": "Mina finishes one banner every 18 minutes and Tej one every 30 minutes. Working separately for 90 minutes each, how many more banners does Mina finish than Tej?",
+    "reference_seed": "8 banners",
+    "reference_different": "2 banners"
+  },
+  {
+    "id": "H07",
+    "category": "Language and roles",
+    "topic": "Parcel handoff",
+    "seed": "Rhea handed a sealed envelope to Yusuf, who passed it to Isha. Who received it directly from Rhea?",
+    "same": "An envelope went from Rhea to Yusuf to Isha. Who was the first recipient after Rhea?",
+    "different": "Rhea handed a sealed envelope to Yusuf, who passed it to Isha. Who received it directly from Yusuf?",
+    "reference_seed": "Yusuf",
+    "reference_different": "Isha"
+  },
+  {
+    "id": "H08",
+    "category": "Language and roles",
+    "topic": "Team placement",
+    "seed": "Lotus placed ahead of Cedar but behind Maple. Which of the three teams ranked first?",
+    "same": "Of Maple, Lotus and Cedar, who ranked highest if Maple beat Lotus and Lotus beat Cedar in the standings?",
+    "different": "Lotus placed ahead of Cedar but behind Maple. Which of the three teams ranked last?",
+    "reference_seed": "Maple",
+    "reference_different": "Cedar"
+  },
+  {
+    "id": "H09",
+    "category": "Language and roles",
+    "topic": "Station layout",
+    "seed": "The post office is west of the library. The station is directly north of the post office. In which quadrant (NE, NW, SE or SW) is the station from the library?",
+    "same": "From the library, walk west to the post office and then north to the station. In which quadrant relative to the library is the station?",
+    "different": "The post office is west of the library. The station is directly north of the post office. In which quadrant (NE, NW, SE or SW) is the library from the station?",
+    "reference_seed": "NW",
+    "reference_different": "SE"
+  },
+  {
+    "id": "H10",
+    "category": "Language and roles",
+    "topic": "Conditional logic",
+    "seed": "Every glider in a club is yellow. Kite is a yellow aircraft in the club. Must Kite be a glider?",
+    "same": "All club gliders are yellow. Does knowing that club aircraft Kite is yellow prove it is a glider?",
+    "different": "Every glider in a club is yellow. Kite is a glider in the club. Must Kite be yellow?",
+    "reference_seed": "No, other aircraft could also be yellow.",
+    "reference_different": "Yes, every club glider is yellow."
+  },
+  {
+    "id": "H11",
+    "category": "Language and roles",
+    "topic": "Museum slots",
+    "seed": "A museum opens only on Wednesday, Friday and Sunday. Which is its first open day strictly after Friday?",
+    "same": "With visits allowed only on Wednesday, Friday and Sunday, what is the next visiting day after Friday?",
+    "different": "A museum opens only on Wednesday, Friday and Sunday. Which is its last open day strictly before Friday?",
+    "reference_seed": "Sunday",
+    "reference_different": "Wednesday"
+  },
+  {
+    "id": "H12",
+    "category": "Language and roles",
+    "topic": "Editing scope",
+    "seed": "In the phrase \"silver leaves under silver skies\", replace only the first occurrence of \"silver\" with \"gold\". Return the phrase.",
+    "same": "Change the first \"silver\" in \"silver leaves under silver skies\" to \"gold\" and leave everything else unchanged. What is the result?",
+    "different": "In the phrase \"silver leaves under silver skies\", replace only the last occurrence of \"silver\" with \"gold\". Return the phrase.",
+    "reference_seed": "gold leaves under silver skies",
+    "reference_different": "silver leaves under gold skies"
+  },
+  {
+    "id": "H13",
+    "category": "Software and data",
+    "topic": "Python partition",
+    "seed": "In Python, what is \"north-east-west\".partition(\"-\")[0]?",
+    "same": "Which string does Python return at index 0 of \"north-east-west\".partition(\"-\")?",
+    "different": "In Python, what is \"north-east-west\".rpartition(\"-\")[0]?",
+    "reference_seed": "north",
+    "reference_different": "north-east"
+  },
+  {
+    "id": "H14",
+    "category": "Software and data",
+    "topic": "Dictionary fallback",
+    "seed": "In Python, d = {\"seats\": 0}. What does d.get(\"seats\", 7) return?",
+    "same": "What value does Python give for {\"seats\": 0}.get(\"seats\", 7)?",
+    "different": "In Python, d = {\"seats\": 0}. What does d.get(\"seats\") or 7 return?",
+    "reference_seed": "0",
+    "reference_different": "7"
+  },
+  {
+    "id": "H15",
+    "category": "Software and data",
+    "topic": "Counting distinct values",
+    "seed": "A table votes has one column town with rows Pune, Pune, Kochi and Surat. What is the result of SELECT COUNT(DISTINCT town) FROM votes?",
+    "same": "In SQL, how many distinct towns are counted in votes if town contains Pune, Pune, Kochi and Surat?",
+    "different": "A table votes has one column town with rows Pune, Pune, Kochi and Surat. What is the result of SELECT COUNT(town) FROM votes?",
+    "reference_seed": "3",
+    "reference_different": "4"
+  },
+  {
+    "id": "H16",
+    "category": "Software and data",
+    "topic": "Set operations",
+    "seed": "For Python sets A = {2, 4, 7} and B = {4, 6, 7}, what is A - B?",
+    "same": "Which elements are in {2, 4, 7} but absent from {4, 6, 7}? Give a set.",
+    "different": "For Python sets A = {2, 4, 7} and B = {4, 6, 7}, what is B - A?",
+    "reference_seed": "{2}",
+    "reference_different": "{6}"
+  },
+  {
+    "id": "H17",
+    "category": "Software and data",
+    "topic": "Grid navigation",
+    "seed": "A spreadsheet cursor starts in C7. Move two columns right and three rows up. What is the destination cell?",
+    "same": "Starting at spreadsheet cell C7, which cell is three rows above and two columns to the right?",
+    "different": "A spreadsheet cursor starts in C7. Move two columns right and three rows down. What is the destination cell?",
+    "reference_seed": "E4",
+    "reference_different": "E10"
+  },
+  {
+    "id": "H18",
+    "category": "Software and data",
+    "topic": "Loop control",
+    "seed": "In Python, a loop visits 1, 2, 3, 4 in order. It executes continue at 2 and otherwise prints the number. Which numbers print?",
+    "same": "What sequence is printed if a Python loop over 1, 2, 3, 4 skips printing 2 with continue and prints each other number?",
+    "different": "In Python, a loop visits 1, 2, 3, 4 in order. It executes break at 2 and otherwise prints the number. Which numbers print?",
+    "reference_seed": "1, 3, 4",
+    "reference_different": "1"
+  },
+  {
+    "id": "H19",
+    "category": "Precision and boundaries",
+    "topic": "Gate boundary",
+    "seed": "A gallery admits visitors aged 16 or older. Can a visitor aged exactly 16 enter?",
+    "same": "If the minimum age for entering the gallery is 16 inclusive, is someone aged 16 allowed in?",
+    "different": "A gallery admits visitors older than 16. Can a visitor aged exactly 16 enter?",
+    "reference_seed": "yes",
+    "reference_different": "no"
+  },
+  {
+    "id": "H20",
+    "category": "Precision and boundaries",
+    "topic": "Identifier case",
+    "seed": "An inventory lookup is case-sensitive. Will the code Ax7 match the stored key AX7?",
+    "same": "Does Ax7 equal AX7 when an inventory search distinguishes uppercase from lowercase?",
+    "different": "An inventory lookup is case-sensitive. Will the code AX7 match the stored key AX7?",
+    "reference_seed": "no",
+    "reference_different": "yes"
+  },
+  {
+    "id": "H21",
+    "category": "Precision and boundaries",
+    "topic": "Container units",
+    "seed": "A crate holds 6 bottles of 250 mL each. What is the total volume in litres? Return just the number.",
+    "same": "How many litres do six 250 mL bottles hold together? Return just the number.",
+    "different": "A crate holds 6 bottles of 250 mL each. What is the total volume in millilitres? Return just the number.",
+    "reference_seed": "1.5",
+    "reference_different": "1500"
+  },
+  {
+    "id": "H22",
+    "category": "Precision and boundaries",
+    "topic": "Signed reading",
+    "seed": "A sensor reading went from -4 to +9. What is the signed change, final minus initial?",
+    "same": "Calculate final minus initial when a sensor starts at negative four and ends at positive nine.",
+    "different": "A sensor reading went from +9 to -4. What is the signed change, final minus initial?",
+    "reference_seed": "+13",
+    "reference_different": "-13"
+  },
+  {
+    "id": "H23",
+    "category": "Precision and boundaries",
+    "topic": "Rounding",
+    "seed": "Round 8.46 to the nearest tenth.",
+    "same": "What is 8.46 rounded to one decimal place?",
+    "different": "Truncate 8.46 to the tenth without rounding up.",
+    "reference_seed": "8.5",
+    "reference_different": "8.4"
+  },
+  {
+    "id": "H24",
+    "category": "Precision and boundaries",
+    "topic": "Calendar inclusion",
+    "seed": "A stall is open every day from 12 April through 19 April, both dates included. How many days is it open?",
+    "same": "Counting 12 April and 19 April as open days along with every day between them, how many days does the stall open?",
+    "different": "A stall is open every day strictly between 12 April and 19 April, both dates excluded. How many days is it open?",
+    "reference_seed": "8 days",
+    "reference_different": "6 days"
+  },
+  {
+    "id": "H25",
+    "category": "Hinglish",
+    "topic": "Auto fare",
+    "seed": "Auto ka total bill ₹156 hai. Teen dost barabar split karein toh har ek kitna dega?",
+    "same": "₹156 ka auto fare teen log equally baant rahe hain. Per person kitna hua?",
+    "different": "Auto ka total bill ₹156 hai. Teen dost hain, lekin sirf do log bill equally split karenge. Har paying dost kitna dega?",
+    "reference_seed": "₹52",
+    "reference_different": "₹78"
+  },
+  {
+    "id": "H26",
+    "category": "Hinglish",
+    "topic": "Sports score",
+    "seed": "Kabaddi match mein Neel team ke 29 points aur Gulab team ke 24 points hain. Kaunsi team aage hai?",
+    "same": "Neel ke 29 aur Gulab ke 24 points hain. Kabaddi mein lead kis team ki hai?",
+    "different": "Kabaddi match mein Neel team ke 29 points aur Gulab team ke 24 points hain. Kaunsi team peeche hai?",
+    "reference_seed": "Neel",
+    "reference_different": "Gulab"
+  },
+  {
+    "id": "H27",
+    "category": "Hinglish",
+    "topic": "Metro stops",
+    "seed": "Metro ka route A, B, C, D, E hai. B par chadhe aur E par utare. B aur E ke beech kitne stations hain, dono ko chhod ke?",
+    "same": "A, B, C, D, E wali metro mein B se E tak sirf intermediate stations gino. Kitne hue?",
+    "different": "Metro ka route A, B, C, D, E hai. B par chadhe aur E par utare. B se E tak kitne stations hain, dono ko mila ke?",
+    "reference_seed": "2 stations",
+    "reference_different": "4 stations"
+  },
+  {
+    "id": "H28",
+    "category": "Hinglish",
+    "topic": "Train delay",
+    "seed": "Train ka scheduled arrival 17:40 hai. Agar train 25 minute late aaye toh actual arrival time kya hoga?",
+    "same": "17:40 par aane wali train ko 25 minutes ka delay hai. Ab kitne baje aayegi?",
+    "different": "Train ka scheduled arrival 17:40 hai. Agar train 25 minute early aaye toh actual arrival time kya hoga?",
+    "reference_seed": "18:05",
+    "reference_different": "17:15"
+  },
+  {
+    "id": "H29",
+    "category": "Hinglish",
+    "topic": "Book exchange",
+    "seed": "Kavya ne Aman ko ek novel diya aur Aman ne Tara ko ek comic di. Tara ko kaunsi kitab mili?",
+    "same": "Aman ko Kavya se novel mila, aur Tara ko Aman se comic mili. Tara ko kya mila?",
+    "different": "Kavya ne Aman ko ek novel diya aur Aman ne Tara ko ek comic di. Aman ko kaunsi kitab mili?",
+    "reference_seed": "comic",
+    "reference_different": "novel"
+  },
+  {
+    "id": "H30",
+    "category": "Hinglish",
+    "topic": "Canteen tokens",
+    "seed": "Canteen mein 5 chai aur 3 coffee order ki. Har chai ka 1 token aur har coffee ke 2 tokens lagte hain. Total kitne tokens chahiye?",
+    "same": "5 chai ke liye ek-ek token aur 3 coffee ke liye do-do tokens dene hain. Kul kitne tokens lagenge?",
+    "different": "Canteen mein 5 chai aur 3 coffee order ki. Har chai ke 2 tokens aur har coffee ka 1 token lagta hai. Total kitne tokens chahiye?",
+    "reference_seed": "11 tokens",
+    "reference_different": "13 tokens"
+  }
+]

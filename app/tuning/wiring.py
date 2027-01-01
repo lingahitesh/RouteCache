@@ -2,15 +2,14 @@
 
 from __future__ import annotations
 
-import json
 import logging
 from pathlib import Path
 
+from app.pair_schema import development_pairs
 from .tuner import ThresholdTuner, make_canary
 
 log = logging.getLogger("routecache.tuning")
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-EVALUATION_DIR = PROJECT_ROOT / "eval" / "stress_sets"
 
 
 def _development_canary(path_value: str | None, embed_fn, verifier):
@@ -20,16 +19,21 @@ def _development_canary(path_value: str | None, embed_fn, verifier):
     path = Path(path_value)
     if not path.is_absolute():
         path = PROJECT_ROOT / path
-    if EVALUATION_DIR in path.parents:
-        raise ValueError("Evaluation stress sets cannot be used as tuning canaries.")
-    pairs = json.loads(path.read_text(encoding="utf-8"))
-    return make_canary(
-        pairs,
-        embed_fn,
-        lambda first, second: verifier.check(
-            new_query=first, cached_query=second
-        ).verdict == "SAFE",
-    )
+    pairs = development_pairs(path)
+    batch = getattr(getattr(embed_fn, "__self__", None), "embed_batch", None)
+    if callable(batch) and pairs:
+        from app.risk.parity import normalize_query
+        texts = list(dict.fromkeys(normalize_query(p[key]) for p in pairs for key in ("query_a", "query_b")))
+        vectors = dict(zip(texts, batch(texts), strict=True))
+        embed_fn = vectors.__getitem__
+
+    def safe(first, second):
+        decision = verifier.check(new_query=first, cached_query=second).verdict
+        if decision not in ("SAFE", "UNSAFE"):
+            raise ValueError("Invalid verifier verdict in development canary")
+        return decision == "SAFE"
+
+    return make_canary(pairs, embed_fn, safe)
 
 
 def build_tuner(config, embed_fn, verifier) -> ThresholdTuner:
@@ -43,6 +47,8 @@ def build_tuner(config, embed_fn, verifier) -> ThresholdTuner:
         except Exception as exc:
             # Tuning must never silently fall back to the held-out test set.
             log.warning("Development tuner canary unavailable: %s", exc)
+    if tcfg.mode == "auto" and canary is None:
+        log.warning("No development canary available. Automatic threshold changes are blocked.")
     return ThresholdTuner.from_config(
         tcfg,
         config.cache.t_low,

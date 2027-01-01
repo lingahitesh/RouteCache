@@ -1,19 +1,8 @@
-﻿"""
-Generate routing labels by running both small and large models on a
-query set and comparing quality with the judge.
+"""Generate routing labels from paired model responses.
 
-This is the most expensive script in the project (API calls to 3 models
-per query). Run it ONCE, cache everything (NFR-8), replay for free.
-
-Label logic (Detailed Design Doc Section 4.5, Lesson 7, Section 7):
-  - Run small model on query -> answer_small
-  - Run large model on query -> answer_large
-  - Judge compares both (pairwise, both orderings)
-  - If small is "good enough" (tie or win): label = 0 (route to small)
-  - If large wins clearly: label = 1 (route to large)
-
-Build Plan: Step 10
-Fix 1.3: Proper train/test split, held-out metrics, score variance guard
+The judge compares both answer orders. Label 0 means the small model
+suffices and label 1 means the large model is required. Uncached requests
+can incur charges for both model responses and the judge.
 """
 
 import json
@@ -28,7 +17,7 @@ from app.adapters.adapters import GroqAdapter, GeminiAdapter, RetryingAdapter
 from app.router.features import extract_router_features
 from app.risk.risk import extract as extract_risk
 from app.router.logistic import LogisticRouter
-from app.router.labels import unresolved_reason, trainable, ANSWER_STYLE_PROMPT, JUDGE_PROMPT, LABEL_VERSION, merge_results, parse_verdict, resolve_label
+from app.router.labels import unresolved_reason, trainable, ANSWER_STYLE_PROMPT, JUDGE_PROMPT, LABEL_VERSION, merge_results, parse_verdict, resolve_label, should_save_logistic_router
 from app.errors import ProviderError
 from app.utils.paths import get_data_dir
 from app.adapters.adapters import ResponseDiskCache
@@ -42,7 +31,6 @@ large_adapter = RetryingAdapter(GroqAdapter(config.models["large"], disk_cache))
 # not differences between judge models.
 judge_adapter = RetryingAdapter(GeminiAdapter(config.models["judge1"], disk_cache))
 
-# Load training queries (you need to prepare this file)
 queries_path = get_data_dir() / "router_training_queries.json"
 if not queries_path.exists():
     print("ERROR: Create data/router_training_queries.json first.")
@@ -53,8 +41,7 @@ if not queries_path.exists():
 with open(queries_path, encoding="utf-8-sig") as f:
     queries = list(dict.fromkeys(q.strip() for q in json.load(f) if q.strip()))      # drop duplicates, keep order
 
-# Labels accumulate across runs: queries already labelled with THIS judge prompt / label rule are not asked again, so you can
-# label 100 queries at a time. Rows from an older prompt or rule are dropped (they are not comparable).
+# Reuse labels only when the judge prompt and labelling rule match.
 output_path = get_data_dir() / "router_labels_v2.json"
 previous = []
 if output_path.exists():
@@ -63,7 +50,7 @@ if output_path.exists():
 done = {r["query"] for r in previous}
 todo = [q for q in queries if q not in done]
 print(f"{len(previous)} labels from earlier runs kept; {len(todo)} of {len(queries)} queries still to label.")
-print(f"This calls 4 models per query. Total API calls: ~{len(todo) * 4}")
+print(f"This calls 3 models per query. Total API calls: ~{len(todo) * 3}")
 print(f"Estimated time with rate limiting: ~{len(todo) * 2 / 60:.1f} minutes")
 
 
@@ -74,7 +61,7 @@ features_list = []
 labels = []
 results = []
 incomplete = []
-unresolved_rows = []      # judged but no usable label: saved to data/router_labels_unresolved.json so you can read and adjudicate them
+unresolved_rows = []  # Retain inconclusive judgements for manual review.
 unresolved_path = get_data_dir() / "router_labels_unresolved.json"
 
 for i, query in enumerate(todo):
@@ -90,7 +77,7 @@ for i, query in enumerate(todo):
         incomplete.append({"query": query, "reason": str(exc)})
         time.sleep(2)
         continue
-    
+
     # Judge order A=small/B=large, then reverse with the same judge.
     judge_msg_1 = [{"role": "user", "content": JUDGE_PROMPT.format(
         question=query, answer_a=r_small.text, answer_b=r_large.text
@@ -101,6 +88,7 @@ for i, query in enumerate(todo):
         print(f"       judge failed: {exc}")
         incomplete.append({"query": query, "reason": f"judge: {exc}"})
         continue
+    time.sleep(1)
 
     judge_msg_2 = [{"role": "user", "content": JUDGE_PROMPT.format(
         question=query, answer_a=r_large.text, answer_b=r_small.text
@@ -111,6 +99,7 @@ for i, query in enumerate(todo):
         print(f"       judge failed: {exc}")
         incomplete.append({"query": query, "reason": f"judge: {exc}"})
         continue
+    time.sleep(1)
 
     raw_v1, raw_v2 = j1.text.strip(), j2.text.strip()
     v1, v2 = parse_verdict(raw_v1), parse_verdict(raw_v2)
@@ -170,7 +159,7 @@ if unresolved_rows:
 if incomplete:
     print("Incomplete answers mean a model hit its output limit: raise models.<name>.max_tokens or set reasoning_effort: low in config.yaml.")
 
-# Fix 1.3: Extract features from ALL labels (existing + new)
+# Extract features from ALL labels (existing + new)
 print(f"\nExtracting features from all {len(existing_results)} labels...")
 all_features = []
 all_labels = []
@@ -229,16 +218,16 @@ if X_test is not None:
         prob = router.predict(TempFeatures())
         test_probs.append(prob)
         test_preds.append(1 if prob >= config.router.threshold else 0)
-    
+
     test_probs = np.array(test_probs)
     test_preds = np.array(test_preds)
-    
+
     # Metrics
     test_acc = np.mean(test_preds == y_test)
     auc = roc_auc_score(y_test, test_probs)
     brier = brier_score_loss(y_test, test_probs)
     tn, fp, fn, tp = confusion_matrix(y_test, test_preds).ravel()
-    
+
     print(f"\n✓ Held-out test metrics:")
     print(f"  Accuracy: {test_acc:.2%}")
     print(f"  AUROC: {auc:.3f}")
@@ -246,8 +235,8 @@ if X_test is not None:
     print(f"  Confusion matrix:")
     print(f"    TN={tn}, FP={fp}")
     print(f"    FN={fn}, TP={tp}")
-    
-    # Score variance guard (Fix 1.3)
+
+    # Score variance guard
     score_std = np.std(test_probs)
     print(f"\n  Score std dev: {score_std:.3f}")
     if score_std < 0.10:
@@ -259,10 +248,14 @@ else:
 
 # Only replace the router file with a model that earned it. A useless model on disk is worse than none:
 # it makes /health look fine while every query is routed on noise.
-if gate_ok:
+save_it, why_not = should_save_logistic_router(config.router.model, gate_ok)
+if save_it:
     router.save()
     print(f"\n✓ Model saved to: {config.router.model_path}")
-else:
+elif not gate_ok:
     print(f"\n✗ NOT saved: held-out AUROC {auc:.3f} (need >= 0.70) and score std {score_std:.3f} (need >= 0.10).")
     print(f"  {config.router.model_path} was left untouched.")
     print("  Run scripts/router_experiment.py to see whether any input can predict these labels.")
+else:
+    print(f"\n✗ {why_not}")
+    print(f"  {config.router.model_path} was left untouched. The labels themselves were saved.")

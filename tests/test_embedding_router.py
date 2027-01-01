@@ -107,3 +107,11 @@ def test_oof_probabilities_are_honest_on_noise():
     p = R.oof_probabilities(rng.normal(size=(200, 20)), y, 0.01)
     from sklearn.metrics import roc_auc_score
     assert roc_auc_score(y, p) < 0.65
+
+
+def test_relative_model_path_means_project_root_not_current_directory(tmp_path, monkeypatch):
+    r = ER.EmbeddingRouter(embed=lambda q: np.zeros(D))
+    r.model_path = "data/some_router_for_test.pkl"
+    monkeypatch.chdir(tmp_path)                       # e.g. the script was started from scripts/
+    assert r._path() == ER._project_root() / "data" / "some_router_for_test.pkl"
+    assert tmp_path not in r._path().parents

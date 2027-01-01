@@ -1,0 +1,2909 @@
+[
+  {
+    "review_id": "M001",
+    "query_a": "Write a simple sentence using the word lampshade.",
+    "query_b": "Write one simple sentence using the word lampshade.",
+    "cached_answer": "The lampshade cast a soft glow over the table.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M002",
+    "query_a": "Which sport typically uses a javelin?",
+    "query_b": "Name the sport most associated with a javelin.",
+    "cached_answer": "Athletics (track and field)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M003",
+    "query_a": "Use sunflower in a short sentence.",
+    "query_b": "Write one simple sentence using the word sunflower.",
+    "cached_answer": "The sunflower turned its bright face toward the sun.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M004",
+    "query_a": "Give a typical use of a carpenter's square.",
+    "query_b": "Describe one common use for a carpenter's square.",
+    "cached_answer": "A carpenter's square is commonly used to check and mark right angles when laying out cuts.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M005",
+    "query_a": "Suggest a word similar in meaning to scarce.",
+    "query_b": "Give one synonym for the adjective scarce.",
+    "cached_answer": "rare",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M006",
+    "query_a": "Give a simple idea for organising a messy tool drawer.",
+    "query_b": "Suggest one way to organise a messy tool drawer.",
+    "cached_answer": "Use dividers or small containers to separate tools by type (e.g., screws, wrenches, pliers) and keep each group in its own section.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M007",
+    "query_a": "What causes condensation on cold glasses?",
+    "query_b": "What is the cause of condensation on cold glasses?",
+    "cached_answer": "Condensation forms when warm, moist air contacts a cold glass, cooling the air to its dew point so water vapor condenses into liquid droplets.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M008",
+    "query_a": "Hindi word baarish ka English meaning batao.",
+    "query_b": "Hindi word baarish ka English matlab batao.",
+    "cached_answer": "rain",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M009",
+    "query_a": "What is the main role of a configuration file in software?",
+    "query_b": "What is the role of a configuration file in software?",
+    "cached_answer": "A configuration file stores settings and parameters that customize how software runs.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M010",
+    "query_a": "Give a simple idea for organising a busy laundry area.",
+    "query_b": "Suggest a way to organise a busy laundry area.",
+    "cached_answer": "Create zones: a sorting table, a stackable drying rack, labeled bins for colors, and a rolling cart for detergents and tools.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M011",
+    "query_a": "In one respect, how do a tuple and a dictionary differ?",
+    "query_b": "State one difference between a tuple and a dictionary.",
+    "cached_answer": "A tuple is immutable, while a dictionary is mutable.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M012",
+    "query_a": "Use starfish in a short sentence.",
+    "query_b": "Write one simple sentence using the word starfish.",
+    "cached_answer": "The starfish clung to the tide pool wall.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M013",
+    "query_a": "Name the sport most associated with a shuttlecock.",
+    "query_b": "Name the sport associated with a shuttlecock.",
+    "cached_answer": "Badminton.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M014",
+    "query_a": "Give one synonym for the adjective brief.",
+    "query_b": "Give a synonym for the adjective brief.",
+    "cached_answer": "concise",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M015",
+    "query_a": "What is the main function of the cornea?",
+    "query_b": "What is the primary function of the cornea?",
+    "cached_answer": "The cornea’s primary function is to refract light and protect the eye.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M016",
+    "query_a": "Give one difference between static and dynamic typing.",
+    "query_b": "State one difference between static and dynamic typing.",
+    "cached_answer": "Static typing checks types at compile time, while dynamic typing checks them at runtime.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M017",
+    "query_a": "Describe a common use for a fish ladder.",
+    "query_b": "Describe one common use for a fish ladder.",
+    "cached_answer": "A fish ladder is commonly used to help fish bypass dams and reach upstream spawning grounds.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M018",
+    "query_a": "Give a typical use of a salad spinner.",
+    "query_b": "Describe one common use for a salad spinner.",
+    "cached_answer": "A salad spinner is commonly used to quickly dry washed lettuce and other greens before serving.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M019",
+    "query_a": "Describe one common use for a potter's wheel.",
+    "query_b": "Describe a common use for a potter's wheel.",
+    "cached_answer": "A potter's wheel is commonly used to shape and form clay vessels such as bowls, cups, and vases.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M020",
+    "query_a": "Write one simple sentence using the word toothbrush.",
+    "query_b": "Write a simple sentence using the word toothbrush.",
+    "cached_answer": "I brushed my teeth with a new toothbrush.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M021",
+    "query_a": "What is the main role of a virtual environment in software?",
+    "query_b": "What is the role of a virtual environment in software?",
+    "cached_answer": "A virtual environment isolates a project’s dependencies, ensuring that libraries and tools used by that software do not interfere with other projects or system-wide packages.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M022",
+    "query_a": "Describe a common use for a bird feeder.",
+    "query_b": "Describe one common use for a bird feeder.",
+    "cached_answer": "A bird feeder is commonly used to attract wild birds to a backyard for observation and enjoyment.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M023",
+    "query_a": "Describe one distinctive feature of Yakshagana.",
+    "query_b": "Describe a distinctive feature of Yakshagana.",
+    "cached_answer": "Yakshagana is distinguished by its elaborate, colorful masks and the dramatic, rhythmic dialogue delivered in a highly stylized, chant‑like manner.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Yakshagana is known for painted faces and large headgear, not masks."
+  },
+  {
+    "review_id": "M024",
+    "query_a": "Name the Indian state or union territory that contains the Mysore Palace.",
+    "query_b": "In which Indian state or union territory is the Mysore Palace located?",
+    "cached_answer": "Karnataka",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M025",
+    "query_a": "Give a creative way to reuse a cereal box.",
+    "query_b": "Give one creative way to reuse a cereal box.",
+    "cached_answer": "Turn it into a mini‑garden seed starter by cutting a window, adding drainage holes, and planting herbs inside.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M026",
+    "query_a": "Explain nitrogen fixation to a school student.",
+    "query_b": "Explain nitrogen fixation to a school pupil.",
+    "cached_answer": "Nitrogen fixation is when special bacteria turn invisible air nitrogen into a form plants can eat, like turning invisible gas into food for plants.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M027",
+    "query_a": "Give a made-up first name to a quiet artist.",
+    "query_b": "Suggest one fictional first name for a quiet artist.",
+    "cached_answer": "Elara",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M028",
+    "query_a": "Suggest a new use for a wooden crate.",
+    "query_b": "Give one creative way to reuse a wooden crate.",
+    "cached_answer": "Turn it into a rustic wall‑mounted bookshelf by adding brackets and a few shelves.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M029",
+    "query_a": "Which continent is Chile in?",
+    "query_b": "Which continent is Chile located in?",
+    "cached_answer": "South America.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M030",
+    "query_a": "Draft concise image alt text showing a houseboat in the mist.",
+    "query_b": "Write short alt text for a photo of a houseboat in the mist.",
+    "cached_answer": "Houseboat drifting in misty waters.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M031",
+    "query_a": "Suggest a single word for the texture of a piece of cork.",
+    "query_b": "Give an adjective describing the texture of a piece of cork.",
+    "cached_answer": "Porous.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M032",
+    "query_a": "Which continent is Cambodia in?",
+    "query_b": "Which continent is Cambodia located in?",
+    "cached_answer": "Asia",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M033",
+    "query_a": "Give a reason to carry a rain cover on a day outing.",
+    "query_b": "Suggest one reason to pack a rain cover for a day trip.",
+    "cached_answer": "To protect your gear from unexpected showers.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M034",
+    "query_a": "Suggest a word similar in meaning to sluggish.",
+    "query_b": "Give a synonym for the adjective sluggish.",
+    "cached_answer": "lethargic",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M035",
+    "query_a": "Invite a friend to a hostel book donation drive in one sentence.",
+    "query_b": "Write a short invitation to a hostel book donation drive.",
+    "cached_answer": "¡Únete al día de donación de libros en nuestro hostal! Trae tus libros usados y ayuda a crear una pequeña biblioteca para viajeros; te esperamos el sábado 15 de mayo, de 10 a 14 h, en el salón común.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Two sentences instead of one, in Spanish, with a made-up date."
+  },
+  {
+    "review_id": "M036",
+    "query_a": "Suggest a new use for a cereal box.",
+    "query_b": "Give one creative way to reuse a cereal box.",
+    "cached_answer": "Turn it into a mini‑garden seed starter by cutting a window, adding drainage holes, and planting herbs inside.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M037",
+    "query_a": "Give a simple idea for organising a drawer of old receipts.",
+    "query_b": "Suggest one way to organise a drawer of old receipts.",
+    "cached_answer": "Sort them by year and place each year’s receipts in separate labeled envelopes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M038",
+    "query_a": "Describe a common use for a dustpan.",
+    "query_b": "Describe one common use for a dustpan.",
+    "cached_answer": "A dustpan is commonly used to sweep up and collect small debris from a floor.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M039",
+    "query_a": "Suggest a catchy name for a badminton team.",
+    "query_b": "Suggest one catchy name for a badminton team.",
+    "cached_answer": "SmashStorm Flyers",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M040",
+    "query_a": "Write a short invitation to a midnight poetry reading.",
+    "query_b": "Write a brief invitation to a midnight poetry reading.",
+    "cached_answer": "You are warmly invited to join us for a midnight poetry reading this Saturday, 12:00 AM at the Old Library Hall.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Contains a made-up date or venue; not safe to reuse as it stands."
+  },
+  {
+    "review_id": "M041",
+    "query_a": "Describe the flavour of rambutan in a few words.",
+    "query_b": "Describe the taste of rambutan in a few words.",
+    "cached_answer": "Sweet, slightly tart, and juicy with a hint of tropical floral flavor.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M042",
+    "query_a": "Suggest a concise email subject about a damaged parcel.",
+    "query_b": "Suggest a short email subject about a damaged parcel.",
+    "cached_answer": "Damaged Parcel – Immediate Assistance Required",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M043",
+    "query_a": "Describe one distinctive feature of Kuchipudi.",
+    "query_b": "Describe a distinctive feature of Kuchipudi.",
+    "cached_answer": "Kuchipudi is distinguished by its graceful, fluid dance movements combined with expressive facial gestures and intricate footwork.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M044",
+    "query_a": "Give one synonym for the adjective fragile.",
+    "query_b": "Give a synonym for the adjective fragile.",
+    "cached_answer": "delicate",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M045",
+    "query_a": "Name the sport most associated with a cricket bat.",
+    "query_b": "Name the sport associated with a cricket bat.",
+    "cached_answer": "Cricket.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M046",
+    "query_a": "Which sport typically uses a tennis racket?",
+    "query_b": "Name the sport most associated with a tennis racket.",
+    "cached_answer": "Tennis.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M047",
+    "query_a": "Suggest one catchy name for a college film society.",
+    "query_b": "Suggest a catchy name for a college film society.",
+    "cached_answer": "CineVerse Society",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M048",
+    "query_a": "Give one adjective describing the texture of a pine cone.",
+    "query_b": "Give an adjective describing the texture of a pine cone.",
+    "cached_answer": "Scaly",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M049",
+    "query_a": "Explain a race condition in simple English.",
+    "query_b": "Explain a race condition in plain English.",
+    "cached_answer": "A race condition happens when two or more processes try to change the same data at the same time, and the final result depends on who finishes first.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M050",
+    "query_a": "What is the cause of a spoon looking bent underwater?",
+    "query_b": "What causes a spoon looking bent underwater?",
+    "cached_answer": "Refraction of light as it passes from water to air bends the image, making the spoon appear bent.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M051",
+    "query_a": "Suggest one catchy name for a vinyl record shop.",
+    "query_b": "Suggest a catchy name for a vinyl record shop.",
+    "cached_answer": "Spin & Groove Vinyl Shop",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M052",
+    "query_a": "What is the purpose of a tap aerator?",
+    "query_b": "What is the main purpose of a tap aerator?",
+    "cached_answer": "The main purpose of a tap aerator is to mix air with water to reduce splashing, improve water flow, and conserve water.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M053",
+    "query_a": "Suggest a fictional first name for a forgetful professor.",
+    "query_b": "Suggest one fictional first name for a forgetful professor.",
+    "cached_answer": "Eldric",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M054",
+    "query_a": "Explain the reason for a candle going out under a jar.",
+    "query_b": "What is the cause of a candle going out under a jar?",
+    "cached_answer": "The flame is extinguished because the jar blocks oxygen, starving the candle of the air it needs to burn.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M055",
+    "query_a": "Name the sport most associated with a football goalpost.",
+    "query_b": "Name the sport associated with a football goalpost.",
+    "cached_answer": "American football",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "A football goalpost is most associated with association football (soccer)."
+  },
+  {
+    "review_id": "M056",
+    "query_a": "Explain a buffer underrun in plain English.",
+    "query_b": "Explain a buffer underrun in simple English.",
+    "cached_answer": "A buffer underrun happens when a device runs out of data to play or process before it’s ready, causing a pause or glitch.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M057",
+    "query_a": "Give a synonym for the adjective cheerful.",
+    "query_b": "Give one synonym for the adjective cheerful.",
+    "cached_answer": "happy",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M058",
+    "query_a": "Give a typical use of a spice grinder.",
+    "query_b": "Describe a common use for a spice grinder.",
+    "cached_answer": "A spice grinder is commonly used to freshly grind whole spices into a fine powder for cooking.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M059",
+    "query_a": "Name the continent containing Laos.",
+    "query_b": "Which continent is Laos in?",
+    "cached_answer": "Asia",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M060",
+    "query_a": "What is the primary function of the tongue during swallowing?",
+    "query_b": "What is the main function of the tongue during swallowing?",
+    "cached_answer": "The tongue propels the food bolus toward the pharynx and helps initiate the swallowing reflex.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M061",
+    "query_a": "Which continent is Ghana in?",
+    "query_b": "Which continent is Ghana located in?",
+    "cached_answer": "Africa",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M062",
+    "query_a": "Suggest one way to organise a toy basket.",
+    "query_b": "Suggest a way to organise a toy basket.",
+    "cached_answer": "Separate toys by type (e.g., cars, blocks, dolls) and store each group in labeled bins or compartments within the basket.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M063",
+    "query_a": "baarish ki boondein ke baare mein Hindi mein ek line banao.",
+    "query_b": "baarish ki boondein par ek chhoti si Hindi line likho.",
+    "cached_answer": "बारिश की बूंदें धरती को चूमती हैं, जैसे मीठी यादें।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M064",
+    "query_a": "Explain the reason for the flicker of a candle flame.",
+    "query_b": "What is the cause of the flicker of a candle flame?",
+    "cached_answer": "The flicker is caused by turbulence in the air that disturbs the flow of hot gases and the mixing of fuel and oxygen, changing the flame’s shape and brightness.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M065",
+    "query_a": "Write brief alt text for a photo of a toddler watering marigolds.",
+    "query_b": "Write short alt text for a photo of a toddler watering marigolds.",
+    "cached_answer": "Toddler watering marigolds in a sunny garden.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Adds details not given in the request; check them against the photo."
+  },
+  {
+    "review_id": "M066",
+    "query_a": "Suggest one reason to pack a sun hat for a day trip.",
+    "query_b": "Suggest a reason to pack a sun hat for a day trip.",
+    "cached_answer": "It protects your face and eyes from harmful UV rays.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M067",
+    "query_a": "Write a short invitation to a weekend pottery class.",
+    "query_b": "Write a brief invitation to a weekend pottery class.",
+    "cached_answer": "¡Te invitamos a nuestro taller de cerámica este fin de semana! Ven el sábado o domingo de 10 a.m. a 2 p.m. y descubre el arte de modelar con tus manos. ¡Plazas limitadas, reserva ya!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Answered in Spanish to an English request; check your language policy."
+  },
+  {
+    "review_id": "M068",
+    "query_a": "Name the continent containing Vietnam.",
+    "query_b": "Which continent is Vietnam in?",
+    "cached_answer": "Asia",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M069",
+    "query_a": "Explain the reason for a kettle whistling.",
+    "query_b": "What causes a kettle whistling?",
+    "cached_answer": "A kettle whistles when steam builds up inside and escapes through a small opening, creating a high‑frequency sound.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M070",
+    "query_a": "Suggest one catchy name for a youth choir.",
+    "query_b": "Suggest a catchy name for a youth choir.",
+    "cached_answer": "Youth Harmony Voices",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M071",
+    "query_a": "Explain composting to a school student.",
+    "query_b": "Explain composting to a school pupil.",
+    "cached_answer": "Composting is turning food scraps and yard waste into dark, rich soil by letting tiny organisms break it down.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M072",
+    "query_a": "Give a creative way to reuse a metal biscuit tin.",
+    "query_b": "Give one creative way to reuse a metal biscuit tin.",
+    "cached_answer": "Turn it into a magnetic spice rack by attaching small metal strips inside and mounting it on the fridge.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Incoherent design: the spice jars need magnets; strips inside the tin do not help."
+  },
+  {
+    "review_id": "M073",
+    "query_a": "Describe a distinctive feature of Garba.",
+    "query_b": "Describe one distinctive feature of Garba.",
+    "cached_answer": "Garba is distinguished by its circular, clockwise dance formation where participants move around a central lamp or deity.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "The direction of movement is not reliably clockwise."
+  },
+  {
+    "review_id": "M074",
+    "query_a": "Explain hibernation to a school pupil.",
+    "query_b": "Explain hibernation to a school student.",
+    "cached_answer": "Hibernation is a deep sleep that some animals, like bears, enter during winter to conserve energy when food is scarce.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M075",
+    "query_a": "Name the Indian state or union territory that contains the Victoria Memorial in Kolkata.",
+    "query_b": "In which Indian state or union territory is the Victoria Memorial in Kolkata located?",
+    "cached_answer": "West Bengal.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M076",
+    "query_a": "Describe one common use for a milk frother.",
+    "query_b": "Describe a common use for a milk frother.",
+    "cached_answer": "A milk frother is commonly used to create frothy milk for lattes, cappuccinos, and other espresso drinks.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M077",
+    "query_a": "Suggest a word similar in meaning to fierce.",
+    "query_b": "Give a synonym for the adjective fierce.",
+    "cached_answer": "intense",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M078",
+    "query_a": "What is a version control tag used for in software?",
+    "query_b": "What is the role of a version control tag in software?",
+    "cached_answer": "A version control tag marks a specific point in the repository’s history, typically a release, to identify a stable, named snapshot of the code.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M079",
+    "query_a": "Suggest a single word for the texture of a terracotta tile.",
+    "query_b": "Give an adjective describing the texture of a terracotta tile.",
+    "cached_answer": "rough",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M080",
+    "query_a": "Mention a characteristic of Kathakali.",
+    "query_b": "Describe a distinctive feature of Kathakali.",
+    "cached_answer": "Kathakali is renowned for its elaborate, highly stylized facial expressions and intricate, colorful makeup that convey complex emotions.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M081",
+    "query_a": "Which continent is Uruguay in?",
+    "query_b": "Which continent is Uruguay located in?",
+    "cached_answer": "South America.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M082",
+    "query_a": "Explain a type mismatch in simple English.",
+    "query_b": "Explain a type mismatch in plain English.",
+    "cached_answer": "A type mismatch happens when you try to use a value in a way that doesn’t match its expected data type, like treating a number as a string.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M083",
+    "query_a": "Hindi word safar ka English meaning batao.",
+    "query_b": "Hindi word safar ka English matlab batao.",
+    "cached_answer": "Journey.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M084",
+    "query_a": "Suggest a concise email subject about a delayed train refund.",
+    "query_b": "Suggest a short email subject about a delayed train refund.",
+    "cached_answer": "Refund Request – Delayed Train Service",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M085",
+    "query_a": "Briefly describe how water chestnut tastes.",
+    "query_b": "Describe the taste of water chestnut in a few words.",
+    "cached_answer": "Crisp, mildly sweet, and subtly nutty.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M086",
+    "query_a": "Suggest a reason to pack a folding stool for a day trip.",
+    "query_b": "Suggest one reason to pack a folding stool for a day trip.",
+    "cached_answer": "It provides a convenient place to sit and rest while exploring.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M087",
+    "query_a": "Give a memorable name to a student-run stationery shop.",
+    "query_b": "Suggest a catchy name for a student-run stationery shop.",
+    "cached_answer": "PaperPals Hub",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M088",
+    "query_a": "Give a reason to carry a camera tripod on a day outing.",
+    "query_b": "Suggest one reason to pack a camera tripod for a day trip.",
+    "cached_answer": "It provides stable shots for sharp photos in low‑light or long‑exposure situations.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M089",
+    "query_a": "What is the primary function of the diaphragm during breathing?",
+    "query_b": "What is the main function of the diaphragm during breathing?",
+    "cached_answer": "The diaphragm contracts to flatten and expand the thoracic cavity, creating negative pressure that draws air into the lungs.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M090",
+    "query_a": "Suggest a reason to pack a sewing kit for a day trip.",
+    "query_b": "Suggest one reason to pack a sewing kit for a day trip.",
+    "cached_answer": "It lets you quickly fix torn clothing or gear, keeping you comfortable and safe.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M091",
+    "query_a": "Briefly describe how jackfruit tastes.",
+    "query_b": "Describe the flavour of jackfruit in a few words.",
+    "cached_answer": "Sweet, tropical, slightly pineapple‑like with a hint of banana.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M092",
+    "query_a": "Explain seed dispersal to a school pupil.",
+    "query_b": "Explain seed dispersal to a school student.",
+    "cached_answer": "Seed dispersal is how plants spread their seeds away from the parent plant so new plants can grow elsewhere.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M093",
+    "query_a": "What is the main purpose of a bicycle freewheel?",
+    "query_b": "What is the purpose of a bicycle freewheel?",
+    "cached_answer": "A bicycle freewheel allows the rear wheel to rotate freely when the rider stops pedaling, preventing the pedals from turning backward.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "A freewheel does not stop the pedals turning backward."
+  },
+  {
+    "review_id": "M094",
+    "query_a": "Suggest one way to organise a small hostel wardrobe.",
+    "query_b": "Suggest a way to organise a small hostel wardrobe.",
+    "cached_answer": "Use a simple grid of labeled hanging rods, a few shelf bins for folded items, and a shoe rack at the bottom to keep everything visible and easy to access.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M095",
+    "query_a": "Write short alt text for a photo of a potter shaping a bowl.",
+    "query_b": "Write brief alt text for a photo of a potter shaping a bowl.",
+    "cached_answer": "Potter’s hands molding a clay bowl on a wheel.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M096",
+    "query_a": "Give a memorable name to a hikers club.",
+    "query_b": "Suggest a catchy name for a hikers club.",
+    "cached_answer": "Trailblazers United",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M097",
+    "query_a": "Name the sport most associated with a hockey stick.",
+    "query_b": "Name the sport associated with a hockey stick.",
+    "cached_answer": "Hockey.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M098",
+    "query_a": "Name the sport associated with a javelin.",
+    "query_b": "Name the sport most associated with a javelin.",
+    "cached_answer": "Athletics (track and field)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M099",
+    "query_a": "Suggest a short email subject about a torn backpack strap.",
+    "query_b": "Suggest a concise email subject about a torn backpack strap.",
+    "cached_answer": "Backpack strap torn – need repair assistance.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M100",
+    "query_a": "Draft a brief subject line for an email about a noisy ceiling fan.",
+    "query_b": "Suggest a concise email subject about a noisy ceiling fan.",
+    "cached_answer": "Ceiling fan noise complaint.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M101",
+    "query_a": "Which sport typically uses a hockey stick?",
+    "query_b": "Name the sport associated with a hockey stick.",
+    "cached_answer": "Hockey.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M102",
+    "query_a": "Write a short invitation to a local robotics showcase.",
+    "query_b": "Write a brief invitation to a local robotics showcase.",
+    "cached_answer": "¡Te invitamos al Showcase de Robótica local este sábado 15 de marzo, de 10:00 a 14:00 en el Centro Cívico! Ven a descubrir proyectos innovadores y participar en demostraciones en vivo.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Answered in Spanish to an English request; check your language policy."
+  },
+  {
+    "review_id": "M103",
+    "query_a": "Give a creative way to reuse a plastic ice cream tub.",
+    "query_b": "Give one creative way to reuse a plastic ice cream tub.",
+    "cached_answer": "Turn it into a mini‑greenhouse by cutting a slit in the lid, filling the tub with soil, planting seedlings, and covering it to trap warmth and moisture.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M104",
+    "query_a": "Draft a brief subject line for an email about a blocked kitchen sink.",
+    "query_b": "Suggest a short email subject about a blocked kitchen sink.",
+    "cached_answer": "Blocked kitchen sink – urgent assistance needed.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M105",
+    "query_a": "Give a made-up first name to a young magician.",
+    "query_b": "Suggest one fictional first name for a young magician.",
+    "cached_answer": "Arion",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M106",
+    "query_a": "Suggest a short email subject about a leaking water bottle.",
+    "query_b": "Suggest a concise email subject about a leaking water bottle.",
+    "cached_answer": "Leaking Water Bottle – Immediate Assistance Needed",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M107",
+    "query_a": "Briefly describe how persimmon tastes.",
+    "query_b": "Describe the taste of persimmon in a few words.",
+    "cached_answer": "Sweet, honey‑like, with a hint of apricot and mild spice.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M108",
+    "query_a": "Write a story opening about a lost bus ticket.",
+    "query_b": "Write an opening line for a story about a lost bus ticket.",
+    "cached_answer": "The crumpled ticket slipped from my pocket, vanished into the rain-soaked streets, and vanished any hope of catching the last bus.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Grammar: 'vanished any hope'."
+  },
+  {
+    "review_id": "M109",
+    "query_a": "Give a made-up first name to a shy musician.",
+    "query_b": "Suggest one fictional first name for a shy musician.",
+    "cached_answer": "Elara",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M110",
+    "query_a": "Invite a friend to a railway museum visit in one sentence.",
+    "query_b": "Write a brief invitation to a railway museum visit.",
+    "cached_answer": "Join us for a captivating tour of the railway museum—explore historic locomotives, interactive exhibits, and the golden age of rail travel!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M111",
+    "query_a": "Name the sport associated with a discus.",
+    "query_b": "Name the sport most associated with a discus.",
+    "cached_answer": "Athletics (track and field).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M112",
+    "query_a": "Describe the flavour of ripe tamarind in a few words.",
+    "query_b": "Describe the taste of ripe tamarind in a few words.",
+    "cached_answer": "Sweet, tangy, and slightly sour.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M113",
+    "query_a": "What is a reverse proxy used for in software?",
+    "query_b": "What is the role of a reverse proxy in software?",
+    "cached_answer": "A reverse proxy sits in front of web servers, receiving client requests, routing them to the appropriate backend, and returning the responses, often adding load balancing, caching, SSL termination, and security.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M114",
+    "query_a": "Use telescope in a short sentence.",
+    "query_b": "Write one simple sentence using the word telescope.",
+    "cached_answer": "I used a telescope to spot a comet in the night sky.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M115",
+    "query_a": "Give a memorable name to a seed saving collective.",
+    "query_b": "Suggest a catchy name for a seed saving collective.",
+    "cached_answer": "Heritage Harvest Hub.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M116",
+    "query_a": "Suggest a way to organise a messy computer desktop.",
+    "query_b": "Suggest one way to organise a messy computer desktop.",
+    "cached_answer": "Create folders by category (e.g., Work, Personal, Projects) and move related files into the appropriate folder.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M117",
+    "query_a": "Draft concise image alt text showing a parrot on a windowsill.",
+    "query_b": "Write brief alt text for a photo of a parrot on a windowsill.",
+    "cached_answer": "Parrot perched on a windowsill, gazing out the window.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Adds details not given in the request; check them against the photo."
+  },
+  {
+    "review_id": "M118",
+    "query_a": "Start a story about a talking tea kettle in one sentence.",
+    "query_b": "Write an opening line for a story about a talking tea kettle.",
+    "cached_answer": "The tea kettle sang a steaming greeting, its whistle echoing like a tiny, eager voice.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M119",
+    "query_a": "Suggest a word similar in meaning to distant.",
+    "query_b": "Give one synonym for the adjective distant.",
+    "cached_answer": "remote",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M120",
+    "query_a": "What does the Achilles tendon do?",
+    "query_b": "What is the primary function of the Achilles tendon?",
+    "cached_answer": "The Achilles tendon transmits the force of the calf muscles to the heel, enabling plantarflexion of the foot.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M121",
+    "query_a": "Suggest a single word for the texture of a velvet cushion.",
+    "query_b": "Give an adjective describing the texture of a velvet cushion.",
+    "cached_answer": "silky",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "'Soft' or 'plush' fits velvet better."
+  },
+  {
+    "review_id": "M122",
+    "query_a": "Write short alt text for a photo of a row of muddy boots.",
+    "query_b": "Write brief alt text for a photo of a row of muddy boots.",
+    "cached_answer": "Muddy boots lined up in a row.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M123",
+    "query_a": "Give an adjective describing the texture of a glass marble.",
+    "query_b": "Give one adjective describing the texture of a glass marble.",
+    "cached_answer": "smooth",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M124",
+    "query_a": "Describe one distinctive feature of Bharatanatyam.",
+    "query_b": "Describe a distinctive feature of Bharatanatyam.",
+    "cached_answer": "A distinctive feature of Bharatanatyam is its intricate footwork combined with precise hand gestures (mudras) and expressive facial movements.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M125",
+    "query_a": "Suggest one fictional first name for a cheerful conductor.",
+    "query_b": "Suggest a fictional first name for a cheerful conductor.",
+    "cached_answer": "Luca\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M126",
+    "query_a": "Describe the flavour of breadfruit in a few words.",
+    "query_b": "Describe the taste of breadfruit in a few words.",
+    "cached_answer": "Mild, slightly sweet, starchy, with a subtle coconut‑like flavor.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M127",
+    "query_a": "Describe one common use for a garden rake.",
+    "query_b": "Describe a common use for a garden rake.",
+    "cached_answer": "A garden rake is commonly used to gather fallen leaves and debris from lawns and gardens.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M128",
+    "query_a": "Which sport typically uses a snooker cue?",
+    "query_b": "Name the sport most associated with a snooker cue.",
+    "cached_answer": "Snooker.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M129",
+    "query_a": "Write one simple sentence using the word firewood.",
+    "query_b": "Write a simple sentence using the word firewood.",
+    "cached_answer": "I stacked the firewood in the back of the truck.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M130",
+    "query_a": "Give one difference between a bit and a byte.",
+    "query_b": "State one difference between a bit and a byte.",
+    "cached_answer": "A bit is the smallest unit of data (0 or 1), while a byte consists of 8 bits.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M131",
+    "query_a": "What is the main function of the Achilles tendon?",
+    "query_b": "What is the primary function of the Achilles tendon?",
+    "cached_answer": "The Achilles tendon transmits the force of the calf muscles to the heel, enabling plantarflexion of the foot.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M132",
+    "query_a": "Explain a circular import in plain English.",
+    "query_b": "Explain a circular import in simple English.",
+    "cached_answer": "A circular import happens when two modules try to load each other at the same time, causing a loop that stops the program from starting.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Simplified: a circular import does not always stop a program."
+  },
+  {
+    "review_id": "M133",
+    "query_a": "What is the main purpose of a tent peg?",
+    "query_b": "What is the purpose of a tent peg?",
+    "cached_answer": "A tent peg secures a tent to the ground by anchoring its corners or poles.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M134",
+    "query_a": "Suggest a way to organise a folder of travel photos.",
+    "query_b": "Suggest one way to organise a folder of travel photos.",
+    "cached_answer": "Create subfolders by destination (e.g., “Paris 2023”, “Tokyo 2022”) and sort the photos chronologically within each.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M135",
+    "query_a": "Write a story opening about a ghost in a library.",
+    "query_b": "Write an opening line for a story about a ghost in a library.",
+    "cached_answer": "The candlelight flickered as a cold whisper drifted between the rows of ancient books, announcing the library's unseen keeper.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M136",
+    "query_a": "Write the verb throw in the simple past.",
+    "query_b": "Give the simple past form of the verb throw.",
+    "cached_answer": "threw",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M137",
+    "query_a": "Explain camouflage to a school pupil.",
+    "query_b": "Explain camouflage to a school student.",
+    "cached_answer": "Camouflage is a trick nature uses to hide animals or objects by blending in with their surroundings.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M138",
+    "query_a": "What is the cause of a double rainbow?",
+    "query_b": "What causes a double rainbow?",
+    "cached_answer": "A double rainbow is caused by two successive internal reflections of sunlight inside water droplets, producing a second, fainter arc with reversed colors.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M139",
+    "query_a": "Invite a friend to a craft fair in Jaipur in one sentence.",
+    "query_b": "Write a short invitation to a craft fair in Jaipur.",
+    "cached_answer": "Join us for a vibrant Craft Fair in Jaipur—experience colorful art, handmade treasures, and lively music on March 15th at City Hall, 10 am–6 pm!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Contains a made-up date or venue; not safe to reuse as it stands."
+  },
+  {
+    "review_id": "M140",
+    "query_a": "Draft concise image alt text showing a sleepy cat on a scooter.",
+    "query_b": "Write short alt text for a photo of a sleepy cat on a scooter.",
+    "cached_answer": "Sleepy cat perched on a scooter, eyes half‑closed, tail curled around the seat.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Adds details not given in the request; check them against the photo."
+  },
+  {
+    "review_id": "M141",
+    "query_a": "Start a story about a fox on a train in one sentence.",
+    "query_b": "Write a story opening about a fox on a train.",
+    "cached_answer": "A silver‑furred fox slipped onto the train’s platform, its eyes gleaming with curiosity as the carriage doors hissed open.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M142",
+    "query_a": "Give the simple past form of the verb weep.",
+    "query_b": "Give the simple past tense form of the verb weep.",
+    "cached_answer": "wept",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M143",
+    "query_a": "Write a story opening about a torn kite.",
+    "query_b": "Write an opening line for a story about a torn kite.",
+    "cached_answer": "The torn kite fluttered like a wounded bird, its frayed edges whispering secrets of a storm it could no longer escape.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M144",
+    "query_a": "Give one adjective describing the texture of a chalkboard.",
+    "query_b": "Give an adjective describing the texture of a chalkboard.",
+    "cached_answer": "smooth",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M145",
+    "query_a": "Give a reason to carry a pocket mirror on a day outing.",
+    "query_b": "Suggest one reason to pack a pocket mirror for a day trip.",
+    "cached_answer": "It lets you quickly check your appearance or signal for help if needed.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M146",
+    "query_a": "Name the Indian state or union territory that contains the Sanchi Stupa.",
+    "query_b": "In which Indian state or union territory is the Sanchi Stupa situated?",
+    "cached_answer": "Madhya Pradesh.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M147",
+    "query_a": "Write an opening line for a story about a forgotten lunch box.",
+    "query_b": "Write a story opening about a forgotten lunch box.",
+    "cached_answer": "The rusted metal lunch box lay half-buried in the garden soil, its lid ajar as if waiting for a memory that had long since been forgotten.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M148",
+    "query_a": "Give a typical use of a sewing thimble.",
+    "query_b": "Describe one common use for a sewing thimble.",
+    "cached_answer": "A sewing thimble protects the fingertip while pushing a needle through fabric.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M149",
+    "query_a": "Suggest a fictional first name for a curious librarian.",
+    "query_b": "Suggest one fictional first name for a curious librarian.",
+    "cached_answer": "Elowen",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M150",
+    "query_a": "Write brief alt text for a photo of a wooden ferry at sunrise.",
+    "query_b": "Write short alt text for a photo of a wooden ferry at sunrise.",
+    "cached_answer": "Wooden ferry glows in sunrise light on calm water.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M151",
+    "query_a": "Explain the reason for a pond freezing at the surface.",
+    "query_b": "What causes a pond freezing at the surface?",
+    "cached_answer": "Cold air temperatures lower the water surface temperature until it reaches 0 °C, causing ice to form and freeze the pond.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M152",
+    "query_a": "Name the continent containing Cambodia.",
+    "query_b": "Which continent is Cambodia located in?",
+    "cached_answer": "Asia",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M153",
+    "query_a": "Use daydream in a short sentence.",
+    "query_b": "Write one simple sentence using the word daydream.",
+    "cached_answer": "She liked to daydream while waiting for the bus.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M154",
+    "query_a": "Write a story opening about a map with no roads.",
+    "query_b": "Write an opening line for a story about a map with no roads.",
+    "cached_answer": "The map spread across his lap was a blank sea of green, where no road ever dared to be drawn.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M155",
+    "query_a": "Describe a distinctive feature of Chhau dance.",
+    "query_b": "Describe one distinctive feature of Chhau dance.",
+    "cached_answer": "A striking feature of Chhau dance is its use of elaborate, stylized masks that transform the performers into mythic characters.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M156",
+    "query_a": "Suggest a classroom activity about soil erosion.",
+    "query_b": "Explain soil erosion to a school student.",
+    "cached_answer": "Soil erosion is when wind, water, or animals wear away the top layer of soil, taking it from one place to another.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks for a classroom activity; the answer only explains the topic."
+  },
+  {
+    "review_id": "M157",
+    "query_a": "Give a memorable name to a coastal bakery.",
+    "query_b": "Suggest a catchy name for a coastal bakery.",
+    "cached_answer": "SeaSalt Crust Bakery",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M158",
+    "query_a": "What purpose does a zipper slider serve?",
+    "query_b": "What is the main purpose of a zipper slider?",
+    "cached_answer": "The main purpose of a zipper slider is to connect the two zipper teeth so the zipper can be opened or closed.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M159",
+    "query_a": "Write a brief invitation to a cycling workshop.",
+    "query_b": "Write a short invitation to a cycling workshop.",
+    "cached_answer": "Join us for a fun cycling workshop this Saturday at 10 am – pedals, tips, and rides await!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M160",
+    "query_a": "Suggest one reason to pack a torch for a day trip.",
+    "query_b": "Suggest a reason to pack a torch for a day trip.",
+    "cached_answer": "Because you might need a reliable light source if the hike extends into dusk or if you encounter unexpected darkness.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M161",
+    "query_a": "What is the main role of a reverse proxy in software?",
+    "query_b": "What is the role of a reverse proxy in software?",
+    "cached_answer": "A reverse proxy sits in front of web servers, receiving client requests, routing them to the appropriate backend, and returning the responses, often adding load balancing, caching, SSL termination, and security.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M162",
+    "query_a": "In which Indian state or union territory is Hampi situated?",
+    "query_b": "In which Indian state or union territory is Hampi located?",
+    "cached_answer": "Karnataka.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M163",
+    "query_a": "Write a short invitation to a railway museum visit.",
+    "query_b": "Write a brief invitation to a railway museum visit.",
+    "cached_answer": "Join us for a captivating tour of the railway museum—explore historic locomotives, interactive exhibits, and the golden age of rail travel!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M164",
+    "query_a": "Name the continent containing Ecuador.",
+    "query_b": "Which continent is Ecuador in?",
+    "cached_answer": "South America.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M165",
+    "query_a": "Name the Indian state or union territory that contains the Gateway of India.",
+    "query_b": "In which Indian state or union territory is the Gateway of India situated?",
+    "cached_answer": "Maharashtra.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M166",
+    "query_a": "Name the Indian state or union territory that contains the Mahabodhi Temple.",
+    "query_b": "In which Indian state or union territory is the Mahabodhi Temple located?",
+    "cached_answer": "Bihar.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M167",
+    "query_a": "Name the sport most associated with a table tennis ball.",
+    "query_b": "Name the sport associated with a table tennis ball.",
+    "cached_answer": "Table tennis.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M168",
+    "query_a": "Name the sport associated with a tennis racket.",
+    "query_b": "Name the sport most associated with a tennis racket.",
+    "cached_answer": "Tennis.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M169",
+    "query_a": "Write an opening line for a story about a secret platform at a station.",
+    "query_b": "Write a story opening about a secret platform at a station.",
+    "cached_answer": "En la penumbra de la estación, una puerta oculta se abrió silenciosamente, revelando un pasillo subterráneo que nadie había visto jamás.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Answered in Spanish to an English request; check your language policy."
+  },
+  {
+    "review_id": "M170",
+    "query_a": "Suggest a word similar in meaning to transparent.",
+    "query_b": "Give one synonym for the adjective transparent.",
+    "cached_answer": "clear",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M171",
+    "query_a": "Which sport typically uses a discus?",
+    "query_b": "Name the sport most associated with a discus.",
+    "cached_answer": "Athletics (track and field).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M172",
+    "query_a": "Write an opening line for a story about a watchful scarecrow.",
+    "query_b": "Write a story opening about a watchful scarecrow.",
+    "cached_answer": "En el campo silencioso, el espantapájaros de ojos de vidrio vigilaba la niebla, esperando el susurro del primer paso del cuervo nocturno.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Answered in Spanish to an English request; check your language policy."
+  },
+  {
+    "review_id": "M173",
+    "query_a": "Suggest one way to organise a cramped study desk.",
+    "query_b": "Suggest a way to organise a cramped study desk.",
+    "cached_answer": "Use vertical storage: add wall‑mounted shelves and a pegboard for supplies, keep only a laptop and notebook on the surface, and store books in a slim standing file cabinet.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M174",
+    "query_a": "Suggest a classroom activity about bird migration.",
+    "query_b": "Explain bird migration to a school pupil.",
+    "cached_answer": "Birds travel long distances each year to find food and good places to raise their young, flying in straight lines or following coastlines and rivers.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks for a classroom activity; the answer only explains the topic."
+  },
+  {
+    "review_id": "M175",
+    "query_a": "Write a short invitation to a beach volleyball tournament.",
+    "query_b": "Write a brief invitation to a beach volleyball tournament.",
+    "cached_answer": "Join us for a fun-filled beach volleyball tournament—sand, sun, and spikes await!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M176",
+    "query_a": "Name the continent containing Nepal.",
+    "query_b": "Which continent is Nepal located in?",
+    "cached_answer": "Asia",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M177",
+    "query_a": "Describe one distinctive feature of Sattriya.",
+    "query_b": "Describe a distinctive feature of Sattriya.",
+    "cached_answer": "Sattriya is distinguished by its intricate, rhythmic hand‑clapping patterns that accompany the dance’s expressive movements.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Misses Sattriya's real distinction: its origin in Assam's Vaishnavite monasteries."
+  },
+  {
+    "review_id": "M178",
+    "query_a": "Give a reason to carry a roll of tape on a day outing.",
+    "query_b": "Suggest one reason to pack a roll of tape for a day trip.",
+    "cached_answer": "It can quickly repair broken gear or secure items, preventing loss or injury.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M179",
+    "query_a": "Draft a brief subject line for an email about a lost umbrella.",
+    "query_b": "Suggest a concise email subject about a lost umbrella.",
+    "cached_answer": "Missing Umbrella – Please Help Locate It",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M180",
+    "query_a": "Draft a brief subject line for an email about a stalled lift.",
+    "query_b": "Suggest a short email subject about a stalled lift.",
+    "cached_answer": "Lift Stalled – Immediate Assistance Needed",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M181",
+    "query_a": "Describe one distinctive feature of Odissi.",
+    "query_b": "Describe a distinctive feature of Odissi.",
+    "cached_answer": "Odissi is distinguished by its fluid, lyrical “tribhangi” posture, where the body is bent at three distinct angles—neck, waist, and knee—creating a graceful, serpentine silhouette.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M182",
+    "query_a": "Describe one distinctive feature of Dandiya Raas.",
+    "query_b": "Describe a distinctive feature of Dandiya Raas.",
+    "cached_answer": "The dance is performed in bright, swirling costumes that create a vibrant, rhythmic visual pattern as dancers move in a circle.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Omits the decorated sticks, the defining feature."
+  },
+  {
+    "review_id": "M183",
+    "query_a": "Give one creative way to reuse a worn-out sock.",
+    "query_b": "Give a creative way to reuse a worn-out sock.",
+    "cached_answer": "Turn it into a tiny pocket‑sized seed‑starter pouch for herbs by cutting a small opening, filling with soil, and sealing the top with a rubber band.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M184",
+    "query_a": "Give the simple past tense form of the verb kneel.",
+    "query_b": "Give the simple past form of the verb kneel.",
+    "cached_answer": "knelt",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M185",
+    "query_a": "Give a creative way to reuse a glass juice bottle.",
+    "query_b": "Give one creative way to reuse a glass juice bottle.",
+    "cached_answer": "Turn it into a hanging terrarium by filling it with small succulents, adding soil and a tiny LED light.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M186",
+    "query_a": "Write one simple sentence using the word keyboard.",
+    "query_b": "Write a simple sentence using the word keyboard.",
+    "cached_answer": "The keyboard glowed softly as she typed her first email.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M187",
+    "query_a": "Give a simple idea for organising a crowded garden shed.",
+    "query_b": "Suggest a way to organise a crowded garden shed.",
+    "cached_answer": "Use wall‑mounted shelves and clear bins labeled by category, keeping tools on a pegboard and storing seasonal items on high shelves to free floor space.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M188",
+    "query_a": "Give a simple idea for organising a tangled cable box.",
+    "query_b": "Suggest a way to organise a tangled cable box.",
+    "cached_answer": "Separate the cables by type, label each bundle, and store them in zip‑lock bags or Velcro‑tied loops inside the box.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M189",
+    "query_a": "Give a synonym for the adjective graceful.",
+    "query_b": "Give one synonym for the adjective graceful.",
+    "cached_answer": "elegant",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M190",
+    "query_a": "Suggest one way to organise a cluttered shoe rack.",
+    "query_b": "Suggest a way to organise a cluttered shoe rack.",
+    "cached_answer": "Sort shoes by type (e.g., sneakers, flats, boots) and place each group in separate labeled sections or bins on the rack.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M191",
+    "query_a": "Suggest a word similar in meaning to sturdy.",
+    "query_b": "Give a synonym for the adjective sturdy.",
+    "cached_answer": "Robust.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M192",
+    "query_a": "Give a creative way to reuse a newspaper bundle.",
+    "query_b": "Give one creative way to reuse a newspaper bundle.",
+    "cached_answer": "Use the rolled‑up papers as sturdy seed‑starting tubes for indoor gardening.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M193",
+    "query_a": "What is a database cursor used for in software?",
+    "query_b": "What is the role of a database cursor in software?",
+    "cached_answer": "A database cursor is a control structure that allows a program to fetch, navigate, and manipulate rows returned by a query one at a time.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M194",
+    "query_a": "Write an opening line for a story about a paper boat in a drain.",
+    "query_b": "Write a story opening about a paper boat in a drain.",
+    "cached_answer": "A tiny paper boat bobbed in the dark, slow‑flowing drain, its folded sails whispering secrets of the rain‑soaked streets above.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M195",
+    "query_a": "Which sport typically uses a climbing harness?",
+    "query_b": "Name the sport associated with a climbing harness.",
+    "cached_answer": "Rock climbing.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M196",
+    "query_a": "Explain transpiration to a school student.",
+    "query_b": "Explain transpiration to a school pupil.",
+    "cached_answer": "Transpiration is the process where plants release water vapor from tiny pores in their leaves, like a plant breathing out moisture.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M197",
+    "query_a": "Which continent is Bolivia located in?",
+    "query_b": "Which continent is Bolivia in?",
+    "cached_answer": "South America.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M198",
+    "query_a": "Give the simple past form of the verb bind.",
+    "query_b": "Give the simple past tense form of the verb bind.",
+    "cached_answer": "bound",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M199",
+    "query_a": "Suggest a word similar in meaning to tidy.",
+    "query_b": "Give one synonym for the adjective tidy.",
+    "cached_answer": "neat",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M200",
+    "query_a": "Briefly describe how lychee tastes.",
+    "query_b": "Describe the taste of lychee in a few words.",
+    "cached_answer": "Sweet, floral, slightly tart with a hint of grape-like juiciness.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M201",
+    "query_a": "Invite a friend to a school astronomy evening in one sentence.",
+    "query_b": "Write a short invitation to a school astronomy evening.",
+    "cached_answer": "Einladung zum Schulausflug „Sternenabend“ – am 15. März um 18:00 Uhr im Schulhof, bitte mit Fernglas und Notizblock kommen.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Answered in German to an English request; check your language policy."
+  },
+  {
+    "review_id": "M202",
+    "query_a": "Suggest a concise email subject about a faulty desk lamp.",
+    "query_b": "Suggest a short email subject about a faulty desk lamp.",
+    "cached_answer": "Faulty Desk Lamp – Request for Replacement",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M203",
+    "query_a": "Suggest one reason to pack a hand towel for a day trip.",
+    "query_b": "Suggest a reason to pack a hand towel for a day trip.",
+    "cached_answer": "A hand towel keeps you dry after a shower or a swim before you head out.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Does not explain why to take it on the trip."
+  },
+  {
+    "review_id": "M204",
+    "query_a": "Suggest a word similar in meaning to timid.",
+    "query_b": "Give a synonym for the adjective timid.",
+    "cached_answer": "fearful",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M205",
+    "query_a": "Write the verb leap in the simple past.",
+    "query_b": "Give the simple past form of the verb leap.",
+    "cached_answer": "leapt",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M206",
+    "query_a": "Give one difference between a tab and a space.",
+    "query_b": "State one difference between a tab and a space.",
+    "cached_answer": "A tab moves the cursor to the next tab stop, while a space moves it by a single character width.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M207",
+    "query_a": "Invite a friend to a campus seed exchange in one sentence.",
+    "query_b": "Write a brief invitation to a campus seed exchange.",
+    "cached_answer": "Join us for the Campus Seed Exchange on Friday, April 12th, 3‑5 pm in the Student Union lobby—bring your seeds, share stories, and grow together!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Contains a made-up date or venue; not safe to reuse as it stands."
+  },
+  {
+    "review_id": "M208",
+    "query_a": "What is the main purpose of a clothes peg?",
+    "query_b": "What is the purpose of a clothes peg?",
+    "cached_answer": "A clothes peg is used to hold wet or dry garments in place while they dry.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M209",
+    "query_a": "What is the primary function of the hippocampus?",
+    "query_b": "What is the main function of the hippocampus?",
+    "cached_answer": "The hippocampus is primarily responsible for forming and retrieving declarative memories.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M210",
+    "query_a": "Name the sport associated with a skipping rope.",
+    "query_b": "Name the sport most associated with a skipping rope.",
+    "cached_answer": "Jump rope.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M211",
+    "query_a": "Hindi word zindagi ka English meaning batao.",
+    "query_b": "Hindi word zindagi ka English matlab batao.",
+    "cached_answer": "life",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M212",
+    "query_a": "Explain a DNS lookup failure in plain English.",
+    "query_b": "Explain a DNS lookup failure in simple English.",
+    "cached_answer": "A DNS lookup failure happens when your computer can’t find the correct IP address for a website’s name, so it can’t connect to the site.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M213",
+    "query_a": "Draft concise image alt text showing a stack of clay lamps.",
+    "query_b": "Write brief alt text for a photo of a stack of clay lamps.",
+    "cached_answer": "Stack of clay lamps arranged in a neat pile.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M214",
+    "query_a": "Suggest a new use for a glass juice bottle.",
+    "query_b": "Give one creative way to reuse a glass juice bottle.",
+    "cached_answer": "Turn it into a hanging terrarium by filling it with small succulents, adding soil and a tiny LED light.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M215",
+    "query_a": "Name the continent containing Morocco.",
+    "query_b": "Which continent is Morocco in?",
+    "cached_answer": "Africa",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M216",
+    "query_a": "Invite a friend to a park clean-up in one sentence.",
+    "query_b": "Write a short invitation to a park clean-up.",
+    "cached_answer": "Join us this Saturday at 9 am for a park clean‑up—bring gloves, a smile, and help keep our green space beautiful!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M217",
+    "query_a": "In which Indian state or union territory is the Cellular Jail situated?",
+    "query_b": "In which Indian state or union territory is the Cellular Jail located?",
+    "cached_answer": "Andaman and Nicobar Islands.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M218",
+    "query_a": "Name the continent containing Slovenia.",
+    "query_b": "Which continent is Slovenia in?",
+    "cached_answer": "Europe",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M219",
+    "query_a": "Describe the flavour of gooseberry in a few words.",
+    "query_b": "Describe the taste of gooseberry in a few words.",
+    "cached_answer": "Sour, tart, slightly sweet with a refreshing, tangy bite.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M220",
+    "query_a": "Explain water filtration to a school pupil.",
+    "query_b": "Explain water filtration to a school student.",
+    "cached_answer": "Water filtration removes dirt, germs, and chemicals from water so it’s safe to drink.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Overstated: filtration alone may not remove all germs or chemicals."
+  },
+  {
+    "review_id": "M221",
+    "query_a": "Draft concise image alt text showing a tram depot at dusk.",
+    "query_b": "Write brief alt text for a photo of a tram depot at dusk.",
+    "cached_answer": "Tram depot at dusk, with dimly lit tracks and a few trams parked under a fading sky.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Adds details not given in the request; check them against the photo."
+  },
+  {
+    "review_id": "M222",
+    "query_a": "Describe cross-pollination in language a child can understand.",
+    "query_b": "Explain cross-pollination to a school student.",
+    "cached_answer": "Cross‑pollination is when pollen from one flower lands on a different flower, helping plants make seeds and grow new plants.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M223",
+    "query_a": "In which Indian state or union territory is the Rock Garden in Chandigarh situated?",
+    "query_b": "In which Indian state or union territory is the Rock Garden in Chandigarh located?",
+    "cached_answer": "Chandigarh is a Union Territory.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M224",
+    "query_a": "In which Indian state or union territory is the Charminar situated?",
+    "query_b": "In which Indian state or union territory is the Charminar located?",
+    "cached_answer": "Telangana (Hyderabad)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M225",
+    "query_a": "Suggest a catchy name for a toy library.",
+    "query_b": "Suggest one catchy name for a toy library.",
+    "cached_answer": "Playful Pages Library",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "'Pages' suggests books rather than toys."
+  },
+  {
+    "review_id": "M226",
+    "query_a": "Explain biodegradation to a school student.",
+    "query_b": "Explain biodegradation to a school pupil.",
+    "cached_answer": "Biodegradation is when tiny living things like bacteria and fungi break down trash into harmless natural parts.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M227",
+    "query_a": "Describe a common use for a wheelbarrow.",
+    "query_b": "Describe one common use for a wheelbarrow.",
+    "cached_answer": "A wheelbarrow is commonly used to transport soil, gravel, or garden debris from one location to another.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M228",
+    "query_a": "Give a simple idea for organising a crowded kitchen shelf.",
+    "query_b": "Suggest one way to organise a crowded kitchen shelf.",
+    "cached_answer": "Use vertical dividers to create separate sections for each type of item.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M229",
+    "query_a": "Explain metamorphosis to a school student.",
+    "query_b": "Explain metamorphosis to a school pupil.",
+    "cached_answer": "Metamorphosis is when an animal changes its body shape and form, like a caterpillar turning into a butterfly.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M230",
+    "query_a": "Describe a distinctive feature of Bihu dance.",
+    "query_b": "Describe one distinctive feature of Bihu dance.",
+    "cached_answer": "Bihu dance is distinguished by its energetic, rhythmic footwork that mimics the lively movements of farmers during the harvest season.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M231",
+    "query_a": "Briefly describe how kumquat tastes.",
+    "query_b": "Describe the taste of kumquat in a few words.",
+    "cached_answer": "Sweet, tart, and slightly citrusy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M232",
+    "query_a": "Give a memorable name to a rooftop reading lounge.",
+    "query_b": "Suggest one catchy name for a rooftop reading lounge.",
+    "cached_answer": "SkyLit Lounge",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M233",
+    "query_a": "Name the sport most associated with a longbow.",
+    "query_b": "Name the sport associated with a longbow.",
+    "cached_answer": "Archery.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M234",
+    "query_a": "Suggest a single word for the texture of a wooden chopping board.",
+    "query_b": "Give one adjective describing the texture of a wooden chopping board.",
+    "cached_answer": "smooth",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M235",
+    "query_a": "What is the main role of a version control tag in software?",
+    "query_b": "What is the role of a version control tag in software?",
+    "cached_answer": "A version control tag marks a specific point in the repository’s history, typically a release, to identify a stable, named snapshot of the code.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M236",
+    "query_a": "Give the simple past tense form of the verb dig.",
+    "query_b": "Give the simple past form of the verb dig.",
+    "cached_answer": "dug",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M237",
+    "query_a": "Give one difference between a parameter and an argument.",
+    "query_b": "State one difference between a parameter and an argument.",
+    "cached_answer": "A parameter is a variable defined in a function’s signature, while an argument is the actual value passed to that function when it is called.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M238",
+    "query_a": "Give a typical use of a carpenter's vice.",
+    "query_b": "Describe a common use for a carpenter's vice.",
+    "cached_answer": "A carpenter's vice is commonly used to securely clamp wood pieces together while drilling, cutting, or gluing.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M239",
+    "query_a": "Draft concise image alt text showing a rickshaw on a cobbled street.",
+    "query_b": "Write brief alt text for a photo of a rickshaw on a cobbled street.",
+    "cached_answer": "Rickshaw parked on a cobblestone street.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M240",
+    "query_a": "Describe the flavour of chikoo in a few words.",
+    "query_b": "Describe the taste of chikoo in a few words.",
+    "cached_answer": "Sweet, creamy, and slightly musky.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M241",
+    "query_a": "Give an adjective describing the texture of a brick wall.",
+    "query_b": "Give one adjective describing the texture of a brick wall.",
+    "cached_answer": "Rough.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M242",
+    "query_a": "Explain photosynthesis to a school pupil.",
+    "query_b": "Explain photosynthesis to a school student.",
+    "cached_answer": "Photosynthesis is the process by which green plants use sunlight, water, and carbon dioxide to produce glucose (food) and oxygen.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M243",
+    "query_a": "Suggest a classroom activity about coral bleaching.",
+    "query_b": "Explain coral bleaching to a school pupil.",
+    "cached_answer": "Coral bleaching happens when warm water stresses corals, causing them to lose the colorful algae inside them and turn white.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks for a classroom activity; the answer only explains the topic."
+  },
+  {
+    "review_id": "M244",
+    "query_a": "Start a story about a lantern in the snow in one sentence.",
+    "query_b": "Write an opening line for a story about a lantern in the snow.",
+    "cached_answer": "In the hush of the snow, a lone lantern flickered, its glow a stubborn heartbeat against the white silence.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M245",
+    "query_a": "Suggest a fictional first name for a quiet artist.",
+    "query_b": "Suggest one fictional first name for a quiet artist.",
+    "cached_answer": "Elara",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M246",
+    "query_a": "Explain cross-pollination to a school pupil.",
+    "query_b": "Explain cross-pollination to a school student.",
+    "cached_answer": "Cross‑pollination is when pollen from one flower lands on a different flower, helping plants make seeds and grow new plants.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M247",
+    "query_a": "Invite a friend to a neighbourhood repair cafe in one sentence.",
+    "query_b": "Write a brief invitation to a neighbourhood repair cafe.",
+    "cached_answer": "¡Te invitamos al Café de Reparación del barrio este sábado a las 10 h en la sala comunitaria! Trae tus objetos rotos y comparte una mañana de ayuda y buen café.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Two sentences instead of one, and in Spanish."
+  },
+  {
+    "review_id": "M248",
+    "query_a": "Explain a cache miss in plain English.",
+    "query_b": "Explain a cache miss in simple English.",
+    "cached_answer": "A cache miss happens when the data a program asks for isn’t already stored in the fast, nearby cache memory, so the system must fetch it from slower main memory.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M249",
+    "query_a": "Suggest a fictional first name for a patient cobbler.",
+    "query_b": "Suggest one fictional first name for a patient cobbler.",
+    "cached_answer": "Eldric",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M250",
+    "query_a": "Suggest a new use for a broken umbrella frame.",
+    "query_b": "Give a creative way to reuse a broken umbrella frame.",
+    "cached_answer": "Turn the frame into a quirky hanging garden trellis for climbing herbs or small vines.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M251",
+    "query_a": "State one difference between a class and an instance.",
+    "query_b": "Give one difference between a class and an instance.",
+    "cached_answer": "A class defines a blueprint, while an instance is a concrete object created from that blueprint.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M252",
+    "query_a": "Suggest a way to organise a narrow bookcase.",
+    "query_b": "Suggest one way to organise a narrow bookcase.",
+    "cached_answer": "Arrange the books by genre from left to right, placing the tallest volumes on the bottom shelf and the smallest on the top.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M253",
+    "query_a": "Suggest a concise email subject about a double booking.",
+    "query_b": "Suggest a short email subject about a double booking.",
+    "cached_answer": "Double Booking Alert: Immediate Action Required",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M254",
+    "query_a": "Name the Indian state or union territory that contains the ruins of Nalanda.",
+    "query_b": "In which Indian state or union territory is the ruins of Nalanda located?",
+    "cached_answer": "Bihar.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M255",
+    "query_a": "Describe one distinctive feature of Kathak.",
+    "query_b": "Describe a distinctive feature of Kathak.",
+    "cached_answer": "Kathak is distinguished by its rapid, intricate footwork and the use of rhythmic patterns called “tala” that are expressed through precise, percussive foot strikes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M256",
+    "query_a": "Suggest a word similar in meaning to wealthy.",
+    "query_b": "Give a synonym for the adjective wealthy.",
+    "cached_answer": "affluent",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M257",
+    "query_a": "Give a creative way to reuse a wooden crate.",
+    "query_b": "Give one creative way to reuse a wooden crate.",
+    "cached_answer": "Turn it into a rustic wall‑mounted bookshelf by adding brackets and a few shelves.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M258",
+    "query_a": "Use earthquake in a short sentence.",
+    "query_b": "Write one simple sentence using the word earthquake.",
+    "cached_answer": "The earthquake shook the town for a few minutes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M259",
+    "query_a": "Suggest a word similar in meaning to ancient.",
+    "query_b": "Give one synonym for the adjective ancient.",
+    "cached_answer": "archaic",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M260",
+    "query_a": "Give a reason to carry a small notebook on a day outing.",
+    "query_b": "Suggest a reason to pack a small notebook for a day trip.",
+    "cached_answer": "To quickly jot down directions, observations, or spontaneous ideas while on the go.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M261",
+    "query_a": "In which Indian state or union territory is the Ajanta Caves located?",
+    "query_b": "In which Indian state or union territory is the Ajanta Caves situated?",
+    "cached_answer": "Maharashtra.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M262",
+    "query_a": "Explain the reason for bread rising in an oven.",
+    "query_b": "What causes bread rising in an oven?",
+    "cached_answer": "The yeast ferments sugars, producing carbon dioxide that expands and leavens the dough.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M263",
+    "query_a": "Which continent is Kenya located in?",
+    "query_b": "Which continent is Kenya in?",
+    "cached_answer": "Africa",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M264",
+    "query_a": "Describe one distinctive feature of Lavani.",
+    "query_b": "Describe a distinctive feature of Lavani.",
+    "cached_answer": "Lavani is known for its energetic, rhythmic footwork that syncs closely with the fast-paced, melodic beats of the accompanying dhol.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Lavani is usually accompanied by the dholki."
+  },
+  {
+    "review_id": "M265",
+    "query_a": "Invite a friend to a chess club meetup in one sentence.",
+    "query_b": "Write a short invitation to a chess club meetup.",
+    "cached_answer": "Join us this Saturday at 3 pm in the library for a fun chess club meetup—all skill levels welcome!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M266",
+    "query_a": "What is the main function of the optic nerve?",
+    "query_b": "What is the primary function of the optic nerve?",
+    "cached_answer": "The optic nerve transmits visual information from the retina to the brain.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M267",
+    "query_a": "Suggest a word similar in meaning to generous.",
+    "query_b": "Give one synonym for the adjective generous.",
+    "cached_answer": "magnanimous",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M268",
+    "query_a": "Describe one common use for a pencil sharpener.",
+    "query_b": "Describe a common use for a pencil sharpener.",
+    "cached_answer": "A pencil sharpener is commonly used to sharpen the tip of a pencil so it can write or draw more precisely.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M269",
+    "query_a": "Name the Indian state or union territory that contains the Konark Sun Temple.",
+    "query_b": "In which Indian state or union territory is the Konark Sun Temple situated?",
+    "cached_answer": "Odisha.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M270",
+    "query_a": "Describe nitrogen fixation in language a child can understand.",
+    "query_b": "Explain nitrogen fixation to a school pupil.",
+    "cached_answer": "Nitrogen fixation is when special bacteria turn invisible air nitrogen into a form plants can eat, like turning invisible gas into food for plants.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M271",
+    "query_a": "What purpose does a window latch serve?",
+    "query_b": "What is the main purpose of a window latch?",
+    "cached_answer": "The main purpose of a window latch is to keep a window securely closed and prevent it from opening.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M272",
+    "query_a": "Invite a friend to a community mural project in one sentence.",
+    "query_b": "Write a brief invitation to a community mural project.",
+    "cached_answer": "Join us to paint a vibrant community mural—bring your creativity, friends, and a splash of color on Saturday, June 15, 10 am–2 pm at the downtown park!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Contains a made-up date or venue; not safe to reuse as it stands."
+  },
+  {
+    "review_id": "M273",
+    "query_a": "What is the primary function of the nail bed?",
+    "query_b": "What is the main function of the nail bed?",
+    "cached_answer": "The nail bed supplies blood and nutrients to the nail plate and protects the underlying tissue.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M274",
+    "query_a": "In which Indian state or union territory is the Golden Temple in Amritsar situated?",
+    "query_b": "In which Indian state or union territory is the Golden Temple in Amritsar located?",
+    "cached_answer": "Punjab",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M275",
+    "query_a": "Write one simple sentence using the word cupcake.",
+    "query_b": "Write a simple sentence using the word cupcake.",
+    "cached_answer": "I baked a chocolate cupcake for the party.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M276",
+    "query_a": "Describe the taste of dragon fruit in a few words.",
+    "query_b": "Describe the flavour of dragon fruit in a few words.",
+    "cached_answer": "Sweet, mildly tropical with subtle melon and citrus notes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M277",
+    "query_a": "Explain a null pointer exception in simple English.",
+    "query_b": "Explain a null pointer exception in plain English.",
+    "cached_answer": "A null pointer exception happens when a program tries to use a reference that doesn’t actually point to any object, like calling a method on a variable that’s set to “nothing.”",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M278",
+    "query_a": "Suggest a concise email subject about a failed printer cartridge.",
+    "query_b": "Suggest a short email subject about a failed printer cartridge.",
+    "cached_answer": "Printer Cartridge Failure – Immediate Replacement Needed",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M279",
+    "query_a": "Give a synonym for the adjective silent.",
+    "query_b": "Give one synonym for the adjective silent.",
+    "cached_answer": "quiet",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M280",
+    "query_a": "Give an adjective describing the texture of a palm leaf.",
+    "query_b": "Give one adjective describing the texture of a palm leaf.",
+    "cached_answer": "smooth",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M281",
+    "query_a": "Suggest a fictional first name for a worried sailor.",
+    "query_b": "Suggest one fictional first name for a worried sailor.",
+    "cached_answer": "Marin\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M282",
+    "query_a": "Give a reason to carry a compass on a day outing.",
+    "query_b": "Suggest one reason to pack a compass for a day trip.",
+    "cached_answer": "Because it helps you navigate and stay oriented when trails lack clear markings.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M283",
+    "query_a": "What is the role of a web crawler in software?",
+    "query_b": "What is the main role of a web crawler in software?",
+    "cached_answer": "The main role of a web crawler is to automatically browse and index web pages for search engines or data collection.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M284",
+    "query_a": "Write short alt text for a photo of a bicycle under a gulmohar tree.",
+    "query_b": "Write brief alt text for a photo of a bicycle under a gulmohar tree.",
+    "cached_answer": "Bicycle parked beneath a blooming gulmohar tree.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M285",
+    "query_a": "Briefly describe how black plum tastes.",
+    "query_b": "Describe the taste of black plum in a few words.",
+    "cached_answer": "Sweet, tart, and slightly astringent.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M286",
+    "query_a": "Write brief alt text for a photo of a flooded cricket pitch.",
+    "query_b": "Write short alt text for a photo of a flooded cricket pitch.",
+    "cached_answer": "Flooded cricket pitch with water covering the grass and a faint outline of the boundary line.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Adds details not given in the request; check them against the photo."
+  },
+  {
+    "review_id": "M287",
+    "query_a": "Draft a brief subject line for an email about a broken laptop hinge.",
+    "query_b": "Suggest a concise email subject about a broken laptop hinge.",
+    "cached_answer": "Laptop hinge broken – need repair urgently.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M288",
+    "query_a": "Suggest one catchy name for a coding circle.",
+    "query_b": "Suggest a catchy name for a coding circle.",
+    "cached_answer": "CodeCrafters Circle.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M289",
+    "query_a": "Give a simple idea for organising a shared art cupboard.",
+    "query_b": "Suggest one way to organise a shared art cupboard.",
+    "cached_answer": "Label each shelf by medium (e.g., paints, brushes, paper) and arrange items alphabetically within each category.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M290",
+    "query_a": "Write an opening line for a story about a village without shadows.",
+    "query_b": "Write a story opening about a village without shadows.",
+    "cached_answer": "En el amanecer, el pequeño pueblo de Luminara despertó bajo un cielo claro, pero sus calles y casas permanecían extrañamente lisas, pues ni el sol ni la luna lograban proyectar una sola sombra sobre el empedrado.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Answered in Spanish to an English request; check your language policy."
+  },
+  {
+    "review_id": "M291",
+    "query_a": "Give one difference between a method and a function.",
+    "query_b": "State one difference between a method and a function.",
+    "cached_answer": "A method is a function that is bound to an object and can access its state, whereas a function is independent and not bound to any object.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M292",
+    "query_a": "Suggest a concise email subject about a loose door handle.",
+    "query_b": "Suggest a short email subject about a loose door handle.",
+    "cached_answer": "Loose Door Handle – Repair Needed",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M293",
+    "query_a": "Give a reason to carry a reusable bottle on a day outing.",
+    "query_b": "Suggest one reason to pack a reusable bottle for a day trip.",
+    "cached_answer": "It reduces plastic waste and keeps you hydrated without buying single‑use bottles.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M294",
+    "query_a": "Suggest a fictional first name for a tired gardener.",
+    "query_b": "Suggest one fictional first name for a tired gardener.",
+    "cached_answer": "Eldon",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M295",
+    "query_a": "Write the verb forget in the simple past.",
+    "query_b": "Give the simple past tense form of the verb forget.",
+    "cached_answer": "forgot",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M296",
+    "query_a": "Use railway in a short sentence.",
+    "query_b": "Write a simple sentence using the word railway.",
+    "cached_answer": "The railway ran through the valley.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M297",
+    "query_a": "Suggest one fictional first name for a proud grandmother.",
+    "query_b": "Suggest a fictional first name for a proud grandmother.",
+    "cached_answer": "Evelyn.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M298",
+    "query_a": "Use raindrop in a short sentence.",
+    "query_b": "Write a simple sentence using the word raindrop.",
+    "cached_answer": "A raindrop fell onto the window.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M299",
+    "query_a": "Write a short invitation to a community mural project.",
+    "query_b": "Write a brief invitation to a community mural project.",
+    "cached_answer": "Join us to paint a vibrant community mural—bring your creativity, friends, and a splash of color on Saturday, June 15, 10 am–2 pm at the downtown park!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Contains a made-up date or venue; not safe to reuse as it stands."
+  },
+  {
+    "review_id": "M300",
+    "query_a": "Explain coral bleaching to a school student.",
+    "query_b": "Explain coral bleaching to a school pupil.",
+    "cached_answer": "Coral bleaching happens when warm water stresses corals, causing them to lose the colorful algae inside them and turn white.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M301",
+    "query_a": "Explain an infinite loop in simple English.",
+    "query_b": "Explain an infinite loop in plain English.",
+    "cached_answer": "An infinite loop is a piece of code that keeps repeating the same actions forever because its stopping condition never becomes true.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M302",
+    "query_a": "Suggest a new use for a cotton tote bag.",
+    "query_b": "Give a creative way to reuse a cotton tote bag.",
+    "cached_answer": "Turn it into a stylish, reusable grocery bag by adding a zipper and a small inner pocket for keys or a phone.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "A tote bag is already a grocery bag, so this is not a new use."
+  },
+  {
+    "review_id": "M303",
+    "query_a": "Draft concise image alt text showing a dog chasing a frisbee.",
+    "query_b": "Write short alt text for a photo of a dog chasing a frisbee.",
+    "cached_answer": "Dog chasing a frisbee in mid‑air.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M304",
+    "query_a": "Suggest one reason to pack a spare shoelace for a day trip.",
+    "query_b": "Suggest a reason to pack a spare shoelace for a day trip.",
+    "cached_answer": "In case your shoe unties and the lace breaks, a spare lets you stay comfortable and keep walking.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M305",
+    "query_a": "What is the primary function of the human kneecap?",
+    "query_b": "What is the main function of the human kneecap?",
+    "cached_answer": "The kneecap protects the knee joint and improves the leverage of the thigh muscles.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M306",
+    "query_a": "Describe the flavour of wood apple in a few words.",
+    "query_b": "Describe the taste of wood apple in a few words.",
+    "cached_answer": "Sweet, tart, and slightly floral.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M307",
+    "query_a": "Give a simple idea for organising a stuffed pencil case.",
+    "query_b": "Suggest one way to organise a stuffed pencil case.",
+    "cached_answer": "Use separate zip‑pered pockets or small pouches inside the case to keep each item (pens, erasers, paper clips, etc.) grouped and easy to find.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M308",
+    "query_a": "Mention a characteristic of Mohiniyattam.",
+    "query_b": "Describe a distinctive feature of Mohiniyattam.",
+    "cached_answer": "A distinctive feature of Mohiniyattam is its graceful, swaying “snake-like” movements that emphasize fluid, rhythmic body lines.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M309",
+    "query_a": "Suggest a single word for the texture of a woven basket.",
+    "query_b": "Give an adjective describing the texture of a woven basket.",
+    "cached_answer": "coarse",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M310",
+    "query_a": "Suggest a single word for the texture of a leather wallet.",
+    "query_b": "Give one adjective describing the texture of a leather wallet.",
+    "cached_answer": "smooth",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M311",
+    "query_a": "Explain a stale database connection in plain English.",
+    "query_b": "Explain a stale database connection in simple English.",
+    "cached_answer": "A stale database connection is a link that was opened earlier but is no longer active or valid, so when you try to use it the database doesn’t respond because the connection has timed out or been closed.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M312",
+    "query_a": "Explain a deadlock in simple English.",
+    "query_b": "Explain a deadlock in plain English.",
+    "cached_answer": "A deadlock happens when two or more processes each wait for the other to release a resource, so none of them can continue.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M313",
+    "query_a": "What is the main function of the jaw joint?",
+    "query_b": "What is the primary function of the jaw joint?",
+    "cached_answer": "The primary function of the jaw joint is to allow the upper and lower teeth to move together for chewing and speaking.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M314",
+    "query_a": "Give a memorable name to a jazz cafe.",
+    "query_b": "Suggest a catchy name for a jazz cafe.",
+    "cached_answer": "Jazz & Java Lounge",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M315",
+    "query_a": "What is the main purpose of a shoehorn?",
+    "query_b": "What is the purpose of a shoehorn?",
+    "cached_answer": "A shoehorn helps you slide your foot into a shoe without damaging the heel or the shoe.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M316",
+    "query_a": "Name the Indian state or union territory that contains the Chittorgarh Fort.",
+    "query_b": "In which Indian state or union territory is the Chittorgarh Fort situated?",
+    "cached_answer": "Rajasthan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M317",
+    "query_a": "In one respect, how do an interpreter and a linker differ?",
+    "query_b": "State one difference between an interpreter and a linker.",
+    "cached_answer": "An interpreter executes code directly line by line, while a linker combines separate compiled object files into a single executable.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M318",
+    "query_a": "What is the cause of the green coating on copper?",
+    "query_b": "What causes the green coating on copper?",
+    "cached_answer": "The green coating on copper is caused by the formation of copper carbonate (verdigris) when copper reacts with carbon dioxide, moisture, and oxygen in the air.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "The patina is basic copper carbonate; 'verdigris' strictly means copper acetate."
+  },
+  {
+    "review_id": "M319",
+    "query_a": "Suggest one fictional first name for a nervous goalkeeper.",
+    "query_b": "Suggest a fictional first name for a nervous goalkeeper.",
+    "cached_answer": "Luca Tremble.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks for a first name only; a surname was added."
+  },
+  {
+    "review_id": "M320",
+    "query_a": "Draft concise image alt text showing a kite tangled in a banyan tree.",
+    "query_b": "Write short alt text for a photo of a kite tangled in a banyan tree.",
+    "cached_answer": "A colorful kite tangled among the thick, aerial roots of a banyan tree.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M321",
+    "query_a": "Name the sport associated with a snooker cue.",
+    "query_b": "Name the sport most associated with a snooker cue.",
+    "cached_answer": "Snooker.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M322",
+    "query_a": "Invite a friend to a beach volleyball tournament in one sentence.",
+    "query_b": "Write a brief invitation to a beach volleyball tournament.",
+    "cached_answer": "Join us for a fun-filled beach volleyball tournament—sand, sun, and spikes await!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "M323",
+    "query_a": "Suggest a new use for a takeaway container.",
+    "query_b": "Give a creative way to reuse a takeaway container.",
+    "cached_answer": "Turn it into a mini‑garden by filling it with soil, planting herbs, and adding a small drainage hole in the bottom.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  }
+]

@@ -5,6 +5,8 @@ See where the errors come from.
         guard report only (no model): which equivalent pairs it wrongly stops, and why
     python scripts/diagnose_pairs.py data/pairs/from_groups.json --verifier nli:cross-encoder/nli-MiniLM2-L6-H768 --threshold 0.9
         also lists the different pairs that pass the guard and score at or above the threshold (the wrong hits)
+    python scripts/diagnose_pairs.py data/pairs/from_groups.json --scores data/pairs/ft_oof_scores.json --threshold 0.99
+        the same, using the honest out-of-fold scores of the fine-tuned verifier (no model needed)
 """
 import argparse
 import sys
@@ -21,12 +23,16 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("pairs")
     ap.add_argument("--verifier", help="cross_encoder:<model or folder> or nli:<model>")
+    ap.add_argument("--scores", help="saved scores (data/pairs/ft_oof_scores.json) instead of running a verifier")
     ap.add_argument("--threshold", type=float, default=0.9)
     ap.add_argument("--limit", type=int, default=40)
     a = ap.parse_args()
     pairs = load_pairs(a.pairs)
     print(format_guard_report(guard_report(pairs)))
-    if a.verifier:
+    if a.scores:
+        from app.tuning.finetune import load_score_lookup
+        print("\n" + format_wrong_served(wrong_served(pairs, load_score_lookup(a.scores), a.threshold), a.limit))
+    elif a.verifier:
         kind, model = parse_spec(a.verifier)
         if kind == "nli":
             from app.verifier.nli import DEFAULT_NLI_MODEL, NLIVerifier

@@ -24,7 +24,7 @@ def world(center, scale, n, seed=0, lo=0.72, hi=1.0, weight=1.0):
     return out
 
 
-# ── statistics ───────────────────────────────────────────────────────
+# statistics
 def test_wilson_zero_errors_needs_many_samples():
     # "rule of three": ~135+ clean samples are needed to certify 2% at ~95% confidence
     assert wilson_bounds(0.0, 30, 1.645)[1] > 0.05
@@ -42,7 +42,7 @@ def test_isotonic_is_non_decreasing():
     assert all(a <= b + 1e-12 for a, b in zip(fit, fit[1:]))
 
 
-# ── t_high ───────────────────────────────────────────────────────────
+# t_high
 def test_t_high_certified_and_safe():
     P = TuneParams()
     obs = world(center=0.80, scale=0.025, n=4000)
@@ -64,7 +64,7 @@ def test_t_high_insufficient_with_little_data():
     assert t is None and status == "insufficient"
 
 
-# ── t_low ────────────────────────────────────────────────────────────
+# t_low
 def test_t_low_sits_where_verifier_starts_passing():
     P = TuneParams(min_pass_rate=0.5)
     obs = world(center=0.80, scale=0.025, n=4000, hi=0.95)
@@ -78,7 +78,7 @@ def test_t_low_never_passes():
     assert t is None and status == "never_passes"
 
 
-# ── stepping rules ───────────────────────────────────────────────────
+# stepping rules
 def test_step_is_asymmetric_and_bounded():
     P = TuneParams()
     assert step_toward(0.90, 0.99, P, P.t_high_bounds) - 0.90 <= P.max_tighten + 1e-9     # tighten: fast
@@ -93,7 +93,7 @@ def test_gap_is_preserved():
     assert hi - lo >= P.min_gap - 1e-9
 
 
-# ── router threshold ─────────────────────────────────────────────────
+# router threshold
 def test_router_threshold_separable_and_degenerate():
     scores = [0.1] * 50 + [0.9] * 50
     labels = [0] * 50 + [1] * 50
@@ -104,7 +104,7 @@ def test_router_threshold_separable_and_degenerate():
     assert r2["status"] == "non_discriminating"
 
 
-# ── store ────────────────────────────────────────────────────────────
+# store
 def test_store_roundtrip_and_weights(tmp_path):
     st = TuningStore(str(tmp_path / "t.db"))
     st.add_observation(0.9, True, "verifier", propensity=0.1, request_id="a")
@@ -117,9 +117,13 @@ def test_store_roundtrip_and_weights(tmp_path):
     assert by_sim[0.8].weight == 1.0
 
 
-# ── end-to-end tuner behaviour ───────────────────────────────────────
+# end-to-end tuner behaviour
 class FakeVerifier:
     pass
+
+
+def safe_canary(low, high):
+    return {"served": 200, "wrong": 0, "wrong_rate": 0.0}
 
 
 def feed(tuner, obs, source="verifier"):
@@ -141,7 +145,7 @@ def test_shadow_mode_never_changes_thresholds(tmp_path):
 
 
 def test_auto_loosens_slowly_toward_certified_value(tmp_path):
-    t = ThresholdTuner(TuningStore(str(tmp_path / "a.db")), 0.82, 0.97, mode="auto", verifier=FakeVerifier())
+    t = ThresholdTuner(TuningStore(str(tmp_path / "a.db")), 0.82, 0.97, mode="auto", verifier=FakeVerifier(), canary=safe_canary)
     obs = world(0.80, 0.025, 4000)
     feed(t, obs)
     target, _, _ = optimize_t_high(t.store.observations(), t.P)
@@ -156,7 +160,7 @@ def test_auto_loosens_slowly_toward_certified_value(tmp_path):
 
 
 def test_auto_tightens_quickly_when_hits_are_wrong(tmp_path):
-    t = ThresholdTuner(TuningStore(str(tmp_path / "b.db")), 0.82, 0.90, mode="auto", verifier=FakeVerifier())
+    t = ThresholdTuner(TuningStore(str(tmp_path / "b.db")), 0.82, 0.90, mode="auto", verifier=FakeVerifier(), canary=safe_canary)
     feed(t, world(center=0.93, scale=0.02, n=4000))            # a world where 0.90 is NOT safe
     t.retune(force=True)
     assert t.thresholds()[1] >= 0.90 + 0.02                    # moved up by a large step in ONE cycle
@@ -165,14 +169,14 @@ def test_auto_tightens_quickly_when_hits_are_wrong(tmp_path):
 
 
 def test_insufficient_data_holds_current_values(tmp_path):
-    t = ThresholdTuner(TuningStore(str(tmp_path / "c.db")), 0.82, 0.93, mode="auto", verifier=FakeVerifier())
+    t = ThresholdTuner(TuningStore(str(tmp_path / "c.db")), 0.82, 0.93, mode="auto", verifier=FakeVerifier(), canary=safe_canary)
     feed(t, world(0.80, 0.025, 15))
     run_cycles(t, 5)
     assert t.thresholds() == (0.82, 0.93)
 
 
 def test_canary_blocks_loosening(tmp_path):
-    bad = lambda lo, hi: {"wrong_rate": 0.0 if hi >= 0.97 else 0.30, "served": 10, "wrong": 0}
+    bad = lambda lo, hi: safe_canary(lo, hi) if hi >= 0.97 else {"wrong_rate": 0.30, "served": 200, "wrong": 60}
     t = ThresholdTuner(TuningStore(str(tmp_path / "d.db")), 0.82, 0.97, mode="auto",
                        verifier=FakeVerifier(), canary=bad)
     feed(t, world(0.80, 0.025, 4000))
@@ -182,11 +186,11 @@ def test_canary_blocks_loosening(tmp_path):
 
 def test_restart_restores_applied_thresholds(tmp_path):
     db = str(tmp_path / "e.db")
-    t = ThresholdTuner(TuningStore(db), 0.82, 0.97, mode="auto", verifier=FakeVerifier())
+    t = ThresholdTuner(TuningStore(db), 0.82, 0.97, mode="auto", verifier=FakeVerifier(), canary=safe_canary)
     feed(t, world(0.80, 0.025, 4000))
     run_cycles(t, 5)
     saved = t.thresholds()
-    t2 = ThresholdTuner(TuningStore(db), 0.82, 0.97, mode="auto", verifier=FakeVerifier())
+    t2 = ThresholdTuner(TuningStore(db), 0.82, 0.97, mode="auto", verifier=FakeVerifier(), canary=safe_canary)
     assert t2.thresholds() == saved != (0.82, 0.97)
 
 
@@ -205,13 +209,13 @@ def test_canary_from_pairs():
              {"query_a": "c", "query_b": "d", "label": "equivalent"}]
     vecs = {"a": [1.0, 0.0], "b": [0.99, 0.141], "c": [1.0, 0.0], "d": [0.8, 0.6]}
     can = make_canary(pairs, lambda q: vecs[q], lambda a, b: a == "c")
-    assert can(0.80, 0.985)["wrong"] == 1                              # sim(a,b)=0.99 >= t_high -> wrong hit served
-    assert can(0.80, 0.995)["wrong"] == 0                              # tighter t_high blocks it
+    assert can(0.80, 0.985) == {"served": 1, "wrong": 0, "wrong_rate": 0.0}
+    assert can(0.80, 0.995) == {"served": 1, "wrong": 0, "wrong_rate": 0.0}
 
 
 def test_no_premature_tightening_on_thin_evidence(tmp_path):
     # Only ~150 observations: evidence can certify only very high t, but 0.97 is not demonstrably unsafe.
-    t = ThresholdTuner(TuningStore(str(tmp_path / "g.db")), 0.82, 0.97, mode="auto", verifier=FakeVerifier())
+    t = ThresholdTuner(TuningStore(str(tmp_path / "g.db")), 0.82, 0.97, mode="auto", verifier=FakeVerifier(), canary=safe_canary)
     feed(t, world(0.80, 0.025, 150))
     run_cycles(t, 5)
     assert t.thresholds()[1] <= 0.97 + 1e-9

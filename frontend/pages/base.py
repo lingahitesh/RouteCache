@@ -69,14 +69,14 @@ class Page(QWidget):
         self.body_layout.setSpacing(16)
         outer.addWidget(self.body, 1)
 
-    # ── to implement ────────────────────────────────────────────────
+    # to implement
     def fetch(self, client: RouteCacheClient, settings: Settings) -> Any:
         raise NotImplementedError
 
     def render(self, data: Any) -> None:
         pass
 
-    # ── provided ────────────────────────────────────────────────────
+    # provided
     @property
     def busy(self) -> bool:
         return self._busy
@@ -110,7 +110,7 @@ class Page(QWidget):
     def hide_banner(self) -> None:
         self.banner.hide()
 
-    # ── internals ───────────────────────────────────────────────────
+    # internals
     def _on_result(self, data: Any) -> None:
         self._busy = False
         self.loading.emit(False)
@@ -147,7 +147,7 @@ class Page(QWidget):
 
 
 class PlaceholderPage(Page):
-    """Shown for pages that are not built yet; says what is coming."""
+    """Display a summary when a dashboard page module is missing."""
 
     def __init__(self, ctx: PageContext, key: str, title: str, subtitle: str, stage: int, bullets: list[str]):
         super().__init__(ctx)
@@ -158,13 +158,13 @@ class PlaceholderPage(Page):
         lay = QVBoxLayout(card)
         lay.setContentsMargins(28, 24, 28, 24)
         lay.setSpacing(8)
-        chip = QLabel(f"PLANNED · STAGE {stage}")
+        chip = QLabel("PAGE MODULE UNAVAILABLE")
         chip.setProperty("role", "faint")
         h = QLabel(title)
         h.setProperty("role", "h1")
         lay.addWidget(chip)
         lay.addWidget(h)
-        what = QLabel("This page will show:")
+        what = QLabel("Features unavailable in this installation")
         what.setProperty("role", "muted")
         lay.addWidget(what)
         for b in bullets:
@@ -178,7 +178,7 @@ class PlaceholderPage(Page):
         self.body_layout.addStretch(2)
 
     def fetch(self, client, settings):
-        return None                                           # nothing to load yet
+        return None
 
     def on_activated(self) -> None:
         pass

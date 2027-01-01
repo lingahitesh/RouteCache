@@ -1,0 +1,422 @@
+[
+ {
+  "topic": "rice water ratio",
+  "seed": "How much water do I need for 1 cup of white rice?",
+  "same": [
+   "Water to rice ratio for white rice?",
+   "For one cup of white rice, how much water should I use?",
+   "What's the right water amount for one cup of white rice?",
+   "I'm cooking 1 cup of white rice; how much water goes in?"
+  ],
+  "different": [
+   "How much water do I need for 1 cup of brown rice?",
+   "How much water do I need for 2 cups of white rice?"
+  ]
+ },
+ {
+  "topic": "js array length",
+  "seed": "How do I get the length of an array in JavaScript?",
+  "same": [
+   "JavaScript array length?",
+   "What is the way to find how many elements an array has in JavaScript?",
+   "In JavaScript, how can I count the items in an array?",
+   "How to check the size of an array in JS?"
+  ],
+  "different": [
+   "How do I get the length of a string in JavaScript?",
+   "How do I get the length of an array in Python?"
+  ]
+ },
+ {
+  "topic": "sql delete vs truncate",
+  "seed": "What is the difference between DELETE and TRUNCATE in SQL?",
+  "same": [
+   "DELETE vs TRUNCATE in SQL?",
+   "How does TRUNCATE differ from DELETE in SQL?",
+   "Can you explain how DELETE and TRUNCATE are different in SQL?",
+   "SQL: what separates TRUNCATE from DELETE?"
+  ],
+  "different": [
+   "What is the difference between DROP and TRUNCATE in SQL?",
+   "What is the difference between DELETE and UPDATE in SQL?"
+  ]
+ },
+ {
+  "topic": "canada capital",
+  "seed": "What is the capital of Canada?",
+  "same": [
+   "Canada's capital city?",
+   "Which city is the capital of Canada?",
+   "Name the capital city of Canada.",
+   "What city serves as Canada's capital?"
+  ],
+  "different": [
+   "What is the largest city in Canada?",
+   "What is the capital of Brazil?"
+  ]
+ },
+ {
+  "topic": "world war one start",
+  "seed": "In what year did World War I begin?",
+  "same": [
+   "When did the First World War start?",
+   "World War 1 start year?",
+   "What year did WWI start?",
+   "When did World War 1 break out?"
+  ],
+  "different": [
+   "In what year did World War I end?",
+   "In what year did World War II begin?"
+  ]
+ },
+ {
+  "topic": "gold symbol",
+  "seed": "What is the chemical symbol for gold?",
+  "same": [
+   "Gold's symbol on the periodic table?",
+   "Which symbol represents gold in chemistry?",
+   "Which symbol stands for gold in chemistry?",
+   "Gold chemical symbol?"
+  ],
+  "different": [
+   "What is the chemical symbol for silver?",
+   "What is the atomic number of gold?"
+  ]
+ },
+ {
+  "topic": "tablespoons in cup",
+  "seed": "How many tablespoons are in a cup?",
+  "same": [
+   "Tablespoons per cup?",
+   "How many tablespoons make up one cup?",
+   "What is the number of tablespoons in one cup?",
+   "How many tbsp are in a cup?"
+  ],
+  "different": [
+   "How many teaspoons are in a tablespoon?",
+   "How many tablespoons are in half a cup?"
+  ]
+ },
+ {
+  "topic": "css center div",
+  "seed": "How do I center a div horizontally in CSS?",
+  "same": [
+   "Center a div horizontally with CSS?",
+   "What CSS centers a div horizontally?",
+   "What is the CSS to horizontally center a div?",
+   "How can I horizontally align a div to the middle in CSS?"
+  ],
+  "different": [
+   "How do I center a div vertically in CSS?",
+   "How do I center text horizontally in CSS?"
+  ]
+ },
+ {
+  "topic": "bash list files",
+  "seed": "How do I list all files including hidden ones in Linux?",
+  "same": [
+   "Linux command to show hidden files too?",
+   "How can I see hidden files with ls?",
+   "Which ls option shows hidden files as well in Linux?",
+   "How do I display dotfiles along with normal files in Linux?"
+  ],
+  "different": [
+   "How do I list only hidden files in Linux?",
+   "How do I list all files including hidden ones in Windows?"
+  ]
+ },
+ {
+  "topic": "fever temperature",
+  "seed": "At what temperature is a fever in adults?",
+  "same": [
+   "What body temperature counts as a fever for an adult?",
+   "Adult fever temperature threshold?",
+   "What reading on a thermometer counts as a fever in an adult?",
+   "Above what temperature does an adult have a fever?"
+  ],
+  "different": [
+   "At what temperature is a fever in babies?",
+   "At what temperature does a fever become dangerous in adults?"
+  ]
+ },
+ {
+  "topic": "amazon river length",
+  "seed": "How long is the Amazon River?",
+  "same": [
+   "Length of the Amazon River?",
+   "What is the length of the Amazon?",
+   "What is the total length of the Amazon River?",
+   "How many kilometres long is the Amazon River?"
+  ],
+  "different": [
+   "How long is the Nile River?",
+   "How wide is the Amazon River at its mouth?"
+  ]
+ },
+ {
+  "topic": "mortgage payment",
+  "seed": "How is a monthly mortgage payment calculated?",
+  "same": [
+   "Mortgage monthly payment formula?",
+   "How do I work out my monthly mortgage payment?",
+   "What is the calculation for a monthly mortgage payment?",
+   "How do lenders compute the monthly payment on a mortgage?"
+  ],
+  "different": [
+   "How is the total interest on a mortgage calculated?",
+   "How is a monthly car loan payment calculated?"
+  ]
+ },
+ {
+  "topic": "japan currency",
+  "seed": "What currency does Japan use?",
+  "same": [
+   "Japan's currency?",
+   "Which currency is used in Japan?",
+   "What money do people use in Japan?",
+   "What is the official currency of Japan?"
+  ],
+  "different": [
+   "What currency does South Korea use?",
+   "What was Japan's currency before the yen?"
+  ]
+ },
+ {
+  "topic": "python dict keys",
+  "seed": "How do I get all the keys of a dictionary in Python?",
+  "same": [
+   "Get the keys of a Python dict?",
+   "Which method returns the keys of a Python dictionary?",
+   "What is the way to list the keys of a Python dict?",
+   "How can I retrieve every key in a Python dictionary?"
+  ],
+  "different": [
+   "How do I get all the values of a dictionary in Python?",
+   "How can I test whether a dictionary contains a given key in Python?"
+  ]
+ },
+ {
+  "topic": "dna replication",
+  "seed": "Where does DNA replication happen in a eukaryotic cell?",
+  "same": [
+   "In which part of a eukaryotic cell does DNA replication take place?",
+   "DNA replication location in eukaryotes?",
+   "In what organelle does DNA replication occur in eukaryotes?",
+   "Where in a eukaryotic cell is DNA copied?"
+  ],
+  "different": [
+   "Where does transcription happen in a eukaryotic cell?",
+   "Where does DNA replication happen in a prokaryotic cell?"
+  ]
+ },
+ {
+  "topic": "pi digits",
+  "seed": "What are the first five digits of pi?",
+  "same": [
+   "First 5 digits of pi?",
+   "Give me the first five digits of the number pi.",
+   "What are the five first digits of pi?",
+   "Tell me pi to five digits."
+  ],
+  "different": [
+   "What are the first ten digits of pi?",
+   "What are the first five digits of e?"
+  ]
+ },
+ {
+  "topic": "miles to km",
+  "seed": "What is one mile in kilometres?",
+  "same": [
+   "Miles to kilometres conversion?",
+   "1 mile equals how many kilometres?",
+   "How many kilometres does one mile equal?",
+   "What is a mile in kilometres?"
+  ],
+  "different": [
+   "What is one kilometre in miles?",
+   "How many metres are in a mile?"
+  ]
+ },
+ {
+  "topic": "excel vlookup",
+  "seed": "How do I use VLOOKUP in Excel?",
+  "same": [
+   "VLOOKUP in Excel, how does it work?",
+   "How to use the VLOOKUP function in Excel?",
+   "How does the VLOOKUP function work in Excel?",
+   "What are the steps to use VLOOKUP in Excel?"
+  ],
+  "different": [
+   "How do I use HLOOKUP in Excel?",
+   "How do I use VLOOKUP in Google Sheets?"
+  ]
+ },
+ {
+  "topic": "tcp handshake",
+  "seed": "How many steps are in a TCP handshake?",
+  "same": [
+   "Number of steps in the TCP handshake?",
+   "How many packets does the TCP three-way handshake use?",
+   "What is the number of steps in the TCP three-way handshake?",
+   "How many messages are exchanged in a TCP handshake?"
+  ],
+  "different": [
+   "How many steps are in a TLS handshake?",
+   "How do you close a TCP connection?"
+  ]
+ },
+ {
+  "topic": "big ben",
+  "seed": "When was Big Ben's clock tower completed?",
+  "same": [
+   "Year Big Ben's clock tower was finished?",
+   "What year did construction of the Big Ben tower end?",
+   "In what year was the Big Ben clock tower finished?",
+   "When did Big Ben's tower construction finish?"
+  ],
+  "different": [
+   "When was the Eiffel Tower completed?",
+   "How tall is Big Ben's clock tower?"
+  ]
+ },
+ {
+  "topic": "git rename branch",
+  "seed": "How do I rename a local git branch?",
+  "same": [
+   "Rename a git branch locally?",
+   "What is the command to rename a local branch in git?",
+   "How can I change the name of my current local branch in git?",
+   "Which git command renames a local branch?"
+  ],
+  "different": [
+   "How do I rename a remote git branch?",
+   "How do I delete a local git branch?"
+  ]
+ },
+ {
+  "topic": "caffeine limit",
+  "seed": "How much caffeine is considered safe per day for most adults?",
+  "same": [
+   "Daily caffeine limit for healthy adults?",
+   "What is the recommended maximum caffeine intake for an adult per day?",
+   "What is the safe daily amount of caffeine for a healthy adult?",
+   "How many milligrams of caffeine per day are safe for most adults?"
+  ],
+  "different": [
+   "What is the caffeine content of an average brewed coffee?",
+   "How much caffeine is considered safe per day for teenagers?"
+  ]
+ },
+ {
+  "topic": "html link new tab",
+  "seed": "How do I make a link open in a new tab in HTML?",
+  "same": [
+   "HTML link in a new tab?",
+   "What attribute opens an HTML link in a new tab?",
+   "How can an HTML anchor open in a new tab?",
+   "How do I add target blank to a link in HTML?"
+  ],
+  "different": [
+   "How do I make a link open in the same tab in HTML?",
+   "How do I make a button open a new tab in HTML?"
+  ]
+ },
+ {
+  "topic": "mitosis phases",
+  "seed": "What are the phases of mitosis?",
+  "same": [
+   "List the stages of mitosis",
+   "Name the phases of mitosis in order",
+   "What are the stages of mitosis?",
+   "Which phases make up mitosis?"
+  ],
+  "different": [
+   "What are the phases of meiosis?",
+   "What are the phases of the cell cycle?"
+  ]
+ },
+ {
+  "topic": "pasta salt",
+  "seed": "How much salt should I add to pasta water?",
+  "same": [
+   "Salt for pasta water, how much?",
+   "What amount of salt goes in the water when boiling pasta?",
+   "How much salt belongs in boiling pasta water?",
+   "What is the right amount of salt for cooking pasta?"
+  ],
+  "different": [
+   "How much salt should I add to rice water?",
+   "Should I add oil to pasta water?"
+  ]
+ },
+ {
+  "topic": "python tuple immutable",
+  "seed": "Are tuples mutable in Python?",
+  "same": [
+   "Can a Python tuple be changed after creation?",
+   "Is a tuple in Python mutable?",
+   "Is it possible to modify a tuple in Python?",
+   "Are Python tuples immutable?"
+  ],
+  "different": [
+   "Are lists mutable in Python?",
+   "Are strings mutable in Python?"
+  ]
+ },
+ {
+  "topic": "population of india",
+  "seed": "What is the population of India?",
+  "same": [
+   "How many people live in India?",
+   "India's population?",
+   "How many people are there in India?",
+   "What is India's total population?"
+  ],
+  "different": [
+   "What is the population of China?",
+   "What is the population density of India?"
+  ]
+ },
+ {
+  "topic": "celsius to fahrenheit",
+  "seed": "How do I convert Celsius to Fahrenheit?",
+  "same": [
+   "Celsius to Fahrenheit formula?",
+   "What is the formula to turn Celsius into Fahrenheit?",
+   "What is the formula for converting Celsius to Fahrenheit?",
+   "How can I change a Celsius temperature to Fahrenheit?"
+  ],
+  "different": [
+   "How do I convert Fahrenheit to Celsius?",
+   "How do I convert Celsius to Kelvin?"
+  ]
+ },
+ {
+  "topic": "docker run vs start",
+  "seed": "What is the difference between docker run and docker start?",
+  "same": [
+   "docker run vs docker start?",
+   "How does docker start differ from docker run?",
+   "Docker: how are run and start different?",
+   "What does docker run do that docker start does not?"
+  ],
+  "different": [
+   "What is the difference between docker run and docker exec?",
+   "What is the difference between docker stop and docker kill?"
+  ]
+ },
+ {
+  "topic": "word track changes",
+  "seed": "How do I turn on Track Changes in Word?",
+  "same": [
+   "Enable Track Changes in Microsoft Word?",
+   "What is the way to switch on Track Changes in Word?",
+   "How can I enable Track Changes in Microsoft Word?",
+   "What are the steps to start Track Changes in Word?"
+  ],
+  "different": [
+   "How do I turn off Track Changes in Word?",
+   "How do I accept all tracked changes in Word?"
+  ]
+ }
+]

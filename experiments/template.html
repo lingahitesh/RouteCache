@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteCache · Evaluation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#172e36;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:0 4% 4rem}
+header,.line,.controls{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid #b7c7c7}
+header b{font-size:21px;letter-spacing:-1px}header b:before{content:"";display:inline-block;width:14px;height:14px;border:4px solid #087766;border-radius:50% 50% 0 50%;margin-right:9px;vertical-align:-2px}
+small,footer,p{color:#50636a}p{margin:10px 0;max-width:82ch}button,select{cursor:pointer;padding:7px 10px;border:1px solid #b9cac9;border-radius:7px;font:inherit;color:inherit;background:white}
+h1,h2{letter-spacing:-.04em;line-height:1.09;margin:10px 0 14px}h1{font:normal clamp(37px,5.1vw,63px)/1.04 Georgia,serif;letter-spacing:-.04em;max-width:830px;margin:36px 0 16px}
+h2{font-size:clamp(23px,3vw,31px)}.eyebrow,output{color:#076b5f;font:600 13px/1.4 Consolas,monospace;letter-spacing:.07em}
+section{background:white;padding:clamp(16px,3vw,32px);margin:24px 0;border:1px solid #d7dfdd;border-radius:14px;box-shadow:0 3px 9px #21304004}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;margin-top:15px}
+label{font-size:14px;font-weight:600}output{font-size:17px}input{width:100%;accent-color:#087766;cursor:pointer;margin:16px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#dce5e1;border:1px solid #dce5e1;border-radius:8px;overflow:hidden}
+.stats div{background:#f6faf7;padding:14px;font-size:13px;color:#42575e}.stats b{display:block;color:#0a6057;font-size:clamp(22px,3vw,29px);letter-spacing:-.04em}.stats .warn b{color:#aa401d}
+svg{display:block;width:100%;overflow:visible}svg text{font:12px system-ui;fill:#50636a}.note{padding:12px 15px;background:#f5f6f4;border-left:3px solid #577578;margin:18px 0 0;color:#2f494f;font-size:14px}
+details{margin-top:16px}summary{cursor:pointer;color:#076b5f;font-weight:600;font-size:14px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;margin:10px 0}
+td,th{padding:9px 10px;text-align:right;border-bottom:1px solid #e6ebea}td:first-child,th:first-child{text-align:left}th{font-weight:500;color:#53666c}tr.focus{background:#e5f4ef;font-weight:600}footer{font-size:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:18px}header small{display:none}main{padding:0 3% 36px}section{margin:16px 0}}
+@media print{section{break-inside:avoid}button{display:none}}
+</style></head><body><main>
+<header><b>RouteCache</b><small>Evaluation &nbsp; / &nbsp; Offline replay</small><button id="reset">Reset thresholds</button></header>
+<h1>When is it worth calling the larger model?</h1>
+<p>Explore two decisions independently. First choose a model for a new question. Then decide whether a similar question can reuse an answer. All controls work offline and leave the deployed settings unchanged.</p>
+<section>
+<div class="eyebrow">01 &nbsp; ROUTING · FIVE-FOLD REPLAY</div>
+<h2>Spend versus judge preference</h2>
+<p id="routeIntro"></p>
+<div class="grid"><div>
+<div class="line"><label for="rt">Send to large at or above</label><output for="rt" id="rv"></output></div>
+<input id="rt" type="range" min="0" max="100" step="1">
+<div class="stats" id="rstats" aria-live="polite"></div></div>
+<div id="rplot"></div></div>
+<div class="note" id="rnote"></div>
+<p id="uncertainty"></p>
+<details><summary>Compare routing baselines at the saved settings</summary><div class="scroll" id="rtable"></div>
+<div id="targets"></div><small>Recorded provider latency excludes proxy overhead. Spend uses recorded token counts and frozen prices. Judge agreement counts a win or tie in the order-adjusted comparison. Both answers could still be wrong.</small></details>
+</section>
+<section>
+<div class="eyebrow">02 &nbsp; CACHE · PAWS STRESS TEST</div>
+<div class="line"><h2>How often is reuse unsafe?</h2>
+<select id="mode" aria-label="Cache policy"><option value="adaptive">Verified + risk adjustment</option><option value="fixed">Verified, fixed floor</option><option value="cosine">Similarity only</option></select></div>
+<p id="pairIntro"></p>
+<div class="grid"><div>
+<div class="line"><label for="ct">Base similarity floor</label><output id="cv" for="ct"></output></div>
+<input id="ct" type="range" min="50" max="100" step="1">
+<div class="stats" id="cstats" aria-live="polite"></div></div>
+<div id="cplot"></div></div>
+<div class="note" id="cnote"></div>
+<p id="ranking"></p>
+<details><summary>Compare cache policies at the saved settings</summary><div class="scroll" id="ctable"></div>
+<small>Recall is the share of equivalent pairs accepted. A rejection means one potential generation. The labels measure sentence equivalence, so this experiment cannot establish how often users receive a wrong answer.</small></details>
+</section>
+<section id="demo" hidden>
+<div class="eyebrow">03 &nbsp; LOCAL API · DETERMINISTIC ANSWERS</div>
+<h2>Can the cache change a correct answer?</h2>
+<p>Each group has a seed question, a paraphrase, a meaningful change and a repeat. Both local providers return the reference answer on every miss. Every incorrect answer here comes from reuse.</p>
+<div class="scroll" id="atable"></div>
+<div class="note" id="anote"></div>
+</section>
+<footer id="footer"></footer>
+</main>
+<script>
+"use strict";
+const data=__SUMMARY__;
+const el=id=>document.getElementById(id), R=data.router, C=data.paws, A=data.api;
+const pct=x=>x==null?'—':(100*x).toFixed(1)+'%', usd=x=>'$'+x.toFixed(3);
+const stats=(id,rows)=>el(id).innerHTML=rows.map(([k,v,warning])=>'<div class="'+(warning?'warn':'')+'"><b>'+v+'</b>'+k+'</div>').join('');
+const names={always_large:'Always large',always_small:'Always small',length_rule:'Length ≥ 120',embedding:'Embedding router',random:'Random',full:'Full policy',fixed:'Fixed floor',bge:'BGE embeddings',no_guard:'Without text guards',no_verifier:'Without verifier',cosine:'Similarity only',dev_f1:'Development cutoff',exact:'Exact key',exact_top1:'Exact after nearest search',unverified:'Unverified',verified_fixed:'Verified, fixed floor',router_only:'Router only',fixed_rule:'Fixed decision rule',tuned:'Tuned similarity only'};
+function table(id,head,models,row){
+ el(id).innerHTML='<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
+ Object.entries(models).map(([k,v])=>'<tr class="'+(['embedding','full'].includes(k)?'focus':'')+'"><td>'+names[k]+'</td>'+row(v).map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function plot(id,series,selected,fx,fy,maxX,maxY,tick,caption){
+ const x=p=>52+341*fx(p)/maxX, y=p=>193-164*fy(p)/maxY;
+ let svg='<svg viewBox="0 0 438 245" role="img" aria-label="'+caption+'"><text x="52" y="14">'+caption+'</text>';
+ for(let i=0;i<=4;i++){
+  const h=193-i*41;
+  svg+='<path d="M52 '+h+' H393" stroke="#dce5e1"/><text x="44" y="'+(h+4)+'" text-anchor="end">'+pct(maxY*i/4).replace('.0%','%')+'</text><text x="'+(52+i*85.25)+'" y="216" text-anchor="middle">'+tick(maxX*i/4)+'</text>';
+ }
+ svg+='<polyline fill="none" stroke="#86b4ae" stroke-width="2" points="'+series.map(p=>x(p)+','+y(p)).join(' ')+'"/>';
+ const frontier=series.filter(p=>p.pareto).sort((a,b)=>fx(a)-fx(b));
+ if(frontier.length)svg+='<polyline fill="none" stroke="#124639" stroke-width="3" points="'+frontier.map(p=>x(p)+','+y(p)).join(' ')+'"/>';
+ for(const p of series)svg+='<circle cx="'+x(p)+'" cy="'+y(p)+'" r="2.5" fill="#087766"><title>Threshold '+p.threshold.toFixed(2)+' · '+pct(fy(p))+'</title></circle>';
+ el(id).innerHTML=svg+'<circle cx="'+x(selected)+'" cy="'+y(selected)+'" r="7" stroke="white" stroke-width="2" fill="#cc501e"/></svg>';
+}
+function update(){
+ const t=+el('rt').value, r=R.curve[t], series=C.curves[el('mode').value], c=series[+el('ct').value-50];
+ el('rv').textContent=r.threshold.toFixed(2);el('cv').textContent=c.threshold.toFixed(2);
+ stats('rstats',[['Projected spend',usd(r.cost)],['Saved vs all large',pct(r.saving)],['Large calls',r.large],['Judge win or tie',pct(r.agreement)]]);
+ stats('cstats',[['Pairs accepted',c.hits],['Wrong pairs',c.wrong,true],['Wrong per hit',pct(c.wrong_hit),true],['Equivalent pairs found',pct(c.recall)]]);
+ plot('rplot',R.curve,r,p=>p.cost,p=>p.agreement,Math.ceil(Math.max(...R.curve.map(p=>p.cost))*10)/10,1,x=>'$'+x.toFixed(2),'Judge win or tie versus estimated spend (USD)');
+ const price=C.fallback_usd||1;
+ plot('cplot',series,c,p=>(C.n-p.hits)*price,p=>p.wrong_request,C.n*price,.6,C.fallback_usd?usd:Math.round,C.fallback_usd?'Wrong per request versus projected spend (USD)':'Wrong per request versus potential calls');
+ el('rnote').textContent='At this threshold, '+r.large+' of '+R.matched+' queries go to the larger model. Always large scores '+pct(R.models.always_large.agreement)+' on the same comparisons. This measures relative preference. Neither model is guaranteed correct.';
+ el('cnote').textContent=(C.fallback_usd?'Each miss assumes one large call at the historical average of $'+C.fallback_usd.toFixed(6)+'. ':'')+'Rejecting '+(C.n-c.hits)+' candidates leaves '+c.wrong+' incorrect matches across '+C.n+' requests ('+pct(c.wrong_request)+'). '+(c.hits?'The per-hit rate uses only the '+c.hits+' accepted pairs.':'With zero hits, the per-hit rate is undefined.');
+}
+el('routeIntro').textContent=R.matched+' historical queries have token counts for both models. '+R.resolved+' also have usable judge preferences. The orange point follows your selection. The dark line connects the best trade-offs on this grid.';
+const bounds=ci=>ci.map(pct).join(' – ');
+el('uncertainty').textContent='At the saved threshold of '+R.threshold+', the 95% bootstrap interval for estimated savings is '+bounds(R.models.embedding.saving_ci)+'. The difference in judge preference versus always large spans zero.';
+el('ranking').textContent='At the saved settings, '+C.models.full.wrong+' of '+C.models.full.hits+' accepted pairs were wrong (95% interval '+bounds(C.models.full.wrong_ci)+'). The cross-encoder ranked pairs better than bidirectional NLI on this sample (AUROC '+C.ranking.cross.auc.toFixed(3)+' vs '+C.ranking.nli.auc.toFixed(3)+').';
+el('pairIntro').textContent=C.n+' pairs share many words. Only '+C.positives+' pairs have equivalent meanings. Each request starts with a supplied candidate.';
+table('rtable',['Strategy','Large calls','Spend','Win or tie','Provider p95'],R.models,v=>[v.large,usd(v.cost),pct(v.agreement),Math.round(v.p95)+' ms']);
+table('ctable',['Strategy','Accepted','Wrong','Wrong / hit','Recall'],C.models,v=>[v.hits,v.wrong,pct(v.wrong_hit),pct(v.recall)]);
+el('targets').textContent='Retaining 99% of the all-large preference score on this grid costs at least '+usd(R.retention['0.99'].cost)+'. Thresholds explored here need separate validation.';
+if(A){
+ el('demo').hidden=false;
+ table('atable',['Strategy','Requests','Hits','Wrong answers','Wrong / hit','Cost proxy','Local p95'],A,v=>[v.n,v.hits,v.incorrect,pct(v.wrong_hit),usd(v.projected_cost),Math.round(v.p95)+' ms']);
+ el('anote').textContent='Exact keys recovered '+A.exact.hits+' repeats. Checking equality only after nearest-neighbour retrieval recovered '+A.exact_top1.hits+'. The full policy reused '+A.full.hits+' answers with '+A.full.incorrect+' errors. These local timings include the API and fixture work. No external model ran. Cost proxies assign the historical average price per tier to each miss. Actual provider spend was zero.';
+}
+el('footer').textContent='RouteCache  /  Seed '+data.seed+'  ·  '+data.bootstrap.toLocaleString('en-US')+' bootstrap draws for saved comparisons. The charts use point estimates. See the experiment guide for intervals, inputs and limitations.';
+function reset(){el('mode').value='adaptive';el('rt').value=Math.round(R.threshold*100);el('ct').value=Math.round(C.threshold*100);update()}
+for(const id of ['mode','ct','rt']) el(id).oninput=update;
+el('reset').onclick=reset;reset();
+</script></body></html>

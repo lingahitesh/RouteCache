@@ -44,7 +44,7 @@ PATHS = (("cache_direct", "Cache hit, direct"), ("cache_verified", "Cache hit, v
 KPI_TITLES = ("MEDIAN LATENCY", "P95 LATENCY", "CACHE HIT (MEDIAN)", "MODEL CALL (P95)", "SLOWEST STAGE (P95)", "SUSPECT TIMINGS")
 
 
-# ── rows ─────────────────────────────────────────────────────────────
+# rows
 def slim_rows(items: list[dict]) -> list[dict]:
     """/requests rows reduced to what this page needs: path, end-to-end and model-call time, cost, timestamp."""
     out = []
@@ -86,7 +86,7 @@ def timing_check(rows: list[dict]) -> dict | None:
     return {"model_calls": len(timed), "suspect": len(bad), "threshold_ms": SUSPECT_MS, "top_day": top}
 
 
-# ── KPI cards ────────────────────────────────────────────────────────
+# KPI cards
 def perf_kpis(summary: dict, check: dict | None) -> list[dict]:
     """Six cards in KPI_TITLES order: value, sub, tone (None|warn), tooltip."""
     def card(value=NA, sub="", tone=None, tip=""):
@@ -127,7 +127,7 @@ def perf_kpis(summary: dict, check: dict | None) -> list[dict]:
     ]
 
 
-# ── tables and the time-share donut ──────────────────────────────────
+# tables and the time-share donut
 def path_rows(summary: dict) -> list[list[str]]:
     """Latency per path: requests, median, p95, p99, max, mean."""
     by_path = summary.get("latency_by_path_ms") or {}
@@ -183,7 +183,7 @@ def timing_note(check: dict | None) -> str:
             f"model-path median is probably understated; trust the p95 and mean more.{day}")
 
 
-# ── latency over time ────────────────────────────────────────────────
+# latency over time
 def latency_timeline(ts: dict | None) -> dict:
     """
     p50 and p95 per group of requests, x = requests processed so far. A group with no timing gets 0.0, which a
@@ -205,7 +205,7 @@ def timeline_tip(t: dict) -> str:
     return f"{t['where']}\nmedian {fmt_ms(t['p50'])} · p95 {fmt_ms(t['p95'])}"
 
 
-# ── page ─────────────────────────────────────────────────────────────
+# page
 class PerformancePage(Page):
     key = "performance"
     title = "Performance"
@@ -232,11 +232,10 @@ class PerformancePage(Page):
         self.share_card = ChartCard("Where the time goes", "Share of all time spent in each pipeline stage", min_height=300)
         self.time_card = ChartCard("Latency over time", "Median and p95 per group of requests, logarithmic axis")
         self.path_card = TableCard("Latency by path", "End-to-end time by how the request was answered",
-                                   ["Path", "Requests", "Median", "p95", "p99", "Max", "Mean"], right_aligned=(1, 2, 3, 4, 5, 6),
-                                   min_height=190)
+                                   ["Path", "Requests", "Median", "p95", "p99", "Max", "Mean"], right_aligned=(1, 2, 3, 4, 5, 6))
         self.stage_card = TableCard("Latency by stage", "Time spent in each pipeline stage, per request that ran it",
                                     ["Stage", "Requests", "Median", "p95", "p99", "Max", "Mean", "Share of time"],
-                                    right_aligned=(1, 2, 3, 4, 5, 6, 7), min_height=290)
+                                    right_aligned=(1, 2, 3, 4, 5, 6, 7))
         row = QHBoxLayout()
         row.setSpacing(16)
         row.addWidget(self.bucket_card, 2)
@@ -248,7 +247,7 @@ class PerformancePage(Page):
         self.body_layout.setContentsMargins(24, 16, 16, 8)
         self.body_layout.addWidget(scroll_page(inner))
 
-    # ── data ────────────────────────────────────────────────────────
+    # data
     def fetch(self, client, settings):
         window = settings.analytics_window
         summary = client.summary(last=window)
@@ -266,7 +265,7 @@ class PerformancePage(Page):
                 out["timeline"] = latency_timeline(ts)
         return out
 
-    # ── drawing ─────────────────────────────────────────────────────
+    # drawing
     def render(self, d) -> None:
         sig = json.dumps(d, sort_keys=True, default=str)
         if sig == self._sig:

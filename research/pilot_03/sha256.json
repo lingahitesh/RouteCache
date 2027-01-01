@@ -1,0 +1,20 @@
+{
+  "research/estimate_frontier.py": "28cf883dd1688bd2d05ade655a81a9868b045ddc9a60fe1055cf76c8f35d8ea6",
+  "research/pilot_03/categories.csv": "160259534354b84c46e6b95c6fc7fcf63432672f7788ba4de9d5daf17c4bd0ec",
+  "research/pilot_03/development_frontier.csv": "25c6674d5a95a2c65ee29dd0540539618dd14e1b9390a919d24f4476535109e7",
+  "research/pilot_03/estimate.json": "52d8e16aa4061906549ca328acd44f01b90c5bfdf5ae4440c87d6e9a63613d2d",
+  "research/pilot_03/offline_summary.json": "92933746403602075bd046de4f8202ceec74812fc430dee29339de9420612bf0",
+  "research/pilot_03/pair_metrics.json": "f54be5ff3c5c02f21a1f7159781acb20ded35024113469cd19c372cbcda179db",
+  "research/pilot_03/pair_outcomes.png": "2ae919ff1e7e59edaf33bd97a7c92cd093e2c4e0f9ad965411bb7f2011f8c3a9",
+  "research/pilot_03/pair_scores.jsonl": "3ac94a9ba096bddfdacb299bee8d3db8343ecfafa0d1b520c1eb019b42a1bb24",
+  "research/pilot_03/profiles.json": "7e60bb8c90772b806c99db2f1fd6f30604a44081d5016faa29dc0c07afe510a3",
+  "research/pilot_03/replay.jsonl": "dd60d3332e7d9548d2e61ca9d1c94410942f34600c4d0ab72071849c23e1b076",
+  "research/pilot_03/similarity_baseline.json": "725c7eb198fda2055518bcbaf8ef8cfe78bdaf5ef7871dae72a9d143d41c3fa5",
+  "research/pilot_03/simulated_baselines.json": "d70d461140c4c2bfebe7ffe8fd4053e48e337009557e4ca99a39c507703832f5",
+  "research/pilot_03/sources.json": "1b0fbd42a4af9763db0670d75b0d9e3cdaeabecaec4a506e9114c6e9e7608461",
+  "research/prepare_review.py": "4ff9938e6b1e988d721503889365b652907e86a5e1017cf28ec5cb738872428e",
+  "research/replay_pilot.py": "12c0adb76ef90b41b70dcb6fb3fd1ef831dcc6d918a14c15ed5646a9d34cc57f",
+  "research/score_candidates.py": "342aa22dbe73c3d8f421ef12902d49141b3c04173671db0f90449b6470f4d284",
+  "research/similarity_baseline.py": "d28b02854ee35433a62a36acda8133d26e8d7849dfa3a207b3f2bf754c8382a3",
+  "research/summarize_pilot.py": "d735c29bf8955eb45684ed7a2e7d4226b5f644ba62f22f95549881cb748da124"
+}

@@ -1,16 +1,8 @@
 """
-Provider adapters for LLM API calls.
+Provider adapters with usage accounting, response recording and bounded retries.
 
-Each adapter wraps an OpenAI-compatible endpoint (Groq, Ollama, etc.)
-and returns a ProviderResponse with tokens, cost, and latency.
-
-CRITICAL (NFR-8): Every single call — success or failure — is written
-to disk IMMEDIATELY, before anything else happens with the response.
-This is what makes Groq's free-tier rate limits survivable across
-24 weeks of experiments.
-
-Traceability: FR-5.1–FR-5.4, NFR-8
-Build Plan: Step 2
+Replay requires a compatible recorded request. Failed or incomplete provider
+responses are rejected before they can be used as successful answers.
 """
 
 import os
@@ -25,11 +17,12 @@ import httpx
 from app.cost import compute_cost
 from app.utils.paths import get_data_dir
 from app.errors import IncompleteResponseError, ProviderError, ProviderRateLimitError, ProviderTimeoutError
+from app.adapters.deadline import bounded_call, effective_deadline, remaining, request_timeout
+from app.adapters.generation import DEFAULT_MAX_OUTPUT_TOKENS, openai_generation_settings
 
-DEFAULT_MAX_OUTPUT_TOKENS = 8192   # a reasoning model spends part of this thinking; too small a cap leaves an empty or cut-off answer
 
 
-# ─── Data Structures ─────────────────────────────────────────────────
+# Data Structures
 
 @dataclass
 class ProviderResponse:
@@ -49,23 +42,24 @@ class ProviderResponse:
 
 class ProviderAdapterProtocol(Protocol):
     """
-    Contract that every adapter must satisfy (Detailed Design Doc Section 2.7).
-    This is what makes FR-5.1's "add by configuration" possible.
+    Shared interface for providers selected by configuration (FR-5.1).
     """
     def call(self, messages: list[dict], temperature: float = 0.0) -> ProviderResponse: ...
 
 
-# ─── Disk Cache for NFR-8 ────────────────────────────────────────────
+# Disk Cache for NFR-8
 
 class ResponseDiskCache:
     """
     Writes every API call to disk as a JSON file, keyed by a hash of
-    (model, messages, temperature). On replay, returns the cached
+    (schema version, provider endpoint, effective payload, model, messages,
+    temperature). On replay, returns the cached
     response instead of calling the API.
 
     This is NOT the semantic cache (that's app/cache/). This is the
-    experiment-reproducibility cache from NFR-8 and Build Plan A.1:
+    response cache for reproducible experiments:
     "cache every single model output to disk from the very first API call."
+
     """
 
     def __init__(self, cache_dir: Path | None = None):
@@ -74,30 +68,31 @@ class ResponseDiskCache:
         self.cache_dir = cache_dir if isinstance(cache_dir, Path) else Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
 
-    def _key(self, model: str, messages: list[dict], temperature: float) -> str:
-        """Deterministic hash of the request."""
-        payload = json.dumps({"model": model,
+    def _key(self, model: str, messages: list[dict], temperature: float, *, request: dict | None = None) -> str:
+        """v2 keys never reuse recordings whose generation settings are unknown."""
+        payload = json.dumps({"schema": "routecache-replay-v2", "request": request, "model": model,
                               "messages": messages,
                               "temperature": temperature},
                              sort_keys=True)
         return hashlib.sha256(payload.encode()).hexdigest()
 
-    def get(self, model: str, messages: list[dict], temperature: float) -> ProviderResponse | None:
+    def get(self, model: str, messages: list[dict], temperature: float, *, request: dict | None = None) -> ProviderResponse | None:
         """
         Return cached response if it exists, else None.
-        Fix 2.3: Only replay if ROUTECACHE_REPLAY=1 and temperature=0.
+        Only replay if ROUTECACHE_REPLAY=1 and temperature=0.
+
         """
         import os
-        
+
         # Only replay in explicit replay mode
         if os.environ.get("ROUTECACHE_REPLAY") != "1":
             return None
-        
+
         # Only replay deterministic calls (temperature=0)
         if temperature != 0.0:
             return None
-        
-        key = self._key(model, messages, temperature)
+
+        key = self._key(model, messages, temperature, request=request)
         path = self.cache_dir / f"{key}.json"
         if path.exists():
             try:
@@ -114,16 +109,17 @@ class ResponseDiskCache:
         return None
 
     def put(self, model: str, messages: list[dict], temperature: float,
-            response: ProviderResponse) -> None:
+            response: ProviderResponse, *, request: dict | None = None) -> None:
         """
         Write response to disk. Called IMMEDIATELY after every API call.
-        Fix 2.3: Atomic write via temp file + rename.
+        Atomic write via temp file + rename.
+
         """
         import tempfile
-        
-        key = self._key(model, messages, temperature)
+
+        key = self._key(model, messages, temperature, request=request)
         path = self.cache_dir / f"{key}.json"
-        
+
         # Write to temp file first, then atomic rename
         try:
             with tempfile.NamedTemporaryFile(
@@ -131,7 +127,7 @@ class ResponseDiskCache:
             ) as f:
                 temp_path = f.name
                 json.dump(asdict(response), f, indent=2)
-            
+
             # Atomic rename (overwrites if exists)
             import os
             os.replace(temp_path, path)
@@ -148,7 +144,7 @@ class ResponseDiskCache:
 _disk_cache = ResponseDiskCache()
 
 
-# ─── Groq / OpenAI-Compatible Adapter ────────────────────────────────
+# Groq / OpenAI-Compatible Adapter
 
 class GeminiAdapter:
     """
@@ -168,8 +164,8 @@ class GeminiAdapter:
         self.model_config = model_config
         self.disk_cache = disk_cache or _disk_cache
         self.timeout_ms = timeout_ms
-        
-        # Fix 2.2: Validate API key at startup
+
+        # Validate API key at startup
         if model_config.api_key_env:
             api_key = os.environ.get(model_config.api_key_env)
             if not api_key:
@@ -177,7 +173,7 @@ class GeminiAdapter:
                     f"Missing API key: {model_config.api_key_env}. "
                     f"Set it in your .env file."
                 )
-        
+
         self.client = httpx.Client(base_url=model_config.base_url, timeout=timeout_ms / 1000.0)
 
     def _headers(self) -> dict:
@@ -221,11 +217,6 @@ class GeminiAdapter:
         """Call Gemini API with OpenAI-style messages."""
         model_name = self.model_config.name
 
-        # Check disk cache first
-        cached = self.disk_cache.get(model_name, messages, temperature)
-        if cached:
-            return cached
-
         # Convert to Gemini format
         system_parts, contents = self._to_gemini(messages)
 
@@ -241,12 +232,23 @@ class GeminiAdapter:
         if system_parts:
             payload["system_instruction"] = {"parts": system_parts}
 
+        request_identity = {
+            "provider": "gemini",
+            "response_policy": "complete-text-v1",
+            "endpoint": self.model_config.base_url.rstrip("/") + f"/models/{model_name}:generateContent",
+            "payload": payload,
+        }
+        cached = self.disk_cache.get(model_name, messages, temperature, request=request_identity)
+        if cached is not None:
+            return cached
+
         start = time.time()
         try:
             resp = self.client.post(
                 f"/models/{model_name}:generateContent",
                 json=payload,
                 headers=self._headers(),
+                timeout=request_timeout(self.timeout_ms / 1000),
             )
             resp.raise_for_status()
             data = resp.json()
@@ -254,8 +256,15 @@ class GeminiAdapter:
 
             # Extract response text (join all parts)
             candidate = data["candidates"][0]
+            finish_reason = candidate.get("finishReason")
+            if finish_reason != "STOP":
+                raise IncompleteResponseError(
+                    f"{model_name} did not complete its answer (finishReason={finish_reason!r})."
+                )
             parts = candidate["content"]["parts"]
             answer_text = "".join(part.get("text", "") for part in parts)
+            if not answer_text.strip():
+                raise IncompleteResponseError(f"{model_name} returned an empty answer.")
 
             # Extract token counts (include thoughtsTokenCount if present)
             usage = data.get("usageMetadata", {})
@@ -280,7 +289,7 @@ class GeminiAdapter:
             )
 
             # Write to disk IMMEDIATELY (NFR-8)
-            self.disk_cache.put(model_name, messages, temperature, result)
+            self.disk_cache.put(model_name, messages, temperature, result, request=request_identity)
             return result
 
         except httpx.HTTPStatusError:
@@ -324,33 +333,32 @@ class GroqAdapter:
         """
         model_name = self.model_config.name
 
-        # ── Check disk cache first (free replay) ──
-        cached = self.disk_cache.get(model_name, messages, temperature)
-        if cached is not None:
-            return cached
-
-        # ── Real API call ──
+        # Real API call
         payload = {
-            "model": model_name,
+            **openai_generation_settings(self.model_config),
             "messages": messages,
             "temperature": temperature,
-            "stream": False,
-            "max_completion_tokens": getattr(self.model_config, "max_tokens", None) or DEFAULT_MAX_OUTPUT_TOKENS,
         }
-        effort = getattr(self.model_config, "reasoning_effort", None)
-        if effort:
-            payload["reasoning_effort"] = effort
+        request_identity = {
+            "provider": "openai-compatible",
+            "endpoint": self.model_config.base_url.rstrip("/") + "/chat/completions",
+            "payload": payload,
+        }
+        cached = self.disk_cache.get(model_name, messages, temperature, request=request_identity)
+        if cached is not None:
+            return cached
         start = time.time()
         resp = self.client.post(
             "/chat/completions",
             json=payload,
             headers=self._headers(),
+            timeout=request_timeout(60.0),
         )
         resp.raise_for_status()
         data = resp.json()
         latency_ms = (time.time() - start) * 1000
 
-        # ── Extract response fields ──
+        # Extract response fields
         choice = data["choices"][0]
         text = choice["message"]["content"]
         finish_reason = choice.get("finish_reason")
@@ -382,26 +390,26 @@ class GroqAdapter:
             tokens_estimated=False,    # Groq reports real counts
         )
 
-        # ── Write to disk IMMEDIATELY (NFR-8) ──
-        self.disk_cache.put(model_name, messages, temperature, response)
+        # Write to disk IMMEDIATELY (NFR-8)
+        self.disk_cache.put(model_name, messages, temperature, response, request=request_identity)
 
         return response
 
 
-# ─── Retrying Wrapper ─────────────────────────────────────────────────
+# Retrying Wrapper
 
 class RetryingAdapter:
     """
-    Wraps any adapter with bounded retries and timeout.
-    Traceability: FR-5.3, Detailed Design Document Section 2.7.
+Wrap a provider adapter with bounded retries and a shared timeout budget.
 
-    On failure after all retries, raises ProviderError (see app/errors.py,
-    built in Step 12).
+Raise ProviderError when retries are exhausted.
     """
 
     def __init__(self, inner: ProviderAdapterProtocol, max_retries: int = 3,
                  timeout_ms: int = 30000):
         self.inner = inner
+        if timeout_ms <= 0 or max_retries < 1:
+            raise ValueError("timeout_ms and max_retries must be positive")
         self.max_retries = max_retries
         self.timeout_ms = timeout_ms
 
@@ -409,9 +417,10 @@ class RetryingAdapter:
         """Retry transient failures and normalize expected provider faults."""
         last_error: Exception | None = None
         last_status: int | None = None
+        deadline = effective_deadline(self.timeout_ms)
         for attempt in range(1, self.max_retries + 1):
             try:
-                return self.inner.call(messages, temperature)
+                return bounded_call(lambda: self.inner.call(messages, temperature), deadline)
             except ProviderError:
                 # Concrete adapters already normalized malformed responses.
                 raise
@@ -433,7 +442,10 @@ class RetryingAdapter:
                 ) from exc
 
             if attempt < self.max_retries:
-                time.sleep(min(2 ** attempt, 10))
+                delay = min(2 ** attempt, 10)
+                if delay >= remaining(deadline):
+                    raise ProviderTimeoutError("Insufficient deadline budget for another provider retry.") from last_error
+                time.sleep(delay)
 
         if isinstance(last_error, httpx.TimeoutException):
             raise ProviderTimeoutError(
@@ -445,4 +457,4 @@ class RetryingAdapter:
             ) from last_error
         raise ProviderError(
             f"All {self.max_retries} attempts failed for {self.inner.model_config.name}: {last_error}"
-        ) from last_error
+        ) from last_error

@@ -5,7 +5,6 @@ from app.cost import compute_cost
 from app.decision.base import Action, DecisionTrace
 from app.decision.token_estimator import TokenEstimator
 from app.errors import RouterUnavailableError
-from app.risk.parity import normalize_query
 from app.risk.risk import RiskFeatures
 from app.router import create_router
 from app.router.features import RouterFeatures
@@ -113,7 +112,9 @@ class ExpectedCostPolicy:
         a rejected one goes to the large model with the verdict recorded. Without this, a dead router also silenced the verifier.
         """
         thresholds = {"t_low": t_low, "t_high": t_high}
-        same = normalize_query(router_features.raw_query).lower() == normalize_query(candidate.query).lower()
+        # Case can matter even in prose ("Is A uppercase?"). Only an exact,
+        # case- and whitespace-preserving match can skip verification.
+        same = router_features.raw_query == candidate.query
         result = None if same else self.verifier.check(new_query=router_features.raw_query, cached_query=candidate.query)
         serve = same or result.verdict == "SAFE"
         return DecisionTrace(
@@ -142,32 +143,35 @@ class ExpectedCostPolicy:
 
         provenance_override = False
         p_large = None
-        if zone == "SERVE" and candidate.provenance.source_model != "small":
+        exact_match = router_features.raw_query == candidate.query
+        if zone == "SERVE" and exact_match and candidate.provenance.source_model != "small":
             return DecisionTrace(
                 action=Action.SERVE, zone="SERVE", similarity=candidate.similarity,
                 risk_score=risk_score, risk_flags=risk_features.active_flags,
                 thresholds={"t_low": effective_t_low, "t_high": effective_t_high},
             )
 
-        # A hard new query must not directly reuse a SMALL-tier answer. This
-        # is the provenance rule that was previously unreachable.
+        # Similarity (even 1.0) cannot establish text identity: an uncased
+        # embedder can map distinct questions to the same vector. Nonidentical
+        # candidates require verification in every similarity zone.
+        # Keep the existing SMALL-tier hard-query provenance rule as well.
         if zone == "SERVE":
             try:
                 p_large = self.router.predict(router_features)
             except RouterUnavailableError:
                 return self._decide_without_router(candidate, risk_features, router_features, zone, risk_score,
                                                    effective_t_low, effective_t_high)
-            if p_large < self.hard_query_threshold:
+            if exact_match and p_large < self.hard_query_threshold:
                 return DecisionTrace(
                     action=Action.SERVE, zone="SERVE", similarity=candidate.similarity,
                     risk_score=risk_score, risk_flags=risk_features.active_flags,
                     thresholds={"t_low": effective_t_low, "t_high": effective_t_high},
                     router_score=p_large,
                 )
-            provenance_override = True
+            provenance_override = candidate.provenance.source_model == "small" and p_large >= self.hard_query_threshold
 
-        # VERIFY is intentionally mandatory: an answer can only be served
-        # from this band after the verifier explicitly declares it safe.
+        # VERIFY-band and nonidentical SERVE-band candidates require an
+        # explicit SAFE verdict. The trace retains the similarity-based zone.
         if p_large is None:
             try:
                 p_large = self.router.predict(router_features)

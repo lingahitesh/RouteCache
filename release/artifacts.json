@@ -1,0 +1,24 @@
+{
+  "files": {
+    "models/verifier_ft_deberta/config.json": {
+      "sha256": "252e9e92b3e98f9bfc9e217456055e2704afc9018cbcf4089e29055b686efc8d",
+      "bytes": 1001
+    },
+    "models/verifier_ft_deberta/model.safetensors": {
+      "sha256": "fd64346155c3fb22717486653118ad3733e2e8f8ebd113002d14e23eaa10a3bb",
+      "bytes": 737716196
+    },
+    "models/verifier_ft_deberta/tokenizer.json": {
+      "sha256": "8e71d5c9121679076ee7582b048973119bd8f2d742b57f1d8e6a5585697a5620",
+      "bytes": 8340127
+    },
+    "models/verifier_ft_deberta/tokenizer_config.json": {
+      "sha256": "3dd09fcbf87e99e22a6e9d359ab7ecaceca29dd3774e509df9de6a16ecdaa394",
+      "bytes": 505
+    },
+    "data/router_model_v2.pkl": {
+      "sha256": "923405e383a8380cd7ac8a466d9d2749728f4d119ecb4ecc18883268f3e3f821",
+      "bytes": 39489
+    }
+  }
+}

@@ -1,0 +1,387 @@
+[
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55516.9470665,
+    "end": 55517.5660285
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55516.9492923,
+    "end": 55517.8787595
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55516.9530188,
+    "end": 55517.546114
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55516.953853,
+    "end": 55517.5832806
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55516.9631081,
+    "end": 55517.6529401
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.126702,
+    "end": 55517.9561266
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.1781147,
+    "end": 55517.7484769
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.1951639,
+    "end": 55517.8701909
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.5534909,
+    "end": 55517.8680633
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.5745029,
+    "end": 55517.8841962
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.5937183,
+    "end": 55517.9836574
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.6602169,
+    "end": 55517.9458789
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.7543459,
+    "end": 55518.1267849
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.88049,
+    "end": 55518.3033968
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.8827635,
+    "end": 55518.2520988
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.8894363,
+    "end": 55518.2545207
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.8952403,
+    "end": 55518.1583512
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.9543279,
+    "end": 55518.3260118
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.9652098,
+    "end": 55518.2154012
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55517.9990507,
+    "end": 55518.2816177
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.1345967,
+    "end": 55518.4911153
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.1648596,
+    "end": 55518.4466428
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.2224452,
+    "end": 55518.5268505
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.2608583,
+    "end": 55518.5623153
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.2633527,
+    "end": 55518.6820538
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.290797,
+    "end": 55518.6002813
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.3121295,
+    "end": 55518.6806317
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.3328797,
+    "end": 55518.646738
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.4526087,
+    "end": 55518.7610584
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.4984474,
+    "end": 55518.8817979
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.5377021,
+    "end": 55518.8687612
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.5676697,
+    "end": 55518.898141
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.6081729,
+    "end": 55519.0232122
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.6537361,
+    "end": 55519.0639167
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.6860068,
+    "end": 55519.1489457
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.6893105,
+    "end": 55519.1175481
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.7685653,
+    "end": 55519.1666911
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.875588,
+    "end": 55519.2812117
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.8867814,
+    "end": 55519.3193251
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55518.9028391,
+    "end": 55519.1653834
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55519.0313643,
+    "end": 55519.3134461
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55519.0756072,
+    "end": 55519.3743094
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55519.1261999,
+    "end": 55519.3890996
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55519.1550143,
+    "end": 55519.5620014
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55519.1720613,
+    "end": 55519.5792533
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55519.1729604,
+    "end": 55519.5847602
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55519.2855598,
+    "end": 55519.5167972
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55519.3179537,
+    "end": 55519.6513659
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55519.3221012,
+    "end": 55519.6892542
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "cold_50",
+    "start": 55519.3800783,
+    "end": 55519.7278877
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "mixed_15",
+    "start": 55521.5055964,
+    "end": 55521.6478366
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "mixed_15",
+    "start": 55521.6039817,
+    "end": 55522.0034352
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "mixed_15",
+    "start": 55521.6236496,
+    "end": 55521.780441
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "mixed_15",
+    "start": 55521.6375261,
+    "end": 55521.8988758
+  },
+  {
+    "tier": "small",
+    "status": 200,
+    "phase": "mixed_15",
+    "start": 55521.638808,
+    "end": 55521.8947111
+  }
+]

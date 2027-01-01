@@ -1,0 +1,17 @@
+{
+  "archive": "RouteCache-0.1.0-working-tree-20261222T123753Z-with-checkpoint.zip",
+  "sha256": "32d2a61ec0c2058cbd0a015cef3750ed5deaec35ddde351a5005dc57dc355315",
+  "source_state": "working-tree",
+  "tests": {
+    "passed": 440,
+    "warnings": 1,
+    "seconds": 66.35
+  },
+  "startup": {
+    "home_status": 200,
+    "ready_status": 200,
+    "generation_calls": 0
+  },
+  "protected_files_unchanged": 13,
+  "git_commit_created": false
+}

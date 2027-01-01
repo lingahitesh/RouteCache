@@ -57,10 +57,10 @@ class SettingsDialog(QDialog):
         self.window.setCurrentIndex(idx)
         form.addRow("Analyse", self.window)
 
-        self.single = QCheckBox("Send only the latest message (recommended)")
+        self.single = QCheckBox("Send only the latest message")
         self.single.setChecked(settings.playground_single_turn)
-        self.single.setToolTip("The backend cache currently ignores earlier turns of a conversation, so follow-up "
-                               "questions can match an unrelated cached answer.")
+        self.single.setToolTip("Clear this option to include earlier messages in each request. "
+                               "Cached responses require matching conversation history.")
         form.addRow("Live Playground", self.single)
         lay.addLayout(form)
 
@@ -73,7 +73,7 @@ class SettingsDialog(QDialog):
         buttons.rejected.connect(self.reject)
         lay.addWidget(buttons)
 
-    # ── connection test (background thread) ─────────────────────────
+    # connection test (background thread)
     def _test(self) -> None:
         self.test_btn.setEnabled(False)
         self._say("Testing…", "muted")
@@ -86,7 +86,7 @@ class SettingsDialog(QDialog):
         if not st.ok:
             self._say(st.detail, "bad")
         elif st.analytics_available is False:
-            self._say("Connected, but the server has no analytics routes (see INTEGRATION.md, Stage 1).", "warn")
+            self._say("Connected, but /v1/analytics is unavailable. Check the backend URL and version.", "warn")
         else:
             self._say(f"Connected ({st.latency_ms} ms). {st.detail}", "good")
 
@@ -96,7 +96,7 @@ class SettingsDialog(QDialog):
         self.result.setStyleSheet(f"color: {color};")
         self.result.setText(text)
 
-    # ── result ──────────────────────────────────────────────────────
+    # result
     def apply_to(self, settings: Settings) -> bool:
         """Copy the dialog values into `settings`; returns True if anything changed."""
         before = (settings.server_url, settings.refresh_seconds, settings.analytics_window, settings.playground_single_turn)

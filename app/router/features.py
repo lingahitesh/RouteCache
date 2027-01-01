@@ -4,9 +4,8 @@ Router feature extraction.
 Extracts features from a query that predict whether the small model
 can answer it adequately, or whether the large model is needed.
 
-The feature set is deliberately simple to start — logistic regression
-on these features is the baseline. LightGBM with richer features is
-the comparison (FR-3.5).
+Logistic regression and the optional LightGBM router use these seven features.
+The active embedding router combines them with the query embedding.
 
 Features:
   - length: character count (longer queries tend to be harder)
@@ -15,10 +14,7 @@ Features:
   - has_math: presence of math expressions
   - reasoning_signal: heuristic for multistep reasoning
   - entity_count: number of named entities
-  - risk_feature_count: from Step 9's extraction
-
-Traceability: FR-3.1
-Build Plan: Step 10
+  - risk_feature_count: from risk extraction
 """
 
 import re
@@ -34,7 +30,8 @@ class RouterFeatures:
     Features used by the router to predict P(large_needed).
 
     raw_query is kept so the decision engine can pass it to the verifier
-    if needed (Step 11).
+    if needed.
+
     """
     raw_query: str
     length: int

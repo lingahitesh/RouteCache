@@ -1,0 +1,326 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="670" viewBox="0 0 1100 670" role="img"><title>Human grading of the harder workload</title><desc>Rows represent nine passes. Columns represent the 14 questions. Boxes mark cache hits.</desc><rect width="1100" height="670" fill="#f6f8fb"/><g font-family="Segoe UI,Arial,sans-serif" fill="#182b40">
+<text x="36" y="43" font-size="27" font-weight="700" text-anchor="start" fill="#182b40">Which answers were correct?</text>
+<text x="36" y="74" font-size="17" font-weight="400" text-anchor="start" fill="#182b40">Harder workload  /  14 requests per pass  /  Human grades of the final answers</text>
+<text x="325.5" y="115" font-size="16" font-weight="700" text-anchor="middle" fill="#182b40">Signals</text>
+<text x="518.0" y="115" font-size="16" font-weight="700" text-anchor="middle" fill="#182b40">Python</text>
+<text x="686.0" y="115" font-size="16" font-weight="700" text-anchor="middle" fill="#182b40">Timetable</text>
+<text x="878.5" y="115" font-size="16" font-weight="700" text-anchor="middle" fill="#182b40">Notebooks</text>
+<text x="252" y="140" font-size="14" font-weight="400" text-anchor="middle" fill="#182b40">Orig.</text>
+<text x="301" y="140" font-size="14" font-weight="400" text-anchor="middle" fill="#182b40">Para.</text>
+<text x="350" y="140" font-size="14" font-weight="400" text-anchor="middle" fill="#182b40">Diff.</text>
+<text x="399" y="140" font-size="14" font-weight="400" text-anchor="middle" fill="#182b40">Rpt.</text>
+<text x="469" y="140" font-size="14" font-weight="400" text-anchor="middle" fill="#182b40">Orig.</text>
+<text x="518" y="140" font-size="14" font-weight="400" text-anchor="middle" fill="#182b40">Para.</text>
+<text x="567" y="140" font-size="14" font-weight="400" text-anchor="middle" fill="#182b40">Diff.</text>
+<text x="637" y="140" font-size="14" font-weight="400" text-anchor="middle" fill="#182b40">Orig.</text>
+<text x="686" y="140" font-size="14" font-weight="400" text-anchor="middle" fill="#182b40">Para.</text>
+<text x="735" y="140" font-size="14" font-weight="400" text-anchor="middle" fill="#182b40">Diff.</text>
+<text x="805" y="140" font-size="14" font-weight="400" text-anchor="middle" fill="#182b40">Orig.</text>
+<text x="854" y="140" font-size="14" font-weight="400" text-anchor="middle" fill="#182b40">Para.</text>
+<text x="903" y="140" font-size="14" font-weight="400" text-anchor="middle" fill="#182b40">Diff.</text>
+<text x="952" y="140" font-size="14" font-weight="400" text-anchor="middle" fill="#182b40">Rpt.</text>
+<text x="36" y="140" font-size="15" font-weight="700" text-anchor="start" fill="#182b40">Strategy</text>
+<text x="1020" y="140" font-size="15" font-weight="700" text-anchor="middle" fill="#182b40">Correct</text>
+<rect x="20" y="153" width="1060" height="42" fill="#e3edf6" rx="5"/>
+<text x="36" y="180" font-size="17" font-weight="600" text-anchor="start" fill="#182b40">RouteCache cold</text>
+<text x="1020" y="180" font-size="17" font-weight="700" text-anchor="middle" fill="#182b40">9/14</text>
+<circle cx="252" cy="174" r="14" fill="#04766a"/>
+<path transform="translate(252 174)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="301" cy="174" r="14" fill="#04766a"/>
+<path transform="translate(301 174)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="350" cy="174" r="14" fill="#04766a"/>
+<path transform="translate(350 174)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="380" y="155" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="399" cy="174" r="14" fill="#04766a"/>
+<path transform="translate(399 174)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="469" cy="174" r="14" fill="#be472f"/>
+<path transform="translate(469 174)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="518" cy="174" r="14" fill="#be472f"/>
+<path transform="translate(518 174)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="567" cy="174" r="14" fill="#be472f"/>
+<path transform="translate(567 174)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="637" cy="174" r="14" fill="#04766a"/>
+<path transform="translate(637 174)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="686" cy="174" r="14" fill="#be472f"/>
+<path transform="translate(686 174)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="735" cy="174" r="14" fill="#04766a"/>
+<path transform="translate(735 174)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="805" cy="174" r="14" fill="#04766a"/>
+<path transform="translate(805 174)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="854" cy="174" r="14" fill="#04766a"/>
+<path transform="translate(854 174)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="903" cy="174" r="14" fill="#be472f"/>
+<path transform="translate(903 174)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="933" y="155" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="952" cy="174" r="14" fill="#04766a"/>
+<path transform="translate(952 174)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="20" y="198" width="1060" height="42" fill="#e3edf6" rx="5"/>
+<text x="36" y="225" font-size="17" font-weight="600" text-anchor="start" fill="#182b40">RouteCache warm</text>
+<text x="1020" y="225" font-size="17" font-weight="700" text-anchor="middle" fill="#182b40">9/14</text>
+<rect x="233" y="200" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="252" cy="219" r="14" fill="#04766a"/>
+<path transform="translate(252 219)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="282" y="200" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="301" cy="219" r="14" fill="#04766a"/>
+<path transform="translate(301 219)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="331" y="200" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="350" cy="219" r="14" fill="#04766a"/>
+<path transform="translate(350 219)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="380" y="200" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="399" cy="219" r="14" fill="#04766a"/>
+<path transform="translate(399 219)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="450" y="200" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="469" cy="219" r="14" fill="#be472f"/>
+<path transform="translate(469 219)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="499" y="200" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="518" cy="219" r="14" fill="#be472f"/>
+<path transform="translate(518 219)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="548" y="200" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="567" cy="219" r="14" fill="#be472f"/>
+<path transform="translate(567 219)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="618" y="200" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="637" cy="219" r="14" fill="#04766a"/>
+<path transform="translate(637 219)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="667" y="200" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="686" cy="219" r="14" fill="#be472f"/>
+<path transform="translate(686 219)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="716" y="200" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="735" cy="219" r="14" fill="#04766a"/>
+<path transform="translate(735 219)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="786" y="200" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="805" cy="219" r="14" fill="#04766a"/>
+<path transform="translate(805 219)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="835" y="200" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="854" cy="219" r="14" fill="#04766a"/>
+<path transform="translate(854 219)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="884" y="200" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="903" cy="219" r="14" fill="#be472f"/>
+<path transform="translate(903 219)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="933" y="200" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="952" cy="219" r="14" fill="#04766a"/>
+<path transform="translate(952 219)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<text x="36" y="270" font-size="17" font-weight="400" text-anchor="start" fill="#182b40">Always small</text>
+<text x="1020" y="270" font-size="17" font-weight="700" text-anchor="middle" fill="#182b40">4/14</text>
+<circle cx="252" cy="264" r="14" fill="#be472f"/>
+<path transform="translate(252 264)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="301" cy="264" r="14" fill="#be472f"/>
+<path transform="translate(301 264)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="350" cy="264" r="14" fill="#be472f"/>
+<path transform="translate(350 264)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="399" cy="264" r="14" fill="#be472f"/>
+<path transform="translate(399 264)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="469" cy="264" r="14" fill="#be472f"/>
+<path transform="translate(469 264)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="518" cy="264" r="14" fill="#be472f"/>
+<path transform="translate(518 264)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="567" cy="264" r="14" fill="#be472f"/>
+<path transform="translate(567 264)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="637" cy="264" r="14" fill="#04766a"/>
+<path transform="translate(637 264)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="686" cy="264" r="14" fill="#04766a"/>
+<path transform="translate(686 264)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="735" cy="264" r="14" fill="#be472f"/>
+<path transform="translate(735 264)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="805" cy="264" r="14" fill="#04766a"/>
+<path transform="translate(805 264)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="854" cy="264" r="14" fill="#be472f"/>
+<path transform="translate(854 264)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="903" cy="264" r="14" fill="#be472f"/>
+<path transform="translate(903 264)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="952" cy="264" r="14" fill="#04766a"/>
+<path transform="translate(952 264)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<text x="36" y="315" font-size="17" font-weight="400" text-anchor="start" fill="#182b40">Always large</text>
+<text x="1020" y="315" font-size="17" font-weight="700" text-anchor="middle" fill="#182b40">6/14</text>
+<circle cx="252" cy="309" r="14" fill="#be472f"/>
+<path transform="translate(252 309)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="301" cy="309" r="14" fill="#be472f"/>
+<path transform="translate(301 309)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="350" cy="309" r="14" fill="#be472f"/>
+<path transform="translate(350 309)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="399" cy="309" r="14" fill="#be472f"/>
+<path transform="translate(399 309)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="469" cy="309" r="14" fill="#be472f"/>
+<path transform="translate(469 309)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="518" cy="309" r="14" fill="#04766a"/>
+<path transform="translate(518 309)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="567" cy="309" r="14" fill="#04766a"/>
+<path transform="translate(567 309)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="637" cy="309" r="14" fill="#04766a"/>
+<path transform="translate(637 309)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="686" cy="309" r="14" fill="#04766a"/>
+<path transform="translate(686 309)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="735" cy="309" r="14" fill="#be472f"/>
+<path transform="translate(735 309)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="805" cy="309" r="14" fill="#be472f"/>
+<path transform="translate(805 309)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="854" cy="309" r="14" fill="#04766a"/>
+<path transform="translate(854 309)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="903" cy="309" r="14" fill="#be472f"/>
+<path transform="translate(903 309)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="952" cy="309" r="14" fill="#04766a"/>
+<path transform="translate(952 309)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<text x="36" y="360" font-size="17" font-weight="400" text-anchor="start" fill="#182b40">Router only</text>
+<text x="1020" y="360" font-size="17" font-weight="700" text-anchor="middle" fill="#182b40">8/14</text>
+<circle cx="252" cy="354" r="14" fill="#04766a"/>
+<path transform="translate(252 354)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="301" cy="354" r="14" fill="#04766a"/>
+<path transform="translate(301 354)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="350" cy="354" r="14" fill="#04766a"/>
+<path transform="translate(350 354)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="399" cy="354" r="14" fill="#be472f"/>
+<path transform="translate(399 354)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="469" cy="354" r="14" fill="#be472f"/>
+<path transform="translate(469 354)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="518" cy="354" r="14" fill="#be472f"/>
+<path transform="translate(518 354)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="567" cy="354" r="14" fill="#be472f"/>
+<path transform="translate(567 354)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="637" cy="354" r="14" fill="#04766a"/>
+<path transform="translate(637 354)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="686" cy="354" r="14" fill="#04766a"/>
+<path transform="translate(686 354)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="735" cy="354" r="14" fill="#04766a"/>
+<path transform="translate(735 354)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="805" cy="354" r="14" fill="#be472f"/>
+<path transform="translate(805 354)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="854" cy="354" r="14" fill="#04766a"/>
+<path transform="translate(854 354)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="903" cy="354" r="14" fill="#be472f"/>
+<path transform="translate(903 354)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="952" cy="354" r="14" fill="#04766a"/>
+<path transform="translate(952 354)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<text x="36" y="405" font-size="17" font-weight="400" text-anchor="start" fill="#182b40">Random tier</text>
+<text x="1020" y="405" font-size="17" font-weight="700" text-anchor="middle" fill="#182b40">5/14</text>
+<circle cx="252" cy="399" r="14" fill="#be472f"/>
+<path transform="translate(252 399)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="301" cy="399" r="14" fill="#be472f"/>
+<path transform="translate(301 399)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="350" cy="399" r="14" fill="#04766a"/>
+<path transform="translate(350 399)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="399" cy="399" r="14" fill="#04766a"/>
+<path transform="translate(399 399)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="469" cy="399" r="14" fill="#be472f"/>
+<path transform="translate(469 399)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="518" cy="399" r="14" fill="#be472f"/>
+<path transform="translate(518 399)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="567" cy="399" r="14" fill="#be472f"/>
+<path transform="translate(567 399)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="637" cy="399" r="14" fill="#04766a"/>
+<path transform="translate(637 399)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="686" cy="399" r="14" fill="#04766a"/>
+<path transform="translate(686 399)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="735" cy="399" r="14" fill="#be472f"/>
+<path transform="translate(735 399)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="805" cy="399" r="14" fill="#04766a"/>
+<path transform="translate(805 399)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="854" cy="399" r="14" fill="#be472f"/>
+<path transform="translate(854 399)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="903" cy="399" r="14" fill="#be472f"/>
+<path transform="translate(903 399)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="952" cy="399" r="14" fill="#be472f"/>
+<path transform="translate(952 399)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<text x="36" y="450" font-size="17" font-weight="400" text-anchor="start" fill="#182b40">Exact cache</text>
+<text x="1020" y="450" font-size="17" font-weight="700" text-anchor="middle" fill="#182b40">8/14</text>
+<circle cx="252" cy="444" r="14" fill="#04766a"/>
+<path transform="translate(252 444)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="301" cy="444" r="14" fill="#04766a"/>
+<path transform="translate(301 444)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="350" cy="444" r="14" fill="#04766a"/>
+<path transform="translate(350 444)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="380" y="425" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="399" cy="444" r="14" fill="#04766a"/>
+<path transform="translate(399 444)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="469" cy="444" r="14" fill="#be472f"/>
+<path transform="translate(469 444)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="518" cy="444" r="14" fill="#be472f"/>
+<path transform="translate(518 444)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="567" cy="444" r="14" fill="#be472f"/>
+<path transform="translate(567 444)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="637" cy="444" r="14" fill="#04766a"/>
+<path transform="translate(637 444)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="686" cy="444" r="14" fill="#04766a"/>
+<path transform="translate(686 444)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="735" cy="444" r="14" fill="#be472f"/>
+<path transform="translate(735 444)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="805" cy="444" r="14" fill="#be472f"/>
+<path transform="translate(805 444)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="854" cy="444" r="14" fill="#04766a"/>
+<path transform="translate(854 444)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="903" cy="444" r="14" fill="#04766a"/>
+<path transform="translate(903 444)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="933" y="425" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="952" cy="444" r="14" fill="#be472f"/>
+<path transform="translate(952 444)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<text x="36" y="495" font-size="17" font-weight="400" text-anchor="start" fill="#182b40">Unverified similarity</text>
+<text x="1020" y="495" font-size="17" font-weight="700" text-anchor="middle" fill="#182b40">6/14</text>
+<circle cx="252" cy="489" r="14" fill="#be472f"/>
+<path transform="translate(252 489)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="301" cy="489" r="14" fill="#04766a"/>
+<path transform="translate(301 489)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="331" y="470" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="350" cy="489" r="14" fill="#be472f"/>
+<path transform="translate(350 489)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="380" y="470" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="399" cy="489" r="14" fill="#be472f"/>
+<path transform="translate(399 489)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="469" cy="489" r="14" fill="#be472f"/>
+<path transform="translate(469 489)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="499" y="470" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="518" cy="489" r="14" fill="#be472f"/>
+<path transform="translate(518 489)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="548" y="470" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="567" cy="489" r="14" fill="#be472f"/>
+<path transform="translate(567 489)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="637" cy="489" r="14" fill="#04766a"/>
+<path transform="translate(637 489)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="686" cy="489" r="14" fill="#04766a"/>
+<path transform="translate(686 489)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="716" y="470" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="735" cy="489" r="14" fill="#be472f"/>
+<path transform="translate(735 489)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="805" cy="489" r="14" fill="#04766a"/>
+<path transform="translate(805 489)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="854" cy="489" r="14" fill="#04766a"/>
+<path transform="translate(854 489)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="884" y="470" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="903" cy="489" r="14" fill="#be472f"/>
+<path transform="translate(903 489)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="933" y="470" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="952" cy="489" r="14" fill="#04766a"/>
+<path transform="translate(952 489)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<text x="36" y="540" font-size="17" font-weight="400" text-anchor="start" fill="#182b40">Verified fixed</text>
+<text x="1020" y="540" font-size="17" font-weight="700" text-anchor="middle" fill="#182b40">6/14</text>
+<circle cx="252" cy="534" r="14" fill="#04766a"/>
+<path transform="translate(252 534)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="301" cy="534" r="14" fill="#04766a"/>
+<path transform="translate(301 534)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="350" cy="534" r="14" fill="#04766a"/>
+<path transform="translate(350 534)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="380" y="515" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="399" cy="534" r="14" fill="#04766a"/>
+<path transform="translate(399 534)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="469" cy="534" r="14" fill="#be472f"/>
+<path transform="translate(469 534)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="518" cy="534" r="14" fill="#be472f"/>
+<path transform="translate(518 534)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="567" cy="534" r="14" fill="#be472f"/>
+<path transform="translate(567 534)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="637" cy="534" r="14" fill="#04766a"/>
+<path transform="translate(637 534)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="686" cy="534" r="14" fill="#04766a"/>
+<path transform="translate(686 534)" d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="735" cy="534" r="14" fill="#be472f"/>
+<path transform="translate(735 534)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="805" cy="534" r="14" fill="#be472f"/>
+<path transform="translate(805 534)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="854" cy="534" r="14" fill="#be472f"/>
+<path transform="translate(854 534)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="903" cy="534" r="14" fill="#be472f"/>
+<path transform="translate(903 534)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="933" y="515" width="38" height="38" fill="none" stroke="#253b5d" stroke-width="2" rx="7"/>
+<circle cx="952" cy="534" r="14" fill="#be472f"/>
+<path transform="translate(952 534)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<text x="36" y="582" font-size="16" font-weight="600" text-anchor="start" fill="#182b40">Check = correct      Cross = incorrect      Outline = served from cache</text>
+<text x="36" y="611" font-size="15" font-weight="400" text-anchor="start" fill="#182b40">Orig. = original question      Para. = paraphrase      Diff. = changed answer      Rpt. = exact repeat</text>
+<text x="36" y="643" font-size="16" font-weight="600" text-anchor="start" fill="#182b40">All 14 warm responses came from the correct source question. Five preserved an incorrect answer.</text>
+</g></svg>

@@ -1,0 +1,3602 @@
+[
+  {
+    "review_id": "U001",
+    "query_a": "What is an elegy in literature?",
+    "query_b": "In literature what is an elegy?",
+    "cached_answer": "An elegy is a mournful poem or musical composition that laments the death of a person or reflects on loss.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U002",
+    "query_a": "How do you distinguish between a proverb and an idiom?",
+    "query_b": "How can I distinguish between a proverb and an idiom?",
+    "cached_answer": "A proverb is a short, general truth or advice, while an idiom is a phrase whose meaning isn’t deducible from its words.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U003",
+    "query_a": "Explain the working principle of a wind vane.",
+    "query_b": "How does a wind vane work?",
+    "cached_answer": "A wind vane measures wind direction by aligning its aerodynamic shape with the airflow, rotating so that its lowest drag side points into the wind.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U004",
+    "query_a": "Which was the original language of the novel Chokher Bali?",
+    "query_b": "In what language was the novel Chokher Bali originally written?",
+    "cached_answer": "Bengali.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U005",
+    "query_a": "In which ocean would I find Sri Lanka?",
+    "query_b": "Which ocean would I find Sri Lanka in?",
+    "cached_answer": "Indian Ocean",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U006",
+    "query_a": "Which animal is Kerala's Eravikulam National Park especially famous for?",
+    "query_b": "What animal is Kerala's Eravikulam National Park best known for?",
+    "cached_answer": "Nilgiri tahr.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U007",
+    "query_a": "What is the purpose of baking soda in cookies?",
+    "query_b": "What role does baking soda in cookies play?",
+    "cached_answer": "It leavens, neutralizes acidity, and helps cookies spread and brown.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U008",
+    "query_a": "Give an example of a sonnet from literature.",
+    "query_b": "What is a sonnet in literature?",
+    "cached_answer": "A sonnet is a 14‑line poem with a strict rhyme scheme and meter, traditionally iambic pentameter, often exploring a single theme or emotion.",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks for an example; the answer only gives a definition."
+  },
+  {
+    "review_id": "U009",
+    "query_a": "What is the full form of HTTPS in web browsing?",
+    "query_b": "What does HTTPS in web browsing stand for?",
+    "cached_answer": "HTTPS stands for Hypertext Transfer Protocol Secure.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U010",
+    "query_a": "Explain the role of the spring in a ballpoint pen.",
+    "query_b": "What is the role of the spring in a ballpoint pen?",
+    "cached_answer": "The spring in a ballpoint pen provides the pressure needed to push the ink cartridge or refill against the ball, ensuring smooth ink flow.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "The spring retracts the refill in a click pen; it does not drive ink flow."
+  },
+  {
+    "review_id": "U011",
+    "query_a": "Can you give an example of a wicket maiden in cricket?",
+    "query_b": "What is meant by a wicket maiden in cricket?",
+    "cached_answer": "A wicket‑maiden is an innings in which a bowler takes at least one wicket while conceding no runs.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "A wicket maiden is an over, not an innings. The question also asks for an example."
+  },
+  {
+    "review_id": "U012",
+    "query_a": "How are a unit test and an integration test different in simple terms?",
+    "query_b": "Briefly explain the difference between a unit test and an integration test.",
+    "cached_answer": "Unit tests isolate a single component or function, while integration tests verify that multiple components work together.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U013",
+    "query_a": "Which city would I travel to for the National Museum of India?",
+    "query_b": "In which city can someone visit the National Museum of India?",
+    "cached_answer": "New Delhi.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U014",
+    "query_a": "Suggest a single useful tip for keeping bananas fresh for longer.",
+    "query_b": "Give me one practical tip for keeping bananas fresh for longer.",
+    "cached_answer": "Store them in the refrigerator; the cold slows ripening and keeps the fruit fresh longer.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Should say to refrigerate only ripe bananas; unripe ones suffer chilling damage."
+  },
+  {
+    "review_id": "U015",
+    "query_a": "Explain the primary role of the shell of an armadillo.",
+    "query_b": "What is the main purpose of the shell of an armadillo?",
+    "cached_answer": "The shell protects the armadillo from predators and environmental hazards.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U016",
+    "query_a": "Which was the original language of Geetanjali by Rabindranath Tagore?",
+    "query_b": "In what language was Geetanjali by Rabindranath Tagore originally written?",
+    "cached_answer": "Bengali.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U017",
+    "query_a": "Name an animal that Manas National Park in Assam is famous for.",
+    "query_b": "What animal is Manas National Park in Assam best known for?",
+    "cached_answer": "Indian rhinoceros.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U018",
+    "query_a": "Which unit is commonly used to express the height of a horse?",
+    "query_b": "What unit is commonly used to express the height of a horse?",
+    "cached_answer": "Hands (a hand)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U019",
+    "query_a": "In music, what was Ravi Shankar mainly known for?",
+    "query_b": "What was Ravi Shankar best known for in music?",
+    "cached_answer": "Ravi Shankar was best known for his virtuoso sitar playing and for popularizing Indian classical music worldwide.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U020",
+    "query_a": "What's one good tip for organising cables behind a desk?",
+    "query_b": "Can you give me a practical tip for organising cables behind a desk?",
+    "cached_answer": "Use Velcro cable ties to bundle wires by function and attach the bundles to the desk’s underside with adhesive cable clips.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U021",
+    "query_a": "What is the full form of VGA in display technology?",
+    "query_b": "What does VGA in display technology stand for?",
+    "cached_answer": "Video Graphics Array",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U022",
+    "query_a": "What is the full form of WLAN in wireless networking?",
+    "query_b": "What does WLAN in wireless networking stand for?",
+    "cached_answer": "Wireless Local Area Network",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U023",
+    "query_a": "Briefly explain the difference between syntax and semantics in programming.",
+    "query_b": "Explain the difference between syntax and semantics in programming briefly.",
+    "cached_answer": "Syntax is the structure of code (how it must be written), while semantics is the meaning of that code (what it actually does).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U024",
+    "query_a": "What distinguishes a domain name and a URL?",
+    "query_b": "What are the differences between a domain name and a URL?",
+    "cached_answer": "A domain name is the human‑readable address of a website (e.g., example.com), while a URL is a full web address that includes the protocol, domain, and path to a specific resource (e.g., https://example.com/page).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U025",
+    "query_a": "Which was the original language of the novel Anandamath?",
+    "query_b": "What language was the novel Anandamath originally written in?",
+    "cached_answer": "Bengali.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U026",
+    "query_a": "Name the ocean in which I would find the island of Tasmania.",
+    "query_b": "Which ocean would I find the island of Tasmania in?",
+    "cached_answer": "Southern Ocean",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Depends on the ocean convention; the Southern Ocean follows Australian usage."
+  },
+  {
+    "review_id": "U027",
+    "query_a": "What term describes the fear of heights?",
+    "query_b": "What is the fear of heights called?",
+    "cached_answer": "Acrophobia.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U028",
+    "query_a": "How do a narrator and an author differ?",
+    "query_b": "How do you distinguish between a narrator and an author?",
+    "cached_answer": "A narrator tells the story from a character’s perspective, while the author is the real person who created the story.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "A narrator need not be a character."
+  },
+  {
+    "review_id": "U029",
+    "query_a": "Explain what a pit stop in Formula One is.",
+    "query_b": "What is meant by a pit stop in Formula One?",
+    "cached_answer": "A pit stop is a brief stop during a race where a team changes tires, refuels, or makes mechanical adjustments.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Refuelling has been banned in Formula One races since 2010."
+  },
+  {
+    "review_id": "U030",
+    "query_a": "What is a simple way to remove the first page from a PDF file?",
+    "query_b": "How can I remove the first page from a PDF file?",
+    "cached_answer": "Use a PDF editor or command‑line tool (e.g., Adobe Acrobat, PDFsam, or `pdftk input.pdf cat 2-end output output.pdf`).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U031",
+    "query_a": "Which country is home to the Plitvice Lakes National Park?",
+    "query_b": "What country is the Plitvice Lakes National Park in?",
+    "cached_answer": "Croatia.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U032",
+    "query_a": "What type of energy does a steam engine take in?",
+    "query_b": "What form of energy does a steam engine take in?",
+    "cached_answer": "Thermal (heat) energy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U033",
+    "query_a": "How does a touch screen work?",
+    "query_b": "Describe how a touch screen works.",
+    "cached_answer": "A touch screen detects where a finger or stylus touches the surface by sensing changes in electrical resistance, capacitance, or infrared light, then translates that position into a digital input.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U034",
+    "query_a": "What animal can be seen on the national flag of Zambia?",
+    "query_b": "What animal appears on the national flag of Zambia?",
+    "cached_answer": "A lion.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Zambia's flag shows an eagle."
+  },
+  {
+    "review_id": "U035",
+    "query_a": "Describe how a gas stove burner works.",
+    "query_b": "How does a gas stove burner work?",
+    "cached_answer": "A gas stove burner ignites a mixture of gas and air with a spark or pilot flame, producing a controlled flame that heats cookware.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U036",
+    "query_a": "What ocean would I find the Galapagos Islands in?",
+    "query_b": "Which ocean would I find the Galapagos Islands in?",
+    "cached_answer": "Pacific Ocean",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U037",
+    "query_a": "How would you define a monologue in literature?",
+    "query_b": "In literature what is a monologue?",
+    "cached_answer": "A monologue is a long speech delivered by a single character, often revealing their thoughts or feelings.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U038",
+    "query_a": "How does a periscope made with two mirrors operate?",
+    "query_b": "How does a periscope made with two mirrors work?",
+    "cached_answer": "It reflects light twice, so the viewer sees the image from the far side as if it were directly in front.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U039",
+    "query_a": "How does a car seat belt work?",
+    "query_b": "Describe how a car seat belt works.",
+    "cached_answer": "A car seat belt restrains a passenger by sliding through a buckle, locking into a webbing strap that distributes force across the chest and pelvis to prevent injury during a collision.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Garbled mechanism; omits the locking retractor."
+  },
+  {
+    "review_id": "U040",
+    "query_a": "What is the meaning of an own basket in basketball?",
+    "query_b": "What does an own basket in basketball mean?",
+    "cached_answer": "It means a player has the ball in their possession and is free to shoot, pass, or dribble.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "An own basket is scoring in your own team's basket."
+  },
+  {
+    "review_id": "U041",
+    "query_a": "garam chai mein doodh milana kyun achha hai?",
+    "query_b": "garam chai mein doodh milana kyu faydemand hai?",
+    "cached_answer": "Doodh milane se chai mein protein, calcium, vitamin‑D, aur antioxidants milte hain, jo immunity ko majboot karte hain aur digestion ko behtar banate hain.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Health claims are unsupported: milk does not add tea antioxidants or clearly aid digestion."
+  },
+  {
+    "review_id": "U042",
+    "query_a": "What kind of energy goes into an artificial satellite?",
+    "query_b": "What type of energy does an artificial satellite take in?",
+    "cached_answer": "Solar energy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U043",
+    "query_a": "What do people use a manual pasta roller for?",
+    "query_b": "What is a manual pasta roller normally used for?",
+    "cached_answer": "A manual pasta roller is normally used to roll out and shape fresh pasta dough into thin sheets or specific shapes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U044",
+    "query_a": "Which city houses the Vatican Museums?",
+    "query_b": "In what city can I visit the Vatican Museums?",
+    "cached_answer": "Rome, Italy.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "The Vatican Museums are in Vatican City, not Italy."
+  },
+  {
+    "review_id": "U045",
+    "query_a": "In which country is the Sagarmatha National Park?",
+    "query_b": "What country is the Sagarmatha National Park in?",
+    "cached_answer": "नेपाल",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Answered in Devanagari to an English query."
+  },
+  {
+    "review_id": "U046",
+    "query_a": "Can you explain how a hydraulic jack works?",
+    "query_b": "How does a hydraulic jack operate?",
+    "cached_answer": "A hydraulic jack uses Pascal’s law: a small force applied to a small‑area piston is multiplied by the ratio of the piston areas, raising a heavy load.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U047",
+    "query_a": "Which Indian state or union territory is associated with the Pushkar Fair?",
+    "query_b": "In which Indian state or union territory is the Pushkar Fair celebrated?",
+    "cached_answer": "Rajasthan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U048",
+    "query_a": "What function does the shutter on a digital camera perform?",
+    "query_b": "What is the job of the shutter on a digital camera?",
+    "cached_answer": "The shutter controls the duration that the sensor is exposed to light, determining how long light hits the sensor.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U049",
+    "query_a": "Name the Indian state or union territory most associated with Bastar Dussehra.",
+    "query_b": "Which Indian state or union territory is associated with Bastar Dussehra?",
+    "cached_answer": "Chhattisgarh",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U050",
+    "query_a": "Can you explain how a wet grinder works?",
+    "query_b": "How does a wet grinder work?",
+    "cached_answer": "A wet grinder uses a motor‑driven stone or steel plate that grinds wet grains into a fine paste, with the friction and heat breaking down the starches and releasing moisture.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Grinding heat is not how it works; the stones crush and shear the soaked grain."
+  },
+  {
+    "review_id": "U051",
+    "query_a": "How do you distinguish between direct speech and indirect speech?",
+    "query_b": "How can I distinguish between direct speech and indirect speech?",
+    "cached_answer": "Direct speech repeats the exact words, quoted and usually with quotation marks, while indirect speech paraphrases the words without quotes and changes pronouns, tense, and sometimes time expressions.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U052",
+    "query_a": "How can I add an attachment to an email in Outlook?",
+    "query_b": "How do I add an attachment to an email in Outlook?",
+    "cached_answer": "Open the email, click “Attach File” in the ribbon, choose the file, and then send.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U053",
+    "query_a": "What is the meaning of a grand slam in baseball?",
+    "query_b": "What does a grand slam in baseball mean?",
+    "cached_answer": "A grand slam is a home run hit when the bases are loaded, scoring four runs.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U054",
+    "query_a": "In which Indian state can a tourist see the Pattadakal group of monuments?",
+    "query_b": "Which Indian state would I visit to see the Pattadakal group of monuments?",
+    "cached_answer": "Karnataka.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U055",
+    "query_a": "What country is the Tikal National Park in?",
+    "query_b": "In which country is the Tikal National Park?",
+    "cached_answer": "Guatemala.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U056",
+    "query_a": "Who wrote the novel A Fine Balance?",
+    "query_b": "Who is the writer of the novel A Fine Balance?",
+    "cached_answer": "Rohinton Mistry.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U057",
+    "query_a": "Can you suggest a short title for a local pottery exhibition?",
+    "query_b": "Suggest one short title for a local pottery exhibition.",
+    "cached_answer": "Clay & Community: Local Pottery Showcase",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U058",
+    "query_a": "In which unit is the clock speed of a processor usually expressed?",
+    "query_b": "What unit is commonly used to express the clock speed of a processor?",
+    "cached_answer": "GHz (gigahertz)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U059",
+    "query_a": "In which Indian state can a tourist see the Chola temple at Gangaikonda Cholapuram?",
+    "query_b": "Which Indian state would I visit to see the Chola temple at Gangaikonda Cholapuram?",
+    "cached_answer": "Tamil Nadu.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U060",
+    "query_a": "Explain the primary role of the antennae of a butterfly.",
+    "query_b": "What is the primary function of the antennae of a butterfly?",
+    "cached_answer": "The antennae of a butterfly primarily sense chemical cues, especially pheromones, to locate mates and food sources.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U061",
+    "query_a": "What is the job of the float in a water tank?",
+    "query_b": "What does the float in a water tank do?",
+    "cached_answer": "The float in a water tank acts as a level sensor, automatically turning the pump on or off to maintain the desired water level.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Describes a float switch; many tanks use a float valve."
+  },
+  {
+    "review_id": "U062",
+    "query_a": "Who is the writer of the novel The Shadow of the Wind?",
+    "query_b": "Who wrote the novel The Shadow of the Wind?",
+    "cached_answer": "Carlos Ruiz Zafón",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U063",
+    "query_a": "Can you give an example of a break point in tennis?",
+    "query_b": "What does a break point in tennis mean?",
+    "cached_answer": "A break point is a rally where the receiving player can win the game by winning the next point.",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks for an example; the answer only gives a definition."
+  },
+  {
+    "review_id": "U064",
+    "query_a": "What would be a rhyme for the word moon?",
+    "query_b": "Give me a rhyme for the word moon.",
+    "cached_answer": "June",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U065",
+    "query_a": "What is the usual purpose of a violin shoulder rest?",
+    "query_b": "What is a violin shoulder rest normally used for?",
+    "cached_answer": "A violin shoulder rest is used to support the instrument against the shoulder, improving comfort and stability while playing.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U066",
+    "query_a": "Which musical speciality was Hariprasad Chaurasia known for?",
+    "query_b": "What was the main musical speciality of Hariprasad Chaurasia?",
+    "cached_answer": "Bansuri (Indian bamboo flute).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U067",
+    "query_a": "What is the English word for a young a goose?",
+    "query_b": "What do you call a baby a goose in English?",
+    "cached_answer": "gosling",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U068",
+    "query_a": "Where in India are the sites associated with the ancient port of Dholavira, by state?",
+    "query_b": "Which state in India would I visit to see the ancient port of Dholavira?",
+    "cached_answer": "Gujarat.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Dholavira is better described as a Harappan city than a port."
+  },
+  {
+    "review_id": "U069",
+    "query_a": "Explain the role of lemon juice in paneer making.",
+    "query_b": "What role does lemon juice in paneer making play?",
+    "cached_answer": "It acidifies the curd, helping the milk proteins coagulate into firm paneer.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U070",
+    "query_a": "What was the main musical speciality of M S Subbulakshmi?",
+    "query_b": "What was M S Subbulakshmi best known for in music?",
+    "cached_answer": "She was best known for her mastery of Carnatic classical music.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U071",
+    "query_a": "Can you give an example of a false nine in football?",
+    "query_b": "What does a false nine in football mean?",
+    "cached_answer": "A false nine is a forward who drops deep into midfield to create space and link play rather than staying up front.",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks for an example; the answer only gives a definition."
+  },
+  {
+    "review_id": "U072",
+    "query_a": "In which unit is the capacity of a hard disk usually expressed?",
+    "query_b": "What unit is commonly used to express the capacity of a hard disk?",
+    "cached_answer": "GB (gigabytes)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U073",
+    "query_a": "What do you call a baby a mallard in English?",
+    "query_b": "What is a baby a mallard called in English?",
+    "cached_answer": "A duckling.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U074",
+    "query_a": "Bharat ka pehla Chandrayaan mission ka year kya tha?",
+    "query_b": "Bharat ka pehla Chandrayaan mission kaun se saal aaya tha?",
+    "cached_answer": "2008 में.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U075",
+    "query_a": "Which country is home to the Lake District National Park?",
+    "query_b": "In which country is the Lake District National Park?",
+    "cached_answer": "England",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U076",
+    "query_a": "Who wrote the novel The Lowland?",
+    "query_b": "Who is the writer of the novel The Lowland?",
+    "cached_answer": "Jhumpa Lahiri.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U077",
+    "query_a": "What is meant by a parable in literature?",
+    "query_b": "In literature what is a parable?",
+    "cached_answer": "A parable is a simple, illustrative story that conveys a moral or spiritual lesson.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U078",
+    "query_a": "What do people use a surveyor's tripod for?",
+    "query_b": "What is a surveyor's tripod normally used for?",
+    "cached_answer": "A surveyor's tripod is normally used to support a theodolite or total station for precise angle and distance measurements.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U079",
+    "query_a": "Explain the primary role of the tusks of a walrus.",
+    "query_b": "What is the primary function of the tusks of a walrus?",
+    "cached_answer": "The primary function of a walrus’s tusks is to aid in hauling out onto ice, defending against predators, and securing mates.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U080",
+    "query_a": "Which has a greater diameter, the Moon and Mars?",
+    "query_b": "Which is larger in diameter between the Moon and Mars?",
+    "cached_answer": "Mars (≈6 779 km) is larger than the Moon (≈3 474 km).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U081",
+    "query_a": "Which country is home to the Los Glaciares National Park?",
+    "query_b": "What country is the Los Glaciares National Park in?",
+    "cached_answer": "Argentina.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U082",
+    "query_a": "How many players per side are there in indoor volleyball during play?",
+    "query_b": "How many players are on each side in indoor volleyball during play?",
+    "cached_answer": "6 players per side.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U083",
+    "query_a": "Which ocean would I find Fiji in?",
+    "query_b": "In which ocean would I find Fiji?",
+    "cached_answer": "Pacific Ocean",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U084",
+    "query_a": "Which musical speciality was Lalgudi Jayaraman known for?",
+    "query_b": "What was the main musical speciality of Lalgudi Jayaraman?",
+    "cached_answer": "Carnatic violin.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U085",
+    "query_a": "In what language was the novel Samskara originally written?",
+    "query_b": "What language was the novel Samskara originally written in?",
+    "cached_answer": "Sanskrit.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Samskara was written in Kannada."
+  },
+  {
+    "review_id": "U086",
+    "query_a": "Suggest an adjective describing a thunderstorm.",
+    "query_b": "Give me an adjective describing a thunderstorm.",
+    "cached_answer": "stormy",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Weak choice: nearly repeats 'thunderstorm'."
+  },
+  {
+    "review_id": "U087",
+    "query_a": "How can I remove duplicate values from a pandas column?",
+    "query_b": "How do I remove duplicate values from a pandas column?",
+    "cached_answer": "Use `df['column'].drop_duplicates()` or `df['column'] = df['column'].drop_duplicates()` to keep only unique values.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Assigning the result back to the column leaves NaN rows; use df.drop_duplicates(subset='column')."
+  },
+  {
+    "review_id": "U088",
+    "query_a": "Why exactly does the pitch of a siren change as it passes by?",
+    "query_b": "Why does the pitch of a siren change as it passes by?",
+    "cached_answer": "Because of the Doppler effect, the siren’s frequency shifts higher as it approaches and lower as it recedes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U089",
+    "query_a": "What would be an antonym for the word ancient?",
+    "query_b": "Give me an antonym for the word ancient.",
+    "cached_answer": "modern",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U090",
+    "query_a": "Why does a feather fall slowly in air in simple terms?",
+    "query_b": "Why does a feather fall slowly in air?",
+    "cached_answer": "Because air resistance, which increases with the feather’s large surface area, balances its weight, slowing its descent.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U091",
+    "query_a": "In what city can I visit the Metropolitan Museum of Art?",
+    "query_b": "In which city can someone visit the Metropolitan Museum of Art?",
+    "cached_answer": "New York City.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U092",
+    "query_a": "Hindi mein jise patta gobhi kehte hain uska English naam kya hai?",
+    "query_b": "Hindi mein jise patta gobhi bolte hain uska English naam kya hai?",
+    "cached_answer": "Cauliflower.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Patta gobhi is cabbage."
+  },
+  {
+    "review_id": "U093",
+    "query_a": "Name the Indian state or union territory most associated with the Surajkund Crafts Mela.",
+    "query_b": "Which Indian state or union territory is associated with the Surajkund Crafts Mela?",
+    "cached_answer": "Haryana.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U094",
+    "query_a": "What type of energy does an LED bulb take in?",
+    "query_b": "What form of energy does an LED bulb take in?",
+    "cached_answer": "An LED bulb takes electrical energy and converts it into light energy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U095",
+    "query_a": "How do you distinguish between a simile and a metaphor?",
+    "query_b": "How can I distinguish between a simile and a metaphor?",
+    "cached_answer": "A simile compares two things with “like” or “as”; a metaphor states they are the same.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U096",
+    "query_a": "Show me how to add a legend to a Matplotlib plot.",
+    "query_b": "How can I add a legend to a Matplotlib plot?",
+    "cached_answer": "Use `plt.legend()` after plotting, optionally passing labels or handles.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U097",
+    "query_a": "How do the words affect and effect differ in meaning?",
+    "query_b": "What is the difference between the words affect and effect in meaning?",
+    "cached_answer": "Affect is a verb meaning to influence, while effect is a noun meaning the result of that influence.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U098",
+    "query_a": "What unit is commonly used to express the brightness of a light bulb?",
+    "query_b": "Which unit is commonly used to express the brightness of a light bulb?",
+    "cached_answer": "lumens",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U099",
+    "query_a": "What's one good tip for keeping a notebook dry during the monsoon?",
+    "query_b": "Give me one practical tip for keeping a notebook dry during the monsoon.",
+    "cached_answer": "Use a waterproof sleeve or zip‑lock bag to cover the notebook before you take it out.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U100",
+    "query_a": "What kind of energy goes into a bicycle pump?",
+    "query_b": "What type of energy does a bicycle pump take in?",
+    "cached_answer": "Electrical energy.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "A hand or foot pump takes in mechanical (muscular) energy."
+  },
+  {
+    "review_id": "U101",
+    "query_a": "What is the role of the cushion in a running shoe?",
+    "query_b": "What role does the cushion in a running shoe play?",
+    "cached_answer": "It absorbs impact and reduces shock to the foot and joints during running.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U102",
+    "query_a": "What unit do people normally use for the size of a television screen?",
+    "query_b": "Which unit is commonly used to express the size of a television screen?",
+    "cached_answer": "Inches.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U103",
+    "query_a": "Which unit is commonly used to express the capacity of a car engine?",
+    "query_b": "What unit is commonly used to express the capacity of a car engine?",
+    "cached_answer": "Cubic centimeters (cc) or liters.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U104",
+    "query_a": "Show me how to add a remote to a Git repository.",
+    "query_b": "How can I add a remote to a Git repository?",
+    "cached_answer": "git remote add <name> <url>",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U105",
+    "query_a": "How many players per side are there in water polo during play?",
+    "query_b": "How many players are on each side in water polo during play?",
+    "cached_answer": "7 players per side.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U106",
+    "query_a": "What language was the novel Godaan originally written in?",
+    "query_b": "In what language was the novel Godaan originally written?",
+    "cached_answer": "Hindi",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U107",
+    "query_a": "Why does the Sun look bigger near the horizon in simple terms?",
+    "query_b": "Why does the Sun look bigger near the horizon?",
+    "cached_answer": "Because the atmosphere refracts light, bending the Sun’s rays so we see it slightly higher and larger near the horizon.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "It is mainly an optical illusion; refraction does not enlarge the Sun."
+  },
+  {
+    "review_id": "U108",
+    "query_a": "How does a solar cooker work?",
+    "query_b": "How does a solar cooker operate?",
+    "cached_answer": "It uses mirrors or a reflective surface to concentrate sunlight onto a cooking pot, raising the temperature enough to cook food.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U109",
+    "query_a": "In music, what was Annapurna Devi mainly known for?",
+    "query_b": "What was the main musical speciality of Annapurna Devi?",
+    "cached_answer": "Sitar (and surbahar) playing.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "She was known chiefly for the surbahar."
+  },
+  {
+    "review_id": "U110",
+    "query_a": "What is a baby a robin called in English?",
+    "query_b": "What do you call a baby a robin in English?",
+    "cached_answer": "A robin chick.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U111",
+    "query_a": "What country is the Serengeti National Park in?",
+    "query_b": "In which country is the Serengeti National Park?",
+    "cached_answer": "Tanzania.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U112",
+    "query_a": "How does a pressure washer work?",
+    "query_b": "How does a pressure washer operate?",
+    "cached_answer": "It sprays high‑pressure water from a pump‑powered nozzle to cut through dirt, grime, and paint.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U113",
+    "query_a": "What ocean would I find the Azores in?",
+    "query_b": "In which ocean would I find the Azores?",
+    "cached_answer": "Atlantic Ocean",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U114",
+    "query_a": "How many players are on each side in field hockey during play?",
+    "query_b": "How many players per side are there in field hockey during play?",
+    "cached_answer": "11 per side.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U115",
+    "query_a": "Name the ocean in which I would find Mauritius.",
+    "query_b": "Which ocean would I find Mauritius in?",
+    "cached_answer": "Indian Ocean",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U116",
+    "query_a": "Describe how a magnetic compass works.",
+    "query_b": "How does a magnetic compass work?",
+    "cached_answer": "A magnetic compass works by aligning its needle with Earth’s magnetic field, pointing north-south.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U117",
+    "query_a": "baarish ka paani jama karna kyun achha hai?",
+    "query_b": "baarish ka paani jama karna kyu faydemand hai?",
+    "cached_answer": "पानी जमा करने से पानी की कमी को पूरा किया जा सकता है, जल स्रोतों को संरक्षित किया जा सकता है और कृषि व घरेलू उपयोग के लिए पर्याप्त पानी उपलब्ध रहता है।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U118",
+    "query_a": "What is the key difference between a byte stream and a character stream?",
+    "query_b": "What distinguishes a byte stream and a character stream?",
+    "cached_answer": "A byte stream handles raw binary data (bytes), while a character stream handles text data (characters) with encoding/decoding.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U119",
+    "query_a": "What is the key difference between push notifications and polling?",
+    "query_b": "Briefly explain the difference between push notifications and polling.",
+    "cached_answer": "Push notifications let the server send updates to the client instantly, while polling requires the client to repeatedly request data at intervals.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U120",
+    "query_a": "Explain the primary role of the air sacs of birds.",
+    "query_b": "What is the primary function of the air sacs of birds?",
+    "cached_answer": "The air sacs of birds function to provide a unidirectional flow of air through the lungs, ensuring efficient gas exchange.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U121",
+    "query_a": "In which country is the Komodo National Park?",
+    "query_b": "What country is the Komodo National Park in?",
+    "cached_answer": "Indonesia.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U122",
+    "query_a": "How many players per side are there in ice hockey during play?",
+    "query_b": "How many players are on each side in ice hockey during play?",
+    "cached_answer": "6 players per side.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U123",
+    "query_a": "Name the animal depicted on the national flag of Bhutan.",
+    "query_b": "What animal appears on the national flag of Bhutan?",
+    "cached_answer": "A dragon.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U124",
+    "query_a": "What is the key difference between an interface and an abstract class in Java?",
+    "query_b": "Explain the difference between an interface and an abstract class in Java briefly.",
+    "cached_answer": "An interface defines only abstract methods (and constants) that a class must implement, while an abstract class can provide both abstract methods and concrete implementations, plus state.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Since Java 8 interfaces can have default and static methods."
+  },
+  {
+    "review_id": "U125",
+    "query_a": "What are the functions of the flippers of a seal?",
+    "query_b": "What is the main purpose of the flippers of a seal?",
+    "cached_answer": "The flippers of a seal are primarily used for steering and propulsion while swimming.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Flippers also help on land."
+  },
+  {
+    "review_id": "U126",
+    "query_a": "Can a bat see in daylight?",
+    "query_b": "Are bats able to see during daylight?",
+    "cached_answer": "Yes, bats can see during daylight, though their vision is adapted to low light.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U127",
+    "query_a": "Why does an ice cube crack in warm water?",
+    "query_b": "Why exactly does an ice cube crack in warm water?",
+    "cached_answer": "Because the ice expands as it melts, the water pressure inside the cube forces it to fracture.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Ice cracks from thermal stress (uneven warming); it does not expand on melting."
+  },
+  {
+    "review_id": "U128",
+    "query_a": "How many players per side are there in chess during play?",
+    "query_b": "How many players are on each side in chess during play?",
+    "cached_answer": "2 players.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "One player per side."
+  },
+  {
+    "review_id": "U129",
+    "query_a": "What is the job of the differential in a car?",
+    "query_b": "What does the differential in a car do?",
+    "cached_answer": "It balances the engine’s power delivery, reducing vibration and improving smoothness.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "A differential lets the driven wheels turn at different speeds in a corner."
+  },
+  {
+    "review_id": "U130",
+    "query_a": "Can you give an example of a knock-on in rugby?",
+    "query_b": "What does a knock-on in rugby mean?",
+    "cached_answer": "A knock‑on is when a player mishandles the ball and it goes forward off their hand or arm, causing a turnover.",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks for an example; the answer only gives a definition."
+  },
+  {
+    "review_id": "U131",
+    "query_a": "How do you distinguish between a phrase and a clause?",
+    "query_b": "How can I distinguish between a phrase and a clause?",
+    "cached_answer": "A phrase lacks a subject–verb pair, while a clause contains both.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U132",
+    "query_a": "Can you explain how an electric bell works?",
+    "query_b": "How does an electric bell work?",
+    "cached_answer": "An electric bell uses an electromagnet to pull a metal armature that repeatedly strikes a bell, creating sound.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U133",
+    "query_a": "What is the full form of DOM in web development?",
+    "query_b": "What does DOM in web development stand for?",
+    "cached_answer": "Document Object Model",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U134",
+    "query_a": "What ocean would I find the Canary Islands in?",
+    "query_b": "In which ocean would I find the Canary Islands?",
+    "cached_answer": "Atlantic Ocean",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U135",
+    "query_a": "What is the key difference between pagination and infinite scrolling?",
+    "query_b": "Briefly explain the difference between pagination and infinite scrolling.",
+    "cached_answer": "Pagination divides content into numbered pages that the user navigates through, while infinite scrolling loads more items automatically as the user scrolls down.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U136",
+    "query_a": "What are the functions of the gills of a tadpole?",
+    "query_b": "What is the main purpose of the gills of a tadpole?",
+    "cached_answer": "The main purpose of a tadpole’s gills is to extract oxygen from water for respiration.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U137",
+    "query_a": "Is it possible to grow mint in a ceramic mug with a drainage hole?",
+    "query_b": "Can I use a ceramic mug to grow mint if it has a drainage hole?",
+    "cached_answer": "Yes, a ceramic mug with a drainage hole can be used to grow mint.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U138",
+    "query_a": "Why exactly does a rainbow look curved?",
+    "query_b": "Why does a rainbow look curved?",
+    "cached_answer": "Because light is refracted and scattered by water droplets, and the geometry of the droplets causes the light to emerge at a fixed angle, forming a circular arc.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U139",
+    "query_a": "Which was the original language of the novel Yayati by V S Khandekar?",
+    "query_b": "In what language was the novel Yayati by V S Khandekar originally written?",
+    "cached_answer": "Marathi",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U140",
+    "query_a": "How can I remove the last line from a file in Linux?",
+    "query_b": "How do I remove the last line from a file in Linux?",
+    "cached_answer": "Use `sed -i '$d' filename` to delete the last line.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U141",
+    "query_a": "What distinguishes a hard link and a symbolic link?",
+    "query_b": "What are the differences between a hard link and a symbolic link?",
+    "cached_answer": "Hard links point directly to the inode of a file, sharing the same data and permissions, while symbolic links are separate files that contain a path to another file and can reference different file systems.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U142",
+    "query_a": "What kind of energy goes into a digital thermometer?",
+    "query_b": "What form of energy does a digital thermometer take in?",
+    "cached_answer": "Electrical energy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U143",
+    "query_a": "How do you write the chemical formula of aluminium oxide?",
+    "query_b": "What is the chemical formula for aluminium oxide?",
+    "cached_answer": "Al₂O₃",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U144",
+    "query_a": "What does the cache in a web browser do?",
+    "query_b": "What is the job of the cache in a web browser?",
+    "cached_answer": "The cache stores previously fetched web resources locally so the browser can load them faster and reduce network traffic.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U145",
+    "query_a": "In what city can I visit the Rijksmuseum?",
+    "query_b": "In which city can someone visit the Rijksmuseum?",
+    "cached_answer": "Amsterdam.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U146",
+    "query_a": "How many players are on each side in handball during play?",
+    "query_b": "How many players per side are there in handball during play?",
+    "cached_answer": "7 players per side.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U147",
+    "query_a": "Why would the sound of thunder reach us after the flash of lightning?",
+    "query_b": "Why does the sound of thunder reach us after the flash of lightning?",
+    "cached_answer": "Because sound travels much slower than light, so the light reaches us first and the sound follows after a delay.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U148",
+    "query_a": "How can I remove duplicates from a list in JavaScript?",
+    "query_b": "How do I remove duplicates from a list in JavaScript?",
+    "cached_answer": "Use a Set: `const unique = [...new Set(myArray)];`.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U149",
+    "query_a": "How do you write the chemical formula of silicon dioxide?",
+    "query_b": "What is the chemical formula of silicon dioxide?",
+    "cached_answer": "SiO₂",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U150",
+    "query_a": "Compare the Sun and Earth by diameter. Which is bigger?",
+    "query_b": "Between the Sun and Earth, which has the larger diameter?",
+    "cached_answer": "The Sun.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U151",
+    "query_a": "How does a waterwheel operate?",
+    "query_b": "How does a waterwheel work?",
+    "cached_answer": "A waterwheel converts the kinetic energy of flowing or falling water into rotational motion by using paddles or buckets that catch the water and push against it, turning the wheel.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U152",
+    "query_a": "What would be a good short title for a science fair about water conservation?",
+    "query_b": "Suggest one short title for a science fair about water conservation.",
+    "cached_answer": "\"Saving Every Drop: Innovative Water Conservation\"",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U153",
+    "query_a": "How is the tabla played?",
+    "query_b": "How do musicians play the tabla?",
+    "cached_answer": "Musicians strike the tabla’s two drums with their fingers and palms, using a combination of open, closed, and muted strokes to produce a wide range of tones.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U154",
+    "query_a": "Do botanists consider a coconut to be a true nut?",
+    "query_b": "Is a coconut a nut in botanical terms?",
+    "cached_answer": "No, a coconut is botanically a drupe, not a true nut.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U155",
+    "query_a": "What is a solder wick normally used for?",
+    "query_b": "What do people use a solder wick for?",
+    "cached_answer": "To remove excess or unwanted solder from a joint.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U156",
+    "query_a": "Bharat ka pehla satellite kaun se saal aaya tha?",
+    "query_b": "Bharat ka pehla satellite kis saal aaya tha?",
+    "cached_answer": "Bharat ka pehla satellite Aryabhata 1975 mein aaya tha.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U157",
+    "query_a": "Name an animal that Hemis National Park in Ladakh is famous for.",
+    "query_b": "Which animal is Hemis National Park in Ladakh especially famous for?",
+    "cached_answer": "Himalayan blue sheep (bharal)",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Hemis is especially known for snow leopards."
+  },
+  {
+    "review_id": "U158",
+    "query_a": "Who is the protagonist of the novel David Copperfield?",
+    "query_b": "Who is the main character of the novel David Copperfield?",
+    "cached_answer": "David Copperfield.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U159",
+    "query_a": "Who is the main character of the novel The Invisible Man by H G Wells?",
+    "query_b": "Who is the main character in the novel The Invisible Man by H G Wells?",
+    "cached_answer": "Griffin.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U160",
+    "query_a": "Which musical speciality was Shivkumar Sharma known for?",
+    "query_b": "What was the main musical speciality of Shivkumar Sharma?",
+    "cached_answer": "Santoor.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U161",
+    "query_a": "In simple words, why does a metal gate expand in summer?",
+    "query_b": "Why would a metal gate expand in summer?",
+    "cached_answer": "Because metal expands when its temperature rises due to thermal expansion.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U162",
+    "query_a": "ghar par dahi jamana kyun achha hai?",
+    "query_b": "ghar par dahi jamana kyu faydemand hai?",
+    "cached_answer": "दही जमाने से घर में नमी कम होती है, फफूंदी और कीटों से बचाव होता है, और ताज़ा, स्वस्थ दही मिलता है।",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Setting curd does not reduce humidity or prevent mould and pests in a home."
+  },
+  {
+    "review_id": "U163",
+    "query_a": "bhindi ka naam English mein kya hai?",
+    "query_b": "Hindi mein jise bhindi kehte hain uska English naam kya hai?",
+    "cached_answer": "Okra.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U164",
+    "query_a": "What would be a good short title for a notice for a lost umbrella?",
+    "query_b": "Suggest one short title for a notice for a lost umbrella.",
+    "cached_answer": "Missing Umbrella Notice",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U165",
+    "query_a": "Explain the role of the tread on a tyre.",
+    "query_b": "What role does the tread on a tyre play?",
+    "cached_answer": "It provides traction, grip, and stability by interacting with the road surface.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U166",
+    "query_a": "Can you give me a practical tip for drying flowers for a scrapbook?",
+    "query_b": "Give me one practical tip for drying flowers for a scrapbook.",
+    "cached_answer": "Place the flowers between two sheets of absorbent paper and press them under a heavy book for a few days.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U167",
+    "query_a": "Explain the difference between L1 and L2 regularization briefly.",
+    "query_b": "Briefly explain the difference between L1 and L2 regularization.",
+    "cached_answer": "L1 adds the sum of absolute weights (promoting sparsity), while L2 adds the sum of squared weights (penalizing large values but keeping all features).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U168",
+    "query_a": "How do the words borrow and lend differ in meaning?",
+    "query_b": "What is the difference between the words borrow and lend in meaning?",
+    "cached_answer": "Borrow means to take something from someone with the intention of returning it, while lend means to give something to someone with the expectation that it will be returned.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U169",
+    "query_a": "What is a jeweller's loupe normally used for?",
+    "query_b": "What do people use a jeweller's loupe for?",
+    "cached_answer": "People use a jeweller's loupe to magnify small details for inspecting, cleaning, and setting gemstones.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U170",
+    "query_a": "What is the key difference between a local branch and a remote branch in Git?",
+    "query_b": "What distinguishes a local branch and a remote branch in Git?",
+    "cached_answer": "A local branch exists only in your repository and can be edited freely, while a remote branch is a copy stored on a remote server that you track and fetch from.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U171",
+    "query_a": "Briefly explain the difference between regression and classification.",
+    "query_b": "Explain the difference between regression and classification briefly.",
+    "cached_answer": "Regression predicts continuous values, while classification assigns inputs to discrete categories.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U172",
+    "query_a": "Who is the main character in the novel The Count of Monte Cristo?",
+    "query_b": "Who is the main character of the novel The Count of Monte Cristo?",
+    "cached_answer": "Edmond Dantès.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U173",
+    "query_a": "Which animal is Gujarat's Gir National Park especially famous for?",
+    "query_b": "What animal is Gujarat's Gir National Park best known for?",
+    "cached_answer": "Asiatic lion.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U174",
+    "query_a": "Who is the main character of the novel The Hobbit?",
+    "query_b": "Who is the main character in the novel The Hobbit?",
+    "cached_answer": "Bilbo Baggins.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U175",
+    "query_a": "What function does the keel of a sailboat perform?",
+    "query_b": "What is the job of the keel of a sailboat?",
+    "cached_answer": "The keel provides stability, prevents sideways drift, and helps keep the sailboat upright.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U176",
+    "query_a": "What distinguishes a Python iterator and an iterable?",
+    "query_b": "What are the differences between a Python iterator and an iterable?",
+    "cached_answer": "An iterable is an object that can return an iterator (via __iter__), while an iterator is an object that actually produces the next value on each __next__ call.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U177",
+    "query_a": "Can you name the author of the novel Fasting Feasting?",
+    "query_b": "Who is the writer of the novel Fasting Feasting?",
+    "cached_answer": "Anita Desai.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U178",
+    "query_a": "How do musicians play the harmonium?",
+    "query_b": "How is the harmonium played?",
+    "cached_answer": "The harmonium is played by blowing air into a bellows with one hand while the other hand presses the keyboard keys to produce notes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Loose wording: the bellows are pumped by hand."
+  },
+  {
+    "review_id": "U179",
+    "query_a": "What are the differences between a bitmap and a vector graphic?",
+    "query_b": "What distinguishes a bitmap and a vector graphic?",
+    "cached_answer": "A bitmap stores image data as a grid of pixels, while a vector graphic represents images with mathematical shapes and paths.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U180",
+    "query_a": "Why does a fan make a room feel cooler in simple terms?",
+    "query_b": "Why does a fan make a room feel cooler?",
+    "cached_answer": "A fan moves air across your skin, increasing evaporation of sweat and the rate of heat loss, so you feel cooler.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U181",
+    "query_a": "Bharat ka pehla colour TV broadcast kab aaya tha, year batao?",
+    "query_b": "Bharat ka pehla colour TV broadcast kis saal aaya tha?",
+    "cached_answer": "1982 में।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U182",
+    "query_a": "Describe the playing technique for the veena.",
+    "query_b": "How is the veena played?",
+    "cached_answer": "The veena is played by plucking its strings with the fingertips or a plectrum while the left hand presses the strings on the frets to change pitch.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U183",
+    "query_a": "What language was the novel Ponniyin Selvan originally written in?",
+    "query_b": "In what language was the novel Ponniyin Selvan originally written?",
+    "cached_answer": "Tamil",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U184",
+    "query_a": "Can people play chess by mail?",
+    "query_b": "Is it possible to play chess by mail?",
+    "cached_answer": "Yes, you can play chess by mail using correspondence chess.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U185",
+    "query_a": "How do the words lose and loose differ in meaning?",
+    "query_b": "What is the difference between the words lose and loose in meaning?",
+    "cached_answer": "Lose means to no longer have something, while loose means not tight or free.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U186",
+    "query_a": "What is the primary function of the webbed feet of a duck?",
+    "query_b": "What is the main purpose of the webbed feet of a duck?",
+    "cached_answer": "The webbed feet help ducks swim efficiently.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U187",
+    "query_a": "ghar mein compost banana faydemand kyon hai?",
+    "query_b": "ghar mein compost banana kyun faydemand hai?",
+    "cached_answer": "Ghar mein compost banana khet ki mitti ko surakshit, paudhon ko poshan dene wala, aur kachre ko kam karne wala ek faydemand prakriya hai.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U188",
+    "query_a": "What animal is Maharashtra's Tadoba National Park best known for?",
+    "query_b": "Which animal is Maharashtra's Tadoba National Park especially famous for?",
+    "cached_answer": "Tadoba National Park is especially famous for its tiger population.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U189",
+    "query_a": "Suggest a single useful tip for organising books in a small room.",
+    "query_b": "Can you give me a practical tip for organising books in a small room?",
+    "cached_answer": "Use vertical shelving that reaches the ceiling and group books by genre or size, placing the most‑used titles at eye level.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U190",
+    "query_a": "Give me a short heading for a talk on the history of puppetry.",
+    "query_b": "Can you suggest a short title for a talk on the history of puppetry?",
+    "cached_answer": "Strings & Shadows: A Brief History of Puppetry",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U191",
+    "query_a": "What is a simple way to remove all empty strings from a Python list?",
+    "query_b": "How can I remove all empty strings from a Python list?",
+    "cached_answer": "Use a list comprehension: `filtered = [x for x in my_list if x]`.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "'if x' also removes 0, None and False; use x != ''."
+  },
+  {
+    "review_id": "U192",
+    "query_a": "In table tennis singles, how many players from one side play at a time?",
+    "query_b": "How many players per side are there in table tennis singles during play?",
+    "cached_answer": "1 per side.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U193",
+    "query_a": "How would you define a fable in literature?",
+    "query_b": "What is a fable in literature?",
+    "cached_answer": "A fable is a brief fictional story, often featuring animals as characters, that conveys a moral lesson.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U194",
+    "query_a": "What is the job performed by the relay in an electrical circuit?",
+    "query_b": "What does the relay in an electrical circuit do?",
+    "cached_answer": "It switches the circuit on or off by opening or closing the contacts.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U195",
+    "query_a": "What is meant by an ode in literature?",
+    "query_b": "What is an ode in literature?",
+    "cached_answer": "An ode is a lyrical poem that expresses admiration or praise for a person, object, or idea.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U196",
+    "query_a": "Where in India are the sites associated with the Bishnupur terracotta temples, by state?",
+    "query_b": "Which state in India would I visit to see the Bishnupur terracotta temples?",
+    "cached_answer": "West Bengal.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U197",
+    "query_a": "What are the functions of a camel's hump?",
+    "query_b": "What is the primary function of a camel's hump?",
+    "cached_answer": "The hump stores fat for energy and water conservation.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "The fat is mainly an energy store."
+  },
+  {
+    "review_id": "U198",
+    "query_a": "Give me a short heading for a school gardening newsletter.",
+    "query_b": "Can you suggest a short title for a school gardening newsletter?",
+    "cached_answer": "\"Green Thumbs Gazette\"",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U199",
+    "query_a": "Explain the role of yeast in a pizza base.",
+    "query_b": "What role does yeast in a pizza base play?",
+    "cached_answer": "It leavens the dough, creating a light, airy texture and a slightly tangy flavor.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U200",
+    "query_a": "How do you write the chemical formula of magnesium oxide?",
+    "query_b": "What is the chemical formula for magnesium oxide?",
+    "cached_answer": "MgO",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U201",
+    "query_a": "What is a simple way to remove blank rows from a spreadsheet?",
+    "query_b": "How do I remove blank rows from a spreadsheet?",
+    "cached_answer": "Select the rows, right‑click, choose “Delete row” and then use “Find & Select → Go To Special → Blanks” to delete all blank rows at once.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "The first step deletes the selected rows, which can destroy data."
+  },
+  {
+    "review_id": "U202",
+    "query_a": "Can you name the author of the novel The Serpent and the Rope?",
+    "query_b": "Who wrote the novel The Serpent and the Rope?",
+    "cached_answer": "John Grisham",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "By Raja Rao."
+  },
+  {
+    "review_id": "U203",
+    "query_a": "Explain the difference in meaning between the words compliment and complement.",
+    "query_b": "What is the difference between the words compliment and complement in meaning?",
+    "cached_answer": "Compliment is praise; complement is something that completes or goes well with something else.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U204",
+    "query_a": "In simple words, why does a pencil leave a mark on paper?",
+    "query_b": "Why does a pencil leave a mark on paper?",
+    "cached_answer": "Because the graphite in the pencil is transferred onto the paper’s fibers, darkening them.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U205",
+    "query_a": "cycle ki chain mein tel lagana faydemand kyon hai?",
+    "query_b": "cycle ki chain mein tel lagana kyun faydemand hai?",
+    "cached_answer": "Tel lagane se chain ki lubrication hoti hai, ghisav kam hota hai aur chain ki life badh jati hai.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U206",
+    "query_a": "Which city houses the British Museum?",
+    "query_b": "In what city can I visit the British Museum?",
+    "cached_answer": "London.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U207",
+    "query_a": "Show me how to remove trailing spaces from a string in Java.",
+    "query_b": "How do I remove trailing spaces from a string in Java?",
+    "cached_answer": "Use `String.trim()` to remove leading and trailing spaces.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "trim() also strips leading spaces; use stripTrailing() (Java 11+)."
+  },
+  {
+    "review_id": "U208",
+    "query_a": "What is the purpose of the wick in an oil lamp?",
+    "query_b": "What is the role of the wick in an oil lamp?",
+    "cached_answer": "The wick draws oil up by capillary action, allowing it to be burned as a steady flame.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U209",
+    "query_a": "What do you call a baby a hummingbird in English?",
+    "query_b": "What is a baby a hummingbird called in English?",
+    "cached_answer": "A baby hummingbird is called a chick.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U210",
+    "query_a": "How can I add a constraint to a SQL table?",
+    "query_b": "How do I add a constraint to a SQL table?",
+    "cached_answer": "Use an ALTER TABLE statement, e.g., `ALTER TABLE table_name ADD CONSTRAINT constraint_name CHECK (condition);`.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U211",
+    "query_a": "How do the words accept and except differ in meaning?",
+    "query_b": "What is the difference in meaning between the words accept and except?",
+    "cached_answer": "Accept means to receive or agree to something, while except means to exclude or leave out.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U212",
+    "query_a": "Who is the protagonist of the novel The Alchemist by Paulo Coelho?",
+    "query_b": "Who is the main character of the novel The Alchemist by Paulo Coelho?",
+    "cached_answer": "Santiago.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U213",
+    "query_a": "Which Indian state or union territory is associated with the Thrissur Pooram festival?",
+    "query_b": "In which Indian state or union territory is the Thrissur Pooram festival celebrated?",
+    "cached_answer": "Kerala.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U214",
+    "query_a": "Explain how a window blind works in simple terms.",
+    "query_b": "How does a window blind work?",
+    "cached_answer": "A window blind works by sliding or rotating slats to control light and airflow, allowing you to adjust visibility and privacy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U215",
+    "query_a": "What is the usual purpose of a carpenter's plumb bob?",
+    "query_b": "What is a carpenter's plumb bob normally used for?",
+    "cached_answer": "A carpenter’s plumb bob is normally used to check vertical alignment and establish a true vertical reference line.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U216",
+    "query_a": "Show me how to add a border to a cell in Excel.",
+    "query_b": "How can I add a border to a cell in Excel?",
+    "cached_answer": "Select the cell, go to Home → Font group → Border, and choose the desired border style.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U217",
+    "query_a": "Can you explain how a hand operated pump works?",
+    "query_b": "How does a hand operated pump operate?",
+    "cached_answer": "A hand‑operated pump works by a piston or plunger that is moved back and forth by a lever or crank, creating a pressure differential that draws fluid in through an inlet valve and forces it out through an outlet valve.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U218",
+    "query_a": "What is the English word for a young a peacock?",
+    "query_b": "What is a baby a peacock called in English?",
+    "cached_answer": "Peachick.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U219",
+    "query_a": "What is the principle behind the operation of a cordless electric drill?",
+    "query_b": "How does a cordless electric drill work?",
+    "cached_answer": "A cordless electric drill uses a rechargeable battery to power a motor that spins a gear train, which turns the drill’s chuck to rotate the drill bit.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U220",
+    "query_a": "What is the difference between the words stationary and stationery in meaning?",
+    "query_b": "What is the difference in meaning between the words stationary and stationery?",
+    "cached_answer": "Stationary means not moving, while stationery refers to writing paper and supplies.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U221",
+    "query_a": "Name an animal that the Dachigam National Park in Kashmir is famous for.",
+    "query_b": "Which animal is the Dachigam National Park in Kashmir especially famous for?",
+    "cached_answer": "The park is especially famous for the Himalayan brown bear.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Dachigam is famous for the hangul (Kashmir stag)."
+  },
+  {
+    "review_id": "U222",
+    "query_a": "Compare the Earth and the Moon by diameter. Which is bigger?",
+    "query_b": "Between the Earth and the Moon, which has the larger diameter?",
+    "cached_answer": "Earth (≈12 742 km) is larger than the Moon (≈3 474 km).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U223",
+    "query_a": "What is a baby a barn swallow called in English?",
+    "query_b": "What do you call a baby a barn swallow in English?",
+    "cached_answer": "A baby barn swallow is called a chick.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U224",
+    "query_a": "Show me how to add a caption to an HTML table.",
+    "query_b": "How can I add a caption to an HTML table?",
+    "cached_answer": "Add a `<caption>` element immediately after the opening `<table>` tag, e.g., `<table><caption>Your caption text</caption>…</table>`.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U225",
+    "query_a": "Suggest one short title for a thank you note for a school librarian.",
+    "query_b": "Can you suggest a short title for a thank you note for a school librarian?",
+    "cached_answer": "\"Grateful Thanks to Our Wonderful Librarian\"",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U226",
+    "query_a": "Can you give me a practical tip for preventing a mirror from fogging up?",
+    "query_b": "Give me one practical tip for preventing a mirror from fogging up.",
+    "cached_answer": "Wipe the glass with a thin layer of shaving cream and buff it off; the residue creates a water‑repellent film that stops fogging.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U227",
+    "query_a": "Which was the original language of the novel Pinjar?",
+    "query_b": "What language was the novel Pinjar originally written in?",
+    "cached_answer": "Gujarati.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Pinjar (Amrita Pritam) was written in Punjabi."
+  },
+  {
+    "review_id": "U228",
+    "query_a": "What language was the play Abhijnanasakuntalam originally written in?",
+    "query_b": "In what language was the play Abhijnanasakuntalam originally written?",
+    "cached_answer": "Sanskrit.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U229",
+    "query_a": "What name is given to a baby a heron in English?",
+    "query_b": "What do you call a baby a heron in English?",
+    "cached_answer": "A baby heron is called a heron chick.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U230",
+    "query_a": "Who is credited with writing the novel Untouchable?",
+    "query_b": "Who wrote the novel Untouchable?",
+    "cached_answer": "Mulk Raj Anand.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U231",
+    "query_a": "Bharat ka pehla passenger rail service project ka year kya tha?",
+    "query_b": "Bharat ka pehla passenger rail service project kis saal aaya tha?",
+    "cached_answer": "1853.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U232",
+    "query_a": "How is the bansuri played?",
+    "query_b": "How do musicians play the bansuri?",
+    "cached_answer": "Musicians blow across the embouchure hole, using finger holes to change pitch and a combination of breath control and embouchure to produce the bansuri’s mellow, flute-like tones.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U233",
+    "query_a": "Give me a short heading for an email announcing a photography contest.",
+    "query_b": "Can you suggest a short title for an email announcing a photography contest?",
+    "cached_answer": "SnapShot Showdown: Join Our Photo Contest!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U234",
+    "query_a": "How do an autobiography and a biography differ?",
+    "query_b": "How can I distinguish between an autobiography and a biography?",
+    "cached_answer": "Autobiographies are written by the subject themselves, while biographies are written by someone else.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U235",
+    "query_a": "What animal can be seen on the national flag of Mexico?",
+    "query_b": "What animal appears on the national flag of Mexico?",
+    "cached_answer": "The eagle.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U236",
+    "query_a": "What is the full form of SDK in mobile app development?",
+    "query_b": "What does SDK in mobile app development stand for?",
+    "cached_answer": "Software Development Kit",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U237",
+    "query_a": "What is the input energy for a refrigerator?",
+    "query_b": "What type of energy does a refrigerator take in?",
+    "cached_answer": "A refrigerator takes in electrical energy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U238",
+    "query_a": "What would be a good short title for a poster encouraging bicycle commuting?",
+    "query_b": "Can you suggest a short title for a poster encouraging bicycle commuting?",
+    "cached_answer": "Pedal Power: Ride to Work!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U239",
+    "query_a": "Why is our reflection visible in a steel spoon?",
+    "query_b": "Why do we see our reflection in a steel spoon?",
+    "cached_answer": "Because a steel spoon’s surface is a curved, highly reflective metal that acts like a mirror, bending light back to our eyes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U240",
+    "query_a": "What would be an antonym for the word generous?",
+    "query_b": "Give me an antonym for the word generous.",
+    "cached_answer": "stingy",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U241",
+    "query_a": "What form of energy does a solar panel take in?",
+    "query_b": "What type of energy does a solar panel take in?",
+    "cached_answer": "Solar panels take in radiant (solar) energy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U242",
+    "query_a": "Suggest a synonym for the word fragile.",
+    "query_b": "Give me a synonym for the word fragile.",
+    "cached_answer": "delicate",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U243",
+    "query_a": "What are the steps to add a dependency to a Maven project?",
+    "query_b": "How can I add a dependency to a Maven project?",
+    "cached_answer": "Add it to the `<dependencies>` section of your `pom.xml`, e.g. `<dependency><groupId>com.example</groupId><artifactId>my-lib</artifactId><version>1.0.0</version></dependency>`.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U244",
+    "query_a": "Do both keys and values in a Python dictionary have to be unique?",
+    "query_b": "Must both keys and values be unique in a Python dictionary?",
+    "cached_answer": "No, only the keys must be unique; values can repeat.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U245",
+    "query_a": "What is the full form of ICMP in networking?",
+    "query_b": "What does ICMP in networking stand for?",
+    "cached_answer": "Internet Control Message Protocol",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U246",
+    "query_a": "Compare Mars and Venus by diameter. Which is bigger?",
+    "query_b": "Between Mars and Venus, which has the larger diameter?",
+    "cached_answer": "Venus.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U247",
+    "query_a": "What type of energy does a microwave oven take in?",
+    "query_b": "What form of energy does a microwave oven take in?",
+    "cached_answer": "Electric energy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U248",
+    "query_a": "Explain the working principle of a solar water heater.",
+    "query_b": "How does a solar water heater work?",
+    "cached_answer": "It uses solar panels to heat a fluid that circulates through a storage tank, transferring the absorbed heat to the water for domestic use.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U249",
+    "query_a": "Who is credited with writing the novel The Palace of Illusions?",
+    "query_b": "Who is the writer of the novel The Palace of Illusions?",
+    "cached_answer": "Chitra Banerjee Davis.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "The author is Chitra Banerjee Divakaruni."
+  },
+  {
+    "review_id": "U250",
+    "query_a": "Name the animal depicted on the national flag of Sri Lanka.",
+    "query_b": "Which animal appears on the national flag of Sri Lanka?",
+    "cached_answer": "Lion.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U251",
+    "query_a": "Can you give an example of a smash in badminton?",
+    "query_b": "What does a smash in badminton mean?",
+    "cached_answer": "A smash in badminton is a powerful, downward shot aimed at the opponent’s side to force a weak return or win the rally.",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks for an example; the answer only gives a definition."
+  },
+  {
+    "review_id": "U252",
+    "query_a": "What is the job of the array of solar panels on a spacecraft?",
+    "query_b": "What does the array of solar panels on a spacecraft do?",
+    "cached_answer": "It collects sunlight to generate electricity for the spacecraft’s systems.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U253",
+    "query_a": "Explain the difference between SQL and NoSQL databases briefly.",
+    "query_b": "Briefly explain the difference between SQL and NoSQL databases.",
+    "cached_answer": "SQL databases are relational, use structured schemas and SQL for queries, while NoSQL databases are non‑relational, schema‑flexible, and use various query models (key‑value, document, graph, column).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U254",
+    "query_a": "Which musical speciality was Bhimsen Joshi known for?",
+    "query_b": "What was Bhimsen Joshi best known for in music?",
+    "cached_answer": "Bhimsen Joshi was best known for his mastery of the khyal style of Hindustani classical vocal music.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U255",
+    "query_a": "How many players per side are there in beach volleyball during play?",
+    "query_b": "How many players are on each side in beach volleyball during play?",
+    "cached_answer": "2 players per side.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U256",
+    "query_a": "What is a drum practice pad usually made of?",
+    "query_b": "What do people use a drum practice pad for?",
+    "cached_answer": "They use it to practice drumming techniques, timing, and dynamics quietly and safely.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks the material: usually a rubber surface on a wood or plastic base."
+  },
+  {
+    "review_id": "U257",
+    "query_a": "Bharat ka pehla electric train project ka year kya tha?",
+    "query_b": "Bharat ka pehla electric train project kaun se saal aaya tha?",
+    "cached_answer": "1925 साल.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U258",
+    "query_a": "Why does a figure skater spin faster with arms tucked in?",
+    "query_b": "Why exactly does a figure skater spin faster with arms tucked in?",
+    "cached_answer": "Because tucking the arms reduces the skater’s moment of inertia, so angular momentum is conserved and the spin rate increases.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U259",
+    "query_a": "chawal ko pakane se pehle dhona kyun achha hai?",
+    "query_b": "chawal ko pakane se pehle dhona kyu faydemand hai?",
+    "cached_answer": "धोने से मिट्टी, कीटाणु और कीट हटते हैं, जिससे पकाने पर स्वच्छता और स्वाद बेहतर रहता है।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U260",
+    "query_a": "What animal can be seen on the national flag of Zimbabwe?",
+    "query_b": "What animal appears on the national flag of Zimbabwe?",
+    "cached_answer": "Zimbabwe Bird (a species of heron)",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "The Zimbabwe Bird is not a heron; it is usually identified as a bateleur or fish eagle."
+  },
+  {
+    "review_id": "U261",
+    "query_a": "Bharat ka pehla cricket World Cup title ka year kya tha?",
+    "query_b": "Bharat ka pehla cricket World Cup title kis saal aaya tha?",
+    "cached_answer": "1983",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U262",
+    "query_a": "Which has a greater diameter, the dwarf planets Pluto and Ceres?",
+    "query_b": "Which is larger in diameter between the dwarf planets Pluto and Ceres?",
+    "cached_answer": "Pluto (≈2 377 km) is larger in diameter than Ceres (≈940 km).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U263",
+    "query_a": "Why exactly does a spinning top stay upright?",
+    "query_b": "Why would a spinning top stay upright?",
+    "cached_answer": "Because its angular momentum creates a gyroscopic effect that resists tilting.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U264",
+    "query_a": "Give the chemical formula for potassium nitrate.",
+    "query_b": "What is the chemical formula for potassium nitrate?",
+    "cached_answer": "KNO₃",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U265",
+    "query_a": "What animal can be seen on the national flag of Albania?",
+    "query_b": "Which animal appears on the national flag of Albania?",
+    "cached_answer": "Double‑headed eagle.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U266",
+    "query_a": "What are the differences between a Bluetooth speaker and a Wi-Fi speaker?",
+    "query_b": "What distinguishes a Bluetooth speaker and a Wi-Fi speaker?",
+    "cached_answer": "A Bluetooth speaker streams audio directly from a paired device via short‑range radio, while a Wi‑Fi speaker connects to a network and can stream from multiple sources, often supporting higher bandwidth and network features.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U267",
+    "query_a": "Ek hi ped par do alag varieties ke aam ug sakte hain kya?",
+    "query_b": "Kya ek hi ped par do alag varieties ke aam ug sakte hain?",
+    "cached_answer": "हाँ, एक ही पेड़ पर दो अलग‑अलग आम की किस्में उग सकती हैं।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U268",
+    "query_a": "Why does seawater taste salty in simple terms?",
+    "query_b": "Why does seawater taste salty?",
+    "cached_answer": "Because it contains dissolved sodium chloride and other salts.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U269",
+    "query_a": "Why would a pin sink in water while a ship floats?",
+    "query_b": "Why exactly does a pin sink in water while a ship floats?",
+    "cached_answer": "Because a pin’s density is higher than water’s, so it sinks, while a ship’s overall density is lower than water’s due to its hollow volume, so it floats.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U270",
+    "query_a": "Can a Python tuple contain a list?",
+    "query_b": "Is it possible for a tuple in Python to contain a list?",
+    "cached_answer": "Ja, ein Tuple kann eine Liste enthalten.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Factually right, but answered in German to an English query."
+  },
+  {
+    "review_id": "U271",
+    "query_a": "roti banane se pehle aata goondhna kyun achha hai?",
+    "query_b": "roti banane se pehle aata goondhna kyu faydemand hai?",
+    "cached_answer": "आटा गूँधने से ग्लूटेन विकसित होता है, जिससे रोटी नरम, लचीली और समान रूप से पकती है।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U272",
+    "query_a": "What is the job performed by the throttle on a motorbike?",
+    "query_b": "What does the throttle on a motorbike do?",
+    "cached_answer": "It limits the engine’s power output to control speed and improve fuel efficiency.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "The throttle controls the air or fuel intake; it is not just a limiter."
+  },
+  {
+    "review_id": "U273",
+    "query_a": "Why exactly does a banyan tree grow aerial roots?",
+    "query_b": "Why does a banyan tree grow aerial roots?",
+    "cached_answer": "Because aerial roots help the banyan tree anchor itself and absorb moisture and nutrients from the air and surrounding environment.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Omits the main role: supporting spreading branches as prop roots."
+  },
+  {
+    "review_id": "U274",
+    "query_a": "How many players per side are there in American football during play?",
+    "query_b": "How many players are on each side in American football during play?",
+    "cached_answer": "11 players per side.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U275",
+    "query_a": "What would be an antonym for the word narrow?",
+    "query_b": "Can you give me an antonym for the word narrow?",
+    "cached_answer": "wide",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U276",
+    "query_a": "What are the differences between a firewall and a proxy server?",
+    "query_b": "What distinguishes a firewall and a proxy server?",
+    "cached_answer": "A firewall filters traffic by rules on ports and addresses, while a proxy forwards requests on behalf of clients, often adding anonymity or content filtering.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U277",
+    "query_a": "Is a queen allowed to jump over other chess pieces?",
+    "query_b": "Can a queen jump over another piece in chess?",
+    "cached_answer": "No, the queen cannot jump over other pieces.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U278",
+    "query_a": "Which Indian state or union territory is associated with the Bhagoria festival?",
+    "query_b": "In which Indian state or union territory is the Bhagoria festival celebrated?",
+    "cached_answer": "Bhagoria festival is celebrated in Rajasthan.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Bhagoria is celebrated in Madhya Pradesh."
+  },
+  {
+    "review_id": "U279",
+    "query_a": "In music, what was Zakir Hussain mainly known for?",
+    "query_b": "What was Zakir Hussain best known for in music?",
+    "cached_answer": "Zakir Hussain was best known for his virtuoso tabla playing and pioneering work in world‑music fusion.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U280",
+    "query_a": "What type of energy does an induction stove give out?",
+    "query_b": "What form of energy does an induction stove take in?",
+    "cached_answer": "It takes electrical energy.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "An induction stove gives out heat in the pan (through a magnetic field)."
+  },
+  {
+    "review_id": "U281",
+    "query_a": "Can you give me a practical tip for storing potatoes at home?",
+    "query_b": "Give me one practical tip for storing potatoes at home.",
+    "cached_answer": "Store potatoes in a cool, dark, well‑ventilated place like a pantry or cellar, away from sunlight and moisture.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U282",
+    "query_a": "How does a step ladder work?",
+    "query_b": "Describe how a step ladder works.",
+    "cached_answer": "A step ladder works by providing a series of rungs on a stable frame that can be leaned against a wall, allowing a person to climb up and down safely.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "A step ladder stands on its own; it is not leaned against a wall."
+  },
+  {
+    "review_id": "U283",
+    "query_a": "What are the functions of the barbels of a catfish?",
+    "query_b": "What is the primary function of the barbels of a catfish?",
+    "cached_answer": "The barbels of a catfish are sensory organs that help it detect food and navigate in murky water.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U284",
+    "query_a": "Is dissolved salt removed by boiling water?",
+    "query_b": "Does boiling water remove dissolved salt?",
+    "cached_answer": "No.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U285",
+    "query_a": "With which hand do you hold the bow when playing a standard violin?",
+    "query_b": "Which hand holds the bow when playing a standard violin?",
+    "cached_answer": "Right hand.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U286",
+    "query_a": "What is the primary function of the taproot of a carrot?",
+    "query_b": "What is the main purpose of the taproot of a carrot?",
+    "cached_answer": "The taproot stores nutrients and anchors the plant.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U287",
+    "query_a": "Describe how a retractable tape measure is manufactured.",
+    "query_b": "How does a retractable tape measure work?",
+    "cached_answer": "It slides out from a spring‑loaded housing, then locks in place by a small latch or friction when you pull it back, allowing you to measure and retract it safely.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks how it is manufactured, not how it works."
+  },
+  {
+    "review_id": "U288",
+    "query_a": "Which musical speciality was Ustad Vilayat Khan known for?",
+    "query_b": "What was Ustad Vilayat Khan best known for in music?",
+    "cached_answer": "Ustad Vilayat Khan was best known for his mastery of the sarod and for pioneering the “Vilayat” style of Hindustani classical music.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Vilayat Khan played the sitar."
+  },
+  {
+    "review_id": "U289",
+    "query_a": "Why does a sailboat move against the wind?",
+    "query_b": "Why would a sailboat move against the wind?",
+    "cached_answer": "Because it can tack, sailing close‑hauled and zig‑zagging to make progress upwind.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Omits why it works: sail lift combined with the keel's resistance."
+  },
+  {
+    "review_id": "U290",
+    "query_a": "Who is the main character in the novel The Time Machine?",
+    "query_b": "Who is the main character of the novel The Time Machine?",
+    "cached_answer": "The Time Traveller.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U291",
+    "query_a": "What is the key difference between a text editor and a word processor?",
+    "query_b": "What are the differences between a text editor and a word processor?",
+    "cached_answer": "A text editor handles plain text files without formatting, while a word processor manages formatted documents with layout, styling, and advanced editing features.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U292",
+    "query_a": "What animal appears on the national flag of Papua New Guinea?",
+    "query_b": "Which animal appears on the national flag of Papua New Guinea?",
+    "cached_answer": "Raggiana bird‑of‑paradise.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U293",
+    "query_a": "Who is the main character of the play The Tempest?",
+    "query_b": "Who is the main character in the play The Tempest?",
+    "cached_answer": "Prospero.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U294",
+    "query_a": "What job does an embroidery hoop do?",
+    "query_b": "What is an embroidery hoop normally used for?",
+    "cached_answer": "An embroidery hoop is normally used to hold fabric taut while stitching.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U295",
+    "query_a": "In which Indian state can a tourist see the Champaner archaeological park?",
+    "query_b": "Which Indian state would I visit to see the Champaner archaeological park?",
+    "cached_answer": "Gujarat.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U296",
+    "query_a": "What is the purpose of alum in water purification?",
+    "query_b": "What is the role of alum in water purification?",
+    "cached_answer": "Alum (aluminium sulfate) acts as a coagulant, forming flocs that trap suspended particles and impurities for easier removal in water purification.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U297",
+    "query_a": "What animal can be seen on the state flag of California?",
+    "query_b": "What animal appears on the state flag of California?",
+    "cached_answer": "Grizzly bear.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U298",
+    "query_a": "Who wrote the novel Sea of Poppies?",
+    "query_b": "Who is the writer of the novel Sea of Poppies?",
+    "cached_answer": "Amitav Ghosh.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U299",
+    "query_a": "Give an example of an epic poem from literature.",
+    "query_b": "In literature what is an epic poem?",
+    "cached_answer": "An epic poem is a long narrative poem that tells a heroic story, often involving a culture’s myths, history, or legendary figures.",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks for an example; the answer only gives a definition."
+  },
+  {
+    "review_id": "U300",
+    "query_a": "Which unit is commonly used to express the size of a shoe in the UK?",
+    "query_b": "What unit is commonly used to express the size of a shoe in the UK?",
+    "cached_answer": "UK shoe size.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Circular: UK sizes are a numbered scale based on the barleycorn (1/3 inch)."
+  },
+  {
+    "review_id": "U301",
+    "query_a": "In which Indian state or union territory is the Sonepur Cattle Fair celebrated?",
+    "query_b": "Which Indian state or union territory is associated with the Sonepur Cattle Fair?",
+    "cached_answer": "Bihar",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U302",
+    "query_a": "What unit do people normally use for the speed of a ship at sea?",
+    "query_b": "Which unit is commonly used to express the speed of a ship at sea?",
+    "cached_answer": "knots",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U303",
+    "query_a": "What is a baby a puffin called in English?",
+    "query_b": "What do you call a baby a puffin in English?",
+    "cached_answer": "puffin chick",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U304",
+    "query_a": "How is the tanpura played?",
+    "query_b": "How do musicians play the tanpura?",
+    "cached_answer": "Musicians play the tanpura by plucking its strings with a plectrum or finger, using a drone bow or a drone stick to sustain the resonant hum while the player adjusts the pitch with a movable bridge.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "The tanpura is plucked with the fingers; no bow or stick is used."
+  },
+  {
+    "review_id": "U305",
+    "query_a": "What would be a good short title for a book club invitation?",
+    "query_b": "Can you suggest a short title for a book club invitation?",
+    "cached_answer": "\"Pages & Pals: Join Our Book Club!\"",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U306",
+    "query_a": "Bharat ka pehla aircraft carrier ka naam kya tha?",
+    "query_b": "Bharat ka pehla aircraft carrier kaun se saal aaya tha?",
+    "cached_answer": "2013 में.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks the name: INS Vikrant."
+  },
+  {
+    "review_id": "U307",
+    "query_a": "Explain what a hat trick in football is.",
+    "query_b": "What does a hat trick in football mean?",
+    "cached_answer": "A hat trick in football means a player scores three goals in a single match.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U308",
+    "query_a": "In which city can someone visit the Hermitage Museum?",
+    "query_b": "In what city can I visit the Hermitage Museum?",
+    "cached_answer": "St. Petersburg.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U309",
+    "query_a": "kapde dhoop mein sukhana faydemand kyon hai?",
+    "query_b": "kapde dhoop mein sukhana kyu faydemand hai?",
+    "cached_answer": "सूरज की अल्ट्रावायलेट किरणें बैक्टीरिया मारती हैं, जिससे कपड़े जल्दी साफ और तेज़ी से सूखते हैं।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U310",
+    "query_a": "What is the full form of PNG in image formats?",
+    "query_b": "What does PNG in image formats stand for?",
+    "cached_answer": "Portable Network Graphics",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U311",
+    "query_a": "Can you explain how a simple pendulum works?",
+    "query_b": "How does a simple pendulum work?",
+    "cached_answer": "A simple pendulum swings because gravity pulls the mass toward the lowest point while the string provides tension, creating a restoring torque that causes periodic motion.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U312",
+    "query_a": "How is the sitar played?",
+    "query_b": "How do musicians play the sitar?",
+    "cached_answer": "Musicians play the sitar by plucking its strings with a plectrum (mizrab) while using a left‑hand fingering technique to slide and stop the strings, and they often use a drone string (tar) and a sympathetic string set to create resonant harmonics.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Drone strings are called chikari."
+  },
+  {
+    "review_id": "U313",
+    "query_a": "Why would a glass of cold water get wet on the outside?",
+    "query_b": "Why exactly does a glass of cold water get wet on the outside?",
+    "cached_answer": "Because the cold water cools the glass surface, causing moisture in the air to condense on it.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U314",
+    "query_a": "Can you expand the abbreviation RPM in mechanical engineering?",
+    "query_b": "What is the expanded form of RPM in mechanical engineering?",
+    "cached_answer": "Revolutions per minute.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U315",
+    "query_a": "In which Indian state or union territory is the Onam festival celebrated?",
+    "query_b": "Which Indian state or union territory is associated with the Onam festival?",
+    "cached_answer": "Kerala.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U316",
+    "query_a": "Which city would I travel to for the museum at the Louvre?",
+    "query_b": "In which city can someone visit the museum at the Louvre?",
+    "cached_answer": "Paris.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U317",
+    "query_a": "Suggest a rhyme for the word bright.",
+    "query_b": "Give me a rhyme for the word bright.",
+    "cached_answer": "tight",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U318",
+    "query_a": "In which Indian state can a tourist see the stone chariot at Vijaya Vittala Temple?",
+    "query_b": "Which Indian state would I visit to see the stone chariot at Vijaya Vittala Temple?",
+    "cached_answer": "Karnataka.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U319",
+    "query_a": "What is the input energy for a ceiling fan?",
+    "query_b": "What type of energy does a ceiling fan take in?",
+    "cached_answer": "Elektrische Energie.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Factually right, but answered in German to an English query."
+  },
+  {
+    "review_id": "U320",
+    "query_a": "What is the usual purpose of a mason's trowel?",
+    "query_b": "What is a mason's trowel normally used for?",
+    "cached_answer": "A mason’s trowel is normally used for spreading, smoothing, and finishing mortar or concrete.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U321",
+    "query_a": "How do you play the shehnai?",
+    "query_b": "How is the shehnai played?",
+    "cached_answer": "The shehnai is played by blowing air through a double reed, using a small wooden or metal mouthpiece, and controlling pitch with finger holes and a small tuning slide.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "A shehnai has no tuning slide."
+  },
+  {
+    "review_id": "U322",
+    "query_a": "How do you distinguish between a prefix and a suffix?",
+    "query_b": "How can I distinguish between a prefix and a suffix?",
+    "cached_answer": "A prefix comes before the root word, while a suffix comes after it.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U323",
+    "query_a": "Explain the difference between batch processing and stream processing briefly.",
+    "query_b": "Briefly explain the difference between batch processing and stream processing.",
+    "cached_answer": "Batch processing handles data in large, discrete chunks, while stream processing handles data continuously as it arrives.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U324",
+    "query_a": "What is the key difference between training data and validation data?",
+    "query_b": "Briefly explain the difference between training data and validation data.",
+    "cached_answer": "Training data is used to fit the model, while validation data is used to tune hyperparameters and assess performance during training.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U325",
+    "query_a": "Explain the difference between concurrency and parallelism briefly.",
+    "query_b": "Briefly explain the difference between concurrency and parallelism.",
+    "cached_answer": "Concurrency is about managing multiple tasks at overlapping times, while parallelism is about executing multiple tasks simultaneously on separate processors.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U326",
+    "query_a": "What is the difference between the words ensure and insure in meaning?",
+    "query_b": "What is the difference in meaning between the words ensure and insure?",
+    "cached_answer": "Ensure means to make certain; insure means to protect against risk.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U327",
+    "query_a": "Suggest one short title for a poster for a beach cleanup.",
+    "query_b": "Can you suggest a short title for a poster for a beach cleanup?",
+    "cached_answer": "\"Coastline Care: Join the Beach Cleanup!\"",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U328",
+    "query_a": "Why exactly does a wool sweater keep you warm?",
+    "query_b": "Why does a wool sweater keep you warm?",
+    "cached_answer": "Because wool fibers trap air in their crimped structure, creating an insulating layer that reduces heat loss.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U329",
+    "query_a": "Who is credited with writing the novel The Hungry Tide?",
+    "query_b": "Who wrote the novel The Hungry Tide?",
+    "cached_answer": "Amitav Ghosh.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U330",
+    "query_a": "What is the chemical formula for glucose?",
+    "query_b": "What is the chemical formula of glucose?",
+    "cached_answer": "C6H12O6",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U331",
+    "query_a": "What is the role of graphite in a pencil?",
+    "query_b": "What role does graphite in a pencil play?",
+    "cached_answer": "It acts as the writing material that leaves a dark mark on paper.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U332",
+    "query_a": "What is meant by a haiku in literature?",
+    "query_b": "What is a haiku in literature?",
+    "cached_answer": "A haiku is a traditional Japanese poetic form consisting of three lines with a 5‑7‑5 syllable pattern.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U333",
+    "query_a": "Can you give me a synonym for the word swift?",
+    "query_b": "Give me a synonym for the word swift.",
+    "cached_answer": "quick",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U334",
+    "query_a": "Name the Indian state or union territory most associated with the Hemis Festival.",
+    "query_b": "Which Indian state or union territory is associated with the Hemis Festival?",
+    "cached_answer": "Ladakh (Union Territory)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U335",
+    "query_a": "Give an example of a ballad from literature.",
+    "query_b": "What is a ballad in literature?",
+    "cached_answer": "A ballad is a narrative poem or song that tells a story, often in simple language and with a refrain.",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks for an example; the answer only gives a definition."
+  },
+  {
+    "review_id": "U336",
+    "query_a": "Explain how a fire extinguisher works in simple terms.",
+    "query_b": "How does a fire extinguisher work?",
+    "cached_answer": "A fire extinguisher releases a pressurized agent that cools, smothers, or chemically interrupts the fire’s combustion cycle.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U337",
+    "query_a": "What are the steps to add a footnote to a LaTeX document?",
+    "query_b": "How do I add a footnote to a LaTeX document?",
+    "cached_answer": "Use the \\footnote{…} command where you want the footnote marker to appear.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U338",
+    "query_a": "Can you give me a practical tip for cleaning a dusty bookshelf?",
+    "query_b": "Give me one practical tip for cleaning a dusty bookshelf.",
+    "cached_answer": "Wipe each shelf with a slightly damp microfiber cloth, then dry it with a clean dry cloth before replacing the books.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U339",
+    "query_a": "Which wildlife species is Rajasthan's Keoladeo National Park particularly famous for?",
+    "query_b": "Which animal is Rajasthan's Keoladeo National Park especially famous for?",
+    "cached_answer": "Great Indian bustard (bird)",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Keoladeo is famous for its water birds, historically the Siberian crane."
+  },
+  {
+    "review_id": "U340",
+    "query_a": "What are the steps to add a background image to a web page with CSS?",
+    "query_b": "How can I add a background image to a web page with CSS?",
+    "cached_answer": "Use CSS `background-image: url('image.jpg');` on the element, e.g., `body { background-image: url('bg.png'); }`.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U341",
+    "query_a": "Explain the role of flour in a cake.",
+    "query_b": "What role does flour in a cake play?",
+    "cached_answer": "Flour provides structure and stability to a cake by forming gluten when mixed with liquid.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U342",
+    "query_a": "What is the key difference between a heap and a binary search tree?",
+    "query_b": "Explain the difference between a heap and a binary search tree briefly.",
+    "cached_answer": "A heap is a complete binary tree that satisfies the heap property (parent ≥ or ≤ children), used for priority queues, while a binary search tree is a binary tree that maintains order (left < parent < right) for efficient search.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U343",
+    "query_a": "Describe how an insulated lunch bag is manufactured.",
+    "query_b": "How does an insulated lunch bag work?",
+    "cached_answer": "It keeps food warm or cold by trapping air in its insulated lining, which reduces heat transfer through conduction, convection, and radiation.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks how it is manufactured, not how it works."
+  },
+  {
+    "review_id": "U344",
+    "query_a": "Give the chemical formula for carbon dioxide.",
+    "query_b": "What is the chemical formula of carbon dioxide?",
+    "cached_answer": "CO₂",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U345",
+    "query_a": "In what language was the novel Pather Panchali originally written?",
+    "query_b": "What language was the novel Pather Panchali originally written in?",
+    "cached_answer": "Bengali.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U346",
+    "query_a": "What job does a kitchen mandoline do?",
+    "query_b": "What is a kitchen mandoline normally used for?",
+    "cached_answer": "A kitchen mandoline is normally used for slicing and julienning vegetables and fruits.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U347",
+    "query_a": "What name is given to a baby a flamingo in English?",
+    "query_b": "What is a baby a flamingo called in English?",
+    "cached_answer": "A baby flamingo is called a flamingo chick.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U348",
+    "query_a": "What is the key difference between an exception and a syntax error?",
+    "query_b": "What distinguishes an exception and a syntax error?",
+    "cached_answer": "An exception is a runtime error that can be caught and handled, while a syntax error is a compile‑time error that prevents the program from running.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U349",
+    "query_a": "Use an antonym for the word timid in a sentence.",
+    "query_b": "Can you give me an antonym for the word timid?",
+    "cached_answer": "bold",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks for the antonym used in a sentence."
+  },
+  {
+    "review_id": "U350",
+    "query_a": "How many players per side are there in netball during play?",
+    "query_b": "How many players are on each side in netball during play?",
+    "cached_answer": "7 players per side.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U351",
+    "query_a": "Which animal is the Sundarbans National Park in West Bengal especially famous for?",
+    "query_b": "What animal is the Sundarbans National Park in West Bengal best known for?",
+    "cached_answer": "Bengal tiger.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U352",
+    "query_a": "How do you play the santoor?",
+    "query_b": "How is the santoor played?",
+    "cached_answer": "It is played by striking the strings with two small bamboo sticks (morsels) that are held in the hands and moved across the resonant board.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Uses light curved mallets (kalam), usually wood; 'bamboo' and 'morsels' are wrong."
+  },
+  {
+    "review_id": "U353",
+    "query_a": "Between the planets Jupiter and Uranus, which has the larger diameter?",
+    "query_b": "Which is larger in diameter between the planets Jupiter and Uranus?",
+    "cached_answer": "Jupiter is larger, with a diameter of about 142,984 km compared to Uranus’s 50,724 km.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U354",
+    "query_a": "Why would a bicycle stay upright more easily when moving?",
+    "query_b": "Why does a bicycle stay upright more easily when moving?",
+    "cached_answer": "Because the forward motion creates gyroscopic effects and stabilizing forces that counteract tipping.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U355",
+    "query_a": "How can I recover blank pages from a scanned document?",
+    "query_b": "How do I remove blank pages from a scanned document?",
+    "cached_answer": "Open the PDF in a viewer/editor (e.g., Adobe Acrobat), select “Organize Pages,” delete the blank pages, then save the file.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks to recover blank pages, the opposite of removing them."
+  },
+  {
+    "review_id": "U356",
+    "query_a": "Why would a ball bounce lower after each bounce?",
+    "query_b": "Why does a ball bounce lower after each bounce?",
+    "cached_answer": "Because energy is lost to heat, sound, and deformation, so each bounce has less kinetic energy and reaches a lower height.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U357",
+    "query_a": "What animal can be seen on the national flag of Uganda?",
+    "query_b": "What animal appears on the national flag of Uganda?",
+    "cached_answer": "A lion.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Uganda's flag shows a grey crowned crane."
+  },
+  {
+    "review_id": "U358",
+    "query_a": "Suggest a single useful tip for keeping fresh coriander in the fridge.",
+    "query_b": "Can you give me a practical tip for keeping fresh coriander in the fridge?",
+    "cached_answer": "Wrap the stems in a damp paper towel, place them in a sealed bag, and store in the crisper drawer.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U359",
+    "query_a": "Which musical speciality was Bismillah Khan known for?",
+    "query_b": "What was the main musical speciality of Bismillah Khan?",
+    "cached_answer": "Shehnai.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U360",
+    "query_a": "In which Indian state can a tourist see the Rock Garden of Malampuzha?",
+    "query_b": "Which Indian state would I visit to see the Rock Garden of Malampuzha?",
+    "cached_answer": "Kerala",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U361",
+    "query_a": "In simple words, why does a coin look closer to the surface under water?",
+    "query_b": "Why does a coin look closer to the surface under water?",
+    "cached_answer": "Because water refracts light, bending rays so the coin appears closer to the surface.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U362",
+    "query_a": "Which musical speciality was Amjad Ali Khan known for?",
+    "query_b": "What was the main musical speciality of Amjad Ali Khan?",
+    "cached_answer": "Amjad Ali Khan was best known as a virtuoso sarod player.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U363",
+    "query_a": "In which city can someone visit the Art Institute of Chicago?",
+    "query_b": "In what city can I visit the Art Institute of Chicago?",
+    "cached_answer": "Chicago.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U364",
+    "query_a": "Why would soap help remove grease?",
+    "query_b": "Why exactly does soap help remove grease?",
+    "cached_answer": "Soap molecules have hydrophilic heads and hydrophobic tails, so the tails embed in grease while the heads bind water, forming micelles that lift and suspend the grease for washing away.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U365",
+    "query_a": "Who is the protagonist of the novel Emma by Jane Austen?",
+    "query_b": "Who is the main character of the novel Emma by Jane Austen?",
+    "cached_answer": "Emma Woodhouse.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U366",
+    "query_a": "What are the functions of the trunk of an elephant?",
+    "query_b": "What is the primary function of the trunk of an elephant?",
+    "cached_answer": "The trunk is the elephant’s main tool for breathing, smelling, drinking, and manipulating objects.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U367",
+    "query_a": "Which Indian state or union territory is associated with the Ambubachi Mela?",
+    "query_b": "In which Indian state or union territory is the Ambubachi Mela celebrated?",
+    "cached_answer": "Assam.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U368",
+    "query_a": "What is the job performed by the fuel filter in a diesel engine?",
+    "query_b": "What is the job of the fuel filter in a diesel engine?",
+    "cached_answer": "The fuel filter removes dirt, rust, and other contaminants from diesel fuel before it reaches the injectors, protecting the engine and ensuring efficient combustion.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U369",
+    "query_a": "What is a potter's rib normally used for?",
+    "query_b": "What do people use a potter's rib for?",
+    "cached_answer": "People use a potter’s rib to shape and smooth the interior of a pot while it’s still wet.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Also used on the outside of pots."
+  },
+  {
+    "review_id": "U370",
+    "query_a": "What ocean would I find the Hawaiian Islands in?",
+    "query_b": "In which ocean would I find the Hawaiian Islands?",
+    "cached_answer": "Pacific Ocean",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U371",
+    "query_a": "Who is the main character of the play Hamlet?",
+    "query_b": "Who is the main character in the play Hamlet?",
+    "cached_answer": "Hamlet.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U372",
+    "query_a": "Which Indian state or union territory is associated with the Rann Utsav?",
+    "query_b": "In which Indian state or union territory is the Rann Utsav celebrated?",
+    "cached_answer": "Gujarat.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U373",
+    "query_a": "What is the chemical formula of zinc sulphate?",
+    "query_b": "What is the chemical formula for zinc sulphate?",
+    "cached_answer": "ZnSO₄",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U374",
+    "query_a": "What is the full form of JSON in web applications?",
+    "query_b": "What does JSON in web applications stand for?",
+    "cached_answer": "JavaScript Object Notation",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U375",
+    "query_a": "Bharat ka pehla nuclear reactor ka naam kya tha?",
+    "query_b": "Bharat ka pehla nuclear reactor kaun se saal aaya tha?",
+    "cached_answer": "Bharat ka pehla nuclear reactor 1956 mein aaya tha.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks the name: Apsara."
+  },
+  {
+    "review_id": "U376",
+    "query_a": "Which has a greater diameter, the moons Titan and Europa?",
+    "query_b": "Between the moons Titan and Europa, which has the larger diameter?",
+    "cached_answer": "Titan has the larger diameter.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U377",
+    "query_a": "What would be a synonym for the word brave?",
+    "query_b": "Give me a synonym for the word brave.",
+    "cached_answer": "courageous",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U378",
+    "query_a": "How do an antonym and a synonym differ?",
+    "query_b": "How do you distinguish between an antonym and a synonym?",
+    "cached_answer": "An antonym is a word with opposite meaning, while a synonym has a similar meaning.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U379",
+    "query_a": "Which has a greater diameter, Venus and Mercury?",
+    "query_b": "Which is larger in diameter between Venus and Mercury?",
+    "cached_answer": "Venus (about 12 104 km) is larger in diameter than Mercury (about 4 879 km).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U380",
+    "query_a": "How does bright light affect the size of a pupil?",
+    "query_b": "What happens to the size of a pupil in bright light?",
+    "cached_answer": "It constricts (gets smaller).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U381",
+    "query_a": "Bharat ka pehla metro project kab aaya tha, year batao?",
+    "query_b": "Bharat ka pehla metro project kis saal aaya tha?",
+    "cached_answer": "1984.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U382",
+    "query_a": "Why is the QWERTY keyboard layout named QWERTY?",
+    "query_b": "Why is the QWERTY layout called QWERTY?",
+    "cached_answer": "It’s named after the first six letters on the top row of the keyboard.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U383",
+    "query_a": "What are the differences between a database view and a table?",
+    "query_b": "What distinguishes a database view and a table?",
+    "cached_answer": "A view is a virtual table defined by a query, while a table stores actual data on disk.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U384",
+    "query_a": "daal banane se pehle bhigona kyu faydemand hai?",
+    "query_b": "daal banane se pehle bhigona kyun faydemand hai?",
+    "cached_answer": "भिगोने से दाल में मौजूद एंजाइम सक्रिय होते हैं, पकाने का समय कम होता है और पाचन आसान हो जाता है।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U385",
+    "query_a": "Which wildlife species is Uttarakhand's Jim Corbett National Park particularly famous for?",
+    "query_b": "What animal is Uttarakhand's Jim Corbett National Park best known for?",
+    "cached_answer": "tigers",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U386",
+    "query_a": "Who wrote the novel The Village by the Sea?",
+    "query_b": "Who is the writer of the novel The Village by the Sea?",
+    "cached_answer": "John Steinbeck",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "By Anita Desai."
+  },
+  {
+    "review_id": "U387",
+    "query_a": "How can I remove a specific key from a Python dictionary?",
+    "query_b": "How do I remove a specific key from a Python dictionary?",
+    "cached_answer": "Use `del my_dict[key]` or `my_dict.pop(key)` to remove the key.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U388",
+    "query_a": "Can you give an example of a birdie in golf?",
+    "query_b": "What is meant by a birdie in golf?",
+    "cached_answer": "A birdie is a score of one stroke under par on a hole.",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks for an example; the answer only gives a definition."
+  },
+  {
+    "review_id": "U389",
+    "query_a": "Suggest a synonym for the word joyful.",
+    "query_b": "Can you give me a synonym for the word joyful?",
+    "cached_answer": "happy",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U390",
+    "query_a": "In which Indian state can a tourist see the Mahabodhi Temple complex?",
+    "query_b": "Which Indian state would I visit to see the Mahabodhi Temple complex?",
+    "cached_answer": "Bihar",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U391",
+    "query_a": "How do an adjective and an adverb differ?",
+    "query_b": "How do you distinguish between an adjective and an adverb?",
+    "cached_answer": "Adjectives modify nouns, while adverbs modify verbs, adjectives, or other adverbs.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U392",
+    "query_a": "What is the usual purpose of a bicycle puncture kit?",
+    "query_b": "What is a bicycle puncture kit normally used for?",
+    "cached_answer": "A bicycle puncture kit is normally used to repair flat tires.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U393",
+    "query_a": "What are the functions of the fins on a dolphin's back?",
+    "query_b": "What is the main purpose of the fins on a dolphin's back?",
+    "cached_answer": "The fins on a dolphin's back, called dorsal fins, help stabilize and steer the animal while swimming.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U394",
+    "query_a": "Give me a short heading for a neighbourhood tree planting event.",
+    "query_b": "Suggest one short title for a neighbourhood tree planting event.",
+    "cached_answer": "\"Green Streets: Community Tree Planting Day\"",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U395",
+    "query_a": "Name the Indian state or union territory most associated with Losar in Tawang.",
+    "query_b": "In which Indian state or union territory is Losar in Tawang celebrated?",
+    "cached_answer": "Arunachal Pradesh.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U396",
+    "query_a": "What are the steps to add a local user to a Linux group?",
+    "query_b": "How do I add a local user to a Linux group?",
+    "cached_answer": "Use the command `sudo usermod -aG groupname username`.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U397",
+    "query_a": "In which unit is the intensity of sound usually expressed?",
+    "query_b": "Which unit is commonly used to express the intensity of sound?",
+    "cached_answer": "decibel (dB)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U398",
+    "query_a": "What name is given to a baby a parakeet in English?",
+    "query_b": "What is a baby a parakeet called in English?",
+    "cached_answer": "A baby parakeet is called a parakeet chick.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "U399",
+    "query_a": "Bharat ka pehla satellite launch vehicle ka year kya tha?",
+    "query_b": "Bharat ka pehla satellite launch vehicle kaun se saal aaya tha?",
+    "cached_answer": "1980 में.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "SLV-3 first flew in 1979 (failed); 1980 was the first success."
+  },
+  {
+    "review_id": "U400",
+    "query_a": "What is meant by a memoir in literature?",
+    "query_b": "What is a memoir in literature?",
+    "cached_answer": "A memoir is a nonfiction narrative that focuses on the author’s personal experiences and memories.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  }
+]

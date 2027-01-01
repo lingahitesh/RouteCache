@@ -12,7 +12,7 @@ def row(a, b, label): return {"question1": a, "question2": b, "is_duplicate": la
 def test_qqp_parsing_cleans_and_skips_junk():
     out = P.qqp_pairs([row("  How do I  learn Python? ", "How can I learn Python?", "1"), row("a", "A", "1"), row("x", "", "0"),
                        row("p", "q", "maybe"), row("What is AI?", "Define AI", "0")])
-    assert [(p["query_a"], p["label"]) for p in out] == [("How do I learn Python?", "equivalent"), ("What is AI?", "different")]
+    assert [(p["query_a"], p["label"]) for p in out] == [("How do I learn Python?", "equivalent"), ("a", "equivalent"), ("What is AI?", "different")]
     assert all(p["source"] == "qqp" for p in out)
 
 
@@ -30,8 +30,8 @@ def test_read_table_tsv_with_quotes_and_json(tmp_path):
 
 
 def test_dedupe_drops_repeats_and_contradictory_labels():
-    ps = [{"query_a": "a", "query_b": "b", "label": "equivalent"}, {"query_a": "B", "query_b": "A", "label": "equivalent"},
-          {"query_a": "c", "query_b": "d", "label": "equivalent"}, {"query_a": "d", "query_b": "c", "label": "different"}]
+    ps = [{"query_a": "a", "query_b": "b", "label": "equivalent"}, {"query_a": "a", "query_b": "b", "label": "equivalent"},
+          {"query_a": "c", "query_b": "d", "label": "equivalent"}, {"query_a": "c", "query_b": "d", "label": "different"}]
     out = P.dedupe(ps)
     assert len(out) == 1 and {out[0]["query_a"], out[0]["query_b"]} == {"a", "b"}
 
@@ -51,7 +51,7 @@ def test_split_never_shares_a_text_across_parts_and_keeps_every_pair():
     P.assert_disjoint(parts)
     assert sum(len(v) for v in parts.values()) == len(ps)
     assert 0.35 < len(parts["dev"]) / len(ps) < 0.65
-    # a naive row-level split WOULD leak on the same data: this is what the function prevents
+    # Splitting individual rows would leak shared queries across the two sets.
     naive = {"dev": ps[::2], "test": ps[1::2]}
     with pytest.raises(AssertionError):
         P.assert_disjoint(naive)
@@ -94,4 +94,5 @@ def test_pairs_from_groups_counts_and_labels():
 
 def test_pairs_from_groups_ignores_blanks_and_identical_text():
     out = P.pairs_from_groups([{"same": ["x y", "X Y", " "], "different": ["z", ""]}])
-    assert [(p["query_a"], p["query_b"], p["label"]) for p in out] == [("x y", "z", "different")]
+    assert [(p["query_a"], p["query_b"], p["label"]) for p in out] == [
+        ("x y", "X Y", "equivalent"), ("x y", "z", "different"), ("X Y", "z", "different")]

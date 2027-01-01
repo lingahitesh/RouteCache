@@ -40,7 +40,7 @@ KEEP = ("timestamp", "route", "router_score", "model_used", "cost_usd")
 KPI_TITLES = ("LARGE MODEL", "SMALL MODEL", "SERVED FROM CACHE", "ROUTER SCORE (MEAN)", "ROUTER THRESHOLD", "AGAINST THE THRESHOLD")
 
 
-# ── rows ─────────────────────────────────────────────────────────────
+# rows
 def slim_rows(items: list[dict]) -> list[dict]:
     """/requests returns newest first; keep only what this page needs and put the rows in time order."""
     return [{k: it.get(k) for k in KEEP} for it in reversed(items or [])]
@@ -51,7 +51,7 @@ def router_threshold(thr: dict | None) -> float | None:
     return float(v) if isinstance(v, (int, float)) else None
 
 
-# ── router score ─────────────────────────────────────────────────────
+# router score
 def score_histogram(rows: list[dict], bins: int = BINS) -> dict | None:
     """Router-score histogram with one series per route (large, cache, small, other). None if no row has a score."""
     groups: dict[str, list[int]] = {}
@@ -107,7 +107,7 @@ def route_split(summary: dict) -> list[dict]:
     return parts
 
 
-# ── KPI cards ────────────────────────────────────────────────────────
+# KPI cards
 def routing_kpis(summary: dict, threshold: float | None, check: dict | None) -> list[dict]:
     """Six cards in KPI_TITLES order: value, sub, tone (None|warn), tooltip."""
     def card(value=NA, sub="", tone=None, tip=""):
@@ -152,7 +152,7 @@ def routing_kpis(summary: dict, threshold: float | None, check: dict | None) -> 
             score, thr, against]
 
 
-# ── routing over time, models ────────────────────────────────────────
+# routing over time, models
 def timeline(rows: list[dict], points: int = TIMELINE_POINTS) -> dict:
     """Share of requests per route in consecutive equal-sized groups of requests (x = requests processed so far)."""
     size = max(1, math.ceil(len(rows) / points))
@@ -194,7 +194,7 @@ def model_rows(rows: list[dict]) -> list[list[str]]:
     return out
 
 
-# ── page ─────────────────────────────────────────────────────────────
+# page
 class RoutingPage(Page):
     key = "routing"
     title = "Routing"
@@ -221,7 +221,7 @@ class RoutingPage(Page):
         self.split_card = ChartCard("Where requests went", "Share of requests by route", min_height=300)
         self.time_card = ChartCard("Routing over time", "Share of each route in consecutive groups of requests")
         self.model_card = TableCard("Models used", "Requests and cost per route and model", ["Requests", "Share", "Total cost", "Avg cost", "Route", "Model"],
-                                    right_aligned=(0, 1, 2, 3), min_height=200)
+                                    right_aligned=(0, 1, 2, 3))
         row = QHBoxLayout()
         row.setSpacing(16)
         row.addWidget(self.score_card, 2)
@@ -233,7 +233,7 @@ class RoutingPage(Page):
         self.body_layout.setContentsMargins(24, 16, 16, 8)
         self.body_layout.addWidget(scroll_page(inner))
 
-    # ── data ────────────────────────────────────────────────────────
+    # data
     def fetch(self, client, settings):
         window = settings.analytics_window
         summary = client.summary(last=window)
@@ -249,7 +249,7 @@ class RoutingPage(Page):
                        timeline=timeline(rows) if rows else None)
         return out
 
-    # ── drawing ─────────────────────────────────────────────────────
+    # drawing
     def render(self, d) -> None:
         sig = json.dumps(d, sort_keys=True, default=str)
         if sig == self._sig:

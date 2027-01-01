@@ -1,4 +1,4 @@
-﻿"""
+"""
 Validate router model on a fixed probe set.
 
 This script tests the router on diverse queries to ensure it produces
@@ -32,11 +32,11 @@ def validate():
     """Run validation checks on the router model."""
     router = create_router()
     router.load()
-    
+
     print("Router Validation")
     print("=" * 60)
     print(f"Testing on {len(PROBE_QUERIES)} probe queries:\n")
-    
+
     scores = []
     for query in PROBE_QUERIES:
         risk = extract_risk(query)
@@ -44,9 +44,9 @@ def validate():
         score = router.predict(features)
         scores.append(score)
         print(f"  {score:.3f}  |  {query[:50]}")
-    
+
     scores = np.array(scores)
-    
+
     print(f"\n" + "=" * 60)
     print(f"Statistics:")
     print(f"  Min:     {scores.min():.3f}")
@@ -54,8 +54,8 @@ def validate():
     print(f"  Mean:    {scores.mean():.3f}")
     print(f"  Std dev: {scores.std():.3f}")
     print(f"  Range:   {scores.max() - scores.min():.3f}")
-    
-    # Guard test (Fix 1.3)
+
+    # Guard test
     if scores.std() < 0.10:
         print(f"\n✗ FAIL: Score variance too low ({scores.std():.3f} < 0.10)")
         print(f"  Router is not differentiating between queries.")

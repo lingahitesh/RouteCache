@@ -1,19 +1,5 @@
 """
-SQLite schema for RouteCache.
-
-Two tables for now:
-  - request_logs:  every request that hits the proxy (Step 5)
-  - cache_entries: the semantic cache metadata store (Step 7)
-
-A third table (wrong_hit_labels) is added in Step 13 for offline evaluation.
-
-The schema uses WAL mode for concurrent reads during writes — adequate
-at the SRS's target scale. Move to Redis only if measurement shows
-SQLite write contention is a bottleneck (it won't be for a research prototype).
-
-Traceability: FR-6.4, NFR-9
-Detailed Design Document: Section 5.1
-Build Plan: Step 5
+SQLite schema and migrations for request logs, cache entries and evaluation labels.
 """
 
 import sqlite3
@@ -89,9 +75,10 @@ CREATE INDEX IF NOT EXISTS idx_cache_last_accessed ON cache_entries(last_accesse
 CREATE INDEX IF NOT EXISTS idx_cache_access_count ON cache_entries(access_count);
 CREATE INDEX IF NOT EXISTS idx_cache_ttl ON cache_entries(ttl_expires_at);
 CREATE INDEX IF NOT EXISTS idx_cache_source_model ON cache_entries(source_model);
+CREATE INDEX IF NOT EXISTS idx_cache_unsafe ON cache_entries(id) WHERE verification_status='unsafe';
 
 -- ─── Wrong-Hit Labels ────────────────────────────────────────────────
--- Populated asynchronously during offline evaluation (Step 13).
+-- Populated asynchronously during offline evaluation.
 -- Separate from request_logs because these labels arrive after the fact.
 
 CREATE TABLE IF NOT EXISTS wrong_hit_labels (
@@ -103,6 +90,14 @@ CREATE TABLE IF NOT EXISTS wrong_hit_labels (
     FOREIGN KEY (request_id) REFERENCES request_logs(request_id) ON DELETE CASCADE,
     FOREIGN KEY (served_entry_id) REFERENCES cache_entries(id) ON DELETE CASCADE
 );
+CREATE INDEX IF NOT EXISTS idx_wrong_sources ON wrong_hit_labels(served_entry_id)
+    WHERE pair_level_label='equivalent' AND answer_level_verdict='wrong';
+
+-- Eviction removes feedback linked by foreign key. Retain only a digest of
+-- a rejected source so that the same generation cannot be cached again.
+CREATE TABLE IF NOT EXISTS rejected_sources (
+    fingerprint BLOB PRIMARY KEY
+) WITHOUT ROWID;
 
 -- ─── Schema Version ─────────────────────────────────────────────────
 

@@ -1,17 +1,10 @@
 """
-Main window: sidebar navigation, header, connection status, and the page stack.
+Desktop navigation, connection status and lazy-loaded pages.
 
-    MainWindow(settings, client)          created by run_frontend.py (it is picked up automatically)
+A shared timer refreshes the active page. Network work uses TaskRunner threads;
+page import failures show an error card without closing the window.
 
-How it fits together
-  * Pages are created lazily the first time they are opened. A page whose module does not exist yet shows a
-    "planned" placeholder; a page whose module exists but fails to import shows an error card instead of
-    taking the whole window down.
-  * One timer drives everything: every `refresh_seconds` it probes the backend (connection pill, banner) and
-    refreshes the CURRENT page only. Hidden pages do not poll.
-  * All network work runs on worker threads via TaskRunner; this class only reacts to results.
-
-Shortcuts: Ctrl+1..8 pages, F5 / Ctrl+R refresh, Ctrl+P pause or resume auto-refresh, Ctrl+, settings.
+Shortcuts: Ctrl+1..8 pages, F5/Ctrl+R refresh, Ctrl+P pause, Ctrl+, settings.
 """
 from __future__ import annotations
 
@@ -44,9 +37,9 @@ class PageSpec:
     key: str
     title: str
     subtitle: str
-    module: str                  # frontend/pages/<module>.py
+    module: str
     cls: str                     # class inside that module
-    stage: int                   # build stage that delivers it (shown on placeholders)
+    stage: int                   # retained for compatibility with page constructors
     section: str
     bullets: tuple[str, ...]
 
@@ -118,7 +111,7 @@ class MainWindow(QMainWindow):
         self.show_page(start)
         QTimer.singleShot(0, self.probe)
 
-    # ── construction ────────────────────────────────────────────────
+    # construction
     def _build_sidebar(self) -> QWidget:
         side = QFrame()
         side.setObjectName("sidebar")
@@ -239,7 +232,7 @@ class MainWindow(QMainWindow):
         QShortcut(QKeySequence("Ctrl+P"), self, activated=lambda: self.auto_btn.toggle())
         QShortcut(QKeySequence("Ctrl+,"), self, activated=self.open_settings)
 
-    # ── pages ───────────────────────────────────────────────────────
+    # pages
     def page(self, key: str) -> Page:
         """The page for `key`, created on first use."""
         if key not in self._pages:
@@ -259,7 +252,7 @@ class MainWindow(QMainWindow):
         try:
             module = importlib.import_module(mod_name)
         except ModuleNotFoundError as e:
-            if e.name == mod_name:                                   # simply not built yet
+            if e.name == mod_name:
                 return PlaceholderPage(self.ctx, spec.key, spec.title, spec.subtitle, spec.stage, list(spec.bullets))
             return self._error_page(spec, e)                         # a dependency of the page is missing
         except Exception as e:                                       # syntax error etc. inside the page module
@@ -291,7 +284,7 @@ class MainWindow(QMainWindow):
         self._show_updated(page.last_ok, page.busy)
         page.on_activated()
 
-    # ── refresh / connection ────────────────────────────────────────
+    # refresh / connection
     def probe(self) -> None:
         if self._probing:
             return
@@ -355,8 +348,7 @@ class MainWindow(QMainWindow):
             text, banner = "Not connected", ("bad", st.detail)
         elif st.analytics_available is False:
             text, banner = "Connected · no analytics", ("warn",
-                "The server is running but has no /v1/analytics routes. Add the analytics router to app/main.py "
-                "and restart the server (INTEGRATION.md, Stage 1).")
+                "Server reachable, but /v1/analytics is unavailable. Check the backend URL and version.")
         elif st.state == "degraded":
             text, banner = f"Degraded · {st.latency_ms} ms", ("warn", f"The backend reports a problem: {st.detail}")
         else:
@@ -373,7 +365,7 @@ class MainWindow(QMainWindow):
         else:
             self.banner.hide()
 
-    # ── settings ────────────────────────────────────────────────────
+    # settings
     def open_settings(self) -> None:
         dlg = SettingsDialog(self.settings, self.runner, self)
         if dlg.exec() != QDialog.Accepted:
@@ -396,7 +388,7 @@ class MainWindow(QMainWindow):
         self.probe()
         self.statusBar().showMessage("Settings saved", 2500)
 
-    # ── lifecycle ───────────────────────────────────────────────────
+    # lifecycle
     def closeEvent(self, event) -> None:
         self._timer.stop()
         self.runner.shutdown(3000)

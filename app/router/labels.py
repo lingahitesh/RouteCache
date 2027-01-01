@@ -51,6 +51,11 @@ def resolve_label(first: str | None, second: str | None) -> int | None:
     return None
 
 
+def is_position_biased(first: str | None, second: str | None) -> bool:
+    """True when the judge picked the same POSITION in both orders (A,A or B,B), i.e. it followed order, not quality."""
+    return (first, second) in (("A", "A"), ("B", "B"))
+
+
 def merge_results(existing: list[dict], new: list[dict]) -> list[dict]:
     """Union by query text; rows from an older judge prompt/label rule (different label_version) are dropped, new rows win."""
     kept = {r["query"]: r for r in existing if r.get("label_version") == LABEL_VERSION}
@@ -79,3 +84,22 @@ def unresolved_reason(first: str | None, second: str | None) -> str:
     if first is None or second is None:
         return "judge reply was not a single A, B or TIE (empty, too long, or contradictory), so no verdict could be read"
     return f"verdicts could not be combined (first order {first}, second order {second})"
+
+
+def split_position_biased(rows: list[dict]) -> tuple[list[dict], list[dict]]:
+    """(clean, biased): rows whose two judge verdicts followed the position are separated out. No API calls needed."""
+    clean, biased = [], []
+    for r in rows:
+        (biased if is_position_biased(r.get("judge_v1"), r.get("judge_v2")) else clean).append(r)
+    return clean, biased
+
+
+def should_save_logistic_router(configured_model: str, gate_ok: bool) -> tuple[bool, str]:
+    """generate_router_labels.py trains a 7-feature logistic router. It may only write config.router.model_path
+    when that is the router type the server is configured to load; otherwise it would replace a working embedding router."""
+    if configured_model != "logistic_regression":
+        return False, (f"router.model is '{configured_model}', not 'logistic_regression', so the 7-feature model was NOT saved "
+                       f"(it would overwrite your working router file). Train with scripts/train_embedding_router.py instead.")
+    if not gate_ok:
+        return False, "held-out gate failed"
+    return True, ""

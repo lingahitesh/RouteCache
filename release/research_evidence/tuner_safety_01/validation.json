@@ -1,0 +1,50 @@
+{
+  "mode": "shadow",
+  "base": [
+    0.82,
+    1.0
+  ],
+  "router": 0.25,
+  "checks": {
+    "missing": {
+      "reason": "canary_unavailable"
+    },
+    "log_batch_02": {
+      "reason": "canary_insufficient",
+      "served": 88,
+      "wrong": 0,
+      "wrong_rate": 0.0,
+      "upper": 0.0298329135247631
+    },
+    "paws": {
+      "reason": "canary_blocked",
+      "served": 67,
+      "wrong": 16,
+      "wrong_rate": 0.23880597014925373,
+      "upper": 0.3335596059329012
+    },
+    "qqp": {
+      "reason": "canary_blocked",
+      "served": 64,
+      "wrong": 12,
+      "wrong_rate": 0.1875,
+      "upper": 0.27980582144773714
+    }
+  },
+  "prior_applied": [
+    0.847,
+    0.93
+  ],
+  "startup": [
+    0.82,
+    1.0
+  ],
+  "synthetic_clean_canary": {
+    "reason": "unstable_exploration",
+    "proposed": [
+      0.815,
+      1.0
+    ]
+  },
+  "paused_after_operator_rollback_and_restart": true
+}

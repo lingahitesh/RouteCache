@@ -34,9 +34,12 @@ def create_router() -> Router:
             logging.getLogger(__name__).warning("Embedding router not loaded: %s", exc)
         return r
     elif config.router.model == "lightgbm":
-        raise NotImplementedError(
-            "LightGBM router is deferred. Train and validate the logistic "
-            "regression baseline first (FR-3.5)."
-        )
+        from app.router.lightgbm import LightGBMRouter
+        r = LightGBMRouter()
+        try:
+            r.load()
+        except (FileNotFoundError, RouterUnavailableError) as exc:
+            logging.getLogger(__name__).warning("LightGBM router not loaded: %s", exc)
+        return r
     else:
         raise ValueError(f"Unknown router model: {config.router.model}")

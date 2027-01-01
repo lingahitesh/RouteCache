@@ -1,0 +1,7 @@
+reason,equivalent_blocked,different_blocked
+case_mismatch,0,1
+entity_mismatch,7,0
+negation_mismatch,1,0
+number_mismatch,6,6
+quoted_whitespace_mismatch,0,1
+term_mismatch,0,3

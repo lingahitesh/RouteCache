@@ -49,14 +49,14 @@ class Settings:
     refresh_seconds: int = 5            # how often live pages poll the backend
     analytics_window: int = 5000        # analyze only the most recent N requests (0 = all history)
     last_page: str = "overview"
-    playground_single_turn: bool = True  # backend cache ignores earlier turns; see INTEGRATION.md
+    playground_single_turn: bool = True
     window_width: int = 1360
     window_height: int = 860
     window_x: int | None = None
     window_y: int | None = None
     window_maximized: bool = False
 
-    # -- validation ---------------------------------------------------
+    # validation
     def normalise(self) -> "Settings":
         url = (self.server_url or DEFAULT_URL).strip().rstrip("/")
         self.server_url = url if "://" in url else "http://" + url
@@ -69,7 +69,7 @@ class Settings:
         self.window_maximized = bool(self.window_maximized)
         return self
 
-    # -- persistence --------------------------------------------------
+    # persistence
     @classmethod
     def load(cls, path: Path | None = None) -> "Settings":
         path = path or settings_path()

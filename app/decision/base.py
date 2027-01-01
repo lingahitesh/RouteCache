@@ -1,13 +1,8 @@
 """
-Decision policy protocol and shared data structures.
+Shared actions, decision traces and the decision-policy protocol.
 
-The decision engine is the core of C3 (contribution 3): instead of
-treating cache and router as two independent stages in a pipeline,
-it compares the expected cost of each possible action and picks the
-cheapest one that stays under the wrong-hit risk budget.
-
-Traceability: FR-3.9, FR-3.10
-Build Plan: Step 11
+Policies enforce cache eligibility and verification rules before selecting
+reuse or a model tier. Expected-cost values are diagnostic estimates.
 """
 
 from __future__ import annotations
@@ -32,13 +27,7 @@ class Action(Enum):
 @dataclass
 class DecisionTrace:
     """
-    The complete record of a decision — not just the action, but WHY.
-
-    This is what gets logged (NFR-9). The full expected_costs table
-    lets error analysis see why an action was chosen, not only which one.
-
-    Detailed Design Doc Section 2.6: "DecisionTrace — not just the bare
-    Action — is what the API layer logs."
+    Record the selected action, risk factors and estimated costs for request analysis (NFR-9).
     """
     action: Action
     zone: Literal["SERVE", "VERIFY", "MISS"] | None

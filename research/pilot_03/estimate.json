@@ -1,0 +1,12 @@
+{
+  "scope": "Planning only. No paid requests, no invoices, no live latency or grades.",
+  "rates_source": "https://console.groq.com/docs/models",
+  "assumptions": "One successful call per miss. Historical mean token counts and model time by tier. No retries, overhead, queueing or local compute. Short pilot answers may cost less.",
+  "planned_requests": 360,
+  "expected_calls": 290,
+  "estimated_usd": 0.11861657047681516,
+  "estimated_model_seconds": 509.3015163078517,
+  "answer_accuracy": null,
+  "actual_spend": null,
+  "measured_http_latency_ms": null
+}

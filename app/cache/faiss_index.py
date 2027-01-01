@@ -3,9 +3,6 @@ FAISS index wrapper for RouteCache semantic cache.
 
 Uses IndexIDMap2 wrapping IndexFlatIP for direct ID storage.
 This eliminates off-by-one bugs from manual ID-map tracking.
-
-Traceability: FR-2.1, FR-8.5, Fix 1.4
-Build Plan: Step 6
 """
 
 from pathlib import Path

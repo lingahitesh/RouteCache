@@ -77,10 +77,51 @@ def test_guard_report_counts_false_blocks_and_misses():
 
 
 def test_wrong_served_lists_only_guard_passing_different_pairs_above_threshold():
-    pairs = [{"query_a": "undo my commit", "query_b": "undo my push", "label": "different", "category": "git"},
-             {"query_a": "undo my commit", "query_b": "revert my commit", "label": "equivalent", "category": "git"},
+    pairs = [{"query_a": "how long to boil an egg", "query_b": "how long to poach an egg", "label": "different", "category": "git"},
+             {"query_a": "how long to boil an egg", "query_b": "boiling time for an egg", "label": "equivalent", "category": "git"},
              {"query_a": "is it safe", "query_b": "is it not safe", "label": "different", "category": "neg"}]
     rows = D.wrong_served(pairs, lambda a, b: 0.95, 0.9)
-    assert [r["query_b"] for r in rows] == ["undo my push"]            # equivalent and guard-blocked pairs excluded
+    assert [r["query_b"] for r in rows] == ["how long to poach an egg"]            # equivalent and guard-blocked pairs excluded
     assert D.wrong_served(pairs, lambda a, b: 0.5, 0.9) == []
     assert "1 different pairs" in D.format_wrong_served(rows)
+
+
+def test_group_folds_cover_every_pair_once_and_keep_groups_whole():
+    pairs = make_pairs(20)
+    folds = F.group_folds(pairs, 5, seed=3)
+    flat = [i for f in folds for i in f]
+    assert sorted(flat) == list(range(len(pairs))) and len(folds) == 5
+    group_of = {i: pairs[i]["category"] for i in range(len(pairs))}
+    owner = {}
+    for n, f in enumerate(folds):
+        for i in f:
+            assert owner.setdefault(group_of[i], n) == n          # a group is never split across folds
+    sizes = [len(f) for f in folds]
+    assert max(sizes) - min(sizes) <= 12
+
+
+def test_out_of_fold_scores_come_from_models_that_never_saw_the_pair():
+    pairs = make_pairs(12)
+    trained_on = {}
+
+    def train_fn(train, n):
+        trained_on[n] = {q for p in train for q in (p["query_a"], p["query_b"])}
+        return str(n)
+
+    def scorer_factory(folder):
+        seen = trained_on[int(folder)]
+        def score(a, b):
+            assert a not in seen and b not in seen, "scored a pair the model trained on"
+            return 0.9 if "reverse" in a and "reverse" in b else 0.1
+        return score
+
+    scores = F.out_of_fold_scores(pairs, 4, train_fn, scorer_factory, skip=lambda p: p["label"] == "different" and "sort" in p["query_a"])
+    assert sum(s is None for s in scores) == sum(1 for p in pairs if p["label"] == "different" and "sort" in p["query_a"])
+    assert all(s == 0.9 for s, p in zip(scores, pairs) if p["label"] == "equivalent")
+
+
+def test_saved_scores_round_trip_preserves_measured_direction(tmp_path):
+    pairs = [{"query_a": "a", "query_b": "b", "label": "equivalent"}, {"query_a": "c", "query_b": "d", "label": "different"}]
+    F.save_scores(tmp_path / "s.json", pairs, [0.8, None])
+    look = F.load_score_lookup(tmp_path / "s.json")
+    assert look("a", "b") == 0.8 and look("b", "a") is None and look("c", "d") is None

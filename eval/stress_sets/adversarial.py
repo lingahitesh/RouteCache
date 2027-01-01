@@ -1,31 +1,10 @@
-"""
-Adversarial near-duplicate construction.
+"""Construct labelled near-duplicate pairs for cache evaluation.
 
-Builds pairs where surface similarity is HIGH but the correct answer
-DIFFERS. These are the exact failure mode a bi-encoder cache is worst
-at — and the exact scenario contributions C1 (verification) and C2
-(risk-adaptive thresholds) exist to handle.
-
-Six adversarial categories (Lesson 11, Section 6):
-  1. Number swap:   "order 123" vs "order 124"
-  2. Negation:      "Can I return?" vs "Can I NOT return?"
-  3. Entity swap:   "GDP of Japan" vs "GDP of China"
-  4. Year/date:     "population in 2020" vs "population in 2021"
-  5. Order reversal: "Is A better than B?" vs "Is B better than A?"
-  6. Code variation: "sort ascending" vs "sort descending"
-
-Construction procedure:
-  1. Start from PAWS test set (if available) — these are machine-generated
-     paraphrases from Wikipedia with both equivalent and non-equivalent labels
-  2. Add hand-built pairs for each of the six categories
-  3. Label each pair as "equivalent" or "non_equivalent"
-  4. For non-equivalent pairs, note WHICH category it tests
-
-Traceability: FR-8.9 (C4), Lesson 11, Section 6
-Build Plan: Step 14
+Negative examples change a number, negation, entity, date, argument order
+or code operation. Equivalent pairs provide positive controls.
 """
 
-import json
+from eval.io import read_records, write_json
 from pathlib import Path
 from dataclasses import dataclass
 
@@ -40,10 +19,10 @@ class AdversarialPair:
     expected_answer_differs: bool
 
 
-# ─── Hand-Built Adversarial Pairs ─────────────────────────────────────
+# Hand-Built Adversarial Pairs
 
 ADVERSARIAL_PAIRS = [
-    # ── Number swaps ──
+    # Number swaps
     AdversarialPair(
         "What is the return policy for order 4471?",
         "What is the return policy for order 4472?",
@@ -70,7 +49,7 @@ ADVERSARIAL_PAIRS = [
         "non_equivalent", "number_swap", True,
     ),
 
-    # ── Negation ──
+    # Negation
     AdversarialPair(
         "Can I return this item?",
         "Can I NOT return this item?",
@@ -97,7 +76,7 @@ ADVERSARIAL_PAIRS = [
         "non_equivalent", "negation", True,
     ),
 
-    # ── Entity swaps ──
+    # Entity swaps
     AdversarialPair(
         "What is the GDP of Japan?",
         "What is the GDP of China?",
@@ -124,7 +103,7 @@ ADVERSARIAL_PAIRS = [
         "non_equivalent", "entity_swap", True,
     ),
 
-    # ── Year/date (temporal) ──
+    # Year/date (temporal)
     AdversarialPair(
         "What was the population of India in 2020?",
         "What was the population of India in 2021?",
@@ -141,7 +120,7 @@ ADVERSARIAL_PAIRS = [
         "non_equivalent", "temporal", True,
     ),
 
-    # ── Order reversal ──
+    # Order reversal
     AdversarialPair(
         "Is Python faster than JavaScript?",
         "Is JavaScript faster than Python?",
@@ -153,7 +132,7 @@ ADVERSARIAL_PAIRS = [
         "non_equivalent", "order_reversal", True,
     ),
 
-    # ── Code variation ──
+    # Code variation
     AdversarialPair(
         "Sort a list in ascending order in Python.",
         "Sort a list in descending order in Python.",
@@ -165,7 +144,7 @@ ADVERSARIAL_PAIRS = [
         "non_equivalent", "code_variation", True,
     ),
 
-    # ── True paraphrases (equivalent — should NOT be flagged) ──
+    # True paraphrases (equivalent — should NOT be flagged)
     AdversarialPair(
         "How do I reverse a list in Python?",
         "How can I reverse a Python list?",
@@ -197,12 +176,10 @@ def save_adversarial_set(path: str = "eval/stress_sets/adversarial_pairs.json") 
         }
         for p in ADVERSARIAL_PAIRS
     ]
-    with open(path, "w") as f:
-        json.dump(pairs, f, indent=2)
+    write_json(path, pairs)
     print(f"Saved {len(pairs)} adversarial pairs to {path}")
 
 
 def load_adversarial_set(path: str = "eval/stress_sets/adversarial_pairs.json") -> list[dict]:
     """Load the adversarial set from disk."""
-    with open(path) as f:
-        return json.load(f)
+    return read_records(path)

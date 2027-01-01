@@ -1,10 +1,10 @@
 """
-Find out, from your own labels, what a router can learn from. Offline: no API calls, no training run, nothing is saved.
+Compare router features by cross-validation without saving a model or calling a provider.
 
     python scripts/router_experiment.py                      # uses data/router_labels_v2.json
     python scripts/router_experiment.py path/to/labels.json
 
-Needs the embedding model (the same one the cache uses). Takes about a minute for a few hundred queries.
+Uses the configured cache embedding model.
 """
 import argparse
 import sys

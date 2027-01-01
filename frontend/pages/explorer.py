@@ -59,7 +59,7 @@ DEFAULT_QUERY = {"q": "", "route": "", "zone": "", "path": "", "verdict": "", "m
                  "sort": "time", "order": "desc", "limit": 50, "offset": 0}
 
 
-# ── the query ────────────────────────────────────────────────────────
+# the query
 def clean_query(q: dict | None) -> dict:
     """A safe copy: unknown values fall back to the defaults, similarity bounds are kept in 0..1 and in order."""
     q = {**DEFAULT_QUERY, **(q or {})}
@@ -115,7 +115,7 @@ def page_info(total: int, offset: int, returned: int, limit: int) -> dict:
             "has_prev": offset > 0, "has_next": offset + returned < total}
 
 
-# ── list rows ────────────────────────────────────────────────────────
+# list rows
 def one_line(text: str | None, n: int = MAX_TEXT) -> str:
     """Query text for a table cell: newlines and runs of spaces collapsed, cut at n characters."""
     s = " ".join((text or "").split())
@@ -158,7 +158,7 @@ def list_view(page: dict, query: dict) -> dict:
             "info": page_info(page.get("total_matching", len(items)), page.get("offset", q["offset"]), len(items), q["limit"])}
 
 
-# ── one request in full ──────────────────────────────────────────────
+# one request in full
 STAGES = (("embed", "Embedding"), ("faiss", "Cache search (FAISS)"), ("risk", "Risk checks"), ("verify", "Verifier"),
           ("route", "Router"), ("model", "Model call"), ("total", "Total (end to end)"))
 
@@ -237,7 +237,7 @@ def select_row(ids: list[str | None], selected: str | None) -> int | None:
     return ids.index(selected) if selected and selected in ids else None
 
 
-# ── page ─────────────────────────────────────────────────────────────
+# page
 class ExplorerPage(Page):
     key = "explorer"
     title = "Request Explorer"
@@ -303,7 +303,7 @@ class ExplorerPage(Page):
         self.body_layout.setContentsMargins(24, 16, 16, 8)
         self.body_layout.addWidget(bar)
 
-        # ── result line and paging ──────────────────────────────────
+        # result line and paging
         self.info = QLabel("Loading…")
         self.info.setProperty("role", "muted")
         self.filters_label = QLabel("")
@@ -327,7 +327,7 @@ class ExplorerPage(Page):
         self.export_note.setWordWrap(True)
         top.addWidget(self.export_btn)
 
-        # ── the list ────────────────────────────────────────────────
+        # the list
         self.table = QTableWidget(0, len(COLUMNS))
         self.table.setHorizontalHeaderLabels(list(COLUMNS))
         self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
@@ -353,7 +353,7 @@ class ExplorerPage(Page):
         lcol.addWidget(self.table, 1)
         lcol.addWidget(self.empty, 1)
 
-        # ── the detail pane ─────────────────────────────────────────
+        # the detail pane
         self.d_title = QLabel("Select a request to see it in full.")
         self.d_title.setProperty("role", "h2")
         self.d_title.setWordWrap(True)
@@ -394,7 +394,7 @@ class ExplorerPage(Page):
         self.body_layout.addWidget(split, 1)
         self._building = False
 
-    # ── small widget factories ──────────────────────────────────────
+    # small widget factories
     def _combo(self, options) -> QComboBox:
         box = QComboBox()
         for key, label in options:
@@ -415,7 +415,7 @@ class ExplorerPage(Page):
         lab.setProperty("role", "faint")
         return lab
 
-    # ── filters ─────────────────────────────────────────────────────
+    # filters
     def _read_query(self) -> dict:
         """The query described by the widgets, back on page 1."""
         lo, hi = self.min_sim.value(), self.max_sim.value()
@@ -454,7 +454,7 @@ class ExplorerPage(Page):
         self.query = {**q, "offset": max(q["offset"] + direction * q["limit"], 0)}
         self.refresh(force=True)
 
-    # ── export ──────────────────────────────────────────────────────
+    # export
     def _export(self) -> None:
         """Ask where to save, then write every request matching the current filters on a worker thread."""
         default = f"routecache-requests-{datetime.now():%Y-%m-%d}.csv"
@@ -481,7 +481,7 @@ class ExplorerPage(Page):
         self.export_btn.setEnabled(True)
         self.export_note.setText(export_error_text(exc))
 
-    # ── data ────────────────────────────────────────────────────────
+    # data
     def fetch(self, client, settings):
         q = clean_query(self.query)                          # read once: the GUI may replace self.query while this runs
         page = client.requests(**api_params(q))
@@ -491,7 +491,7 @@ class ExplorerPage(Page):
             page = client.requests(**api_params(q))
         return list_view(page, q)
 
-    # ── drawing ─────────────────────────────────────────────────────
+    # drawing
     def render(self, d) -> None:
         sig = json.dumps(d, sort_keys=True, default=str)
         if sig == self._sig:
@@ -536,7 +536,7 @@ class ExplorerPage(Page):
         finally:
             self._building = False
 
-    # ── the detail pane ─────────────────────────────────────────────
+    # the detail pane
     def _on_select(self) -> None:
         if self._building:
             return

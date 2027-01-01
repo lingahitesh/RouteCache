@@ -1,0 +1,362 @@
+[
+ {
+  "topic": "spaghetti boil time",
+  "seed": "How long should I boil spaghetti?",
+  "same": [
+   "Spaghetti boiling time?",
+   "How many minutes does spaghetti take to cook?"
+  ],
+  "different": [
+   "How long should I boil penne?",
+   "How do I stop spaghetti from sticking together?"
+  ]
+ },
+ {
+  "topic": "python string to int",
+  "seed": "How do I convert a string to an integer in Python?",
+  "same": [
+   "Python string to int conversion?",
+   "What is the way to turn a string into an int in Python?"
+  ],
+  "different": [
+   "How do I convert an integer to a string in Python?",
+   "How do I convert a string to an integer in Java?"
+  ]
+ },
+ {
+  "topic": "australia capital",
+  "seed": "What is the capital of Australia?",
+  "same": [
+   "Which city is Australia's capital?",
+   "Australia capital city?"
+  ],
+  "different": [
+   "What is the largest city in Australia?",
+   "What is the capital of New Zealand?"
+  ]
+ },
+ {
+  "topic": "leap year days",
+  "seed": "How many days are in a leap year?",
+  "same": [
+   "Number of days in a leap year?",
+   "How many days does a leap year have?"
+  ],
+  "different": [
+   "How many days are in a normal year?",
+   "How often does a leap year occur?"
+  ]
+ },
+ {
+  "topic": "python venv",
+  "seed": "How do I set up a Python virtual environment?",
+  "same": [
+   "Creating a venv in Python - how?",
+   "What are the steps to make a Python virtual environment?"
+  ],
+  "different": [
+   "How do I delete a Python virtual environment?",
+   "How do I activate a Python virtual environment on Windows?"
+  ]
+ },
+ {
+  "topic": "water boiling f",
+  "seed": "What is the boiling point of water in Fahrenheit?",
+  "same": [
+   "At what temperature in Fahrenheit does water boil?",
+   "Water boiling point in degrees Fahrenheit?"
+  ],
+  "different": [
+   "What is the freezing point of water in Fahrenheit?",
+   "What is the boiling point of water in Celsius?"
+  ]
+ },
+ {
+  "topic": "cold brew",
+  "seed": "How do I make cold brew coffee?",
+  "same": [
+   "Cold brew coffee recipe?",
+   "What is the method for making cold brew at home?"
+  ],
+  "different": [
+   "How do I make iced coffee?",
+   "How long does cold brew last in the fridge?"
+  ]
+ },
+ {
+  "topic": "http 500",
+  "seed": "What does HTTP status 500 mean?",
+  "same": [
+   "HTTP 500 error meaning?",
+   "What is a 500 Internal Server Error?"
+  ],
+  "different": [
+   "What does HTTP status 403 mean?",
+   "How do I fix an HTTP 500 error?"
+  ]
+ },
+ {
+  "topic": "ounces in cup",
+  "seed": "How many ounces are in a cup?",
+  "same": [
+   "Cup to ounces conversion?",
+   "How many fluid ounces make one cup?"
+  ],
+  "different": [
+   "How many cups are in a quart?",
+   "How many ounces are in a pound?"
+  ]
+ },
+ {
+  "topic": "mona lisa painter",
+  "seed": "Who painted the Mona Lisa?",
+  "same": [
+   "Mona Lisa painter?",
+   "Which artist created the Mona Lisa?"
+  ],
+  "different": [
+   "When was the Mona Lisa painted?",
+   "Where is the Mona Lisa displayed?"
+  ]
+ },
+ {
+  "topic": "git undo merge",
+  "seed": "How do I undo a merge in Git?",
+  "same": [
+   "Git: how to revert a merge?",
+   "What is the way to undo a git merge?"
+  ],
+  "different": [
+   "How do I undo a rebase in Git?",
+   "How do I resolve a merge conflict in Git?"
+  ]
+ },
+ {
+  "topic": "virus bacteria",
+  "seed": "What is the difference between a virus and a bacterium?",
+  "same": [
+   "Virus vs bacteria - what is the difference?",
+   "How do viruses differ from bacteria?"
+  ],
+  "different": [
+   "What is the difference between a virus and a worm in computing?",
+   "How do antibiotics work against bacteria?"
+  ]
+ },
+ {
+  "topic": "seasons cause",
+  "seed": "What causes the seasons on Earth?",
+  "same": [
+   "Why does Earth have seasons?",
+   "Explain what causes the four seasons"
+  ],
+  "different": [
+   "What causes the tides?",
+   "Why are seasons reversed in the southern hemisphere?"
+  ]
+ },
+ {
+  "topic": "bmi formula",
+  "seed": "How do I calculate BMI?",
+  "same": [
+   "BMI formula?",
+   "What is the formula to work out body mass index?"
+  ],
+  "different": [
+   "What is a healthy BMI range?",
+   "How do I calculate BMR?"
+  ]
+ },
+ {
+  "topic": "iphone language",
+  "seed": "How do I change the language on my iPhone?",
+  "same": [
+   "Changing the iPhone language - how?",
+   "Steps to switch my iPhone to another language"
+  ],
+  "different": [
+   "How do I change the keyboard language on my iPhone?",
+   "How do I change the language on my Android phone?"
+  ]
+ },
+ {
+  "topic": "api meaning",
+  "seed": "What is an API?",
+  "same": [
+   "Explain what an API is",
+   "API meaning in programming?"
+  ],
+  "different": [
+   "What is a REST API?",
+   "What is an API key?"
+  ]
+ },
+ {
+  "topic": "delhi london flight",
+  "seed": "How long does it take to fly from Delhi to London?",
+  "same": [
+   "Delhi to London flight duration?",
+   "How many hours is the flight from Delhi to London?"
+  ],
+  "different": [
+   "How long does it take to fly from Delhi to Paris?",
+   "How much does a flight from Delhi to London cost?"
+  ]
+ },
+ {
+  "topic": "photoshop background",
+  "seed": "How do I remove a background in Photoshop?",
+  "same": [
+   "Photoshop remove background - how?",
+   "What is the way to delete the background of an image in Photoshop?"
+  ],
+  "different": [
+   "How do I remove a background in Canva?",
+   "How do I blur a background in Photoshop?"
+  ]
+ },
+ {
+  "topic": "cactus plural",
+  "seed": "What is the plural of cactus?",
+  "same": [
+   "Cactus plural?",
+   "How do you pluralise cactus?"
+  ],
+  "different": [
+   "What is the plural of fungus?",
+   "What is the origin of the word cactus?"
+  ]
+ },
+ {
+  "topic": "raw cookie dough",
+  "seed": "Is it safe to eat raw cookie dough?",
+  "same": [
+   "Can I eat raw cookie dough safely?",
+   "Is raw cookie dough dangerous to eat?"
+  ],
+  "different": [
+   "Is it safe to eat raw eggs?",
+   "How do I make edible cookie dough?"
+  ]
+ },
+ {
+  "topic": "median numbers",
+  "seed": "How do I find the median of a list of numbers?",
+  "same": [
+   "Median calculation steps?",
+   "What is the way to compute the median of a set of numbers?"
+  ],
+  "different": [
+   "How do I find the mode of a list of numbers?",
+   "How do I find the median in Python?"
+  ]
+ },
+ {
+  "topic": "macbook factory reset",
+  "seed": "How do I reset a MacBook to factory settings?",
+  "same": [
+   "Factory reset a MacBook - how?",
+   "Steps to wipe a MacBook and restore factory settings"
+  ],
+  "different": [
+   "How do I restart a MacBook?",
+   "How do I factory reset an iPhone?"
+  ]
+ },
+ {
+  "topic": "great depression start",
+  "seed": "When did the Great Depression start?",
+  "same": [
+   "Start year of the Great Depression?",
+   "In what year did the Great Depression begin?"
+  ],
+  "different": [
+   "When did the Great Depression end?",
+   "What caused the Great Depression?"
+  ]
+ },
+ {
+  "topic": "java for loop",
+  "seed": "How do I write a for loop in Java?",
+  "same": [
+   "Java for loop syntax?",
+   "What is the syntax of a for loop in Java?"
+  ],
+  "different": [
+   "How do I write a while loop in Java?",
+   "How do I write a for loop in C?"
+  ]
+ },
+ {
+  "topic": "dog water",
+  "seed": "How much water should a dog drink per day?",
+  "same": [
+   "Daily water intake for a dog?",
+   "How much water does a dog need each day?"
+  ],
+  "different": [
+   "How much water should a cat drink per day?",
+   "How much food should a dog eat per day?"
+  ]
+ },
+ {
+  "topic": "iphone battery health",
+  "seed": "How do I check my battery health on iPhone?",
+  "same": [
+   "iPhone battery health check - how?",
+   "Where can I see the battery health of my iPhone?"
+  ],
+  "different": [
+   "How do I check battery health on a Windows laptop?",
+   "How do I improve battery life on iPhone?"
+  ]
+ },
+ {
+  "topic": "cricket players",
+  "seed": "How many players are on a cricket team?",
+  "same": [
+   "Number of players in a cricket team?",
+   "How many players play on each side in cricket?"
+  ],
+  "different": [
+   "How many players are on a basketball team on court?",
+   "How many overs are in a T20 match?"
+  ]
+ },
+ {
+  "topic": "table salt formula",
+  "seed": "What is the chemical formula of table salt?",
+  "same": [
+   "Table salt chemical formula?",
+   "What is the formula for sodium chloride?"
+  ],
+  "different": [
+   "What is the chemical formula of baking soda?",
+   "How is table salt made?"
+  ]
+ },
+ {
+  "topic": "excel pivot table",
+  "seed": "How do I make a pivot table in Excel?",
+  "same": [
+   "Excel pivot table creation steps?",
+   "How can I create a pivot table in Microsoft Excel?"
+  ],
+  "different": [
+   "How do I make a pivot chart in Excel?",
+   "How do I make a pivot table in Google Sheets?"
+  ]
+ },
+ {
+  "topic": "notary role",
+  "seed": "What does a notary do?",
+  "same": [
+   "Role of a notary public?",
+   "What is a notary public's job?"
+  ],
+  "different": [
+   "How much does a notary charge?",
+   "What does a paralegal do?"
+  ]
+ }
+]

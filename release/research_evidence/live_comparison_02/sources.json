@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-12-29T10:41:28.300131+00:00",
+  "group_ids": [
+    "H06",
+    "H08",
+    "H18",
+    "H19",
+    "H29"
+  ],
+  "seed": 42,
+  "system": "Answer accurately and concisely.",
+  "temperature": 0.0,
+  "grading": "AI assistant, no independent human adjudication",
+  "attempts": {
+    "total": 128,
+    "status_counts": {
+      "200": 128
+    },
+    "limit": 200
+  },
+  "estimated_usd": 0.005322225,
+  "recovered": [
+    {
+      "mode": "routecache_initial",
+      "id": "H18:repeat",
+      "score": 0.9999998807907104
+    },
+    {
+      "mode": "routecache_warm",
+      "id": "H08:same",
+      "score": 0.9999999403953552
+    },
+    {
+      "mode": "routecache_warm",
+      "id": "H18:seed",
+      "score": 0.9999998807907104
+    },
+    {
+      "mode": "routecache_warm",
+      "id": "H18:repeat",
+      "score": 0.9999998807907104
+    },
+    {
+      "mode": "verified_fixed",
+      "id": "H18:repeat",
+      "score": 0.9999998807907104
+    }
+  ],
+  "sha256": {
+    "eval/results/live_comparison_02/comparison_plan.json": "57403528990751bef29b998ba1e589f80b9856def87269946df23a83bf5d0d17",
+    "eval/results/live_comparison_02/live_rows.jsonl": "aae5c562e95fad52677bf99a8bccc408ce904946aabe4d3f91919f7f177764c9",
+    "eval/results/live_comparison_02/live_summary.json": "8c925870137a6db48c13b57186d57d54ff57a9c76e140bc010f69e4d44622366",
+    "eval/results/live_comparison_02/attempt_log.jsonl": "f77dad27bc2c993ff62ed0f08a8c186b2670099f98ee9f54993a16fe3211e56f",
+    "eval/results/live_comparison_02/inputs/manifest.json": "a68f00e42a3de4f4ed9fd18c6bac281e9ff79632aa49218c29b2c790a1c5aea5",
+    "eval/results/live_comparison_02/inputs/config_snapshot.json": "e628ce6805fc65813c527dc4ba3429b0478db537aa0d29fff7ccb44fbf040f8e",
+    "eval/results/live_comparison_02/run.py": "cbf920e1a4c6b1ba7ff62e5824398bb88c4adae675c559b067b7f3ee8e69ba78",
+    "eval/results/live_comparison_02/assistant_grading_01/answer_review.json": "b96f590e4ab6701b61ec4ce98cfd70f9a9012f03007d79ebbab66584cabcd77e",
+    "eval/results/live_comparison_02/assistant_grading_01/quality_summary.json": "e2ff56970c7163230b41d4a9edb8f516cb61a315e629a74623ae72ee875c4970",
+    "eval/results/live_comparison_02/assistant_grading_01/review.json": "eb6a212deec24284e26ed8fe169ced312acef9cebbe624e0c69989fdf8094f13",
+    "eval/results/live_comparison_02/assistant_grading_01/comparison.csv": "ba5547d2ac5c455e8c075c186463d153cf577df94f61dd541d3cac391fb1d4aa",
+    "eval/results/live_comparison_01/complete/assistant_grading_01/answer_review.json": "7384dac6155999b8922eb35d4f6ae3fd842ca30a63634547fe3512705cca0b16",
+    "eval/results/live_comparison_01/comparison_plan.json": "f7a0236bbf5bc1342803caf51bb34847cf527f71d6edf5b1f0b3c753754b0a28"
+  },
+  "published": {
+    "comparison.csv": "ba5547d2ac5c455e8c075c186463d153cf577df94f61dd541d3cac391fb1d4aa",
+    "requests.csv": "dcba83f2a1c0186d840eb9b84bc9019851e83d577af49a94a28002b07e436b38"
+  }
+}

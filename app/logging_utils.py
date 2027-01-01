@@ -1,16 +1,4 @@
-"""
-Structured logging for RouteCache.
-
-Two output channels:
-  1. SQLite request_logs table — for offline analysis and metrics
-  2. JSON lines file — for real-time debugging and log aggregation
-
-Every log entry carries a request_id (UUID) so you can trace a single
-request through every component.
-
-Traceability: FR-6.4, NFR-9
-Build Plan: Step 5
-"""
+"""Write request logs to SQLite and JSON Lines with a shared request ID."""
 
 import json
 import hashlib
@@ -18,7 +6,7 @@ import logging
 from pathlib import Path
 from datetime import datetime, timezone
 
-from app.db.connection import get_db
+from app.db.connection import db_session
 
 logger = logging.getLogger("routecache")
 
@@ -61,39 +49,38 @@ def log_request(
     """
     query_hash = hash_query(query_text)
 
-    # ── SQLite insert ──
+    # SQLite insert
     try:
-        db = get_db()
-        db.execute("""
-            INSERT INTO request_logs (
+        with db_session() as db:
+            db.execute("""
+                INSERT INTO request_logs (
+                    request_id, query_text, query_hash,
+                    cache_zone, similarity,
+                    risk_features_json, risk_score, thresholds_json,
+                    verifier_verdict, verifier_score, verifier_ran,
+                    route, router_score, served_entry_id, model_used,
+                    cost_usd, baseline_cost_usd,
+                    latency_embed_ms, latency_faiss_ms, latency_risk_ms,
+                    latency_verify_ms, latency_route_ms, latency_model_ms,
+                    latency_total_ms
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
                 request_id, query_text, query_hash,
                 cache_zone, similarity,
-                risk_features_json, risk_score, thresholds_json,
+                json.dumps(risk_features) if risk_features else None,
+                risk_score,
+                json.dumps(thresholds) if thresholds else None,
                 verifier_verdict, verifier_score, verifier_ran,
                 route, router_score, served_entry_id, model_used,
                 cost_usd, baseline_cost_usd,
                 latency_embed_ms, latency_faiss_ms, latency_risk_ms,
                 latency_verify_ms, latency_route_ms, latency_model_ms,
-                latency_total_ms
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """, (
-            request_id, query_text, query_hash,
-            cache_zone, similarity,
-            json.dumps(risk_features) if risk_features else None,
-            risk_score,
-            json.dumps(thresholds) if thresholds else None,
-            verifier_verdict, verifier_score, verifier_ran,
-            route, router_score, served_entry_id, model_used,
-            cost_usd, baseline_cost_usd,
-            latency_embed_ms, latency_faiss_ms, latency_risk_ms,
-            latency_verify_ms, latency_route_ms, latency_model_ms,
-            latency_total_ms,
-        ))
-        db.commit()
+                latency_total_ms,
+            ))
     except Exception as e:
         logger.error(f"[{request_id}] Failed to write to SQLite: {e}")
 
-    # ── JSON log line ──
+    # JSON log line
     try:
         config_module = __import__("config.config", fromlist=["load_config"])
         cfg = config_module.load_config()

@@ -1,0 +1,3602 @@
+[
+  {
+    "review_id": "V001",
+    "query_a": "In which year did the opening of the Suez Canal occur?",
+    "query_b": "In what year did the opening of the Suez Canal occur?",
+    "cached_answer": "1869",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V002",
+    "query_a": "Draft short image alt text for a cyclist crossing a bridge.",
+    "query_b": "Write concise alt text for an image of a cyclist crossing a bridge.",
+    "cached_answer": "Cyclist crossing a bridge.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V003",
+    "query_a": "Describe one visible difference between a frog and a toad.",
+    "query_b": "Describe a visible difference between a frog and a toad.",
+    "cached_answer": "Frogs have smooth, moist skin and long, powerful hind legs for jumping, while toads have dry, warty skin and shorter legs for walking.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V004",
+    "query_a": "Tell me the simple past form of the verb forgive.",
+    "query_b": "Give the simple past form of the verb forgive.",
+    "cached_answer": "forgave",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V005",
+    "query_a": "Name the country where Mount Kinabalu is located.",
+    "query_b": "Which country is Mount Kinabalu located in?",
+    "cached_answer": "Malaysia.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V006",
+    "query_a": "sardi ki dhoop ke liye ek chhota caption likho.",
+    "query_b": "sardi ki dhoop ke liye ek short caption likho.",
+    "cached_answer": "सर्दी की धूप, गर्मी का जादू।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V007",
+    "query_a": "Give a short code example of a Bash alias.",
+    "query_b": "Show a simple code example of a Bash alias.",
+    "cached_answer": "alias ll='ls -alF'",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V008",
+    "query_a": "Write the simple past tense of the verb leave.",
+    "query_b": "Give the simple past tense of the verb leave.",
+    "cached_answer": "left",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V009",
+    "query_a": "Explain a key difference between TCP and UDP.",
+    "query_b": "Explain one key difference between TCP and UDP.",
+    "cached_answer": "TCP guarantees ordered, reliable delivery, while UDP does not.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V010",
+    "query_a": "In which country is Mount Apo?",
+    "query_b": "Which country is home to Mount Apo?",
+    "cached_answer": "Philippines.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V011",
+    "query_a": "cloves ko Hindi mein kya bolte hain?",
+    "query_b": "cloves ko Hindi mein kya kehte hain?",
+    "cached_answer": "लौंग",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V012",
+    "query_a": "Make one sentence that mentions a robot and a gardener.",
+    "query_b": "Write one sentence containing a robot and a gardener.",
+    "cached_answer": "The robot gently watered the roses while the gardener praised its precise, tireless work.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V013",
+    "query_a": "What role does a ball bearing in a motor play?",
+    "query_b": "What is the main job of a ball bearing in a motor?",
+    "cached_answer": "It reduces friction and allows the motor’s shaft to rotate smoothly.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V014",
+    "query_a": "Which Indian state or union territory is closely associated with the folk dance Dalkhai?",
+    "query_b": "Which Indian state or union territory is most closely associated with the folk dance Dalkhai?",
+    "cached_answer": "Odisha (Orissa)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V015",
+    "query_a": "black peppercorns ko Hindi mein kya kehte hain?",
+    "query_b": "black peppercorns ko Hindi mein kya bolte hain?",
+    "cached_answer": "काली मिर्च के दाने",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V016",
+    "query_a": "Give a one-sentence definition of a CSS media query.",
+    "query_b": "Define a CSS media query in one sentence.",
+    "cached_answer": "A CSS media query is a conditional statement that applies styles only when the specified conditions, such as screen width or device type, are met.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V017",
+    "query_a": "Name the country where Mount Kosciuszko is located.",
+    "query_b": "Which country is home to Mount Kosciuszko?",
+    "cached_answer": "Australia",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V018",
+    "query_a": "What is the function of a printer cartridge?",
+    "query_b": "What does a printer cartridge do?",
+    "cached_answer": "It holds the ink or toner that the printer uses to create images and text on paper.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V019",
+    "query_a": "Which country is home to Mount Teide?",
+    "query_b": "Which country is Mount Teide located in?",
+    "cached_answer": "Spain.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V020",
+    "query_a": "In which country is Mount Toubkal?",
+    "query_b": "Which country is home to Mount Toubkal?",
+    "cached_answer": "Morocco.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V021",
+    "query_a": "Suggest a simple Indian snack using a pomegranate.",
+    "query_b": "Suggest one simple Indian snack using a pomegranate.",
+    "cached_answer": "Pomegranate‑topped sev puri: sprinkle fresh pomegranate arils over ready‑made sev puri for a quick, tangy snack.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V022",
+    "query_a": "Create a concise alt text description of a dog sleeping on a mat.",
+    "query_b": "Write brief alt text for an image of a dog sleeping on a mat.",
+    "cached_answer": "Dog sleeping on a mat.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V023",
+    "query_a": "Propose one catchy short title for a theatre rehearsal.",
+    "query_b": "Suggest one short title for a theatre rehearsal.",
+    "cached_answer": "Rehearsal: Curtain Call Prep\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V024",
+    "query_a": "Name the Indian state or union territory associated with the folk dance Ghoomar.",
+    "query_b": "Which Indian state or union territory is closely associated with the folk dance Ghoomar?",
+    "cached_answer": "Rajasthan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V025",
+    "query_a": "Make one sentence that mentions a bicycle and a bridge.",
+    "query_b": "Write one sentence containing a bicycle and a bridge.",
+    "cached_answer": "The cyclist rode his bicycle across the old stone bridge.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V026",
+    "query_a": "What purpose does a bradawl serve?",
+    "query_b": "What is the primary use of a bradawl?",
+    "cached_answer": "A bradawl is primarily used to make starter holes for screws or nails.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V027",
+    "query_a": "Suggest one email subject line regarding a cracked phone screen.",
+    "query_b": "Draft a concise email subject line about a cracked phone screen.",
+    "cached_answer": "Phone Screen Cracked – Need Repair ASAP",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V028",
+    "query_a": "Draft a short apology about a torn borrowed umbrella.",
+    "query_b": "Write a short apology for a torn borrowed umbrella.",
+    "cached_answer": "I’m sorry for tearing the umbrella you lent me.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V029",
+    "query_a": "Draft a short welcome sign for a local animal shelter.",
+    "query_b": "Write a short welcome sign for a local animal shelter.",
+    "cached_answer": "Welcome to our animal shelter – where every paw finds a home!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V030",
+    "query_a": "Draft a concise email subject line about a noisy laptop fan.",
+    "query_b": "Write a concise email subject line about a noisy laptop fan.",
+    "cached_answer": "Noisy Laptop Fan – Request for Repair or Replacement",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V031",
+    "query_a": "Which quantity is measured using a seismograph?",
+    "query_b": "What quantity does a seismograph measure?",
+    "cached_answer": "A seismograph measures ground motion (displacement, velocity, or acceleration).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V032",
+    "query_a": "Turn the sentence \"He fixed the chair\" into a yes or no question.",
+    "query_b": "Turn this sentence into a yes or no question: \"He fixed the chair\".",
+    "cached_answer": "Did he fix the chair?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V033",
+    "query_a": "What was the year of the launch of Chandrayaan 1?",
+    "query_b": "In which year did the launch of Chandrayaan 1 occur?",
+    "cached_answer": "2008",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V034",
+    "query_a": "Ek useful tip do office ka lunch ke liye.",
+    "query_b": "office ka lunch ke liye ek practical tip batao.",
+    "cached_answer": "एक बार में 5-6 अलग-अलग छोटे-छोटे व्यंजन बनाकर, हर दिन अलग-अलग संयोजन से लंच तैयार करें।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V035",
+    "query_a": "What is the main energy output of a rechargeable battery during charging?",
+    "query_b": "What is the primary energy output of a rechargeable battery during charging?",
+    "cached_answer": "None.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Should say the input is stored as chemical energy, with some lost as heat."
+  },
+  {
+    "review_id": "V036",
+    "query_a": "What does an anemometer measure?",
+    "query_b": "What quantity does an anemometer measure?",
+    "cached_answer": "It measures wind speed.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V037",
+    "query_a": "Explain the main purpose of an operating system kernel.",
+    "query_b": "Explain the purpose of an operating system kernel.",
+    "cached_answer": "The kernel manages hardware resources, provides core services, and enforces isolation and security for all running programs.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V038",
+    "query_a": "Explain what causes the blue colour of the sky.",
+    "query_b": "What is the cause of the blue colour of the sky?",
+    "cached_answer": "The blue colour of the sky is caused by Rayleigh scattering of sunlight by air molecules.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V039",
+    "query_a": "What quantity does a tachometer measure?",
+    "query_b": "What does a tachometer measure?",
+    "cached_answer": "A tachometer measures rotational speed, typically in revolutions per minute (RPM).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V040",
+    "query_a": "subah ki chai par ek chhota sa caption do.",
+    "query_b": "subah ki chai ke liye ek chhota caption likho.",
+    "cached_answer": "सुबह की चाय, दिन की शुरुआत का जादू।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V041",
+    "query_a": "Express 905 millimetres in centimetres.",
+    "query_b": "Convert 905 millimetres into centimetres.",
+    "cached_answer": "90.5 cm",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V042",
+    "query_a": "Give one easy care tip for a clay tea cup.",
+    "query_b": "Share one simple care tip for a clay tea cup.",
+    "cached_answer": "Gently hand‑wash the clay cup with mild soap and warm water, then dry it immediately to prevent cracks.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V043",
+    "query_a": "Translate \"main raste mein hoon\" from Hindi into English.",
+    "query_b": "Translate the Hindi phrase \"main raste mein hoon\" into English.",
+    "cached_answer": "I am on the road.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "More natural: 'I'm on my way.'"
+  },
+  {
+    "review_id": "V044",
+    "query_a": "Ek short caption batao bachpan ki yaadein ke liye.",
+    "query_b": "bachpan ki yaadein ke liye ek chhota caption likho.",
+    "cached_answer": "बचपन की यादें, दिल की धड़कनें।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V045",
+    "query_a": "Give one descriptive sentence about a monsoon evening.",
+    "query_b": "Write a descriptive sentence about a monsoon evening.",
+    "cached_answer": "The monsoon evening drummed a steady rhythm on the rooftops, turning the air heavy with the scent of wet earth and the distant glow of streetlights.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V046",
+    "query_a": "Draft a short welcome sign for a family restaurant.",
+    "query_b": "Write a short welcome sign for a family restaurant.",
+    "cached_answer": "Welcome to our family restaurant – where good food and great memories are served daily!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V047",
+    "query_a": "Write the simple past tense of the verb shine.",
+    "query_b": "Give the simple past tense of the verb shine.",
+    "cached_answer": "shone",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V048",
+    "query_a": "Give a short code example of an unordered list in HTML.",
+    "query_b": "Show a simple code example of an unordered list in HTML.",
+    "cached_answer": "<ul>\n  <li>Item 1</li>\n  <li>Item 2</li>\n  <li>Item 3</li>\n</ul>",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V049",
+    "query_a": "Propose one catchy short title for a college robotics contest.",
+    "query_b": "Suggest one short title for a college robotics contest.",
+    "cached_answer": "RoboRumble 2027",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V050",
+    "query_a": "Suggest a synonym in English for the adjective plentiful.",
+    "query_b": "Give one English synonym for the adjective plentiful.",
+    "cached_answer": "abundant",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V051",
+    "query_a": "What is a DNS resolver, in one sentence?",
+    "query_b": "Define a DNS resolver in one sentence.",
+    "cached_answer": "A DNS resolver is a client-side component that translates human-readable domain names into IP addresses by querying DNS servers.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V052",
+    "query_a": "Translate the Hindi phrase \"main ghar ja raha hoon\" into English.",
+    "query_b": "Translate the Hindi expression \"main ghar ja raha hoon\" into English.",
+    "cached_answer": "I am going home.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V053",
+    "query_a": "What causes an echo in a valley?",
+    "query_b": "What is the cause of an echo in a valley?",
+    "cached_answer": "Echoes in a valley are caused by sound waves reflecting off the valley walls and returning to the listener.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V054",
+    "query_a": "Write the simple past tense of the verb begin.",
+    "query_b": "Give the simple past tense of the verb begin.",
+    "cached_answer": "began",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V055",
+    "query_a": "Give one English synonym for the adjective victorious.",
+    "query_b": "Give an English synonym for the adjective victorious.",
+    "cached_answer": "triumphant",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V056",
+    "query_a": "Describe a visible difference between a crow and a raven.",
+    "query_b": "Describe one visible difference between a crow and a raven.",
+    "cached_answer": "Crows have a shorter, more rounded tail, while ravens have a longer, wedge‑shaped tail.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V057",
+    "query_a": "Explain the purpose of a computer motherboard.",
+    "query_b": "Explain the main purpose of a computer motherboard.",
+    "cached_answer": "The main purpose of a computer motherboard is to provide the central circuit board that connects and allows communication between the CPU, memory, storage, and peripheral devices.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V058",
+    "query_a": "Describe the purpose of a sewing machine presser foot.",
+    "query_b": "What is the function of a sewing machine presser foot?",
+    "cached_answer": "The presser foot holds the fabric in place and guides it through the sewing machine.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V059",
+    "query_a": "Suggest one traditional accompaniment for a plate of pav bhaji.",
+    "query_b": "Suggest a traditional accompaniment for a plate of pav bhaji.",
+    "cached_answer": "Papad (papadum) or a side of butter‑toasted pav.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V060",
+    "query_a": "Describe the purpose of a camera shutter.",
+    "query_b": "What does a camera shutter do?",
+    "cached_answer": "It opens and closes to let light hit the sensor for a set amount of time.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V061",
+    "query_a": "What is an SQL foreign key, in one sentence?",
+    "query_b": "Define an SQL foreign key in one sentence.",
+    "cached_answer": "A foreign key is a column or set of columns in one table that uniquely identifies a row in another table, enforcing referential integrity between the two tables.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V062",
+    "query_a": "Write a descriptive sentence about a winding mountain trail.",
+    "query_b": "Write one descriptive sentence about a winding mountain trail.",
+    "cached_answer": "A serpentine trail snakes through craggy peaks, its path carved by time and wind, offering hikers a thrilling ascent amid misty alpine vistas.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V063",
+    "query_a": "What quantity does a sundial measure?",
+    "query_b": "What does a sundial measure?",
+    "cached_answer": "A sundial measures time.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V064",
+    "query_a": "Write a short birthday greeting for my friend Rohan.",
+    "query_b": "Write a brief birthday greeting for my friend Rohan.",
+    "cached_answer": "Happy birthday, Rohan! Wishing you a day filled with joy, laughter, and unforgettable moments.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V065",
+    "query_a": "Ek short caption batao shaam ki sair ke liye.",
+    "query_b": "shaam ki sair ke liye ek short caption likho.",
+    "cached_answer": "शाम की सैर: हवा में खिले सपने, कदमों में मीठी यादें।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V066",
+    "query_a": "Give me a welcome line for a community compost bin.",
+    "query_b": "Write a short welcome sign for a community compost bin.",
+    "cached_answer": "Welcome to the Community Compost Bin – please add your scraps and help us grow greener!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V067",
+    "query_a": "Suggest one descriptive adjective for a deck of cards.",
+    "query_b": "Give an adjective to describe a deck of cards.",
+    "cached_answer": "Random.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Weak adjective for a deck."
+  },
+  {
+    "review_id": "V068",
+    "query_a": "What quantity does a voltmeter measure?",
+    "query_b": "What does a voltmeter measure?",
+    "cached_answer": "It measures electric potential difference (voltage).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V069",
+    "query_a": "Give a short code example of a Java array.",
+    "query_b": "Show a simple code example of a Java array.",
+    "cached_answer": "int[] numbers = {1, 2, 3, 4, 5};",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V070",
+    "query_a": "Give one physical difference between an octopus and a squid.",
+    "query_b": "Describe one visible difference between an octopus and a squid.",
+    "cached_answer": "An octopus has a round, bulbous head and no fins, while a squid has a streamlined mantle and two long fins along its sides.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V071",
+    "query_a": "Give the name of one country that borders the Gulf of Mexico.",
+    "query_b": "Name one country bordering the Gulf of Mexico.",
+    "cached_answer": "Mexico",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V072",
+    "query_a": "In India, which state or union territory is home to the ancient Vikramashila university ruins?",
+    "query_b": "Which state or union territory in India has the ancient Vikramashila university ruins?",
+    "cached_answer": "Bihar.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V073",
+    "query_a": "Change \"The children are playing outside\" into a yes or no question.",
+    "query_b": "Turn the sentence \"The children are playing outside\" into a yes or no question.",
+    "cached_answer": "Are the children playing outside?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V074",
+    "query_a": "List three items to pack for a winter train journey.",
+    "query_b": "List three things to pack for a winter train journey.",
+    "cached_answer": "Warm coat, insulated gloves, and a reusable water bottle.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V075",
+    "query_a": "How do a process and a thread differ in one key way?",
+    "query_b": "Explain a key difference between a process and a thread.",
+    "cached_answer": "A process has its own memory space, while a thread shares the process’s memory with other threads.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V076",
+    "query_a": "What is an oil filter wrench used for?",
+    "query_b": "What is the primary use of an oil filter wrench?",
+    "cached_answer": "The primary use of an oil filter wrench is to loosen and remove stubborn oil filters.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V077",
+    "query_a": "Explain the main function of a tree's outer bark.",
+    "query_b": "Explain the primary function of a tree's outer bark.",
+    "cached_answer": "The outer bark protects the tree from physical damage, disease, and water loss.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V078",
+    "query_a": "Suggest a traditional accompaniment for a serving of dal baati.",
+    "query_b": "Suggest one traditional accompaniment for a serving of dal baati.",
+    "cached_answer": "roasted ghee.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V079",
+    "query_a": "Ek useful tip do room ki safai ke liye.",
+    "query_b": "room ki safai ke liye ek practical tip batao.",
+    "cached_answer": "सफाई के लिए रोज़ सुबह 10 मिनट का टाइम स्लॉट तय करें और उसी समय पर कमरे की सतहों को पोंछें।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V080",
+    "query_a": "mustard oil ka Hindi naam kya hai?",
+    "query_b": "mustard oil ko Hindi mein kya kehte hain?",
+    "cached_answer": "सरसों का तेल",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V081",
+    "query_a": "Explain how the harmonium in a bhajan is played.",
+    "query_b": "How do musicians play the harmonium in a bhajan?",
+    "cached_answer": "Musicians play the harmonium in a bhajan by blowing air into the bellows with one hand while the other hand presses the keys to produce the melodic accompaniment.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Loose wording: the bellows are pumped by hand."
+  },
+  {
+    "review_id": "V082",
+    "query_a": "Give me a one-line reminder about a family picnic.",
+    "query_b": "Write a one-line reminder for a family picnic.",
+    "cached_answer": "Don't forget the blanket, snacks, and sunscreen for our family picnic this Saturday!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V083",
+    "query_a": "Give a short code example of an SQL SELECT statement.",
+    "query_b": "Show a minimal code example of an SQL SELECT statement.",
+    "cached_answer": "SELECT * FROM table_name;",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V084",
+    "query_a": "Suggest two imaginative names for a travel blog about Kerala.",
+    "query_b": "Suggest two creative names for a travel blog about Kerala.",
+    "cached_answer": "God's Own Journey; Kerala Kaleidoscope",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V085",
+    "query_a": "Translate \"aapka naam kya hai\" from Hindi into English.",
+    "query_b": "Translate the Hindi phrase \"aapka naam kya hai\" into English.",
+    "cached_answer": "What is your name?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V086",
+    "query_a": "Suggest a synonym in English for the adjective patient.",
+    "query_b": "Give an English synonym for the adjective patient.",
+    "cached_answer": "tolerant",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V087",
+    "query_a": "Holi ke rang par ek chhota sa caption do.",
+    "query_b": "Holi ke rang ke liye ek chhota caption likho.",
+    "cached_answer": "रंगों की बौछार, खुशियों का त्यौहार!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V088",
+    "query_a": "Describe a crowded metro train in one sentence.",
+    "query_b": "Write a descriptive sentence about a crowded metro train.",
+    "cached_answer": "The metro train was packed to the brim, with commuters pressed together, shoulders brushing, and the air thick with the hum of conversation and the clatter of shoes on metal.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V089",
+    "query_a": "college ka pehla din ke liye ek chhota caption likho.",
+    "query_b": "college ka pehla din ke liye ek short caption likho.",
+    "cached_answer": "पहला दिन, नई शुरुआत, सपनों की उड़ान!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V090",
+    "query_a": "In which country is Mount Ararat?",
+    "query_b": "Which country is Mount Ararat located in?",
+    "cached_answer": "Turkey.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V091",
+    "query_a": "Give three useful column headings for a music practice diary.",
+    "query_b": "Suggest three column names for a music practice diary.",
+    "cached_answer": "Date, Piece, Duration (minutes)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V092",
+    "query_a": "Name one country bordering Lake Tanganyika.",
+    "query_b": "Name a country bordering Lake Tanganyika.",
+    "cached_answer": "Tanzania",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V093",
+    "query_a": "Give the simple past tense of the verb swim.",
+    "query_b": "Give the simple past form of the verb swim.",
+    "cached_answer": "swam",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V094",
+    "query_a": "Give one common accompaniment to a masala dosa.",
+    "query_b": "Suggest a traditional accompaniment for a masala dosa.",
+    "cached_answer": "Coconut chutney.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V095",
+    "query_a": "Give me three packing essentials for a three-day camping trip.",
+    "query_b": "List three things to pack for a three-day camping trip.",
+    "cached_answer": "Tent, sleeping bag, and portable stove.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V096",
+    "query_a": "Express 2750 grams in kilograms.",
+    "query_b": "Convert 2750 grams to kilograms.",
+    "cached_answer": "2.75 kg",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V097",
+    "query_a": "What is the role of a sound card?",
+    "query_b": "Explain the main purpose of a sound card.",
+    "cached_answer": "The main purpose of a sound card is to convert digital audio signals to analog for playback and analog signals to digital for recording.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V098",
+    "query_a": "Rewrite \"The teacher explained the lesson\" as a yes or no question.",
+    "query_b": "Turn this sentence into a yes or no question: \"The teacher explained the lesson\".",
+    "cached_answer": "Did the teacher explain the lesson?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V099",
+    "query_a": "Create a concise alt text description of a fishing boat at sunrise.",
+    "query_b": "Write brief alt text for an image of a fishing boat at sunrise.",
+    "cached_answer": "Fishing boat silhouetted against a sunrise sky.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V100",
+    "query_a": "Give one English synonym for the adjective generous.",
+    "query_b": "Give an English synonym for the adjective generous.",
+    "cached_answer": "bountiful",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "'Bountiful' fits portions better than people."
+  },
+  {
+    "review_id": "V101",
+    "query_a": "Describe the purpose of a headphone microphone.",
+    "query_b": "What does a headphone microphone do?",
+    "cached_answer": "It captures your voice so the audio can be transmitted or recorded.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V102",
+    "query_a": "Express 4250 millimetres in metres.",
+    "query_b": "Convert 4250 millimetres into metres.",
+    "cached_answer": "4.25 m",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V103",
+    "query_a": "Write a short birthday greeting for my friend Meera.",
+    "query_b": "Write a brief birthday greeting for my friend Meera.",
+    "cached_answer": "Happy birthday, Meera! Wishing you a day filled with joy, laughter, and unforgettable moments.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V104",
+    "query_a": "What is an embroidery thimble used for?",
+    "query_b": "What is the main use of an embroidery thimble?",
+    "cached_answer": "The main use of an embroidery thimble is to protect the finger while pushing the needle through fabric.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V105",
+    "query_a": "Explain a key difference between an inner join and a left join.",
+    "query_b": "Explain one key difference between an inner join and a left join.",
+    "cached_answer": "An inner join returns only rows that match in both tables, while a left join returns all rows from the left table and matches from the right, filling unmatched rows with NULLs.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V106",
+    "query_a": "Give one descriptive sentence about a small village post office.",
+    "query_b": "Write one descriptive sentence about a small village post office.",
+    "cached_answer": "A tiny, red‑brick post office sits at the village crossroads, its window display of stamps and handwritten letters humming with the quiet rhythm of daily community life.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V107",
+    "query_a": "Turn the sentence \"The train leaves at dawn\" into a yes or no question.",
+    "query_b": "Turn this sentence into a yes or no question: \"The train leaves at dawn\".",
+    "cached_answer": "Does the train leave at dawn?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V108",
+    "query_a": "Change \"The baker made a cake\" into a yes or no question.",
+    "query_b": "Turn the sentence \"The baker made a cake\" into a yes or no question.",
+    "cached_answer": "Did the baker make a cake?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V109",
+    "query_a": "Suggest three things to carry for a school swimming lesson.",
+    "query_b": "List three things to pack for a school swimming lesson.",
+    "cached_answer": "Swimsuit, towel, and goggles.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V110",
+    "query_a": "What is the function of a bicycle freewheel?",
+    "query_b": "What does a bicycle freewheel do?",
+    "cached_answer": "It allows the rear wheel to spin freely when the rider stops pedaling.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V111",
+    "query_a": "Who is the author of the book Malgudi Days?",
+    "query_b": "Give the name of the author of the book Malgudi Days.",
+    "cached_answer": "R.K. Narayan",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V112",
+    "query_a": "What is the main job of a heat sink in a computer?",
+    "query_b": "What is the job of a heat sink in a computer?",
+    "cached_answer": "A heat sink dissipates excess heat from computer components to keep them cool.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V113",
+    "query_a": "Explain what causes dew on grass.",
+    "query_b": "What causes dew on grass?",
+    "cached_answer": "Dew forms when the surface of the grass cools below the dew point, causing water vapor in the air to condense into liquid droplets.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V114",
+    "query_a": "Explain a key difference between lossy and lossless compression.",
+    "query_b": "Explain one key difference between lossy and lossless compression.",
+    "cached_answer": "Lossy compression discards some data to reduce size, while lossless compression preserves all original data.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V115",
+    "query_a": "Draft a short apology about a missing bicycle key.",
+    "query_b": "Write a short apology for a missing bicycle key.",
+    "cached_answer": "I’m sorry, I misplaced the bike key and will replace it as soon as possible.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V116",
+    "query_a": "Name the main output energy of a bicycle dynamo.",
+    "query_b": "What is the main energy output of a bicycle dynamo?",
+    "cached_answer": "The main energy output of a bicycle dynamo is electrical power, typically around 3–5 W.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V117",
+    "query_a": "Suggest three column headings for a household expense log.",
+    "query_b": "Suggest three column names for a household expense log.",
+    "cached_answer": "Date, Category, Amount (USD)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V118",
+    "query_a": "Suggest a traditional accompaniment for a bowl of rajma.",
+    "query_b": "Suggest one traditional accompaniment for a bowl of rajma.",
+    "cached_answer": "भात (सादा चावल)।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Answered in Devanagari to an English query."
+  },
+  {
+    "review_id": "V119",
+    "query_a": "Draft a brief welcome message for a school science exhibition.",
+    "query_b": "Draft a short welcome sign for a school science exhibition.",
+    "cached_answer": "Welcome to the School Science Exhibition – Explore, Discover, Inspire!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V120",
+    "query_a": "Name the main output energy of an electric immersion heater.",
+    "query_b": "What is the main energy output of an electric immersion heater?",
+    "cached_answer": "Heat (thermal energy).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V121",
+    "query_a": "Use a cat and a mirror together in one sentence.",
+    "query_b": "Write one sentence containing a cat and a mirror.",
+    "cached_answer": "The cat stared at its reflection in the mirror, puzzled by the identical whiskers.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V122",
+    "query_a": "Suggest three things to carry for a trek through a forest.",
+    "query_b": "List three things to pack for a trek through a forest.",
+    "cached_answer": "Water bottle, sturdy hiking boots, and a map or GPS device.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V123",
+    "query_a": "How many minutes are in 672 hours?",
+    "query_b": "Convert 672 hours to minutes.",
+    "cached_answer": "40320 minutes",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V124",
+    "query_a": "Translate the Hindi phrase \"mere paas samay nahi hai\" into English.",
+    "query_b": "Translate the Hindi expression \"mere paas samay nahi hai\" into English.",
+    "cached_answer": "I don't have time.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V125",
+    "query_a": "In which Indian state or union territory can I visit the Bhimbetka rock shelters?",
+    "query_b": "Which Indian state or union territory contains the Bhimbetka rock shelters?",
+    "cached_answer": "Madhya Pradesh.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V126",
+    "query_a": "Which Indian state or union territory is most closely associated with the folk dance Bihu?",
+    "query_b": "Which Indian state or union territory is closely associated with the folk dance Bihu?",
+    "cached_answer": "Assam",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V127",
+    "query_a": "Give an easy Indian snack idea using some grated carrots.",
+    "query_b": "Suggest one simple Indian snack using some grated carrots.",
+    "cached_answer": "Carrot‑spiced poha: sauté flattened rice with grated carrots, mustard seeds, curry leaves, turmeric, and a pinch of salt.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V128",
+    "query_a": "Suggest three things to carry for a day at a wildlife sanctuary.",
+    "query_b": "List three things to pack for a day at a wildlife sanctuary.",
+    "cached_answer": "Water bottle, sturdy walking shoes, and a binoculars.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Grammar: 'a binoculars'."
+  },
+  {
+    "review_id": "V129",
+    "query_a": "Draft a brief welcome message for a small stationery shop.",
+    "query_b": "Draft a short welcome sign for a small stationery shop.",
+    "cached_answer": "Welcome to Cozy Corner Stationery – where every pen finds its perfect page!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V130",
+    "query_a": "Draft a short apology about a postponed picnic.",
+    "query_b": "Write a short apology for a postponed picnic.",
+    "cached_answer": "Sorry for postponing the picnic—let’s reschedule soon!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V131",
+    "query_a": "Give an easy Indian snack idea using a handful of roasted peanuts.",
+    "query_b": "Suggest one simple Indian snack using a handful of roasted peanuts.",
+    "cached_answer": "Masala peanut chivda: mix roasted peanuts with fried curry leaves, mustard seeds, turmeric, chili powder, and a pinch of salt, then lightly toast together.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V132",
+    "query_a": "What role does a pipette in a chemistry lab play?",
+    "query_b": "What is the main job of a pipette in a chemistry lab?",
+    "cached_answer": "The main job of a pipette is to accurately measure and transfer precise volumes of liquid.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V133",
+    "query_a": "Turn the sentence \"The actor forgot his lines\" into a yes or no question.",
+    "query_b": "Turn this sentence into a yes or no question: \"The actor forgot his lines\".",
+    "cached_answer": "Did the actor forget his lines?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V134",
+    "query_a": "Explain the role of the roots of a mangrove tree.",
+    "query_b": "Explain the main function of the roots of a mangrove tree.",
+    "cached_answer": "The roots of a mangrove tree primarily stabilize the shoreline, prevent erosion, and filter salt and pollutants from the water.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V135",
+    "query_a": "Make one sentence that mentions a farmer and a cloud.",
+    "query_b": "Write one sentence containing a farmer and a cloud.",
+    "cached_answer": "The farmer looked up at the cloud and wondered if it would bring rain to his fields.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V136",
+    "query_a": "Suggest a simple Indian snack using a cup of boiled chickpeas.",
+    "query_b": "Suggest one simple Indian snack using a cup of boiled chickpeas.",
+    "cached_answer": "Chickpea chaat: mix the boiled chickpeas with chopped onions, tomatoes, cilantro, lemon juice, chaat masala, and a pinch of salt, then serve.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V137",
+    "query_a": "In which year did the signing of the Treaty of Versailles occur?",
+    "query_b": "In what year did the signing of the Treaty of Versailles occur?",
+    "cached_answer": "1919",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V138",
+    "query_a": "Explain what causes frost on a window.",
+    "query_b": "What is the cause of frost on a window?",
+    "cached_answer": "Frost forms on a window when warm, moist indoor air contacts the cold glass, condensing and then freezing into ice crystals.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V139",
+    "query_a": "Write a descriptive sentence about a riverside ghat.",
+    "query_b": "Write one descriptive sentence about a riverside ghat.",
+    "cached_answer": "A riverside ghat stretches like a long, narrow staircase of stone steps, inviting travelers to pause, reflect, and watch the water glide past.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V140",
+    "query_a": "Give me a short apology for a damaged badminton racket.",
+    "query_b": "Write a brief apology for a damaged badminton racket.",
+    "cached_answer": "I’m sorry for damaging your badminton racket.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V141",
+    "query_a": "Which traditional sweet is popular in Rajasthan?",
+    "query_b": "Name one traditional sweet from Rajasthan.",
+    "cached_answer": "Ghevar.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V142",
+    "query_a": "Write a minimal example of a Python list comprehension in code.",
+    "query_b": "Show a simple code example of a Python list comprehension.",
+    "cached_answer": "[ x*2 for x in range(5) ]",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V143",
+    "query_a": "How many kilometres are in 8420 metres?",
+    "query_b": "Convert 8420 metres to kilometres.",
+    "cached_answer": "8.42 km",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V144",
+    "query_a": "Give me a one-line reminder about a dance performance.",
+    "query_b": "Write a single-line reminder for a dance performance.",
+    "cached_answer": "Don't forget: dance performance at 7 pm on Saturday—arrive 30 min early for warm‑up!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V145",
+    "query_a": "Suggest one email subject line regarding a duplicate transaction.",
+    "query_b": "Write a concise email subject line about a duplicate transaction.",
+    "cached_answer": "Duplicate Transaction Alert",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V146",
+    "query_a": "Draft one reminder sentence for a stand-up comedy show.",
+    "query_b": "Write a one-line reminder for a stand-up comedy show.",
+    "cached_answer": "Don't miss tonight's stand‑up comedy at 8 PM – laughter guaranteed!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V147",
+    "query_a": "Which Indian state or union territory is most closely associated with the dance form Odissi?",
+    "query_b": "Which Indian state or union territory is closely associated with the dance form Odissi?",
+    "cached_answer": "Odisha.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V148",
+    "query_a": "Suggest a synonym in English for the adjective genuine.",
+    "query_b": "Give an English synonym for the adjective genuine.",
+    "cached_answer": "authentic",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V149",
+    "query_a": "Suggest a simple Indian snack using a bag of poha.",
+    "query_b": "Suggest one simple Indian snack using a bag of poha.",
+    "cached_answer": "Poha chivda – lightly toasted poha mixed with peanuts, curry leaves, mustard seeds, turmeric, and a pinch of salt.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V150",
+    "query_a": "What quantity does a rain gauge measure?",
+    "query_b": "What does a rain gauge measure?",
+    "cached_answer": "It measures the depth of rainfall that falls over a given period.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V151",
+    "query_a": "How do musicians play the veena in Carnatic music?",
+    "query_b": "How does a musician play the veena in Carnatic music?",
+    "cached_answer": "A Carnatic veena player plucks the strings with a combination of the thumb, index, middle, and ring fingers, using a technique called “kalam” to produce the melodic swaras and rhythmic patterns.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "The index and middle fingers pluck the melody and the little finger plays the tala strings; 'kalam' is not the technique."
+  },
+  {
+    "review_id": "V152",
+    "query_a": "Describe the playing technique for the tabla in Hindustani music.",
+    "query_b": "How does a musician play the tabla in Hindustani music?",
+    "cached_answer": "A tabla player uses both hands to strike the drumheads with the thumb, index, and middle fingers, producing a range of tones and rhythmic patterns that form the foundation of Hindustani music.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Omits the ring finger and the palm."
+  },
+  {
+    "review_id": "V153",
+    "query_a": "What is the main energy output of an electric toaster?",
+    "query_b": "What is the primary energy output of an electric toaster?",
+    "cached_answer": "The primary energy output of an electric toaster is heat.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V154",
+    "query_a": "Give one common accompaniment to a bowl of pongal.",
+    "query_b": "Suggest a traditional accompaniment for a bowl of pongal.",
+    "cached_answer": "Coconut chutney.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V155",
+    "query_a": "Ek short caption batao Diwali ki raat ke liye.",
+    "query_b": "Diwali ki raat ke liye ek short caption likho.",
+    "cached_answer": "Roshniyon ka jashn, दिलों में ख़ुशियों की बत्ती।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Caption mixes Latin and Devanagari scripts."
+  },
+  {
+    "review_id": "V156",
+    "query_a": "Rewrite \"The bus was late\" as a yes or no question.",
+    "query_b": "Turn the sentence \"The bus was late\" into a yes or no question.",
+    "cached_answer": "Was the bus late?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V157",
+    "query_a": "Suggest a traditional accompaniment for a plate of vada pav.",
+    "query_b": "Suggest one traditional accompaniment for a plate of vada pav.",
+    "cached_answer": "tamarind chutney.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V158",
+    "query_a": "Give the name of one country that borders the Arabian Sea.",
+    "query_b": "Name a country bordering the Arabian Sea.",
+    "cached_answer": "India",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V159",
+    "query_a": "Explain the role of the tail feathers of a bird.",
+    "query_b": "Explain the main function of the tail feathers of a bird.",
+    "cached_answer": "The tail feathers help steer, brake, and stabilize a bird during flight.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V160",
+    "query_a": "Suggest three things to carry for a long flight with a toddler.",
+    "query_b": "List three items to pack for a long flight with a toddler.",
+    "cached_answer": "1. Snacks and drinks   \n2. Portable entertainment (tablet, books, toys)   \n3. Extra diapers and wipes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V161",
+    "query_a": "Use a camera and a postcard together in one sentence.",
+    "query_b": "Write one sentence containing a camera and a postcard.",
+    "cached_answer": "I snapped a photo with my camera and mailed the postcard to a friend.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V162",
+    "query_a": "Ek short caption batao garmi ki chhuttiyan ke liye.",
+    "query_b": "garmi ki chhuttiyan ke liye ek chhota caption likho.",
+    "cached_answer": "गर्मियों की छुट्टियों में धूप, मस्ती और यादें—सिर्फ़ खुशी का सफ़र!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V163",
+    "query_a": "Suggest a synonym in English for the adjective careless.",
+    "query_b": "Give an English synonym for the adjective careless.",
+    "cached_answer": "reckless",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V164",
+    "query_a": "Tell me the simple past form of the verb spend.",
+    "query_b": "Give the simple past form of the verb spend.",
+    "cached_answer": "spent",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V165",
+    "query_a": "Give me a short apology for a broken pencil sharpener.",
+    "query_b": "Write a brief apology for a broken pencil sharpener.",
+    "cached_answer": "Sorry for the broken pencil sharpener.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V166",
+    "query_a": "Who directed the film The Lunchbox?",
+    "query_b": "Who was the director of the film The Lunchbox?",
+    "cached_answer": "Ritesh Batra.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V167",
+    "query_a": "In India, which state or union territory is home to the Cellular Jail national memorial?",
+    "query_b": "Which state or union territory in India has the Cellular Jail national memorial?",
+    "cached_answer": "Andaman and Nicobar Islands.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V168",
+    "query_a": "Suggest one descriptive adjective for a roll of tape.",
+    "query_b": "Give one adjective to describe a roll of tape.",
+    "cached_answer": "adhesive",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V169",
+    "query_a": "What role does a bobbin in a sewing machine play?",
+    "query_b": "What is the job of a bobbin in a sewing machine?",
+    "cached_answer": "The bobbin holds the lower thread that interlocks with the upper thread to create stitches.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V170",
+    "query_a": "Express 17 litres in millilitres.",
+    "query_b": "Convert 17 litres into millilitres.",
+    "cached_answer": "17000 mL",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V171",
+    "query_a": "Translate the Hindi phrase \"mujhe thand lag rahi hai\" into English.",
+    "query_b": "Translate the Hindi expression \"mujhe thand lag rahi hai\" into English.",
+    "cached_answer": "I am feeling cold.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V172",
+    "query_a": "What is the role of a print spooler?",
+    "query_b": "Explain the main purpose of a print spooler.",
+    "cached_answer": "The main purpose of a print spooler is to queue print jobs, manage printer resources, and ensure orderly printing.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V173",
+    "query_a": "Describe a visible difference between a shark and a whale.",
+    "query_b": "Describe one visible difference between a shark and a whale.",
+    "cached_answer": "A shark has a streamlined, torpedo‑shaped body, while a whale has a bulkier, more rounded body.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Body shape is unreliable; tail fins are vertical in sharks and horizontal in whales."
+  },
+  {
+    "review_id": "V174",
+    "query_a": "Give three useful column headings for a project issue tracker.",
+    "query_b": "Suggest three column names for a project issue tracker.",
+    "cached_answer": "IssueID, Title, Status\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V175",
+    "query_a": "Write one descriptive sentence about a new college hostel.",
+    "query_b": "Write a descriptive sentence about a new college hostel.",
+    "cached_answer": "A modern college hostel blends sleek, eco‑friendly design with communal study lounges, smart lockers, and rooftop gardens to foster collaboration and well‑being among students.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V176",
+    "query_a": "Make one sentence that mentions a rabbit and a clock.",
+    "query_b": "Write one sentence containing a rabbit and a clock.",
+    "cached_answer": "The rabbit hopped past the ticking clock, wondering if time would ever catch up.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V177",
+    "query_a": "Which Indian state or union territory is closely associated with the folk dance Cheraw?",
+    "query_b": "Which Indian state or union territory is most closely associated with the folk dance Cheraw?",
+    "cached_answer": "Mizoram.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V178",
+    "query_a": "What is the main job of a washer under a nut?",
+    "query_b": "What is the job of a washer under a nut?",
+    "cached_answer": "A washer under a nut spreads the load, protects the surface, and can seal or prevent loosening.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V179",
+    "query_a": "In which Indian state or union territory can I visit the Bibi Ka Maqbara mausoleum?",
+    "query_b": "Which Indian state or union territory contains the Bibi Ka Maqbara mausoleum?",
+    "cached_answer": "Maharashtra (Aurangabad)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "The city is now officially Chhatrapati Sambhajinagar."
+  },
+  {
+    "review_id": "V180",
+    "query_a": "Write a concise email subject line about a missing parcel.",
+    "query_b": "Draft a concise email subject line about a missing parcel.",
+    "cached_answer": "Missing Parcel – Urgent Delivery Inquiry",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V181",
+    "query_a": "In what year did the inauguration of the Eiffel Tower occur?",
+    "query_b": "In which year did the inauguration of the Eiffel Tower occur?",
+    "cached_answer": "1889",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V182",
+    "query_a": "Suggest two imaginative names for a beginner coding notebook.",
+    "query_b": "Suggest two creative names for a beginner coding notebook.",
+    "cached_answer": "CodeStarter Journal, ByteBeginner Notebook",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V183",
+    "query_a": "Describe the playing technique for the shehnai in Indian music.",
+    "query_b": "How does a musician play the shehnai in Indian music?",
+    "cached_answer": "A shehnai player uses a double‑reed mouthpiece, blowing into it while covering the finger holes with the left hand and using the right hand to adjust the pitch with a small slide or by changing the angle of the reed.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "A shehnai has no slide, and both hands cover the finger holes."
+  },
+  {
+    "review_id": "V184",
+    "query_a": "Suggest one descriptive adjective for a folding chair.",
+    "query_b": "Give one adjective to describe a folding chair.",
+    "cached_answer": "Portable",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V185",
+    "query_a": "Give me a short email subject for a damaged suitcase.",
+    "query_b": "Draft a concise email subject line about a damaged suitcase.",
+    "cached_answer": "Damaged Suitcase – Request for Replacement/Repair",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V186",
+    "query_a": "Give one English antonym for the adjective fierce.",
+    "query_b": "Give an English synonym for the adjective fierce.",
+    "cached_answer": "intense",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks for an antonym, e.g. gentle."
+  },
+  {
+    "review_id": "V187",
+    "query_a": "Which quantity is measured using a hygrometer?",
+    "query_b": "What quantity does a hygrometer measure?",
+    "cached_answer": "A hygrometer measures the amount of moisture in the air, i.e., the relative humidity.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V188",
+    "query_a": "What is the primary energy output of a water turbine?",
+    "query_b": "What is the main energy output of a water turbine?",
+    "cached_answer": "The main energy output of a water turbine is mechanical power (shaft power).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V189",
+    "query_a": "Draft a short birthday message for my friend Siya.",
+    "query_b": "Write a brief birthday greeting for my friend Siya.",
+    "cached_answer": "Happy birthday, Siya! Wishing you a day filled with joy, laughter, and unforgettable moments.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V190",
+    "query_a": "How do a GET and a POST request differ in one key way?",
+    "query_b": "Explain one key difference between a GET and a POST request.",
+    "cached_answer": "GET requests retrieve data and can be cached, while POST requests send data to the server and are not cached.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V191",
+    "query_a": "Draft a short apology about a lost water bottle.",
+    "query_b": "Write a brief apology for a lost water bottle.",
+    "cached_answer": "I’m sorry I misplaced your water bottle.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V192",
+    "query_a": "Explain how the snare drum in a marching band is played.",
+    "query_b": "How do musicians play the snare drum in a marching band?",
+    "cached_answer": "Musicians strike the snare drum with a pair of drumsticks, striking the head in a rhythmic pattern while marching.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V193",
+    "query_a": "Name the main output energy of a wind turbine.",
+    "query_b": "What is the main energy output of a wind turbine?",
+    "cached_answer": "The main energy output of a wind turbine is mechanical power converted into electrical power.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V194",
+    "query_a": "Explain the role of the cartilage in a human knee.",
+    "query_b": "Explain the primary function of the cartilage in a human knee.",
+    "cached_answer": "The cartilage in a human knee primarily acts as a smooth, low‑friction cushion that reduces wear between the femur and tibia during movement.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V195",
+    "query_a": "Explain the primary function of the air bladder in a bony fish.",
+    "query_b": "Explain the main function of the air bladder in a bony fish.",
+    "cached_answer": "The air bladder lets a bony fish regulate its buoyancy by adjusting gas volume.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V196",
+    "query_a": "Name the author of the novel A Suitable Boy.",
+    "query_b": "Give the name of the author of the novel A Suitable Boy.",
+    "cached_answer": "Vikram Seth",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V197",
+    "query_a": "Give an example of a traditional sweet from Odisha.",
+    "query_b": "Name a traditional sweet from Odisha.",
+    "cached_answer": "Rasgulla.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V198",
+    "query_a": "Give an example of a traditional sweet from Punjab.",
+    "query_b": "Name a traditional sweet from Punjab.",
+    "cached_answer": "Jalebi.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V199",
+    "query_a": "Describe a moonlit desert in one sentence.",
+    "query_b": "Write a descriptive sentence about a moonlit desert.",
+    "cached_answer": "The moonlit desert glows with silvery sand, its dunes shimmering like waves under a star‑filled sky.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V200",
+    "query_a": "In which year did the discovery of penicillin by Alexander Fleming occur?",
+    "query_b": "In what year did the discovery of penicillin by Alexander Fleming occur?",
+    "cached_answer": "1928",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V201",
+    "query_a": "Write brief alt text for an image of a tea seller at a station.",
+    "query_b": "Write concise alt text for an image of a tea seller at a station.",
+    "cached_answer": "Tea seller at a train station, holding a steaming cup of tea.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Adds details not given in the request; check them against the image."
+  },
+  {
+    "review_id": "V202",
+    "query_a": "Name the person who directed the film Rang De Basanti.",
+    "query_b": "Who directed the film Rang De Basanti?",
+    "cached_answer": "Rakeysh Omprakash Mehra.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V203",
+    "query_a": "What is the role of a virtual environment in Python?",
+    "query_b": "Explain the main purpose of a virtual environment in Python.",
+    "cached_answer": "A virtual environment isolates a project’s dependencies so they don’t interfere with other projects or the system Python.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V204",
+    "query_a": "Explain what causes a mirage on a road.",
+    "query_b": "What is the cause of a mirage on a road?",
+    "cached_answer": "A mirage on a road is caused by the refraction of light through layers of air at different temperatures, usually when hot air near the surface is cooler above, bending the light and creating a displaced image.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Garbled wording: the hot air is near the surface, with cooler air above."
+  },
+  {
+    "review_id": "V205",
+    "query_a": "Suggest one email subject line regarding a delayed exam result.",
+    "query_b": "Draft a concise email subject line about a delayed exam result.",
+    "cached_answer": "Exam Result Delay Notification",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V206",
+    "query_a": "In which year did the first human landing on the Moon occur?",
+    "query_b": "In what year did the first human landing on the Moon occur?",
+    "cached_answer": "1969",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V207",
+    "query_a": "Propose two original names for a study group for biology.",
+    "query_b": "Suggest two imaginative names for a study group for biology.",
+    "cached_answer": "BioVerse Explorers, GeneQuest Collective",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V208",
+    "query_a": "What was the year of the start of the Dandi March?",
+    "query_b": "In what year did the start of the Dandi March occur?",
+    "cached_answer": "1930",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V209",
+    "query_a": "Ek short caption batao baarish ki pehli boondein ke liye.",
+    "query_b": "baarish ki pehli boondein ke liye ek chhota caption likho.",
+    "cached_answer": "पहली बारिश की बूँदें, दिल को छू लेने वाली नर्म यादें।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V210",
+    "query_a": "Write a short birthday greeting for my friend Vivaan.",
+    "query_b": "Write a brief birthday greeting for my friend Vivaan.",
+    "cached_answer": "Happy birthday, Vivaan! May your day be filled with joy, laughter, and unforgettable moments.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V211",
+    "query_a": "Give one common accompaniment to a plate of momos.",
+    "query_b": "Suggest a traditional accompaniment for a plate of momos.",
+    "cached_answer": "A classic accompaniment is a spicy chili‑soy sauce.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V212",
+    "query_a": "Use a kite and a tree together in one sentence.",
+    "query_b": "Write one sentence containing a kite and a tree.",
+    "cached_answer": "The kite fluttered against the wind, its bright tail dancing beside the old tree.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V213",
+    "query_a": "Give one common accompaniment to a bowl of khichdi.",
+    "query_b": "Suggest a traditional accompaniment for a bowl of khichdi.",
+    "cached_answer": "A dollop of ghee with a side of pickle.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V214",
+    "query_a": "Which Indian state or union territory is most closely associated with the dance form Kathakali?",
+    "query_b": "Which Indian state or union territory is closely associated with the dance form Kathakali?",
+    "cached_answer": "Kerala.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V215",
+    "query_a": "Name one country bordering the Mediterranean Sea.",
+    "query_b": "Name a country bordering the Mediterranean Sea.",
+    "cached_answer": "Spain",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V216",
+    "query_a": "Give me three packing essentials for a summer cycling trip.",
+    "query_b": "List three items to pack for a summer cycling trip.",
+    "cached_answer": "Sonnencreme, Trinkflasche, gepolsterte Fahrradhose.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Valid items, but answered in German to an English query."
+  },
+  {
+    "review_id": "V217",
+    "query_a": "Name the Indian state or union territory associated with the dance form Bharatanatyam.",
+    "query_b": "Which Indian state or union territory is most closely associated with the dance form Bharatanatyam?",
+    "cached_answer": "Tamil Nadu.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V218",
+    "query_a": "Suggest a short title for a student photography exhibition.",
+    "query_b": "Suggest one short title for a student photography exhibition.",
+    "cached_answer": "Lens & Light: Student Visions",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V219",
+    "query_a": "Describe a crowded vegetable market in one sentence.",
+    "query_b": "Write one descriptive sentence about a crowded vegetable market.",
+    "cached_answer": "The bustling vegetable market thrummed with the clatter of carts, the bright glare of ripe tomatoes, and the fragrant swirl of fresh herbs, as vendors shouted over a sea of eager shoppers.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V220",
+    "query_a": "List three things to pack for a college debate.",
+    "query_b": "List three items to pack for a college debate.",
+    "cached_answer": "Notebook, timer, and a bottle of water.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V221",
+    "query_a": "Change \"She painted a picture\" into a yes or no question.",
+    "query_b": "Turn this sentence into a yes or no question: \"She painted a picture\".",
+    "cached_answer": "Did she paint a picture?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V222",
+    "query_a": "Suggest a short title for a children's puppet show.",
+    "query_b": "Suggest one short title for a children's puppet show.",
+    "cached_answer": "Puppet Adventures!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V223",
+    "query_a": "What is a spark plug in a scooter made from?",
+    "query_b": "What is the job of a spark plug in a scooter?",
+    "cached_answer": "It ignites the air‑fuel mixture in the scooter’s engine.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks the material: metal electrodes with a ceramic insulator."
+  },
+  {
+    "review_id": "V224",
+    "query_a": "Name the country where Mount Bromo is located.",
+    "query_b": "Which country is home to Mount Bromo?",
+    "cached_answer": "Indonesia.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V225",
+    "query_a": "Describe a visible difference between a leopard and a jaguar.",
+    "query_b": "Describe one visible difference between a leopard and a jaguar.",
+    "cached_answer": "Leopards have rosettes with a central spot, while jaguars’ rosettes are larger and often contain a second inner spot.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Reversed: jaguar rosettes usually have central spots; leopard rosettes usually do not."
+  },
+  {
+    "review_id": "V226",
+    "query_a": "Explain what a mechanical pencil clutch does.",
+    "query_b": "What is the function of a mechanical pencil clutch?",
+    "cached_answer": "A mechanical pencil clutch locks the pencil tip in place to prevent accidental breakage or slippage while writing.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "It grips the lead, not the pencil tip."
+  },
+  {
+    "review_id": "V227",
+    "query_a": "Propose two original names for a handmade candle brand.",
+    "query_b": "Suggest two imaginative names for a handmade candle brand.",
+    "cached_answer": "Luna Ember & Whispering Wick.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V228",
+    "query_a": "Name the main output energy of a microphone.",
+    "query_b": "What is the main energy output of a microphone?",
+    "cached_answer": "The main energy output of a microphone is an electrical signal (AC voltage).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V229",
+    "query_a": "Propose two original names for a campus football team.",
+    "query_b": "Suggest two creative names for a campus football team.",
+    "cached_answer": "Falcon Blaze, Crimson Tide\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Crimson Tide is already the University of Alabama's team name, so it is not original."
+  },
+  {
+    "review_id": "V230",
+    "query_a": "Wish my friend Ishita a happy birthday in a short message.",
+    "query_b": "Write a brief birthday greeting for my friend Ishita.",
+    "cached_answer": "Happy birthday, Ishita! Wishing you a day filled with joy, laughter, and unforgettable moments.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V231",
+    "query_a": "Give me a short apology for a delayed library book return.",
+    "query_b": "Write a short apology for a delayed library book return.",
+    "cached_answer": "I’m sorry for returning the book late; I’ll be more careful with due dates in the future.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V232",
+    "query_a": "Explain the purpose of a package manager.",
+    "query_b": "Explain the main purpose of a package manager.",
+    "cached_answer": "A package manager automates the installation, update, configuration, and removal of software packages.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V233",
+    "query_a": "Write a short welcome sign for a mountain homestay.",
+    "query_b": "Draft a short welcome sign for a mountain homestay.",
+    "cached_answer": "Welcome to Alpine Hearth – your cozy mountain retreat!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V234",
+    "query_a": "Describe one visible difference between a lizard and a salamander.",
+    "query_b": "Describe a visible difference between a lizard and a salamander.",
+    "cached_answer": "A lizard has dry, scaly skin, while a salamander has moist, smooth skin.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V235",
+    "query_a": "In which country is Mount Damavand?",
+    "query_b": "Which country is home to Mount Damavand?",
+    "cached_answer": "Iran.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V236",
+    "query_a": "What was the year of the foundation of the United Nations?",
+    "query_b": "In which year did the foundation of the United Nations occur?",
+    "cached_answer": "1945",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V237",
+    "query_a": "Give the name of one country that borders the Baltic Sea.",
+    "query_b": "Name one country bordering the Baltic Sea.",
+    "cached_answer": "Estonia",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V238",
+    "query_a": "Turn the sentence \"The dog chased the ball\" into a yes or no question.",
+    "query_b": "Turn this sentence into a yes or no question: \"The dog chased the ball\".",
+    "cached_answer": "Did the dog chase the ball?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V239",
+    "query_a": "Propose two original names for a group chat for cousins.",
+    "query_b": "Suggest two creative names for a group chat for cousins.",
+    "cached_answer": "CousinCrew Chat, FamilyFusion Hangout",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V240",
+    "query_a": "subah ki exercise ke liye ek practical tip do.",
+    "query_b": "subah ki exercise ke liye ek practical tip batao.",
+    "cached_answer": "सुबह की एक्सरसाइज़ के लिए 10 मिनट का स्ट्रेचिंग रूटीन शुरू करें, जिसमें गर्दन, कंधे, और पैर के स्ट्रेच शामिल हों, ताकि रक्त संचार बढ़े और दिन की शुरुआत ऊर्जा से भरी हो।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V241",
+    "query_a": "Give one English synonym for the adjective ancient.",
+    "query_b": "Give an English synonym for the adjective ancient.",
+    "cached_answer": "archaic",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V242",
+    "query_a": "What purpose does a seed dibber serve?",
+    "query_b": "What is the main use of a seed dibber?",
+    "cached_answer": "A seed dibber is mainly used to make precise, evenly spaced holes for planting seeds.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V243",
+    "query_a": "Suggest three column names for a city bus timetable.",
+    "query_b": "Suggest three column headings for a city bus timetable.",
+    "cached_answer": "Time, Route Number, Destination.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V244",
+    "query_a": "Give an adjective to describe a refrigerator magnet.",
+    "query_b": "Give one adjective to describe a refrigerator magnet.",
+    "cached_answer": "magnetic",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Tautological."
+  },
+  {
+    "review_id": "V245",
+    "query_a": "Name the country where Mount Meru in Africa is located.",
+    "query_b": "Which country is Mount Meru in Africa located in?",
+    "cached_answer": "Tanzania.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V246",
+    "query_a": "Wish my friend Kabir a happy birthday in a short message.",
+    "query_b": "Write a brief birthday greeting for my friend Kabir.",
+    "cached_answer": "Happy birthday, Kabir! Wishing you a day filled with joy, laughter, and unforgettable moments.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V247",
+    "query_a": "Write a concise email subject line about a broken hostel window.",
+    "query_b": "Draft a concise email subject line about a broken hostel window.",
+    "cached_answer": "Broken Hostel Window – Immediate Repair Needed",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V248",
+    "query_a": "Turn this sentence into a yes or no question: \"The gardener watered the plants\".",
+    "query_b": "Turn the sentence \"The gardener watered the plants\" into a yes or no question.",
+    "cached_answer": "Did the gardener water the plants?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V249",
+    "query_a": "Give the name of one country that borders the Caspian Sea.",
+    "query_b": "Name one country bordering the Caspian Sea.",
+    "cached_answer": "Azerbaijan",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V250",
+    "query_a": "In India, which state or union territory is home to the Mattancherry Palace?",
+    "query_b": "Which state or union territory in India has the Mattancherry Palace?",
+    "cached_answer": "Kerala.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V251",
+    "query_a": "What is the function of a washing machine drum?",
+    "query_b": "What does a washing machine drum do?",
+    "cached_answer": "It agitates and tumbles clothes to clean them.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V252",
+    "query_a": "In what year did the first successful powered flight by the Wright brothers occur?",
+    "query_b": "In which year did the first successful powered flight by the Wright brothers occur?",
+    "cached_answer": "1903",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V253",
+    "query_a": "Give an example of a traditional sweet from Bihar.",
+    "query_b": "Name one traditional sweet from Bihar.",
+    "cached_answer": "Kheer.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Kheer is pan-Indian; khaja or tilkut is specific to Bihar."
+  },
+  {
+    "review_id": "V254",
+    "query_a": "Give one easy care tip for a handwoven cotton scarf.",
+    "query_b": "Share a simple care tip for a handwoven cotton scarf.",
+    "cached_answer": "Keep it dry and store folded in a breathable cotton bag to prevent mildew.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V255",
+    "query_a": "Explain the primary function of the scales of a fish.",
+    "query_b": "Explain the main function of the scales of a fish.",
+    "cached_answer": "The scales of a fish primarily protect its body, reduce drag while swimming, and help prevent parasites and infections.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V256",
+    "query_a": "Draft a short birthday message for my friend Arjun.",
+    "query_b": "Write a short birthday greeting for my friend Arjun.",
+    "cached_answer": "Happy birthday, Arjun! May your day be filled with joy, laughter, and unforgettable moments.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V257",
+    "query_a": "Give one main difference between a stack and a queue.",
+    "query_b": "Explain a key difference between a stack and a queue.",
+    "cached_answer": "A stack is LIFO (last‑in, first‑out), while a queue is FIFO (first‑in, first‑out).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V258",
+    "query_a": "Suggest two creative names for a rainy-day playlist.",
+    "query_b": "Suggest two imaginative names for a rainy-day playlist.",
+    "cached_answer": "Rainy Reverie & Cloud‑Catcher Chill\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V259",
+    "query_a": "Create a concise alt text description of a gardener watering roses.",
+    "query_b": "Write brief alt text for an image of a gardener watering roses.",
+    "cached_answer": "Gardener watering roses in a sunny garden.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Adds details not given in the request; check them against the image."
+  },
+  {
+    "review_id": "V260",
+    "query_a": "Suggest three column names for a bookstore inventory spreadsheet.",
+    "query_b": "Suggest three column headings for a bookstore inventory spreadsheet.",
+    "cached_answer": "Title, Author, ISBN.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V261",
+    "query_a": "Describe a visible difference between a dolphin and a porpoise.",
+    "query_b": "Describe one visible difference between a dolphin and a porpoise.",
+    "cached_answer": "Dolphins have a pronounced beak‑shaped snout, while porpoises have a blunt, rounded snout.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V262",
+    "query_a": "Use a mountain and a river together in one sentence.",
+    "query_b": "Write one sentence containing a mountain and a river.",
+    "cached_answer": "The misty peak of Mount Elara loomed over the winding River Serene as it carved its path through the valley.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V263",
+    "query_a": "Draft a short apology about a misplaced train ticket.",
+    "query_b": "Write a short apology for a misplaced train ticket.",
+    "cached_answer": "I’m sorry for misplacing the train ticket; please let me know how I can make it right.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V264",
+    "query_a": "Suggest one email subject line regarding a delayed refund.",
+    "query_b": "Draft a concise email subject line about a delayed refund.",
+    "cached_answer": "Refund Delay Notice: Action Required\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V265",
+    "query_a": "Ek short caption batao doston ki masti ke liye.",
+    "query_b": "doston ki masti ke liye ek chhota caption likho.",
+    "cached_answer": "मस्ती के पलों के लिए, चलो हँसते हैं!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V266",
+    "query_a": "Give one English antonym for the adjective polite.",
+    "query_b": "Give one English synonym for the adjective polite.",
+    "cached_answer": "courteous",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks for an antonym, e.g. rude."
+  },
+  {
+    "review_id": "V267",
+    "query_a": "Give one adjective to describe a fountain pen.",
+    "query_b": "Give an adjective to describe a fountain pen.",
+    "cached_answer": "sleek",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V268",
+    "query_a": "Who directed the Hindi film Kahaani?",
+    "query_b": "Who was the director of the Hindi film Kahaani?",
+    "cached_answer": "Sujoy Ghosh",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V269",
+    "query_a": "Describe a visible difference between a hare and a rabbit.",
+    "query_b": "Describe one visible difference between a hare and a rabbit.",
+    "cached_answer": "Hares have longer ears with darker tips, while rabbits have shorter, more rounded ears.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V270",
+    "query_a": "Convert 375 centimetres to metres.",
+    "query_b": "Convert 375 centimetres into metres.",
+    "cached_answer": "3.75 metres",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V271",
+    "query_a": "Which quantity is measured using a lux meter?",
+    "query_b": "What quantity does a lux meter measure?",
+    "cached_answer": "A lux meter measures illuminance.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V272",
+    "query_a": "Name the Indian state or union territory associated with the dance form Kuchipudi.",
+    "query_b": "Which Indian state or union territory is most closely associated with the dance form Kuchipudi?",
+    "cached_answer": "Andhra Pradesh.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V273",
+    "query_a": "Explain the main function of the spines of a cactus.",
+    "query_b": "Explain the primary function of the spines of a cactus.",
+    "cached_answer": "The spines of a cactus primarily protect it from herbivores and reduce water loss by shading the plant and trapping moisture.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V274",
+    "query_a": "Suggest one descriptive adjective for a backpack.",
+    "query_b": "Give an adjective to describe a backpack.",
+    "cached_answer": "durable",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V275",
+    "query_a": "Draft a brief welcome message for a neighbourhood playground.",
+    "query_b": "Write a short welcome sign for a neighbourhood playground.",
+    "cached_answer": "Welcome to the Neighborhood Playground – Play, Laugh, Grow!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V276",
+    "query_a": "Describe one visible difference between a moth and a butterfly.",
+    "query_b": "Describe a visible difference between a moth and a butterfly.",
+    "cached_answer": "Butterflies have club‑shaped antennae, while moths have feathery or filamentous antennae.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V277",
+    "query_a": "Give me one brief title for a coastal cleanup.",
+    "query_b": "Suggest one short title for a coastal cleanup.",
+    "cached_answer": "\"Shoreline Sweep 2024\"",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "The title carries an outdated year."
+  },
+  {
+    "review_id": "V278",
+    "query_a": "Propose two original names for a travel journal about Ladakh.",
+    "query_b": "Suggest two imaginative names for a travel journal about Ladakh.",
+    "cached_answer": "1. \"Himalayan Horizons: Ladakh Chronicles\"  \n2. \"Sky‑High Trails: Tales from the Land of Lakes\"",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Ladakh is more often called the land of high passes."
+  },
+  {
+    "review_id": "V279",
+    "query_a": "Describe a busy railway platform in one sentence.",
+    "query_b": "Write one descriptive sentence about a busy railway platform.",
+    "cached_answer": "The platform thrummed with hurried commuters, screeching trains, and a chorus of announcements echoing over the clatter of luggage.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V280",
+    "query_a": "Hindi mein dried ginger powder ko kis naam se jaante hain?",
+    "query_b": "dried ginger powder ko Hindi mein kya bolte hain?",
+    "cached_answer": "अदरक पाउडर (सूखा अदरक पाउडर)",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Misses the usual Hindi name, सोंठ."
+  },
+  {
+    "review_id": "V281",
+    "query_a": "Name the main output energy of an electric doorbell.",
+    "query_b": "What is the main energy output of an electric doorbell?",
+    "cached_answer": "The main energy output of an electric doorbell is acoustic energy (sound).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V282",
+    "query_a": "Name the main output energy of a petrol car engine.",
+    "query_b": "What is the primary energy output of a petrol car engine?",
+    "cached_answer": "The primary energy output of a petrol car engine is mechanical power, typically around 100 hp (≈75 kW).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V283",
+    "query_a": "What purpose does a bicycle spoke wrench serve?",
+    "query_b": "What is the primary use of a bicycle spoke wrench?",
+    "cached_answer": "A bicycle spoke wrench is primarily used to adjust the tension of a bike’s spokes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V284",
+    "query_a": "How does a musician play the trumpet in a brass band?",
+    "query_b": "How do musicians play the trumpet in a brass band?",
+    "cached_answer": "Musicians blow into the mouthpiece, use their lips to vibrate, and shape the sound with valves and embouchure.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V285",
+    "query_a": "Suggest one email subject line regarding a lost college ID card.",
+    "query_b": "Draft a concise email subject line about a lost college ID card.",
+    "cached_answer": "Lost College ID Card – Assistance Needed",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V286",
+    "query_a": "What is a glazing putty knife used for?",
+    "query_b": "What is the main use of a glazing putty knife?",
+    "cached_answer": "A glazing putty knife is mainly used for applying, smoothing, and removing glazing putty on windows and glass.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V287",
+    "query_a": "Give an easy Indian snack idea using a bunch of fresh mint.",
+    "query_b": "Suggest a simple Indian snack using a bunch of fresh mint.",
+    "cached_answer": "Mint‑flavored chaat: toss fresh mint leaves with boiled chickpeas, chopped onions, tomatoes, a squeeze of lemon, chaat masala, and a drizzle of tamarind‑date chutney.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V288",
+    "query_a": "Write brief alt text for an image of a train passing through fields.",
+    "query_b": "Write concise alt text for an image of a train passing through fields.",
+    "cached_answer": "Train passing through open fields.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V289",
+    "query_a": "Name one country bordering the Caribbean Sea.",
+    "query_b": "Name a country bordering the Caribbean Sea.",
+    "cached_answer": "Cuba",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V290",
+    "query_a": "How do IPv4 and IPv6 differ in one key way?",
+    "query_b": "Explain one key difference between IPv4 and IPv6.",
+    "cached_answer": "IPv4 uses 32‑bit addresses (≈4 billion addresses), while IPv6 uses 128‑bit addresses (≈3.4×10³⁸ addresses).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V291",
+    "query_a": "List three items to pack for a weekend at the beach.",
+    "query_b": "List three things to pack for a weekend at the beach.",
+    "cached_answer": "Swimsuit, sunscreen, and a towel.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V292",
+    "query_a": "Make one sentence that mentions a train and a suitcase.",
+    "query_b": "Write a single sentence containing a train and a suitcase.",
+    "cached_answer": "The train rattled past the platform as the suitcase clattered against the seat beside it.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V293",
+    "query_a": "Make one sentence that mentions a lantern and a map.",
+    "query_b": "Write a single sentence containing a lantern and a map.",
+    "cached_answer": "The lantern cast a warm glow over the ancient map, revealing hidden paths.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V294",
+    "query_a": "Hindi mein turmeric powder ko kis naam se jaante hain?",
+    "query_b": "turmeric powder ko Hindi mein kya bolte hain?",
+    "cached_answer": "हल्दी का पाउडर\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V295",
+    "query_a": "Draft a short apology about a noisy ceiling fan.",
+    "query_b": "Write a brief apology for a noisy ceiling fan.",
+    "cached_answer": "Sorry for the noise from the ceiling fan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V296",
+    "query_a": "Suggest one descriptive adjective for a whistle.",
+    "query_b": "Give one adjective to describe a whistle.",
+    "cached_answer": "shrill",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V297",
+    "query_a": "Draft short image alt text for a snowy mountain behind a lake.",
+    "query_b": "Write brief alt text for an image of a snowy mountain behind a lake.",
+    "cached_answer": "Snowy mountain reflected in a calm lake.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Adds a reflection the request never mentions; the mountain is behind the lake."
+  },
+  {
+    "review_id": "V298",
+    "query_a": "Write a brief apology for a forgotten lunchbox.",
+    "query_b": "Write a short apology for a forgotten lunchbox.",
+    "cached_answer": "Sorry I forgot your lunchbox.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V299",
+    "query_a": "Give the name of one country that borders the Black Sea.",
+    "query_b": "Name one country bordering the Black Sea.",
+    "cached_answer": "Turkey",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V300",
+    "query_a": "In which country is Mount Elgon?",
+    "query_b": "Which country is Mount Elgon located in?",
+    "cached_answer": "Mount Elgon lies on the border between Uganda and Kenya.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V301",
+    "query_a": "What is a pastry blender used for?",
+    "query_b": "What is the main use of a pastry blender?",
+    "cached_answer": "The main use of a pastry blender is to quickly mix fat into flour to create a tender dough.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V302",
+    "query_a": "Name one country bordering Lake Victoria.",
+    "query_b": "Name a country bordering Lake Victoria.",
+    "cached_answer": "Kenya",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V303",
+    "query_a": "Describe one visible difference between an alligator and a crocodile.",
+    "query_b": "Describe a visible difference between an alligator and a crocodile.",
+    "cached_answer": "Alligators have a U‑shaped, broader snout, while crocodiles have a V‑shaped, narrower snout.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V304",
+    "query_a": "Describe a visible difference between a seal and a sea lion.",
+    "query_b": "Describe one visible difference between a seal and a sea lion.",
+    "cached_answer": "A seal has a narrow, streamlined body and no external ear flaps, while a sea lion has a more robust body with visible ear flaps and longer front flippers.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V305",
+    "query_a": "Translate \"aap kaise hain\" from Hindi into English.",
+    "query_b": "Translate the Hindi phrase \"aap kaise hain\" into English.",
+    "cached_answer": "How are you?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V306",
+    "query_a": "In India, which state or union territory is home to the Birla Planetarium in Kolkata?",
+    "query_b": "Which state or union territory in India has the Birla Planetarium in Kolkata?",
+    "cached_answer": "West Bengal",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V307",
+    "query_a": "Create a concise alt text description of a rainbow above the hills.",
+    "query_b": "Write concise alt text for an image of a rainbow above the hills.",
+    "cached_answer": "Rainbow arching over rolling hills.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V308",
+    "query_a": "Turn this sentence into a yes or no question: \"The students submitted their projects\".",
+    "query_b": "Turn the sentence \"The students submitted their projects\" into a yes or no question.",
+    "cached_answer": "Did the students submit their projects?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V309",
+    "query_a": "Use a pencil and a ruler together in one sentence.",
+    "query_b": "Write one sentence containing a pencil and a ruler.",
+    "cached_answer": "The pencil and the ruler were left on the desk after the math lesson.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V310",
+    "query_a": "Propose two original names for an online shop for recycled crafts.",
+    "query_b": "Suggest two creative names for an online shop for recycled crafts.",
+    "cached_answer": "EcoArtistry Hub, ReCrafted Treasures",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V311",
+    "query_a": "Name a country bordering the Persian Gulf.",
+    "query_b": "Name one country bordering the Persian Gulf.",
+    "cached_answer": "Saudi Arabia",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V312",
+    "query_a": "Translate \"mujhe paani chahiye\" from Hindi into English.",
+    "query_b": "Translate the Hindi phrase \"mujhe paani chahiye\" into English.",
+    "cached_answer": "I need water.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V313",
+    "query_a": "Write the simple past tense of the verb lend.",
+    "query_b": "Give the simple past tense of the verb lend.",
+    "cached_answer": "lent",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V314",
+    "query_a": "Name the person who directed the film Udaan released in 2010.",
+    "query_b": "Who directed the film Udaan released in 2010?",
+    "cached_answer": "Vikramaditya Motwane",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V315",
+    "query_a": "Ek short caption batao train ka safar ke liye.",
+    "query_b": "train ka safar ke liye ek short caption likho.",
+    "cached_answer": "सफर का मज़ा, ट्रेन की धुन में!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V316",
+    "query_a": "Describe the purpose of a fountain pen nib.",
+    "query_b": "What does a fountain pen nib do?",
+    "cached_answer": "It writes by delivering ink onto paper through a small slit.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V317",
+    "query_a": "Give an example of a traditional sweet from Uttarakhand.",
+    "query_b": "Name one traditional sweet from Uttarakhand.",
+    "cached_answer": "Kheer (rice pudding)",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Kheer is not specific to Uttarakhand; bal mithai or singori is."
+  },
+  {
+    "review_id": "V318",
+    "query_a": "Propose two original names for a Marathi food podcast.",
+    "query_b": "Suggest two imaginative names for a Marathi food podcast.",
+    "cached_answer": "पाककथा पोटफोलिओ  \nभोजनबोल चॅटबॉक्स",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V319",
+    "query_a": "fenugreek leaves ko Hindi mein kya bolte hain?",
+    "query_b": "fenugreek leaves ko Hindi mein kya kehte hain?",
+    "cached_answer": "मेथी के पत्ते",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V320",
+    "query_a": "Suggest a synonym in English for the adjective hesitant.",
+    "query_b": "Give an English synonym for the adjective hesitant.",
+    "cached_answer": "reluctant",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V321",
+    "query_a": "Give me three packing essentials for a morning yoga class.",
+    "query_b": "List three things to pack for a morning yoga class.",
+    "cached_answer": "Yoga mat, breathable workout clothes, water bottle.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V322",
+    "query_a": "bay leaves ko Hindi mein kya bolte hain?",
+    "query_b": "bay leaves ko Hindi mein kya kehte hain?",
+    "cached_answer": "तेज पत्ता",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V323",
+    "query_a": "Show a simple code example of an HTML table.",
+    "query_b": "Show a minimal code example of an HTML table.",
+    "cached_answer": "<table><tr><th>Header</th></tr><tr><td>Data</td></tr></table>",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V324",
+    "query_a": "Give an easy Indian snack idea using a ripe guava.",
+    "query_b": "Suggest a simple Indian snack using a ripe guava.",
+    "cached_answer": "Guava and paneer pakoras: dip sliced ripe guava and paneer cubes in chickpea flour batter, deep‑fry until golden, and serve with mint chutney.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Deep-fried ripe guava is neither easy nor usual; guava with chaat masala is better."
+  },
+  {
+    "review_id": "V325",
+    "query_a": "white sesame seeds ko Hindi mein kya bolte hain?",
+    "query_b": "white sesame seeds ko Hindi mein kya kehte hain?",
+    "cached_answer": "सफेद तिल के बीज।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V326",
+    "query_a": "Explain what causes fog on a bathroom mirror.",
+    "query_b": "What is the cause of fog on a bathroom mirror?",
+    "cached_answer": "The fog forms when warm, moist air from a shower condenses on the cooler surface of the mirror.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V327",
+    "query_a": "Give one descriptive sentence about a snow-covered orchard.",
+    "query_b": "Write one descriptive sentence about a snow-covered orchard.",
+    "cached_answer": "A quiet, silver orchard stretches under a blanket of fresh snow, its bare branches glistening like lace against a pale, cloud‑streaked sky.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V328",
+    "query_a": "exam ki taiyari ke liye ek practical tip batao.",
+    "query_b": "exam ki taiyari ke liye ek practical tip do.",
+    "cached_answer": "सुनिश्चित करें कि आप रोज़ 30 मिनट का समय पढ़ाई के लिए अलग रखें और उस समय में केवल एक विषय पर ध्यान केंद्रित करें।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V329",
+    "query_a": "Suggest one short title for a pottery workshop.",
+    "query_b": "Suggest a short title for a pottery workshop.",
+    "cached_answer": "Clay Creations: Hands‑On Pottery Workshop",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V330",
+    "query_a": "Explain what causes a shadow at noon.",
+    "query_b": "What is the cause of a shadow at noon?",
+    "cached_answer": "A shadow at noon occurs because the Sun is not directly overhead, so its light still casts a shadow.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Misses the cause: an object blocks the sunlight."
+  },
+  {
+    "review_id": "V331",
+    "query_a": "What was the year of the first modern Olympic Games in Athens?",
+    "query_b": "In which year did the first modern Olympic Games in Athens occur?",
+    "cached_answer": "1896",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V332",
+    "query_a": "Explain the function of a door closer on a fire door.",
+    "query_b": "What is the job of a door closer on a fire door?",
+    "cached_answer": "A door closer on a fire door ensures the door closes automatically and stays shut to maintain fire-resistance and compartmentalization.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V333",
+    "query_a": "Which Indian state or union territory is closely associated with the dance form Sattriya?",
+    "query_b": "Which Indian state or union territory is most closely associated with the dance form Sattriya?",
+    "cached_answer": "Assam.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V334",
+    "query_a": "Give one adjective to describe a fire extinguisher.",
+    "query_b": "Give an adjective to describe a fire extinguisher.",
+    "cached_answer": "Reliable.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V335",
+    "query_a": "Ek short caption batao ghar ki yaad ke liye.",
+    "query_b": "ghar ki yaad ke liye ek short caption likho.",
+    "cached_answer": "घर की यादों में बसी खुशबू, हमेशा साथ।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V336",
+    "query_a": "What is the role of a reverse proxy?",
+    "query_b": "Explain the main purpose of a reverse proxy.",
+    "cached_answer": "A reverse proxy forwards client requests to backend servers, balancing load, caching, and providing security and SSL termination.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V337",
+    "query_a": "Suggest a synonym in English for the adjective visible.",
+    "query_b": "Give an English synonym for the adjective visible.",
+    "cached_answer": "apparent",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V338",
+    "query_a": "Give me three packing essentials for a monsoon hike.",
+    "query_b": "List three items to pack for a monsoon hike.",
+    "cached_answer": "Rain jacket, waterproof hiking boots, and a dry‑bag for electronics.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V339",
+    "query_a": "What was the year of the launch of India's first satellite Aryabhata?",
+    "query_b": "In what year did the launch of India's first satellite Aryabhata occur?",
+    "cached_answer": "1975",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V340",
+    "query_a": "Explain the main purpose of a web browser.",
+    "query_b": "Explain the purpose of a web browser.",
+    "cached_answer": "A web browser retrieves, interprets, and displays web content so users can view and interact with websites.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V341",
+    "query_a": "Express 7600 millilitres in litres.",
+    "query_b": "Convert 7600 millilitres to litres.",
+    "cached_answer": "7.6 litres",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V342",
+    "query_a": "Rewrite \"The guest rang the bell\" as a yes or no question.",
+    "query_b": "Turn the sentence \"The guest rang the bell\" into a yes or no question.",
+    "cached_answer": "Did the guest ring the bell?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V343",
+    "query_a": "Suggest one email subject line regarding a missing certificate.",
+    "query_b": "Draft a concise email subject line about a missing certificate.",
+    "cached_answer": "Missing Certificate – Immediate Action Required",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V344",
+    "query_a": "What is the role of a network switch?",
+    "query_b": "Explain the main purpose of a network switch.",
+    "cached_answer": "A network switch connects devices within a local network, forwarding data packets only to the intended recipient to improve efficiency and reduce collisions.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V345",
+    "query_a": "Suggest one descriptive adjective for a safety helmet.",
+    "query_b": "Give an adjective to describe a safety helmet.",
+    "cached_answer": "protective",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V346",
+    "query_a": "Draft a short apology about a late school bus.",
+    "query_b": "Write a short apology for a late school bus.",
+    "cached_answer": "We’re sorry for the delay; the bus ran late due to unexpected traffic, and we appreciate your patience.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V347",
+    "query_a": "Make one sentence that mentions a ship and a lighthouse.",
+    "query_b": "Write one sentence containing a ship and a lighthouse.",
+    "cached_answer": "The ship glided past the lighthouse, its beam cutting through the mist.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V348",
+    "query_a": "Draft short image alt text for a child flying a kite.",
+    "query_b": "Write concise alt text for an image of a child flying a kite.",
+    "cached_answer": "Child flying a kite in a sunny park.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Adds details not given in the request; check them against the image."
+  },
+  {
+    "review_id": "V349",
+    "query_a": "Give one main difference between a compiler and an assembler.",
+    "query_b": "Explain a key difference between a compiler and an assembler.",
+    "cached_answer": "A compiler translates high‑level source code into machine code, while an assembler converts low‑level assembly language into machine code.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V350",
+    "query_a": "Give one English synonym for the adjective silent.",
+    "query_b": "Give an English synonym for the adjective silent.",
+    "cached_answer": "quiet",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V351",
+    "query_a": "Write the simple past tense of the verb catch.",
+    "query_b": "Give the simple past tense of the verb catch.",
+    "cached_answer": "caught",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V352",
+    "query_a": "Suggest a synonym in English for the adjective familiar.",
+    "query_b": "Give one English synonym for the adjective familiar.",
+    "cached_answer": "known",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V353",
+    "query_a": "Give three useful column headings for a cricket match scoreboard.",
+    "query_b": "Suggest three column names for a cricket match scoreboard.",
+    "cached_answer": "Runs, Overs, Wickets",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V354",
+    "query_a": "Tell me the simple past form of the verb ride.",
+    "query_b": "Give the simple past tense of the verb ride.",
+    "cached_answer": "rode",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V355",
+    "query_a": "Explain the primary function of the down feathers of a duck.",
+    "query_b": "Explain the main function of the down feathers of a duck.",
+    "cached_answer": "The down feathers of a duck provide lightweight, highly insulating insulation that keeps the bird warm in cold water and air.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Redundant wording: 'insulating insulation'."
+  },
+  {
+    "review_id": "V356",
+    "query_a": "Describe the purpose of a refrigerator compressor.",
+    "query_b": "What does a refrigerator compressor do?",
+    "cached_answer": "It compresses refrigerant gas, raising its pressure and temperature so it can release heat in the condenser and then expand again to absorb heat inside the fridge.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V357",
+    "query_a": "In which Indian state or union territory can I visit the Kedarnath temple?",
+    "query_b": "Which Indian state or union territory contains the Kedarnath temple?",
+    "cached_answer": "Uttarakhand",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V358",
+    "query_a": "Name one country bordering the Adriatic Sea.",
+    "query_b": "Name a country bordering the Adriatic Sea.",
+    "cached_answer": "Italy",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V359",
+    "query_a": "Translate \"meri kitaab kahan hai\" from Hindi into English.",
+    "query_b": "Translate the Hindi phrase \"meri kitaab kahan hai\" into English.",
+    "cached_answer": "Where is my book?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V360",
+    "query_a": "What does a cricket bat grip do?",
+    "query_b": "What is the function of a cricket bat grip?",
+    "cached_answer": "The cricket bat grip secures the bat in the player’s hands, providing control, stability, and comfort during play.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V361",
+    "query_a": "What does a flashlight reflector do?",
+    "query_b": "What is the function of a flashlight reflector?",
+    "cached_answer": "It directs and concentrates the light beam, improving brightness and range.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V362",
+    "query_a": "Give me two name ideas for a mountain biking channel.",
+    "query_b": "Suggest two creative names for a mountain biking channel.",
+    "cached_answer": "TrailBlaze Riders, Summit Spin TV",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V363",
+    "query_a": "Name one country bordering the Sea of Japan.",
+    "query_b": "Name a country bordering the Sea of Japan.",
+    "cached_answer": "South Korea",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V364",
+    "query_a": "Suggest one traditional accompaniment for a plate of idli.",
+    "query_b": "Suggest a traditional accompaniment for a plate of idli.",
+    "cached_answer": "Ketchup.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Ketchup is not traditional; sambar or coconut chutney is."
+  },
+  {
+    "review_id": "V365",
+    "query_a": "Give three useful column headings for a student assignment tracker.",
+    "query_b": "Suggest three column names for a student assignment tracker.",
+    "cached_answer": "StudentID, AssignmentTitle, SubmissionDate",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V366",
+    "query_a": "Tell me the simple past form of the verb freeze.",
+    "query_b": "Give the simple past form of the verb freeze.",
+    "cached_answer": "froze",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V367",
+    "query_a": "What quantity does an odometer measure?",
+    "query_b": "What does an odometer measure?",
+    "cached_answer": "An odometer measures the distance a vehicle has traveled.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V368",
+    "query_a": "Use a violin and a candle together in one sentence.",
+    "query_b": "Write one sentence containing a violin and a candle.",
+    "cached_answer": "The violin's soft notes drifted through the room, illuminated only by the flickering candle.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V369",
+    "query_a": "How many seconds are in 325 minutes?",
+    "query_b": "Convert 325 minutes into seconds.",
+    "cached_answer": "19500 seconds",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V370",
+    "query_a": "List three items to pack for a weekend pottery class.",
+    "query_b": "List three things to pack for a weekend pottery class.",
+    "cached_answer": "Clay, pottery tools (e.g., rib and needle), and a water container.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V371",
+    "query_a": "Name the main output energy of a loudspeaker.",
+    "query_b": "What is the main energy output of a loudspeaker?",
+    "cached_answer": "Acoustic power (sound energy).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V372",
+    "query_a": "Give the name of one country that borders the Pacific Ocean.",
+    "query_b": "Name one country bordering the Pacific Ocean.",
+    "cached_answer": "Japan",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V373",
+    "query_a": "Convert 2400 milligrams into grams.",
+    "query_b": "Convert 2400 milligrams to grams.",
+    "cached_answer": "2.4 g",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V374",
+    "query_a": "Which quantity is measured using a speedometer?",
+    "query_b": "What quantity does a speedometer measure?",
+    "cached_answer": "A speedometer measures speed.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V375",
+    "query_a": "Draft a concise email subject line about a faulty streetlight.",
+    "query_b": "Write a concise email subject line about a faulty streetlight.",
+    "cached_answer": "Faulty Streetlight Needs Immediate Repair\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V376",
+    "query_a": "Give an easy Indian snack idea using a ripe papaya.",
+    "query_b": "Suggest one simple Indian snack using a ripe papaya.",
+    "cached_answer": "Papaya‑chutney sandwich: spread sweet‑spicy papaya chutney on buttered bread and grill.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V377",
+    "query_a": "Suggest a traditional accompaniment for a plate of litti.",
+    "query_b": "Suggest one traditional accompaniment for a plate of litti.",
+    "cached_answer": "chokha (roasted tomato and potato mash)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V378",
+    "query_a": "What role does a clutch in a manual car play?",
+    "query_b": "What is the job of a clutch in a manual car?",
+    "cached_answer": "The clutch disengages the engine from the transmission so the driver can change gears.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V379",
+    "query_a": "Who is the author of the novel The Room on the Roof?",
+    "query_b": "Give the name of the author of the novel The Room on the Roof.",
+    "cached_answer": "Ruskin Bond",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V380",
+    "query_a": "Suggest one descriptive adjective for a postage stamp.",
+    "query_b": "Give one adjective to describe a postage stamp.",
+    "cached_answer": "vintage",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V381",
+    "query_a": "Write a one-line reminder for a class reunion.",
+    "query_b": "Write a single-line reminder for a class reunion.",
+    "cached_answer": "Don't forget the class reunion this Saturday at 7 pm—bring a photo and your favorite memory!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V382",
+    "query_a": "Draft a short welcome sign for a rooftop garden.",
+    "query_b": "Write a short welcome sign for a rooftop garden.",
+    "cached_answer": "Welcome to the Rooftop Garden – relax, breathe, enjoy!",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V383",
+    "query_a": "Wish my friend Aditi a happy birthday in a short message.",
+    "query_b": "Write a short birthday greeting for my friend Aditi.",
+    "cached_answer": "Happy birthday, Aditi! May your day be filled with joy, laughter, and unforgettable moments.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V384",
+    "query_a": "Translate the Hindi phrase \"baarish ho rahi hai\" into English.",
+    "query_b": "Translate the Hindi expression \"baarish ho rahi hai\" into English.",
+    "cached_answer": "It is raining.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V385",
+    "query_a": "Draft a short apology about a cancelled music lesson.",
+    "query_b": "Write a brief apology for a cancelled music lesson.",
+    "cached_answer": "Sorry for canceling the lesson—let me know a better time that works for you.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V386",
+    "query_a": "Name the Indian state or union territory associated with the dance form Mohiniyattam.",
+    "query_b": "Which Indian state or union territory is most closely associated with the dance form Mohiniyattam?",
+    "cached_answer": "Kerala.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V387",
+    "query_a": "Explain what causes the smell of wet soil after rain.",
+    "query_b": "What is the cause of the smell of wet soil after rain?",
+    "cached_answer": "The smell of wet soil after rain is caused by the release of volatile organic compounds, especially geosmin, produced by soil bacteria and algae.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V388",
+    "query_a": "Give the name of the author of the book The Discovery of India.",
+    "query_b": "Name the author of the book The Discovery of India.",
+    "cached_answer": "Jawaharlal Nehru",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V389",
+    "query_a": "Draft short image alt text for a street musician playing guitar.",
+    "query_b": "Write concise alt text for an image of a street musician playing guitar.",
+    "cached_answer": "Street musician playing guitar on a city sidewalk.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Adds details not given in the request; check them against the image."
+  },
+  {
+    "review_id": "V390",
+    "query_a": "Which quantity is measured using a hydrometer?",
+    "query_b": "What quantity does a hydrometer measure?",
+    "cached_answer": "It measures the specific gravity (relative density) of a liquid.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V391",
+    "query_a": "Suggest one email subject line regarding a torn library card.",
+    "query_b": "Write a concise email subject line about a torn library card.",
+    "cached_answer": "Lost or torn library card – need replacement.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Adds 'lost', though the card is only torn."
+  },
+  {
+    "review_id": "V392",
+    "query_a": "Rewrite \"They completed the assignment\" as a yes or no question.",
+    "query_b": "Turn the sentence \"They completed the assignment\" into a yes or no question.",
+    "cached_answer": "Did they complete the assignment?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V393",
+    "query_a": "In which country is Mount Aoraki?",
+    "query_b": "Which country is home to Mount Aoraki?",
+    "cached_answer": "New Zealand.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V394",
+    "query_a": "How do an array and a linked list differ in one key way?",
+    "query_b": "Explain one key difference between an array and a linked list.",
+    "cached_answer": "An array stores elements in contiguous memory, while a linked list stores elements in nodes that can be scattered anywhere in memory.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V395",
+    "query_a": "Give one physical difference between an ape and a monkey.",
+    "query_b": "Describe one visible difference between an ape and a monkey.",
+    "cached_answer": "Apes lack a tail, while monkeys have a tail.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V396",
+    "query_a": "List three items to pack for a first day at a new office.",
+    "query_b": "List three things to pack for a first day at a new office.",
+    "cached_answer": "Notebook, pen, and a reusable water bottle.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V397",
+    "query_a": "Create a concise alt text description of a peacock in the rain.",
+    "query_b": "Write concise alt text for an image of a peacock in the rain.",
+    "cached_answer": "Peacock standing in rain, feathers fanned wide, droplets glistening on its plumage.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Adds details not given in the request; check them against the image."
+  },
+  {
+    "review_id": "V398",
+    "query_a": "Suggest one traditional accompaniment for a bowl of upma.",
+    "query_b": "Suggest a traditional accompaniment for a bowl of upma.",
+    "cached_answer": "Coconut chutney.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V399",
+    "query_a": "What is the primary energy output of a gas stove?",
+    "query_b": "What is the main energy output of a gas stove?",
+    "cached_answer": "Heat (thermal energy) is the main output of a gas stove.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "V400",
+    "query_a": "Give me a short email subject for a leaking tap.",
+    "query_b": "Draft a concise email subject line about a leaking tap.",
+    "cached_answer": "Leaking Tap – Immediate Repair Needed",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  }
+]

@@ -1,5 +1,5 @@
 """
-Properly consolidate databases by checkpointing WAL first.
+Checkpoint the legacy app/data database and copy it to the root data directory.
 """
 
 import shutil

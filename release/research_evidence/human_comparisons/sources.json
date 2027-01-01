@@ -1,0 +1,26 @@
+{
+  "balanced": {
+    "requests": 180,
+    "correct": 175,
+    "unique_grades": 47,
+    "unique_correct": 42,
+    "source_sha256": {
+      "comparison.csv": "9a7ee9dd14c6e738602b21d944635bc163e31d04deae13b2f2d4f18002dc3801",
+      "review.json": "81edea57038a73d748459dd0da6e32280e75d593fdd1b87f5da57ac26a0b4e70",
+      "answer_review.json": "0f833bac7466b4bd336fce84bb0848bfd577fd99ba206637eb78639ade000d53",
+      "quality_summary.json": "34d19374c80e6a33005476939ff257c10d3b8260cb620b15873f9c3f697a0034"
+    }
+  },
+  "harder": {
+    "requests": 126,
+    "correct": 61,
+    "unique_grades": 47,
+    "unique_correct": 16,
+    "source_sha256": {
+      "comparison.csv": "c53cc09935a7baf844053bda3f8a51c6367add6ab1ed4b3bc4597e0cfa92f5ae",
+      "review.json": "36fb0271b2c1f249dce41c84460df176f3380f2f857efbe4d44bf1c8322a0e0d",
+      "answer_review.json": "f28c19e1bf90757e08649e75fa213757277f3312c7c68a1d6d257700c14ac0b4",
+      "quality_summary.json": "a60aa3111f26813f13a75fde74874ef1d8bc2a0b4b00bc1e4ae1cf8a28eda4f0"
+    }
+  }
+}

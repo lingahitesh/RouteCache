@@ -13,6 +13,7 @@ import math
 import time
 from typing import Callable, Sequence
 
+from app.pair_schema import canonical_label, check_development_rows
 from app.risk.parity import candidate_conflict
 from app.tuning.calibrate import PairFeatures, verifier_auroc, verifier_operating_point
 
@@ -36,15 +37,17 @@ def parse_spec(spec: str) -> tuple[str, str | None]:
 
 def score_pairs(pairs: Sequence[dict], scorer: Callable[[str, str], float | None]) -> tuple[list[PairFeatures], list[float]]:
     """Score only guard-passing pairs, timing each call. Similarity is not needed here, so sim is left at 0."""
+    check_development_rows(pairs)
+    labels = [canonical_label(p.get("label")) for p in pairs]
     feats, latencies = [], []
-    for p in pairs:
+    for p, label in zip(pairs, labels):
         conflict = candidate_conflict(p["query_a"], p["query_b"])
         score = None
         if not conflict:
             t0 = time.perf_counter()
             score = scorer(p["query_a"], p["query_b"])
             latencies.append((time.perf_counter() - t0) * 1000)
-        feats.append(PairFeatures(p["query_a"], p["query_b"], 1 if p["label"] == "equivalent" else 0, 0.0, conflict, score, p.get("category", "")))
+        feats.append(PairFeatures(p["query_a"], p["query_b"], int(label == "equivalent"), 0.0, conflict, score, p.get("category", "")))
     return feats, latencies
 
 
@@ -71,6 +74,6 @@ def format_comparison(rows: Sequence[dict], ceiling: float) -> str:
     best = rows[0] if rows and rows[0]["operating_point"] else None
     lines.append("")
     lines.append(f"Best certifiable: {best['name']} at pass_threshold {best['operating_point']['pass_threshold']}" if best else
-                 "No verifier could be certified under the ceiling: use more pairs, or serve only on similarity >= t_high.")
+                 "No verifier could be certified under the ceiling: collect more labelled pairs; similarity alone does not justify reuse.")
     lines.append("'none' = no threshold keeps the wrong-rate upper bound under the ceiling with the data given; it is not proof the verifier is bad, but it cannot be trusted yet.")
     return "\n".join(lines)

@@ -4,9 +4,6 @@ Verifier protocol — the contract both implementations must satisfy.
 Both CrossEncoderVerifier and NLIVerifier implement this protocol,
 which is what makes the FR-2.6 comparison a one-line config change
 (verifier.type in config.yaml) rather than two separate code paths.
-
-Traceability: FR-2.6 (C1)
-Build Plan: Step 8
 """
 
 from __future__ import annotations

@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from app.pair_schema import development_pairs
 from app.tuning.compare import compare, format_comparison, parse_spec  # noqa: E402
 
 
@@ -29,11 +30,9 @@ def main() -> int:
     ap.add_argument("--report", help="write the rows as JSON")
     a = ap.parse_args()
 
-    path = Path(a.pairs)
-    if "eval/stress_sets" in path.resolve().as_posix():
-        print("Refusing to compare verifiers on the held-out evaluation set.")
-        return 2
-    pairs = json.loads(path.read_text(encoding="utf-8"))
+    pairs = development_pairs(a.pairs)
+    if a.report and Path(a.report).exists():
+        ap.error("Choose a new report file")
     if a.limit:
         pairs = pairs[: a.limit]
 
@@ -58,7 +57,8 @@ def main() -> int:
             v.close()
     print(format_comparison(rows, ceiling))
     if a.report:
-        Path(a.report).write_text(json.dumps(rows, indent=2), encoding="utf-8")
+        with Path(a.report).open("x", encoding="utf-8") as stream:
+            json.dump(rows, stream, indent=2)
     return 0
 
 

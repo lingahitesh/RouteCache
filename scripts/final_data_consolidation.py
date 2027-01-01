@@ -1,5 +1,5 @@
 """
-Final consolidation: Copy the database with most records to correct location.
+Copy the largest request-log database from known legacy locations to data/.
 """
 
 import shutil
@@ -25,20 +25,20 @@ for db_path in dbs:
         count = conn.execute("SELECT COUNT(*) FROM request_logs").fetchone()[0]
         conn.close()
         print(f"{db_path.relative_to(PROJECT_ROOT)}: {count} rows")
-        
+
         if count > max_count:
             max_count = count
             best_db = db_path
 
 if best_db:
     print(f"\nBest database: {best_db.relative_to(PROJECT_ROOT)} ({max_count} rows)")
-    
+
     correct_db = PROJECT_ROOT / "data" / "routecache.db"
     if best_db != correct_db:
         print(f"Copying to {correct_db.relative_to(PROJECT_ROOT)}...")
         correct_db.parent.mkdir(exist_ok=True)
         shutil.copy2(best_db, correct_db)
-        
+
         # Verify
         conn = sqlite3.connect(correct_db)
         new_count = conn.execute("SELECT COUNT(*) FROM request_logs").fetchone()[0]

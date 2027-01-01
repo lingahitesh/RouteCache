@@ -51,7 +51,7 @@ models:
 
 cache:
     t_low: 0.82                      # tune — lower bound of verify zone
-    t_high: 0.93                     # tune — upper bound, above = direct serve
+    t_high: 1.00                     # tune — upper bound, above = direct serve
     ttl_seconds: 604800              # 7 days — general entries
     ttl_seconds_temporal: 86400      # 1 day — entries flagged as time-sensitive
     eviction: "lru"                  # "lru" or "lfu"
@@ -79,10 +79,10 @@ risk:
 # type: "nli"           -> bidirectional entailment (NLI model) — added later
 
 verifier:
-    type: "nli"
-    model_name: "cross-encoder/nli-MiniLM2-L6-H768"   # small, CPU-friendly to start
-    pass_threshold: 0.85                            # tune — score above which candidate is SAFE
-    timeout_ms: 1200000                                # max time before VerifierUnavailableError
+    type: "cross_encoder"
+    model_name: "models/verifier_ft_deberta"   # small, CPU-friendly to start
+    pass_threshold: 0.9999                            # tune — score above which candidate is SAFE
+    timeout_ms: 30000                                # max time before VerifierUnavailableError
 
 # ─── Router Settings ────────────────────────────────────────────────
 # model: which classifier predicts P(large_needed)
@@ -90,7 +90,7 @@ verifier:
 
 router:
     model: "embedding_logistic"
-    threshold: 0.40
+    threshold: 0.25
     model_path: "data/router_model_v2.pkl"  # generated only by the corrected label pipeline
 
 # ─── Decision Engine Settings ───────────────────────────────────────
@@ -118,7 +118,9 @@ embedding:
 
 # ─── Tuning ────────────────────────────────────────────────
 tuning:
-    mode: "shadow"          # off | shadow | auto  -- start with shadow
+    mode: "auto"
+    review_metric: "semantic"
+    canary_path: "data/canary/semantic_dev.json"
     audit_rate: 0.10
     explore_rate: 0.05
     retune_every: 50

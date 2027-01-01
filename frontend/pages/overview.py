@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from frontend import aggregations as agg
@@ -74,13 +75,13 @@ class OverviewPage(Page):
         self.hit_card = ChartCard("Hit rate over time", "Cache hits, and the share that passed the verifier")
         self.quality = WarningList()
         row3.addWidget(self.hit_card, 2)
-        row3.addWidget(self.quality, 1)
+        row3.addWidget(self.quality, 1, Qt.AlignTop)
         lay.addLayout(row3)
         lay.addStretch(1)
         self.body_layout.setContentsMargins(24, 16, 16, 8)
         self.body_layout.addWidget(scroll_page(inner))
 
-    # ── data ────────────────────────────────────────────────────────
+    # data
     def fetch(self, client, settings):
         window = settings.analytics_window
         summary = client.summary(last=window)
@@ -98,7 +99,7 @@ class OverviewPage(Page):
         out["mode"], out["series"] = mode, agg.series(ts, mode)
         return out
 
-    # ── drawing ─────────────────────────────────────────────────────
+    # drawing
     def render(self, d) -> None:
         sig = json.dumps(d, sort_keys=True, default=str)
         if sig == self._sig:
@@ -152,7 +153,7 @@ class OverviewPage(Page):
             y_title="% of requests", y_format="%.0f%%", y_min=0.0, y_max=100.0,
             tips=ser["tips"], tip_fn=agg.hit_tip))
 
-    # ── interaction ─────────────────────────────────────────────────
+    # interaction
     def _set_mode(self, mode: str) -> None:
         if mode != self.x_mode:
             self.x_mode = mode

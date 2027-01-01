@@ -22,6 +22,10 @@ from config.config import load_config
 FORMAT = "embedding_router_v1"
 
 
+def _project_root() -> Path:
+    return Path(__file__).resolve().parents[2]
+
+
 def fit_calibrated(E: np.ndarray, y: np.ndarray, C: float):
     classes, counts = np.unique(y, return_counts=True)
     if len(classes) != 2 or counts.min() < 3:
@@ -61,18 +65,22 @@ class EmbeddingRouter:
         except Exception as exc:
             raise RouterUnavailableError("Router prediction failed") from exc
 
+    def _path(self) -> Path:
+        """A relative model_path means "relative to the project root", wherever the script was started from."""
+        return _project_root() / self.model_path
+
     def save(self) -> None:
         if not self._is_trained or self.model is None:
             raise RouterUnavailableError("Cannot save an untrained router.")
-        path = Path(self.model_path)
+        path = self._path()
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("wb") as f:
             pickle.dump({"format": FORMAT, "model": self.model, "embedding_model": self.embedding_model, "C": self.C}, f)
 
     def load(self) -> None:
         """Load a deployment-trusted local pickle; the same path rules as LogisticRouter."""
-        path = Path(self.model_path).resolve()
-        if Path(__file__).resolve().parents[2] not in path.parents:
+        path = self._path().resolve()
+        if _project_root() not in path.parents:
             raise RouterUnavailableError("Router model path must remain inside the project directory.")
         if path.is_symlink():
             raise RouterUnavailableError("Refusing to load a router model through a symlink.")

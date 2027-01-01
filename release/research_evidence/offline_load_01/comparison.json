@@ -1,0 +1,137 @@
+{
+  "before": [
+    {
+      "phase": "cold_50",
+      "n": 50,
+      "encodes": 150,
+      "p50": 1847.479200005182,
+      "p95": 1896.886500006076,
+      "rps": 26.14510049700622,
+      "cache": {
+        "miss": 50
+      },
+      "correct": 50
+    },
+    {
+      "phase": "warm_50",
+      "n": 50,
+      "encodes": 100,
+      "p50": 1195.277700004226,
+      "p95": 1415.6701999963843,
+      "rps": 34.61992515167009,
+      "cache": {
+        "hit": 50
+      },
+      "correct": 50
+    },
+    {
+      "phase": "warm_50",
+      "n": 50,
+      "encodes": 100,
+      "p50": 1283.269499996095,
+      "p95": 1494.6455999961472,
+      "rps": 32.907135471337725,
+      "cache": {
+        "hit": 50
+      },
+      "correct": 50
+    },
+    {
+      "phase": "warm_50",
+      "n": 50,
+      "encodes": 100,
+      "p50": 1304.8826000012923,
+      "p95": 1483.3510000025854,
+      "rps": 33.41734900448516,
+      "cache": {
+        "hit": 50
+      },
+      "correct": 50
+    },
+    {
+      "phase": "mixed_15",
+      "n": 15,
+      "encodes": 40,
+      "p50": 813.9855999979773,
+      "p95": 1429.1052000044147,
+      "rps": 10.47300488730053,
+      "cache": {
+        "hit": 5,
+        "miss": 10
+      },
+      "correct": 15
+    }
+  ],
+  "after": [
+    {
+      "phase": "cold_50",
+      "n": 50,
+      "encodes": 92,
+      "p50": 1183.8026999976137,
+      "p95": 1247.3514999946929,
+      "rps": 39.66993660682993,
+      "cache": {
+        "miss": 50
+      },
+      "correct": 50
+    },
+    {
+      "phase": "warm_50",
+      "n": 50,
+      "encodes": 0,
+      "p50": 242.07929999829503,
+      "p95": 259.23739999416284,
+      "rps": 186.58359467067203,
+      "cache": {
+        "hit": 50
+      },
+      "correct": 50
+    },
+    {
+      "phase": "warm_50",
+      "n": 50,
+      "encodes": 0,
+      "p50": 245.94970000180183,
+      "p95": 264.1375999955926,
+      "rps": 184.9886176513077,
+      "cache": {
+        "hit": 50
+      },
+      "correct": 50
+    },
+    {
+      "phase": "warm_50",
+      "n": 50,
+      "encodes": 0,
+      "p50": 242.81039999914356,
+      "p95": 259.5437999989372,
+      "rps": 187.9492927843671,
+      "cache": {
+        "hit": 50
+      },
+      "correct": 50
+    },
+    {
+      "phase": "mixed_15",
+      "n": 15,
+      "encodes": 20,
+      "p50": 284.79820000211475,
+      "p95": 413.53459999663755,
+      "rps": 36.11749454397735,
+      "cache": {
+        "hit": 5,
+        "verified_hit": 5,
+        "miss": 5
+      },
+      "correct": 15
+    }
+  ],
+  "sha256": {
+    "eval/offline_load.py": "a7a2620a8cef3377f11d424848ee9cbdd2b7d391031eeb6de0d96ea18856deef",
+    "eval/results/load_01/observations.jsonl": "724e9f066b50f6e21242beb20fdbe418d04ec75b11b7a2413e1881c6b25de29a",
+    "eval/results/offline_before_01/summary.json": "8fa22957f4040f6a4752c4f360db43c155e037e5d8b202230f577b6767d3a341",
+    "eval/results/offline_before_01/rows.jsonl": "44ba5d148a22d4784f77ac923a69b98703f62583b91c18402c43690eb419a5a6",
+    "eval/results/offline_after_01/summary.json": "01e8f7f313e5640fddc1c31646a121e5b14cbb94b3b52afec09372229a471e0a",
+    "eval/results/offline_after_01/rows.jsonl": "ab94834ad7a5995e8c131b7a0d04c1064c296483bd027c000b57de067d973a07"
+  }
+}

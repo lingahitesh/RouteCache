@@ -46,7 +46,7 @@ class Proposal:
     info: dict
 
 
-# ── statistics ───────────────────────────────────────────────────────
+# statistics
 def kish_n(weights: Sequence[float]) -> float:
     """Effective sample size for weighted data."""
     s, s2 = sum(weights), sum(w * w for w in weights)
@@ -71,7 +71,7 @@ def _clamp(x: float, lo_hi: tuple) -> float:
     return min(max(x, lo_hi[0]), lo_hi[1])
 
 
-# ── t_high: lowest similarity that is still safe to serve without verification ──
+# t_high: lowest similarity that is still safe to serve without verification
 def optimize_t_high(obs: Sequence[Obs], P: TuneParams) -> tuple[float | None, str, dict]:
     """
     Walk down from the top of the grid. For each candidate t look at every
@@ -125,7 +125,7 @@ def violated_at(obs: Sequence[Obs], t: float, P: TuneParams) -> bool:
     return wilson_bounds(rate, n_eff, P.z_violation)[0] > P.ceiling
 
 
-# ── t_low: where the verifier starts passing often enough to be worth running ──
+# t_low: where the verifier starts passing often enough to be worth running
 def isotonic_increasing(points: list[tuple[float, float, float]]) -> list[float]:
     """Weighted pool-adjacent-violators. points = [(x, y, w)] sorted by x."""
     blocks: list[list[float]] = []
@@ -154,17 +154,18 @@ def optimize_t_low(obs: Sequence[Obs], t_high: float, P: TuneParams) -> tuple[fl
     return None, "never_passes", {"max_fitted": round(max(fit), 3)}
 
 
-# ── put the two together ─────────────────────────────────────────────
+# put the two together
 def propose(obs: Sequence[Obs], cur_low: float, cur_high: float, P: TuneParams) -> Proposal:
     hi, hi_status, hi_info = optimize_t_high(obs, P)
     if violated_at(obs, cur_high, P):
         # Today's value is demonstrably unsafe: tighten to the best provable value, else as far as allowed.
-        tgt_high = hi if (hi_status == "certified" and hi > cur_high) else P.t_high_bounds[1]
+        tgt_high = hi if (hi_status == "certified" and hi > cur_high) else max(P.t_high_bounds[1], cur_high)
     elif hi_status == "certified" and hi <= cur_high:
         tgt_high = hi                          # provably safe lower value exists: loosen toward it
     else:
         tgt_high = cur_high                    # no proof either way: hold (benefit of the doubt)
-    tgt_high = _clamp(tgt_high, P.t_high_bounds)
+    if tgt_high != cur_high:               # holding is never clamped: no evidence means no change
+        tgt_high = _clamp(tgt_high, P.t_high_bounds)
 
     lo, lo_status, lo_info = optimize_t_low(obs, tgt_high, P)
     if lo_status == "ok":
@@ -182,7 +183,16 @@ def step_toward(cur: float, target: float, P: TuneParams, bounds: tuple) -> floa
     """Smoothed, rate-limited, asymmetric move. Higher threshold = stricter."""
     delta = P.alpha * (target - cur)
     delta = min(delta, P.max_tighten) if delta > 0 else max(delta, -P.max_loosen)
-    return round(_clamp(cur + delta, bounds), 4)
+    new = cur + delta
+    lo_b, hi_b = bounds
+    # Bounds limit how far the tuner may MOVE a value outward; they never drag a value that is already outside them
+    # (e.g. a hand-set t_high of 1.0 against a 0.99 cap) back in without evidence. Evidence-backed steps TOWARD the
+    # permitted range are allowed, one rate-limited step at a time.
+    if delta > 0 and new > hi_b:
+        new = max(hi_b, cur)
+    elif delta < 0 and new < lo_b:
+        new = min(lo_b, cur)
+    return round(new, 4)
 
 
 def next_thresholds(prop: Proposal, cur_low: float, cur_high: float, P: TuneParams) -> tuple[float, float]:
@@ -192,7 +202,7 @@ def next_thresholds(prop: Proposal, cur_low: float, cur_high: float, P: TunePara
     return lo, hi
 
 
-# ── router threshold (same idea, labelled data from router_labels.json) ──
+# router threshold (same idea, labelled data from router_labels.json)
 def optimize_router_threshold(scores: Sequence[float], labels: Sequence[int],
                               c_small: float, c_large: float, miss_penalty: float,
                               step: float = 0.01) -> dict:

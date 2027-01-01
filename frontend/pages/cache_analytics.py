@@ -21,6 +21,7 @@ import logging
 import math
 
 from PySide6.QtCharts import QChart
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 from frontend import aggregations as agg
@@ -40,7 +41,7 @@ KPI_TITLES = ("CACHE ENTRIES", "TOTAL REUSES", "NEVER REUSED", "DUPLICATE ROWS",
 FALLBACK_COLORS = ("accent", "violet", "warn", "faint")      # for model names / statuses that have no fixed color
 
 
-# ── similarity histogram ─────────────────────────────────────────────
+# similarity histogram
 def zone_histogram(dist: dict | None) -> dict | None:
     """Per-zone similarity histograms from /distributions. None when no request has a similarity score."""
     by_zone = (dist or {}).get("similarity_by_zone") or {}
@@ -80,7 +81,7 @@ def named_parts(counts: dict | None) -> list[dict]:
     return out
 
 
-# ── KPI cards ────────────────────────────────────────────────────────
+# KPI cards
 def _small_pct(v: float) -> str:
     return "<0.01%" if 0 < v < 0.01 else f"{v:.2f}%"
 
@@ -124,7 +125,7 @@ def cache_kpis(cache: dict | None, summary: dict, error: str | None = None) -> l
     ]
 
 
-# ── thresholds ───────────────────────────────────────────────────────
+# thresholds
 def _num(v, digits: int = 3) -> str:
     return NA if v is None else f"{v:.{digits}f}"
 
@@ -182,7 +183,7 @@ def similarity_chart(hist: dict, markers: list[tuple[str, str, float]]) -> QChar
     return histogram_chart(hist, markers, x_title="Similarity score", tip_noun="Similarity")
 
 
-# ── page ─────────────────────────────────────────────────────────────
+# page
 class CacheAnalyticsPage(Page):
     key = "cache"
     title = "Cache Analytics"
@@ -224,12 +225,15 @@ class CacheAnalyticsPage(Page):
             row.setSpacing(16)
             row.addWidget(left, wl)
             row.addWidget(right, wr)
+            for card in (left, right):
+                if isinstance(card, TableCard):
+                    row.setAlignment(card, Qt.AlignTop)
             lay.addLayout(row)
         lay.addStretch(1)
         self.body_layout.setContentsMargins(24, 16, 16, 8)
         self.body_layout.addWidget(scroll_page(inner))
 
-    # ── data ────────────────────────────────────────────────────────
+    # data
     def fetch(self, client, settings):
         window = settings.analytics_window
         summary = client.summary(last=window)
@@ -240,7 +244,7 @@ class CacheAnalyticsPage(Page):
         out["thr"], out["thr_error"] = optional(lambda: client.thresholds(history=100))
         return out
 
-    # ── drawing ─────────────────────────────────────────────────────
+    # drawing
     def render(self, d) -> None:
         sig = json.dumps(d, sort_keys=True, default=str)
         if sig == self._sig:

@@ -1,0 +1,16 @@
+{
+  "completion_attempts": 1785,
+  "status": {
+    "ok": 1741,
+    "429": 41,
+    "IncompleteResponseError": 3
+  },
+  "estimated_usd_completed_only": 1.36616235,
+  "sha256": {
+    "data/router_refresh_01.json": "333d3b39467387919086a67a08f18c7775de3cf8e58f05c13cb389d634c50e82",
+    "data/router_labels_v2.json": "5df93b01891d042409e0e0a845a2a7993fd0ce53faa5a06a5f62186aadcc7fa7",
+    "data/router_model_v2.pkl": "923405e383a8380cd7ac8a466d9d2749728f4d119ecb4ecc18883268f3e3f821",
+    "eval/results/router_refresh_01/candidate.pkl": "ff5117d28bb4f370eb4902231151ca5d2f5b4a77eef34363483f070b34e10d2e",
+    "eval/results/router_refresh_01/minilm_retrained.pkl": "eb8b6d4bdafb33c81471ccc9d8dff36a15ec5ade2ed49809d1df9a25e6e6bba6"
+  }
+}

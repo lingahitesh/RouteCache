@@ -1,7 +1,4 @@
-"""
-Step 1 definition of done: load your actual config.yaml and assert
-every field is the expected type. Nothing else needs to run yet.
-"""
+"""Check the types and structure of the repository configuration."""
 
 from config.config import load_config, Config, ModelConfig, CacheConfig
 

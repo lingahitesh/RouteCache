@@ -1,4 +1,4 @@
-"""The parity guard: queries that embeddings confuse but whose answers differ. Cases marked REAL came out of your own request log."""
+"""Parity checks for similar queries with different answers. REAL cases come from request logs."""
 import pytest
 
 from app.risk.parity import candidate_conflict, normalize_query
@@ -60,13 +60,13 @@ def test_normalize_query():
 
 
 def test_verifier_uses_the_same_rule():
-    pytest.importorskip("sentence_transformers")   # the verifier module imports it; present on your machine
+    pytest.importorskip("sentence_transformers")
     from app.verifier.cross_encoder import CrossEncoderVerifier
     for new, cached, reason in MUST_BLOCK:
         assert CrossEncoderVerifier._deterministic_mismatch(new, cached) == reason
 
 
-# ---- Part 9: fewer false blocks, same protection against real differences ----
+# fewer false blocks, same protection against real differences
 import pytest as _pytest
 from app.risk.parity import candidate_conflict as _cc
 
@@ -104,3 +104,119 @@ def test_real_differences_are_still_blocked(a, b, reason):
 def test_one_is_not_treated_as_a_number_and_i_am_is_not_a_named_thing():
     assert _cc("Which one is faster?", "Which is faster?") is None
     assert _cc("Is it safe if I'm on ibuprofen?", "Is it safe on ibuprofen?") is None
+
+
+# unit swaps, same-family terms, swapped roles
+@pytest.mark.parametrize("a,b,reason", [
+    ("Paneer mein nimbu kab daalte hain?", "Paneer mein nimbu kyun daalte hain?", "intent_mismatch"),
+    ("Form kahan bharna hai?", "Form kaise bharna hai?", "intent_mismatch"),
+    ("Train kyu rukti hai?", "Train kahaan rukti hai?", "intent_mismatch"),
+    ("Meeting kab hai?", "Meeting kidhar hai?", "intent_mismatch"),
+    ("Ek kilo mein kitne milligram hote hain?", "Ek kilo mein kitne gram hote hain?", "unit_mismatch"),
+    ("1 kg mein kitne g?", "1 kg mein kitne mg?", "unit_mismatch"),
+    ("How many millimetres in a metre?", "How many centimetres in a metre?", "unit_mismatch"),
+    ("Convert grams to milligrams", "Convert mg to g", "unit_mismatch"),
+    ("How many grams in a kilogram?", "How many kilograms in a gram?", "unit_mismatch"),
+    ("Lowest level 12 m, highest level 9 m", "Highest level 12 metres, lowest level 9 metres", "term_mismatch"),
+    ("How many minutes in an hour?", "How many seconds in an hour?", "unit_mismatch"),
+    ("How many ml are in 1 litre?", "How many ml are in 1 gallon?", "unit_mismatch"),
+])
+def test_question_intent_or_unit_changes_in_both_directions(a, b, reason):
+    assert _cc(a, b) == _cc(b, a) == reason
+
+
+@pytest.mark.parametrize("a,b", [
+    ("Paneer mein nimbu kyon daalte hain?", "Paneer mein nimbu kyun daalte hain?"),
+    ("Train kidhar rukti hai?", "Train kahan rukti hai?"),
+    ("Doodh kab aur kyun ubalta hai?", "Doodh kyun aur kab ubalta hai?"),
+    ("Ek kilo mein kitne gram hote hain?", "Ek kilogram mein kitne grams hain?"),
+    ("How many mg in a kg?", "Convert kilograms to milligrams"),
+    ("Convert 1 liter to ml", "How many millilitres in 1 litre?"),
+    ("How many cm in one metre?", "How many centimeters are in a meter?"),
+    ("A 6-by-8-centimetre rectangle", "A rectangle with sides 6 cm and 8 cm"),
+])
+def test_compatible_question_intents_and_unit_spellings(a, b):
+    assert _cc(a, b) is None and _cc(b, a) is None
+
+
+@_pytest.mark.parametrize("a,b,reason", [
+    ("What is 4 days in hours?", "How many days are there in 4 hours?", "unit_mismatch"),
+    ("Convert 5 km to miles", "Convert 5 miles to km", "unit_mismatch"),
+    ("Find the area of a circle whose radius is 5.", "What is the area of a circle with diameter 5?", "term_mismatch"),
+    ("How do I undo my last git commit?", "How do I undo my last git push?", "term_mismatch"),
+    ("Explain recursion.", "What is iteration?", "term_mismatch"),
+    ("How do I reverse a list in Python?", "How do I reverse a string in Python?", "term_mismatch"),
+    ("Is Delhi the capital city of India?", "Is India the capital of Delhi?", "entity_order_mismatch"),
+])
+def test_swapped_units_terms_and_roles_are_blocked(a, b, reason):
+    assert _cc(a, b) == reason
+
+
+@_pytest.mark.parametrize("a,b", [
+    ("How many hours are in 4 days?", "Convert 4 days to hours."),
+    ("how many hours in four days", "What is 4 days in hours?"),
+    ("Convert 1 mile to kilometers", "1 mi = how many km?"),
+    ("How do I undo my last git commit?", "How can I take back my last commit?"),
+    ("What is the area of a circle with radius 5?", "area of a circle radius 5"),
+    ("Explain recursion in programming.", "What is recursion?"),
+    ("Is Delhi the capital of India?", "Is Delhi the capital city of India?"),
+    ("a 30-year loan at 6%", "a loan over 30 years at 6%"),
+])
+def test_same_quantity_term_and_order_written_differently_is_not_blocked(a, b):
+    assert _cc(a, b) is None
+
+
+# order only matters when the words say so
+@_pytest.mark.parametrize("a,b", [
+    ("Convert 100 degrees Celsius to Fahrenheit.", "How many degrees Fahrenheit is 100 degrees Celsius?"),
+    ("What time is it in Tokyo when it's 9 AM in London?", "If it's 9 AM in London, what's the time in Tokyo?"),
+    ("Do I need a visa to visit Japan as a US citizen?", "Does a US passport holder need a visa to go to Japan?"),
+    ("Is Delhi the capital of India?", "India's capital is Delhi, right?"),
+])
+def test_reordered_names_without_a_direction_word_are_not_blocked(a, b):
+    assert _cc(a, b) is None
+
+
+@_pytest.mark.parametrize("a,b", [
+    ("Mumbai to Pune train", "Pune to Mumbai train"),
+    ("How do I get from Mumbai to Delhi?", "How do I get from Delhi to Mumbai?"),
+    ("Is Delhi the capital city of India?", "Is India the capital of Delhi?"),
+])
+def test_reversed_direction_is_blocked(a, b):
+    assert _cc(a, b) == "entity_order_mismatch"
+
+
+@pytest.mark.parametrize("a,b", [
+    ("What country is Africa's tallest mountain in?", "What is the tallest mountain in Africa called?"),
+    ("In which country is the highest peak in Asia?", "What is the name of the highest peak in Asia?"),
+    ("Which nation contains the tallest tower in Asia?", "Name the tallest tower in Asia."),
+    ("Where is the world's longest bridge located?", "What's the world's longest bridge called?"),
+    ("What is the highest mountain in Africa?", "Which country is the highest mountain in Africa located in?"),
+    ("Which city is the oldest museum in?", "Which country is the oldest museum in?"),
+    ("How high is the tallest waterfall?", "Where is the tallest waterfall?"),
+    ("What country is the painting in?", "What is the painting named?"),
+    ("In which country can the ancient fort be found?", "What is the ancient fort called?"),
+    ("What is the height of the tallest building?", "What is the tallest building called?"),
+])
+def test_requested_attribute_conflicts_are_symmetric(a, b):
+    assert candidate_conflict(a, b) == candidate_conflict(b, a) == "attribute_mismatch"
+
+
+@pytest.mark.parametrize("a,b", [
+    ("Name the tallest mountain in Africa.", "What is Africa's tallest mountain called?"),
+    ("Which nation contains the tallest mountain?", "In what country is the tallest mountain?"),
+    ("What country is the tallest mountain in?", "Where is the tallest mountain located?"),
+    ("How tall is the tower?", "What is the height of the tower?"),
+    ("What is the name of the country containing the tallest peak?", "Which country contains the tallest peak?"),
+    ("What is the capital city of France called?", "Which city is the capital of France?"),
+    ("Which country is called the land of the rising sun?", "What nation is known as the land of the rising sun?"),
+    ("Which country is the highest mountain in?", "What country is home to the highest mountain?"),
+    ("What is the tallest mountain in this country called?", "Name the tallest mountain in this country."),
+    ("What is the tallest mountain called?", "What is the tallest mountain called?"),
+    ("How tall is the highest mountain?", "What is the highest mountain's height?"),
+    ("Where is the tower and what is it called?", "What is the tower called and where is it?"),
+    ("Which country is the tower in?", "What is the country where the tower stands called?"),
+])
+def test_matching_attributes_still_reach_normal_verification(a, b):
+    assert candidate_conflict(a, b) is None
+    assert candidate_conflict(b, a) is None

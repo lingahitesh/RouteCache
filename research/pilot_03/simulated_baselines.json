@@ -1,0 +1,258 @@
+[
+  {
+    "arm": "full",
+    "phase": "initial",
+    "cache": 6,
+    "small": 49,
+    "large": 17,
+    "verified": 19,
+    "reuse_mismatches": 0,
+    "estimated_usd": 0.02367526499919683,
+    "estimated_savings_vs_large": 0.5124682885228267,
+    "estimated_savings_group_interval": [
+      0.40224298112201073,
+      0.6088047070347539
+    ],
+    "estimated_model_seconds": 106.7446924136458
+  },
+  {
+    "arm": "full",
+    "phase": "warm",
+    "cache": 64,
+    "small": 6,
+    "large": 2,
+    "verified": 10,
+    "reuse_mismatches": 0,
+    "estimated_usd": 0.0028439536651317203,
+    "estimated_savings_vs_large": 0.9414360262590309,
+    "estimated_savings_group_interval": [
+      0.8931341178391257,
+      0.9809800784505792
+    ],
+    "estimated_model_seconds": 12.867598992735498
+  },
+  {
+    "arm": "always_small",
+    "phase": "initial",
+    "cache": 0,
+    "small": 72,
+    "large": 0,
+    "verified": 0,
+    "reuse_mismatches": 0,
+    "estimated_usd": 0.017940281559220395,
+    "estimated_savings_vs_large": 0.6305656484417046,
+    "estimated_savings_group_interval": [
+      0.6305656484417046,
+      0.6305656484417046
+    ],
+    "estimated_model_seconds": 94.67636488581347
+  },
+  {
+    "arm": "always_small",
+    "phase": "warm",
+    "cache": 0,
+    "small": 72,
+    "large": 0,
+    "verified": 0,
+    "reuse_mismatches": 0,
+    "estimated_usd": 0.017940281559220395,
+    "estimated_savings_vs_large": 0.6305656484417046,
+    "estimated_savings_group_interval": [
+      0.6305656484417046,
+      0.6305656484417046
+    ],
+    "estimated_model_seconds": 94.67636488581347
+  },
+  {
+    "arm": "always_large",
+    "phase": "initial",
+    "cache": 0,
+    "small": 0,
+    "large": 72,
+    "verified": 0,
+    "reuse_mismatches": 0,
+    "estimated_usd": 0.04856148726708073,
+    "estimated_savings_vs_large": 1.1102230246251565e-16,
+    "estimated_savings_group_interval": [
+      1.1102230246251565e-16,
+      1.1102230246251565e-16
+    ],
+    "estimated_model_seconds": 179.2044690810375
+  },
+  {
+    "arm": "always_large",
+    "phase": "warm",
+    "cache": 0,
+    "small": 0,
+    "large": 72,
+    "verified": 0,
+    "reuse_mismatches": 0,
+    "estimated_usd": 0.04856148726708073,
+    "estimated_savings_vs_large": 1.1102230246251565e-16,
+    "estimated_savings_group_interval": [
+      1.1102230246251565e-16,
+      1.1102230246251565e-16
+    ],
+    "estimated_model_seconds": 179.2044690810375
+  },
+  {
+    "arm": "random",
+    "phase": "initial",
+    "cache": 0,
+    "small": 42,
+    "large": 30,
+    "verified": 0,
+    "reuse_mismatches": 0,
+    "estimated_usd": 0.03069911727082887,
+    "estimated_savings_vs_large": 0.36782996159099435,
+    "estimated_savings_group_interval": [
+      0.2890092555357814,
+      0.4378928114178504
+    ],
+    "estimated_model_seconds": 129.89640830049015
+  },
+  {
+    "arm": "random",
+    "phase": "warm",
+    "cache": 0,
+    "small": 38,
+    "large": 34,
+    "verified": 0,
+    "reuse_mismatches": 0,
+    "estimated_usd": 0.03240029536571,
+    "estimated_savings_vs_large": 0.3327985366775663,
+    "estimated_savings_group_interval": [
+      0.27149354307906737,
+      0.3941035302760654
+    ],
+    "estimated_model_seconds": 134.5924140891137
+  },
+  {
+    "arm": "router_only",
+    "phase": "initial",
+    "cache": 0,
+    "small": 54,
+    "large": 18,
+    "verified": 0,
+    "reuse_mismatches": 0,
+    "estimated_usd": 0.02559558298618548,
+    "estimated_savings_vs_large": 0.47292423633127845,
+    "estimated_savings_group_interval": [
+      0.36782996159099435,
+      0.5692606548432055
+    ],
+    "estimated_model_seconds": 115.80839093461948
+  },
+  {
+    "arm": "router_only",
+    "phase": "warm",
+    "cache": 0,
+    "small": 54,
+    "large": 18,
+    "verified": 0,
+    "reuse_mismatches": 0,
+    "estimated_usd": 0.02559558298618548,
+    "estimated_savings_vs_large": 0.47292423633127845,
+    "estimated_savings_group_interval": [
+      0.36782996159099435,
+      0.5692606548432055
+    ],
+    "estimated_model_seconds": 115.80839093461948
+  },
+  {
+    "arm": "exact",
+    "phase": "initial",
+    "cache": 0,
+    "small": 54,
+    "large": 18,
+    "verified": 0,
+    "reuse_mismatches": 0,
+    "estimated_usd": 0.02559558298618548,
+    "estimated_savings_vs_large": 0.47292423633127845,
+    "estimated_savings_group_interval": [
+      0.36782996159099435,
+      0.5692606548432055
+    ],
+    "estimated_model_seconds": 115.80839093461948
+  },
+  {
+    "arm": "exact",
+    "phase": "warm",
+    "cache": 72,
+    "small": 0,
+    "large": 0,
+    "verified": 0,
+    "reuse_mismatches": 0,
+    "estimated_usd": 0.0,
+    "estimated_savings_vs_large": 1.0,
+    "estimated_savings_group_interval": [
+      1.0,
+      1.0
+    ],
+    "estimated_model_seconds": 0.0
+  },
+  {
+    "arm": "unverified",
+    "phase": "initial",
+    "cache": 38,
+    "small": 25,
+    "large": 9,
+    "verified": 0,
+    "reuse_mismatches": 22,
+    "estimated_usd": 0.012299450338669953,
+    "estimated_savings_vs_large": 0.7467241834867029,
+    "estimated_savings_group_interval": [
+      0.6576414121104261,
+      0.8161686279311474
+    ],
+    "estimated_model_seconds": 55.27429644270381
+  },
+  {
+    "arm": "unverified",
+    "phase": "warm",
+    "cache": 72,
+    "small": 0,
+    "large": 0,
+    "verified": 0,
+    "reuse_mismatches": 22,
+    "estimated_usd": 0.0,
+    "estimated_savings_vs_large": 1.0,
+    "estimated_savings_group_interval": [
+      1.0,
+      1.0
+    ],
+    "estimated_model_seconds": 0.0
+  },
+  {
+    "arm": "verified_fixed",
+    "phase": "initial",
+    "cache": 6,
+    "small": 49,
+    "large": 17,
+    "verified": 19,
+    "reuse_mismatches": 0,
+    "estimated_usd": 0.02367526499919683,
+    "estimated_savings_vs_large": 0.5124682885228267,
+    "estimated_savings_group_interval": [
+      0.4058698046898359,
+      0.6088047070347539
+    ],
+    "estimated_model_seconds": 106.7446924136458
+  },
+  {
+    "arm": "verified_fixed",
+    "phase": "warm",
+    "cache": 64,
+    "small": 6,
+    "large": 2,
+    "verified": 10,
+    "reuse_mismatches": 0,
+    "estimated_usd": 0.0028439536651317203,
+    "estimated_savings_vs_large": 0.9414360262590309,
+    "estimated_savings_group_interval": [
+      0.8946383269318324,
+      0.9809800784505792
+    ],
+    "estimated_model_seconds": 12.867598992735498
+  }
+]

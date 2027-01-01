@@ -1,0 +1,28 @@
+{
+  "scope": "Synthetic candidate-pair pilot, supplied large-tier cached candidate; no retrieval or generated-answer grading",
+  "n_pairs": 48,
+  "errors": 0,
+  "served": 6,
+  "wrong": 0,
+  "wrong_rate_upper_descriptive": 0.31082210308378394,
+  "ceiling": 0.02,
+  "meets_pair_bound": false,
+  "acceptance_status": "PILOT_ONLY_NOT_CERTIFICATION",
+  "reusable_pair_recall": 0.25,
+  "local_decision_p50_ms": 61.69675005367026,
+  "local_decision_p95_ms": 399.48666502023104,
+  "warm_verifier_p50_ms": 214.69490003073588,
+  "warm_verifier_p95_ms": 308.78481998224737,
+  "warm_verifier_samples": 18,
+  "first_verifier_call_ms": 23178.35050006397,
+  "wrong_pair_ids": [],
+  "setup_ms": 1054.3488999828696,
+  "risk_policy": "adaptive",
+  "limits": [
+    "Synthetic pilot; references were written before any scoring and need human review.",
+    "Exact/casefolded whitespace overlap audited; this is not a semantic independence guarantee.",
+    "Pairs within a group are correlated. Pair-level Wilson bounds are descriptive.",
+    "This small pilot cannot establish a general 2% wrong-answer guarantee.",
+    "Do not tune on these results and continue calling this set untouched."
+  ]
+}

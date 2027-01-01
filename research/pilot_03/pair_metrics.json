@@ -1,0 +1,252 @@
+{
+  "pilot": {
+    "n": 48,
+    "positive": 24,
+    "served": 6,
+    "wrong": 0,
+    "recall": 0.25,
+    "wrong_fraction": 0.0,
+    "raw_nli_auc": 0.4756944444444444,
+    "raw_cross_encoder_auc": 0.9583333333333333,
+    "sim_auc": 0.10069444444444445,
+    "blocked_equivalents": {
+      "entity_mismatch": 7,
+      "number_mismatch": 6,
+      "other": 4,
+      "negation_mismatch": 1
+    },
+    "categories": {
+      "pilot": {
+        "n": 48,
+        "positive": 24,
+        "served": 6,
+        "wrong": 0,
+        "recall": 0.25,
+        "wrong_fraction": 0.0
+      }
+    },
+    "recall_interval": [
+      0.08333333333333333,
+      0.4166666666666667
+    ],
+    "resampling_unit": "group"
+  },
+  "hinglish": {
+    "n": 240,
+    "positive": 120,
+    "served": 5,
+    "wrong": 0,
+    "recall": 0.041666666666666664,
+    "wrong_fraction": 0.0,
+    "raw_nli_auc": 0.6726388888888889,
+    "raw_cross_encoder_auc": 0.925,
+    "sim_auc": 0.5839930555555557,
+    "blocked_equivalents": {
+      "entity_mismatch": 64,
+      "negation_mismatch": 10,
+      "number_mismatch": 5,
+      "temporal_mismatch": 15,
+      "other": 11,
+      "unit_mismatch": 10
+    },
+    "categories": {
+      "case_change": {
+        "n": 5,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "concept_swap": {
+        "n": 5,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "direction_swap": {
+        "n": 5,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "entity_swap": {
+        "n": 5,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "index_swap": {
+        "n": 5,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "key_swap": {
+        "n": 5,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "literal_change": {
+        "n": 5,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "negation": {
+        "n": 10,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "number_swap": {
+        "n": 45,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "operation_swap": {
+        "n": 5,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "order_reversal": {
+        "n": 10,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "paraphrase": {
+        "n": 120,
+        "positive": 120,
+        "served": 5,
+        "wrong": 0,
+        "recall": 0.041666666666666664,
+        "wrong_fraction": 0.0
+      },
+      "slice_boundary": {
+        "n": 5,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "unit_swap": {
+        "n": 5,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "word_swap": {
+        "n": 5,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      }
+    },
+    "recall_interval": [
+      0.0,
+      0.125
+    ],
+    "resampling_unit": "family"
+  },
+  "adversarial": {
+    "n": 25,
+    "positive": 3,
+    "served": 2,
+    "wrong": 0,
+    "recall": 0.6666666666666666,
+    "wrong_fraction": 0.0,
+    "raw_nli_auc": 0.9090909090909091,
+    "raw_cross_encoder_auc": 1.0,
+    "sim_auc": 0.43939393939393934,
+    "blocked_equivalents": {
+      "entity_mismatch": 1
+    },
+    "categories": {
+      "code_variation": {
+        "n": 2,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "entity_swap": {
+        "n": 5,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "negation": {
+        "n": 5,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "number_swap": {
+        "n": 5,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "order_reversal": {
+        "n": 2,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "temporal": {
+        "n": 3,
+        "positive": 0,
+        "served": 0,
+        "wrong": 0,
+        "recall": null,
+        "wrong_fraction": null
+      },
+      "true_paraphrase": {
+        "n": 3,
+        "positive": 3,
+        "served": 2,
+        "wrong": 0,
+        "recall": 0.6666666666666666,
+        "wrong_fraction": 0.0
+      }
+    }
+  }
+}

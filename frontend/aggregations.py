@@ -13,7 +13,7 @@ from frontend.formatting import (NA, epoch_ms, fmt_int, fmt_local, fmt_ms, fmt_m
 TARGET_BUCKETS = 30
 
 
-# ── KPI cards ────────────────────────────────────────────────────────
+# KPI cards
 def kpis(summary: dict, window: int = 0) -> list[dict]:
     """Six KPI cards: key, title, value, sub, tone (None|good|warn|bad), tooltip."""
     n = summary.get("n", 0)
@@ -61,7 +61,7 @@ def kpis(summary: dict, window: int = 0) -> list[dict]:
     ]
 
 
-# ── route mix donut ──────────────────────────────────────────────────
+# route mix donut
 def route_mix(summary: dict) -> list[dict]:
     """Four slices: direct hit, verified hit, small model, large model (only non-zero are drawn)."""
     paths, routes = summary.get("paths", {}), summary.get("routes", {})
@@ -76,7 +76,7 @@ def route_mix(summary: dict) -> list[dict]:
     return [dict(label=l, color_key=k, value=v) for l, k, v in parts]
 
 
-# ── time series ──────────────────────────────────────────────────────
+# time series
 def pick_time_bucket(first: str | None, last: str | None) -> str:
     a, b = parse_utc(first), parse_utc(last)
     if not a or not b:
@@ -131,7 +131,7 @@ def hit_tip(t: dict) -> str:
             f"Verified {t['verified']} · Direct {t['direct']} · Model {t['model']}")
 
 
-# ── warnings ─────────────────────────────────────────────────────────
+# warnings
 SEVERITY_ORDER = {"high": 0, "warn": 1, "info": 2}
 
 

@@ -1,0 +1,10 @@
+mode,correct,graded,accuracy_pct,retention_vs_always_large_pct,distinct_correct_of_15,repeats_correct_of_5,changed_correct_of_5,incorrect_cache_hits,total_cache_hits
+routecache_initial,20,20,100.0,100.0,15,5,5,0,5
+routecache_warm,20,20,100.0,100.0,15,5,5,0,17
+always_small,20,20,100.0,100.0,15,5,5,0,0
+always_large,20,20,100.0,100.0,15,5,5,0,0
+router_only,20,20,100.0,100.0,15,5,5,0,0
+random,20,20,100.0,100.0,15,5,5,0,0
+exact,20,20,100.0,100.0,15,5,5,0,5
+unverified,15,20,75.0,75.0,10,5,0,5,15
+verified_fixed,20,20,100.0,100.0,15,5,5,0,5

@@ -35,7 +35,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QFrame, QGridLayout, QHBoxLayo
 from frontend import theme
 
 
-# ── text ─────────────────────────────────────────────────────────────
+# text
 class ElidedLabel(QLabel):
     """
     Text that never forces its container wider.
@@ -121,7 +121,7 @@ def _role(label: QLabel, role: str) -> QLabel:
     return label
 
 
-# ── KPI cards ────────────────────────────────────────────────────────
+# KPI cards
 class KpiCard(QFrame):
     def __init__(self, title: str):
         super().__init__()
@@ -189,7 +189,7 @@ class KpiGrid(QWidget):
         self._reflow(e.size().width())
 
 
-# ── chart card ───────────────────────────────────────────────────────
+# chart card
 class EmptyState(QLabel):
     def __init__(self, text: str = "", parent=None):
         super().__init__(text, parent)
@@ -210,100 +210,96 @@ def _marker_item(m) -> tuple[QColor, str, str]:
 
 
 class LegendBox(QWidget):
-    """
-    Chart legend drawn by us instead of QtCharts, because the built-in one shortens long entries with no way to
-    read them. Every entry wraps to two lines (side legend) or one line (bottom legend), ends with "…" if still too
-    long, and shows its full text on hover. The bottom legend flows onto several rows when the card is narrow, so a
-    long legend can never make the page wider than the window.
-    """
+    """Center each line of keys independently, keeping the marker next to its label."""
 
-    COLUMN_WIDTH = 175        # bottom legend: preferred width of one entry
-    ROW_HEIGHT = 20
+    GAP = 18
+    LINE_GAP = 6
 
-    def __init__(self, vertical: bool, parent=None):
+    def __init__(self, parent=None):
         super().__init__(parent)
-        self.vertical = vertical
-        self.items: list[ElidedLabel] = []
-        self._rows: list[QWidget] = []
-        self._cols = 0
-        if vertical:
-            self._lay = QVBoxLayout(self)
-            self._lay.setSpacing(8)
-        else:
-            self._lay = QGridLayout(self)
-            self._lay.setHorizontalSpacing(14)
-            self._lay.setVerticalSpacing(4)
-            self.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
-        self._lay.setContentsMargins(0, 0, 0, 0)
+        self.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
+        self._entries = []
         self.hide()
 
-    def _clear(self) -> None:
-        while self._lay.count():
-            w = self._lay.takeAt(0).widget()
-            if w:
-                w.deleteLater()
-        self.items, self._rows, self._cols = [], [], 0
-
-    def _make_row(self, color: QColor, label: str, kind: str) -> QWidget:
-        row = QWidget(self)
-        h = QHBoxLayout(row)
-        h.setContentsMargins(0, 0, 0, 0)
-        h.setSpacing(7)
-        sw = QLabel(row)
-        if kind == "fill":
-            sw.setFixedSize(10, 10)
-            sw.setStyleSheet(f"background: {color.name()}; border-radius: 2px;")
-        elif kind == "line":
-            sw.setFixedSize(16, 3)
-            sw.setStyleSheet(f"background: {color.name()}; border-radius: 1px;")
-        else:
-            sw.setFixedSize(16, 3)
-            sw.setStyleSheet(f"border-top: 2px dashed {color.name()};")
-        text = ElidedLabel(label, parent=row, max_lines=2 if self.vertical else 1)
-        text.setFull(label, label)                          # full text on hover, always
-        text.setProperty("role", "muted")
-        h.addWidget(sw, 0, Qt.AlignTop if self.vertical else Qt.AlignVCenter)
-        h.addWidget(text, 1)
-        self.items.append(text)
-        return row
-
-    def set_items(self, items: list[tuple[QColor, str, str]]) -> None:
-        self._clear()
-        if not items:
-            self.hide()
-            return
-        self._rows = [self._make_row(*it) for it in items]
-        if self.vertical:
-            self._lay.addStretch(1)
-            for r in self._rows:
-                self._lay.addWidget(r)
-            self._lay.addStretch(1)
-        else:
-            self._reflow(max(self.width(), 1))
-        self.show()
+    def set_items(self, markers) -> None:
+        for entry, *_ in self._entries:
+            entry.hide()
+            entry.deleteLater()
+        self._entries.clear()
+        # Keep two short slice keys side by side in the dashboard's narrow column.
+        self.setMinimumWidth(284 if any(isinstance(m.series(), QPieSeries) for m in markers) else 0)
+        for marker in markers:
+            color, label, kind = _marker_item(marker)
+            entry = QWidget(self)
+            entry.setToolTip(label)
+            layout = QVBoxLayout(entry)
+            layout.setContentsMargins(0, 0, 0, 0)
+            layout.setSpacing(1)
+            key = QHBoxLayout()
+            key.setSpacing(6)
+            swatch = QLabel(entry)
+            if kind == "fill":
+                swatch.setFixedSize(10, 10)
+                swatch.setStyleSheet(f"background: {color.name()}; border-radius: 2px;")
+            else:
+                swatch.setFixedSize(16, 3)
+                swatch.setStyleSheet(f"border-top: 2px dashed {color.name()};" if kind == "dashed"
+                                     else f"background: {color.name()}; border-radius: 1px;")
+            text = _role(ElidedLabel(label, parent=entry), "muted")
+            key.addWidget(swatch, 0, Qt.AlignVCenter)
+            key.addWidget(text, 1)
+            layout.addLayout(key)
+            # Use a second line for slice totals only when the full keys cannot fit.
+            name, value = label, ""
+            if isinstance(marker.series(), QPieSeries):
+                name = marker.slice().property("legendName") or label
+                value = marker.slice().property("legendValue") or ""
+            detail = _role(ElidedLabel(value, parent=entry), "faint")
+            detail.setAlignment(Qt.AlignCenter)
+            layout.addWidget(detail)
+            entry.ensurePolished()
+            self._entries.append((entry, text, detail, name, label, swatch.width() + key.spacing()))
+            entry.show()
+        self._reflow(self.width())
+        self.setVisible(bool(self._entries))
 
     def _reflow(self, width: int) -> None:
-        """Bottom legend: as many columns as fit, then more rows."""
-        n = len(self._rows)
-        if not n:
+        if not self._entries or width < 1:
             return
-        cols = max(1, min(n, width // self.COLUMN_WIDTH))
-        if cols == self._cols:
-            return
-        self._cols = cols
-        while self._lay.count():
-            self._lay.takeAt(0)
-        for i, r in enumerate(self._rows):
-            self._lay.addWidget(r, i // cols, i % cols)
-        for c in range(cols):
-            self._lay.setColumnStretch(c, 1)
-        rows = -(-n // cols)
-        self.setFixedHeight(rows * self.ROW_HEIGHT + (rows - 1) * 4)
+        widths = [pad + text.fontMetrics().horizontalAdvance(label) + 4
+                  for _, text, _, _, label, pad in self._entries]
+        compact = sum(widths) + self.GAP * (len(widths) - 1) > width
+        for i, (entry, text, detail, name, label, pad) in enumerate(self._entries):
+            split = compact and bool(detail.full())
+            detail.setVisible(split)
+            text.setFull(name if split else label, label)
+            if split:
+                widths[i] = max(pad + text.fontMetrics().horizontalAdvance(name),
+                                detail.fontMetrics().horizontalAdvance(detail.full())) + 4
+            widths[i] = min(widths[i], width)
 
-    def resizeEvent(self, e) -> None:
-        super().resizeEvent(e)
-        if not self.vertical:
-            self._reflow(e.size().width())
+        # Try balanced rows first so five entries wrap as 3 + 2 rather than 4 + 1.
+        keys = [(entry[0], w) for entry, w in zip(self._entries, widths)]
+        for rows in range(1, len(widths) + 1):
+            columns = math.ceil(len(widths) / rows)
+            lines = [keys[i:i + columns] for i in range(0, len(keys), columns)]
+            lengths = [sum(w for _, w in line) + self.GAP * (len(line) - 1) for line in lines]
+            if max(lengths) <= width:
+                break
+
+        y = 0
+        for line, length in zip(lines, lengths):
+            x = (width - length) // 2
+            height = max(widget.sizeHint().height() for widget, _ in line)
+            for widget, w in line:
+                widget.setGeometry(x, y, w, height)
+                x += w + self.GAP
+            y += height + self.LINE_GAP
+        self.setFixedHeight(y - self.LINE_GAP)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._reflow(event.size().width())
 
 
 class ChartCard(QFrame):
@@ -326,15 +322,10 @@ class ChartCard(QFrame):
         head.addLayout(self.header_right)
         lay.addLayout(head)
 
-        content = QHBoxLayout()
-        content.setSpacing(8)
-        lay.addLayout(content, 1)
         # The stacked layout must be attached to the card BEFORE widgets are added to it. Otherwise Qt shows its first
         # widget while it still has no parent, and on Windows that opens as a tiny stray window.
         self.stack = QStackedLayout()
-        content.addLayout(self.stack, 1)
-        self.legend_side = LegendBox(True, self)
-        content.addWidget(self.legend_side)
+        lay.addLayout(self.stack, 1)
         self.view = HoverChartView()
         self.view.setRenderHint(QPainter.Antialiasing)
         self.view.setFrameShape(QFrame.NoFrame)
@@ -343,17 +334,13 @@ class ChartCard(QFrame):
         self.empty = EmptyState("Loading…", self)
         self.stack.addWidget(self.empty)
         self.stack.addWidget(self.view)
-        self.legend_bottom = LegendBox(False, self)
+        self.legend_bottom = LegendBox(self)
         lay.addWidget(self.legend_bottom)
         self.stack.setCurrentWidget(self.empty)
 
     @property
     def showing(self) -> str:
         return "chart" if self.stack.currentWidget() is self.view else "empty"
-
-    def resizeEvent(self, e) -> None:
-        super().resizeEvent(e)
-        self.legend_side.setFixedWidth(max(120, min(240, int(self.width() * 0.42))))
 
     def set_chart(self, chart: QChart) -> None:
         old = self.view.chart()
@@ -369,22 +356,19 @@ class ChartCard(QFrame):
         self.stack.setCurrentWidget(self.view)
 
     def _take_legend(self, chart: QChart) -> None:
-        """Move the chart's legend into our own LegendBox (right side or below, as the chart asked)."""
+        """Copy visible series keys before hiding the built-in legend."""
         lg = chart.legend()
-        items, side = [], False
+        items = []
         if lg.isVisible():
             # (QLegendMarker.isVisible() is False for every marker until the chart is on screen, so it cannot be used here;
             #  a series with no name is a helper and is left out instead)
-            items = [_marker_item(m) for m in lg.markers() if m.label().strip()]
-            side = lg.alignment() in (Qt.AlignRight, Qt.AlignLeft)
+            items = [m for m in lg.markers() if m.label().strip()]
             lg.setVisible(False)
-        self.legend_side.set_items(items if side else [])
-        self.legend_bottom.set_items([] if side else items)
+        self.legend_bottom.set_items(items)
 
     def show_empty(self, message: str) -> None:
         self.view.set_locator(None)
         QToolTip.hideText()
-        self.legend_side.set_items([])
         self.legend_bottom.set_items([])
         self.empty.setText(message)
         self.stack.setCurrentWidget(self.empty)
@@ -434,38 +418,62 @@ class FadeStack(QStackedWidget):
                 pass
 
 
-# ── data-quality list ────────────────────────────────────────────────
+# data-quality list
 class WarningList(QFrame):
     COLORS = {"high": "bad", "warn": "warn", "info": "accent"}
+    MAX_BODY_HEIGHT = 200
 
     def __init__(self, title: str = "Data quality"):
         super().__init__()
         self.setProperty("card", True)
-        self.setMinimumHeight(270)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         self.outer = QVBoxLayout(self)
         self.outer.setContentsMargins(16, 14, 16, 12)
         self.outer.setSpacing(8)
         self.outer.addWidget(_role(QLabel(title), "h2"))
         self.hint = _role(QLabel("Problems the dashboard found in your own logs"), "faint")
+        self.hint.setWordWrap(True)
         self.outer.addWidget(self.hint)
-        self.rows = QVBoxLayout()
+        body = QWidget()
+        self.rows = QVBoxLayout(body)
+        self.rows.setContentsMargins(0, 0, 0, 0)
         self.rows.setSpacing(10)
-        self.outer.addLayout(self.rows)
-        self.outer.addStretch(1)
+        self.scroll = QScrollArea()
+        self.scroll.setFrameShape(QFrame.NoFrame)
+        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.scroll.setWidget(body)
+        self.scroll.viewport().setAutoFillBackground(False)
+        body.setAutoFillBackground(False)
+        self.outer.addWidget(self.scroll)
+        self.scroll.setFixedHeight(0)
         self.count = 0
 
     def set_warnings(self, items: list[dict], ok_text: str = "No data-quality issues detected in this window.") -> None:
         while self.rows.count():
             w = self.rows.takeAt(0).widget()
             if w:
+                w.hide()
                 w.deleteLater()
         self.count = len(items)
         if not items:
             self._row(ok_text, "good", "✓")
-            return
         for it in items:
             sev = it.get("severity", "info")
             self._row(it.get("message", ""), self.COLORS.get(sev, "accent"), "●", count=it.get("count"), sev=sev)
+        self._fit_rows()
+
+    def _fit_rows(self) -> None:
+        width = self.scroll.width()
+        height = self.rows.heightForWidth(width)
+        if height > self.MAX_BODY_HEIGHT:
+            width = max(1, width - self.scroll.verticalScrollBar().sizeHint().width())
+            height = self.rows.heightForWidth(width)
+        self.scroll.widget().resize(width, max(0, height))
+        self.scroll.setFixedHeight(max(0, min(height, self.MAX_BODY_HEIGHT)))
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._fit_rows()
 
     def _row(self, text: str, color_key: str, glyph: str, count=None, sev: str | None = None) -> None:
         row = QWidget()
@@ -477,17 +485,21 @@ class WarningList(QFrame):
         dot.setAlignment(Qt.AlignTop)
         dot.setFixedWidth(14)
         msg = QLabel(text if count in (None, 0) else f"{text}  ({count:,})")
+        msg.setTextFormat(Qt.PlainText)
         msg.setWordWrap(True)
+        msg.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         msg.setTextInteractionFlags(Qt.TextSelectableByMouse)
         if sev:
             msg.setToolTip({"high": "High severity", "info": "For information"}.get(sev, sev))
         h.addWidget(dot)
         h.addWidget(msg, 1)
         self.rows.addWidget(row)
+        # Include freshly inserted rows in heightForWidth during this refresh.
+        row.show()
 
 
-# ── charts ───────────────────────────────────────────────────────────
-# ── chart tooltips that stay put ─────────────────────────────────────
+# charts
+# chart tooltips that stay put
 # A tooltip tied to a series' `hovered` signal vanishes as soon as the cursor drifts a pixel off the 2 px line, and Qt
 # also times tooltips out after a few seconds. Instead the chart view finds the data point nearest the cursor itself,
 # shows the tooltip there, and asks Qt to keep it until the mouse leaves a small area around that point.
@@ -542,6 +554,13 @@ class HoverChartView(QChartView):
         self.viewport().setMouseTracking(True)
         self._locator = None
         self._key = None
+
+    def sizeHint(self):
+        # The scene follows the viewport. Letting it dictate the next layout
+        # height keeps cards inflated after resizing or refreshing the page.
+        size = super().sizeHint()
+        size.setHeight(250)
+        return size
 
     def set_locator(self, fn) -> None:
         self._locator, self._key = fn, None
@@ -715,7 +734,7 @@ def donut_chart(parts: list[dict], value_fmt: Callable | None = None) -> tuple[Q
     value_fmt turns a slice value into legend text (default: a count with thousands separators, e.g. money for the Cost page).
     """
     show = value_fmt or (lambda v: f"{v:,.0f}" if float(v).is_integer() else f"{v:,.1f}")
-    chart = new_chart(legend=True, legend_at=Qt.AlignRight)
+    chart = new_chart()
     total = sum(p["value"] for p in parts) or 1
     series = QPieSeries()
     series.setHoleSize(0.58)
@@ -724,7 +743,10 @@ def donut_chart(parts: list[dict], value_fmt: Callable | None = None) -> tuple[Q
     for p in parts:
         if p["value"] <= 0:
             continue
-        sl = series.append(f"{p['label']}   {show(p['value'])}  ({100 * p['value'] / total:.0f}%)", float(p["value"]))
+        value = f"{show(p['value'])}  ({100 * p['value'] / total:.0f}%)"
+        sl = series.append(f"{p['label']}   {value}", float(p["value"]))
+        sl.setProperty("legendName", p["label"])
+        sl.setProperty("legendValue", value)
         sl.setBrush(QBrush(theme.qcolor(p["color_key"])))
         sl.setPen(QPen(theme.qcolor("panel"), 2))
         sl.setLabelVisible(False)
@@ -743,7 +765,7 @@ def _slice_hover(sl, state: bool) -> None:
         QToolTip.hideText()
 
 
-# ── histograms and tables (shared by the Cache, Routing and Risk pages) ──
+# histograms and tables (shared by the Cache, Routing and Risk pages)
 def nice_axis(max_value: float, max_steps: int = 5) -> tuple[float, int]:
     """Smallest round axis top >= max_value, with whole-number ticks. Returns (top, tick_count)."""
     need = max(math.ceil(max_value * 1.05), 1)
@@ -884,12 +906,14 @@ def bar_chart(categories: list[str], series: list[dict], *, y_title: str = "Requ
 
 
 class TableCard(QFrame):
-    """Titled card holding a read-only table, an optional one-line note, or a friendly empty-state message."""
+    """Fit short tables to their rows and scroll longer ones below the header."""
 
-    def __init__(self, title: str, subtitle: str, headers: list[str], right_aligned: tuple[int, ...] = (), min_height: int = 270):
+    MAX_VISIBLE_ROWS = 10
+
+    def __init__(self, title: str, subtitle: str, headers: list[str], right_aligned: tuple[int, ...] = ()):
         super().__init__()
         self.setProperty("card", True)
-        self.setMinimumHeight(min_height)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         self.right_aligned = right_aligned
         lay = QVBoxLayout(self)
         lay.setContentsMargins(16, 14, 16, 10)
@@ -911,22 +935,36 @@ class TableCard(QFrame):
         self.table.setShowGrid(False)
         self.table.setWordWrap(False)
         self.table.setTextElideMode(Qt.ElideRight)
+        self.table.setHorizontalScrollMode(QAbstractItemView.ScrollPerPixel)
         self.table.verticalHeader().setVisible(False)
         self.table.verticalHeader().setDefaultSectionSize(26)
         head = self.table.horizontalHeader()
         for i in range(len(headers) - 1):
             head.setSectionResizeMode(i, QHeaderView.ResizeToContents)
-        head.setSectionResizeMode(len(headers) - 1, QHeaderView.Stretch)
-        self.stack = QStackedLayout()
-        lay.addLayout(self.stack, 1)             # attach first, then add widgets (see ChartCard: avoids a stray window)
+        last = len(headers) - 1
+        if last in right_aligned:
+            head.setSectionResizeMode(last, QHeaderView.ResizeToContents)
+        else:
+            head.setSectionResizeMode(last, QHeaderView.Stretch)
         self.empty = EmptyState("Loading…", self)
-        self.stack.addWidget(self.empty)
-        self.stack.addWidget(self.table)
-        self.stack.setCurrentWidget(self.empty)
+        lay.addWidget(self.empty)
+        lay.addWidget(self.table)
+        self.table.hide()
+        self.table.horizontalScrollBar().rangeChanged.connect(self._fit_rows)
+        head.geometriesChanged.connect(self._fit_rows)
+
+    def _fit_rows(self) -> None:
+        table = self.table
+        height = table.horizontalHeader().sizeHint().height() + 2 * table.frameWidth()
+        height += min(table.rowCount(), self.MAX_VISIBLE_ROWS) * table.verticalHeader().defaultSectionSize()
+        if table.horizontalScrollBar().maximum() > 0:
+            height += table.horizontalScrollBar().sizeHint().height()
+        if table.minimumHeight() != height:
+            table.setFixedHeight(height)
 
     @property
     def showing(self) -> str:
-        return "table" if self.stack.currentWidget() is self.table else "empty"
+        return "empty" if self.table.isHidden() else "table"
 
     def set_note(self, text: str) -> None:
         self.note.setText(text)
@@ -941,14 +979,23 @@ class TableCard(QFrame):
                 if c in self.right_aligned:
                     item.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
                 self.table.setItem(r, c, item)
-        self.stack.setCurrentWidget(self.table)
+        if self.table.columnCount() - 1 in self.right_aligned:
+            # Stretch from the measured width, not Qt's default 100-pixel section.
+            head = self.table.horizontalHeader()
+            head.setStretchLastSection(False)
+            head.resizeSections(QHeaderView.ResizeToContents)
+            head.setStretchLastSection(True)
+        self.empty.hide()
+        self.table.show()
+        self._fit_rows()
 
     def show_empty(self, message: str) -> None:
         self.empty.setText(message)
-        self.stack.setCurrentWidget(self.empty)
+        self.table.hide()
+        self.empty.show()
 
 
-# ── page layout helper ───────────────────────────────────────────────
+# page layout helper
 def scroll_page(content: QWidget) -> QScrollArea:
     sa = QScrollArea()
     sa.setWidgetResizable(True)

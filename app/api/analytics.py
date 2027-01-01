@@ -43,7 +43,7 @@ SORTS = {"time": "rowid", "similarity": "similarity", "latency": "latency_total_
          "cost": "cost_usd", "risk": "risk_score", "router": "router_score"}
 
 
-# ── database access ──────────────────────────────────────────────────
+# database access
 def _db_path() -> Path:
     env = os.environ.get("ROUTECACHE_DB")
     if env:
@@ -57,7 +57,7 @@ def _conn():
     path = _db_path()
     if not path.exists():
         raise HTTPException(503, f"Database not found: {path}")
-    c = sqlite3.connect(f"file:{path.resolve().as_posix()}?mode=ro", uri=True, timeout=5)
+    c = sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True, timeout=5)
     c.row_factory = sqlite3.Row
     c.execute("PRAGMA query_only=ON")
     try:
@@ -84,7 +84,7 @@ def _select_cols(c) -> str:
             "latency_risk_ms, latency_verify_ms, latency_route_ms, latency_model_ms, latency_total_ms")
 
 
-# ── small helpers ────────────────────────────────────────────────────
+# small helpers
 def _json(s):
     try:
         return json.loads(s) if s else None
@@ -205,7 +205,7 @@ def _filters(route, zone, path, verdict, min_sim, max_sim, since, until, q):
     return (" WHERE " + " AND ".join(cl)) if cl else "", args
 
 
-# ── /meta ────────────────────────────────────────────────────────────
+# /meta
 @router.get("/meta")
 def meta():
     with _conn() as c:
@@ -219,7 +219,7 @@ def meta():
                 "cache_entries": c.execute("SELECT COUNT(*) FROM cache_entries").fetchone()[0] if "cache_entries" in t else None}
 
 
-# ── /summary ─────────────────────────────────────────────────────────
+# /summary
 @router.get("/summary")
 def summary(last: int = Query(0, ge=0, description="only the most recent N requests (0 = all)"),
             since: str | None = None, until: str | None = None):
@@ -291,7 +291,7 @@ def summary(last: int = Query(0, ge=0, description="only the most recent N reque
     }
 
 
-# ── /timeseries ──────────────────────────────────────────────────────
+# /timeseries
 @router.get("/timeseries")
 def timeseries(bucket: Literal["minute", "hour", "day", "count"] = "hour",
                size: int = Query(25, ge=1, le=10000, description="requests per bucket when bucket=count"),
@@ -325,7 +325,7 @@ def timeseries(bucket: Literal["minute", "hour", "day", "count"] = "hour",
     return {"bucket": bucket, "size": size if bucket == "count" else None, "n_buckets": len(out), "buckets": out}
 
 
-# ── /distributions ───────────────────────────────────────────────────
+# /distributions
 @router.get("/distributions")
 def distributions(bins: int = Query(40, ge=5, le=200), last: int = Query(0, ge=0),
                   since: str | None = None, until: str | None = None):
@@ -348,7 +348,7 @@ def distributions(bins: int = Query(40, ge=5, le=200), last: int = Query(0, ge=0
     }
 
 
-# ── /requests ────────────────────────────────────────────────────────
+# /requests
 @router.get("/requests")
 def requests_log(after: int | None = Query(None, ge=0, description="live mode: rows with cursor > after, oldest first (0 = from the start)"),
                  limit: int = Query(200, ge=1, le=5000), offset: int = Query(0, ge=0),
@@ -397,7 +397,7 @@ def request_detail(request_id: str):
     return item
 
 
-# ── /cache ───────────────────────────────────────────────────────────
+# /cache
 @router.get("/cache")
 def cache_stats(top: int = Query(10, ge=1, le=100)):
     with _conn() as c:
@@ -429,7 +429,7 @@ def cache_stats(top: int = Query(10, ge=1, le=100)):
             "top_reused": [dict(r) for r in topr]}
 
 
-# ── /thresholds ──────────────────────────────────────────────────────
+# /thresholds
 @router.get("/thresholds")
 def thresholds(history: int = Query(100, ge=1, le=1000)):
     out: dict = {"configured": None, "history": [], "history_available": False}

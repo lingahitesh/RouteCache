@@ -2,8 +2,10 @@
 
 import json
 import random
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
+
+from eval.io import write_json
 
 
 @dataclass
@@ -16,12 +18,11 @@ class WorkloadConfig:
     seed: int = 42
 
 
+# Keep even quoted text, punctuation and code indentation intact.
 PARAPHRASE_TEMPLATES = [
-    ("ask", lambda query: f"Can you tell me: {query.lower().rstrip('?')}?"),
-    ("explain", lambda query: f"{query.rstrip('?')}. Please explain."),
-    ("want_to_know", lambda query: f"I want to know: {query.lower()}"),
-    ("contraction", lambda query: query.replace("What is", "What's").replace("How do I", "How can I")),
-    ("quick_question", lambda query: f"Quick question: {query.lower()}"),
+    ("ask", lambda query: f"Could you help with this?\n{query}"),
+    ("want_to_know", lambda query: f"I'd like to know the answer.\n{query}"),
+    ("quick_question", lambda query: f"Quick question.\n{query}"),
 ]
 
 
@@ -83,7 +84,7 @@ def generate_workload(base_queries: list[str], config: WorkloadConfig | None = N
 
 def save_workload(workload: list[dict], path: str = "eval/workloads/default.json") -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(workload, indent=2), encoding="utf-8")
+    write_json(path, workload)
 
 
 def load_workload(path: str = "eval/workloads/default.json") -> list[dict]:

@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "equivalent_total": 11674,
+    "equivalent_blocked_before": 2431,
+    "equivalent_blocked_after": 2431,
+    "different_total": 13775,
+    "different_blocked_before": 5461,
+    "different_blocked_after": 5461
+  },
+  "changed_pairs": [],
+  "scope": "development guard regression; labels unchanged"
+}

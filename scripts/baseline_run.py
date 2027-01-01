@@ -1,4 +1,4 @@
-# scripts/baseline_run.py
+
 """Run 30 queries through the pass-through proxy and save results."""
 
 import httpx
@@ -62,7 +62,7 @@ for i, query in enumerate(QUERIES, 1):
 
     # Rate limit mitigation: 2-second pause between requests
     # Groq free tier: ~30 req/min token limit. This ensures we stay well under.
-    # Disk cache (Step 2) means cached responses return instantly without this delay.
+    # Disk cache means cached responses return instantly without this delay.
     if i < len(QUERIES):  # Don't sleep after the last query
         time.sleep(2)
 

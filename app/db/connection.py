@@ -1,14 +1,13 @@
 """
 Database connection management.
 
-The singleton lock protects connection initialization only. Callers that need
-multi-statement transaction isolation must provide their own operation lock or
-use a dedicated connection.
-
-Build Plan: Step 5
+Runtime callers use db_session() to hold the connection lock through execution,
+result fetching and transaction completion. WAL does not isolate threads sharing
+one connection.
 """
 
 import threading
+from contextlib import contextmanager
 from app.db.schema import init_db
 from config.config import load_config
 
@@ -27,3 +26,16 @@ def get_db():
             config = load_config()
             _conn = init_db(config.logging.db_path)
         return _conn
+
+
+@contextmanager
+def db_session():
+    """Serialize one complete operation; commit on success, roll back on error.
+
+    Do not return a live cursor from this scope. Fetch results while holding the
+    lock. get_db() remains available for standalone maintenance scripts.
+    """
+    with _lock:
+        db = get_db()
+        with db:
+            yield db

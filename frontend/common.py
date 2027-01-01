@@ -42,6 +42,9 @@ def zone_line(zone: str | None, thresholds: dict | None) -> str:
 
 
 CONFLICT_LABELS = {
+    "unit_mismatch": "the measurement unit or conversion direction",
+    "intent_mismatch": "what is being asked (for example, when or why)",
+    "attribute_mismatch": "the detail requested (for example, a name or a location)",
     "number_mismatch": "a number", "temporal_mismatch": "a date or time", "negation_mismatch": "a negation (not, n't, never ...)",
     "antonym_mismatch": "an opposite word (for example before/after, ascending/descending)", "entity_mismatch": "a named thing (a place, person or product)",
 }
@@ -50,6 +53,10 @@ CONFLICT_LABELS = {
 def conflict_sentence(reason: str, similarity: float | None = None) -> str:
     """Why a close cache candidate was not reused (the backend's parity guard, app/risk/parity.py)."""
     sim = "" if similarity is None else f" (similarity {similarity:.3f})"
+    if reason in {"reference_mismatch", "empty_answer", "reviewed_wrong", "calculation_mismatch",
+                  "unsupported_calculation", "source_similarity", "source_expired",
+                  "time_sensitive", "sensitive_fact"}:
+        return f"Cache reuse was skipped{sim}. Reason: {reason.replace('_', ' ')}."
     return f"A similar cached question was found{sim}, but it differs in {CONFLICT_LABELS.get(reason, reason)}, so it was not reused and a model answered."
 
 

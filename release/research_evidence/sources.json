@@ -1,0 +1,68 @@
+{
+  "scope": "Curated historical evidence; not a new experiment or untouched acceptance test.",
+  "files": {
+    "pilot_before.json": {
+      "source": "eval/results/final_pilot_01/offline_summary.json",
+      "sha256": "c7e2529f719bd48c2015383296bb71bc87c4120ea45155f162758b1e5c832b11",
+      "bytes": 1232
+    },
+    "pilot_after.json": {
+      "source": "eval/results/case_reuse_regression_02/offline_summary.json",
+      "sha256": "6cd4899ed37c03884550989e856ca4cb631219a95f27361cee81159ccdff02d5",
+      "bytes": 1307
+    },
+    "pilot_after_rows.jsonl": {
+      "source": "eval/results/case_reuse_regression_02/offline_rows.jsonl",
+      "sha256": "1565f02555b8ef6c1d3359efd2ca25b0f4943288734316c9053570afcadadba0",
+      "bytes": 30188
+    },
+    "case_verifier.json": {
+      "source": "eval/results/case_reuse_fix/verifier_after.json",
+      "sha256": "110256abe02d05066ebf791bc7303c999c13c2c02b64e37f4972c31f5cc35b9a",
+      "bytes": 2397
+    },
+    "development_guard_check.json": {
+      "source": "eval/results/case_reuse_fix/guard_regression_final.json",
+      "sha256": "c3b6efe917b7e91608694409f6fe34287d4ac2d77faa0ee233dbcc39e0bc9acf",
+      "bytes": 328
+    },
+    "packaged_validation.json": {
+      "source": "dist/RouteCache-0.1.0-working-tree-20261222T123753Z-with-checkpoint.validation.json",
+      "sha256": "b7157aec64db89ee060d795340479d634cb2ca70e5e04b8c9e192ae92f163c14",
+      "bytes": 455
+    }
+  },
+  "current_data_inventory": {
+    "data/groups.json": {
+      "records": 1193,
+      "sha256": "5e2d75531ec4c14c4c8ffe6b397e00cbab66f61992397b6698e96ad089c64e35"
+    },
+    "data/pairs/from_groups.json": {
+      "records": 25449,
+      "sha256": "acc42a22107477d3d5b70523d35a1a902dc298736ab878a0184e1e74ae189d26"
+    },
+    "data/pairs/ft_train.json": {
+      "records": 1607,
+      "sha256": "bac004fe2213839b7202c1c10303b8d2ec3b9f589d71525e76486ddb386c5f1c"
+    },
+    "data/pairs/ft_test.json": {
+      "records": 543,
+      "sha256": "92efbc34c3fc09637091e273a610802675bed0f4bcff74870cacf6f5c0b2eb6a"
+    },
+    "data/pairs/ft_oof_scores.json": {
+      "records": 17557,
+      "sha256": "9dc48be868b0edaa18054d0aa996ad24c0c51bca9ef878dcbb15e964c12f4eb5"
+    },
+    "data/router_labels_v2.json": {
+      "records": 1000,
+      "sha256": "5df93b01891d042409e0e0a845a2a7993fd0ce53faa5a06a5f62186aadcc7fa7"
+    },
+    "eval/final_acceptance_pilot.json": {
+      "records": 24,
+      "sha256": "b23bee319f45d60e77d1baffdb5bbcbd8d503db67e4c144aa8329a9830fe31ef"
+    }
+  },
+  "config_sha256": "f796da01f77078f78df4039079afc8bab756553b8654b8b5846173925ccfdf09",
+  "original_pilot_manifest_sha256": "08bd0b7bebf80d84f5d3decd378eea8cce1b5f612d6e1bce663e73121190131d",
+  "repaired_pilot_manifest_sha256": "b67b237500346cfbc1650131996da114e9f7cbfc1c63cec87919d4ebd420b4e0"
+}

@@ -2,15 +2,14 @@
 Metrics collection and aggregation.
 
 Collects per-request metrics in memory and exposes them via GET /metrics.
-Also writes to SQLite (via log_request, Step 5) for offline analysis.
-
-Traceability: FR-6.3
-Build Plan: Step 13
+Also writes to SQLite (via log_request) for offline analysis.
 """
 
 import threading
 from dataclasses import dataclass, field
 from collections import defaultdict, deque
+
+from app.cost import compute_savings_percent
 
 LATENCY_SAMPLE_CAP = 10_000
 
@@ -73,19 +72,20 @@ class MetricsRecorder:
             m.total_cost_usd += cost_usd
             m.total_baseline_cost_usd += baseline_cost_usd
 
-            if action == "serve" and zone == "SERVE":
-                m.cache_hits += 1
-            elif action == "serve" and zone == "VERIFY":
-                m.cache_verified_hits += 1
+            if action == "serve":
+                if verifier_verdict == "SAFE":
+                    m.cache_verified_hits += 1
+                else:
+                    m.cache_hits += 1
             elif action in ("small", "large"):
                 m.cache_misses += 1
 
             if zone == "VERIFY":
                 m.verify_zone_entries += 1
-                if verifier_verdict == "SAFE":
-                    m.verifier_passes += 1
-                elif verifier_verdict == "UNSAFE":
-                    m.verifier_rejects += 1
+            if verifier_verdict == "SAFE":
+                m.verifier_passes += 1
+            elif verifier_verdict == "UNSAFE":
+                m.verifier_rejects += 1
 
             if action == "small":
                 m.routes_to_small += 1
@@ -115,6 +115,7 @@ class MetricsRecorder:
             m = self._metrics
             total = max(m.total_requests, 1)  # avoid division by zero
             served = m.cache_hits + m.cache_verified_hits
+            savings = compute_savings_percent(m.total_cost_usd, m.total_baseline_cost_usd)
 
             def percentile(data, p):
                 if not data:
@@ -125,33 +126,31 @@ class MetricsRecorder:
             return {
                 "total_requests": m.total_requests,
 
-                # ── Cost ──
+                # Cost
                 "total_cost_usd": round(m.total_cost_usd, 6),
                 "total_baseline_cost_usd": round(m.total_baseline_cost_usd, 6),
-                "cost_saved_percent": round(
-                    (1 - m.total_cost_usd / max(m.total_baseline_cost_usd, 1e-10)) * 100, 2
-                ),
+                "cost_saved_percent": round(savings * 100, 2) if savings is not None else None,
 
-                # ── Cache ──
+                # Cache
                 "cache_hit_rate": round(served / total, 4),
                 "cache_hits": m.cache_hits,
                 "cache_verified_hits": m.cache_verified_hits,
                 "cache_misses": m.cache_misses,
 
-                # ── Verifier ──
+                # Verifier
                 "verify_zone_rate": round(m.verify_zone_entries / total, 4),
                 "verifier_pass_rate": round(
-                    m.verifier_passes / max(m.verify_zone_entries, 1), 4
+                    m.verifier_passes / max(m.verifier_passes + m.verifier_rejects, 1), 4
                 ),
                 "verifier_passes": m.verifier_passes,
                 "verifier_rejects": m.verifier_rejects,
 
-                # ── Routing ──
+                # Routing
                 "routes_to_small": m.routes_to_small,
                 "routes_to_large": m.routes_to_large,
                 "small_model_share": round(m.routes_to_small / total, 4),
 
-                # ── Latency ──
+                # Latency
                 "latency_total_p50_ms": percentile(m.latency_totals, 50),
                 "latency_total_p95_ms": percentile(m.latency_totals, 95),
                 "latency_total_p99_ms": percentile(m.latency_totals, 99),
@@ -162,7 +161,7 @@ class MetricsRecorder:
                 "latency_model_p50_ms": percentile(m.latency_models, 50),
                 "latency_model_p95_ms": percentile(m.latency_models, 95),
 
-                # ── Failures ──
+                # Failures
                 "failures": dict(m.failures),
                 "fallbacks": m.fallbacks,
             }

@@ -1,4 +1,6 @@
-"""Check which database files have records."""
+"""
+Report row counts and sizes for databases in current and legacy locations.
+"""
 import sqlite3
 from pathlib import Path
 

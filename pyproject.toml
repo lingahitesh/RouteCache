@@ -25,6 +25,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+lightgbm = ["lightgbm>=4.7,<5"]
 dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.24.0",
@@ -33,3 +34,7 @@ dev = [
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["app*", "config*"]
+
+[tool.setuptools.package-data]
+"app.api" = ["home.html"]
+"config" = ["config.yaml"]

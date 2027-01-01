@@ -22,13 +22,14 @@ from app.errors import IncompleteResponseError, ProviderError  # noqa: E402
 
 class Disk:
     def __init__(self): self.stored = []
-    def get(self, *a): return None
-    def put(self, model, messages, temperature, response): self.stored.append(response)
+    def get(self, *a, **kw): return None
+    def put(self, model, messages, temperature, response, **kw): self.stored.append(response)
 
 
 class Client:
     def __init__(self, choice): self.choice, self.posts = choice, []
-    def post(self, url, json=None, headers=None):
+    def post(self, url, json=None, headers=None, timeout=None):
+        assert timeout is not None and timeout > 0
         self.posts.append(json)
         body = {"choices": [self.choice], "usage": {"prompt_tokens": 10, "completion_tokens": 20}}
         return SimpleNamespace(raise_for_status=lambda: None, json=lambda: body)
@@ -36,7 +37,7 @@ class Client:
 
 def adapter(choice, **cfg):
     a = object.__new__(A.GroqAdapter)
-    a.model_config = SimpleNamespace(name="m", price_in=1e-7, price_out=1e-7, api_key_env=None, **cfg)
+    a.model_config = SimpleNamespace(name="m", base_url="https://provider.test/v1", price_in=1e-7, price_out=1e-7, api_key_env=None, **cfg)
     a.disk_cache, a.client = Disk(), Client(choice)
     return a
 

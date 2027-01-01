@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "folds": 5,
+  "bootstrap_draws": 2000,
+  "paws_pairs": 512,
+  "alternate_embedding": "BAAI/bge-small-en-v1.5",
+  "router_data": "data/router_labels_v2.json",
+  "usage_directory": "data/recorded_outputs",
+  "paws_test": "data/paws/test.tsv",
+  "prices": "research/pilot_03/profiles.json",
+  "development_baseline": "research/pilot_03/similarity_baseline.json",
+  "demo_groups": 24
+}

@@ -1,50 +1,59 @@
 """
-CacheManager — the single entry point for all cache operations.
+Coordinate embeddings, vector search and persistent cache metadata.
 
-This is the module the rest of the system calls. It composes:
-  - Embedder (Step 6) for query embedding
-  - FaissIndex (Step 6) for vector search
-  - MetadataStore (Step 7) for entry CRUD
-
-Callers NEVER touch FaissIndex or MetadataStore directly.
-This is the concrete enforcement of the "FAISS is not the cache" principle
-from the System Design Document.
-
-Traceability: FR-2.2, FR-2.3, FR-2.4, FR-2.5, FR-2.11
-Build Plan: Step 7
+Lookup checks context and freshness. Insertion and eviction keep database
+entries and the in-memory index aligned under a shared cache lock.
 """
 
+import math
+import logging
 import threading
+from collections.abc import Callable
+from dataclasses import replace
 from datetime import datetime, timezone
 
-from app.db.connection import get_db
+from app.db.connection import db_session
 from config.config import load_config
-from app.embeddings.embedder import Embedder
+# Load the FAISS native runtime before PyTorch on Windows.
 from app.cache.faiss_index import FaissIndex
+from app.embeddings.embedder import Embedder
 from app.cache.metadata_store import MetadataStore
 from app.cache.models import CacheCandidate, Provenance, RequestContext, context_hash
+from app.cache.quality import assess
+
+logger = logging.getLogger(__name__)
 
 
-def cache_zone(similarity: float, t_low: float, t_high: float) -> str:
+def _near_unit(score: float) -> bool:
+    # Normalized float32 vectors can have a self-dot product a few ULPs below 1.
+    return math.isclose(score, 1.0, rel_tol=0.0, abs_tol=1e-6)
+
+
+def cache_zone(similarity: float, t_low: float, t_high: float, *, exact_match: bool = False) -> str:
     """
-    The three-zone function from Detailed Design Document Section 4.3.
+    Classify a similarity score using the active cache thresholds.
 
     Args:
         similarity: Cosine similarity between new query and cached query.
         t_low:  Lower threshold (below = MISS).
-        t_high: Upper threshold (above = SERVE).
+        t_high: Upper threshold for the SERVE zone.
+        exact_match: Case-sensitive equality of the normalized texts. Only
+            identical text qualifies for self-similarity roundoff correction.
 
     Returns:
-        "SERVE"  — similarity >= t_high, direct hit
+        "SERVE"  — eligible for direct reuse subject to policy and provenance
         "VERIFY" — t_low <= similarity < t_high, needs verification
         "MISS"   — similarity < t_low, no usable candidate
     """
-    if similarity >= t_high:
+    if similarity >= t_high or (exact_match and _near_unit(similarity)):
         return "SERVE"
     elif similarity >= t_low:
         return "VERIFY"
     else:
         return "MISS"
+
+
+MAX_WIDEN = 40            # lookup widens the FAISS search up to top_k * this when other contexts hide every candidate
 
 
 class CacheManager:
@@ -57,7 +66,8 @@ class CacheManager:
         # Lookup
         candidate, embed_ms, faiss_ms = manager.lookup(query, context)
         if candidate:
-            zone = cache_zone(candidate.similarity, config.cache.t_low, config.cache.t_high)
+            zone = cache_zone(candidate.similarity, config.cache.t_low, config.cache.t_high,
+                              exact_match=query == candidate.query)
 
         # Store after a model call
         manager.store(query, answer, context, provenance)
@@ -69,16 +79,16 @@ class CacheManager:
     def __init__(self):
         config = load_config()
         self.config = config
-        
-        # Fix 2.1: Thread-safe lock for concurrent access
+
+        # Thread-safe lock for concurrent access
         self._lock = threading.RLock()
-        
+
         self.embedder = Embedder()
         self.index = FaissIndex(dimension=config.embedding.dimension)
         self.metadata = MetadataStore()
-        
-        # Fix 1.4: embedding_id is now set equal to entry_id (deprecated column)
-        
+
+        # embedding_id is now set equal to entry_id (deprecated column)
+
         # Try to load persisted FAISS index first
         # NOTE: Persistence disabled for now - causes hangs on save
         # TO DO: Implement async persistence or batch saves
@@ -92,8 +102,8 @@ class CacheManager:
         #         print("DEBUG: No persisted FAISS index found, starting with empty index", flush=True)
         # except Exception as e:
         #     print(f"WARNING: Failed to load FAISS index: {e}, starting with empty index", flush=True)
-        
-        # Fix 1.4: Rebuild FAISS index from database on startup
+
+        # Rebuild FAISS index from database on startup
         self._rebuild_index_from_db()
 
     def lookup(
@@ -103,14 +113,10 @@ class CacheManager:
     ) -> tuple[CacheCandidate | None, float, float]:
         """
         Look up the best matching cache entry for a query.
-        
-        Fix 2.1: Thread-safe with lock.
 
-        Implements the full lookup pipeline from Detailed Design Doc Section 4.3:
-          1. Embed the query
-          2. FAISS search for top-k candidates
-          3. Filter by context compatibility (FR-2.4)
-          4. Return the best match (highest similarity)
+        Thread-safe with lock.
+
+        Select the closest context-compatible candidate from the top-k FAISS matches.
 
         Args:
             query:   The user's query text.
@@ -119,57 +125,67 @@ class CacheManager:
         Returns:
             (candidate, embed_latency_ms, faiss_latency_ms)
             candidate is None if no match found or index is empty.
+
         """
-        # ── Embed ──
+        # Embed
         vector, embed_ms = self.embedder.embed_timed(query)
 
-        # FAISS is mutable and not safe for concurrent search/add/remove.
-        with self._lock:
-            results, faiss_ms = self.index.search_timed(
-                vector, top_k=self.config.cache.top_k
-            )
-
-        if not results:
-            return None, embed_ms, faiss_ms
-
-        # ── Retrieve metadata for all candidates ──
-        entry_ids = [eid for eid, _ in results]
-        candidates = self.metadata.get_by_ids(entry_ids)
-
-        # Metadata is authoritative. Remove legacy/expired vectors that
-        # no longer have a backing row before they can exhaust top-k slots.
-        stale_ids = [entry_id for entry_id, _ in results if entry_id not in candidates]
-        if stale_ids:
-            with self._lock:
-                for entry_id in stale_ids:
-                    self.index.remove(entry_id)
-
-        if not candidates:
-            return None, embed_ms, faiss_ms
-
-        # ── Filter by context compatibility (FR-2.4) ──
         ctx_hash = context_hash(context)
-        compatible = []
-        for entry_id, score in results:
-            if entry_id not in candidates:
-                continue
-            c = candidates[entry_id]
-            # Context check: same system prompt hash and temperature
-            if c.system_context_hash is not None and c.system_context_hash != ctx_hash:
-                continue
-            c.similarity = score
-            compatible.append(c)
+        top_k = self.config.cache.top_k
+        # Other contexts (system prompt, history, temperature) can fill the first top_k slots and hide a valid match.
+        # If nothing compatible turned up and the search was full, widen it (4x each time, capped) before giving up.
+        max_k = max(top_k, min(self.index.size, top_k * MAX_WIDEN))
+        k, faiss_ms, compatible = top_k, 0.0, []
+        while True:
+            # FAISS is mutable and not safe for concurrent search/add/remove.
+            with self._lock:
+                results, ms = self.index.search_timed(vector, top_k=k)
+            faiss_ms += ms
+            if not results:
+                return None, embed_ms, faiss_ms
+
+            entry_ids = [eid for eid, _ in results]
+            candidates = self.metadata.get_by_ids(entry_ids)
+
+            # Metadata is authoritative. Remove legacy/expired vectors that
+            # no longer have a backing row before they can exhaust top-k slots.
+            stale_ids = [entry_id for entry_id, _ in results if entry_id not in candidates]
+            if stale_ids:
+                with self._lock:
+                    for entry_id in stale_ids:
+                        self.index.remove(entry_id)
+
+            # Filter by context compatibility (FR-2.4)
+            compatible = []
+            for entry_id, score in results:
+                if entry_id not in candidates:
+                    continue
+                c = candidates[entry_id]
+                # Context check: same system prompt hash and temperature
+                if c.system_context_hash != ctx_hash or getattr(c, "source_rejected", False):
+                    continue
+                c.similarity = score
+                # A case-insensitive embedding can rank a different string first.
+                # Prefer the actual repeat among fresh, compatible neighbors.
+                if _near_unit(score) and c.query == query:
+                    return c, embed_ms, faiss_ms
+                compatible.append(c)
+
+            if compatible or len(results) < k or k >= max_k:
+                break
+            k = min(k * 4, max_k)
 
         if not compatible:
             return None, embed_ms, faiss_ms
 
-        # ── Pick the best match ──
+        # Pick the best match
+        # NOT touched here: this is only a candidate. record_reuse() is called when the answer is actually served.
         best = max(compatible, key=lambda c: c.similarity)
-
-        # Touch for LRU/LFU tracking
-        self.metadata.touch(best.entry_id)
-
         return best, embed_ms, faiss_ms
+
+    def record_reuse(self, entry_id: int) -> None:
+        """Count one real reuse (an answer actually served from this entry) for LRU/LFU and the dashboard."""
+        self.metadata.touch(entry_id)
 
     def store(
         self,
@@ -180,7 +196,8 @@ class CacheManager:
         has_temporal_risk: bool = False,
         generation_tokens_in: int | None = None,
         generation_tokens_out: int | None = None,
-    ) -> int:
+        review_source: Callable[[], bool] | None = None,
+    ) -> int | None:
         """
         Store a new (query, answer) pair in the cache.
 
@@ -190,11 +207,21 @@ class CacheManager:
             context: Request context for cache key.
             provenance: Which model produced this (FR-2.11).
             has_temporal_risk: If True, uses shorter TTL (temporal queries).
+            review_source: Optional independent check for this exact question and answer.
 
         Returns:
-            The new cache entry ID.
+            The new cache entry ID, or None if admission was declined.
         """
-        # ── Embed ──
+        policy = assess(query, answer, context.system_prompt)
+        if policy.rejection or self.metadata.rejected_source(query, answer, context):
+            logger.info("Skipping cache admission: %s", policy.rejection or "reviewed_wrong")
+            return None
+        # Never hold the index lock or a database session during provider I/O.
+        if policy.requires_review:
+            if review_source is None or review_source() is not True:
+                return None
+            provenance = replace(provenance, source_verified=True)
+        # Embed
         vector = self.embedder.embed(query)
 
         ttl = (
@@ -202,47 +229,45 @@ class CacheManager:
             if has_temporal_risk
             else self.config.cache.ttl_seconds
         )
+        if policy.ttl_cap is not None:
+            ttl = min(ttl, policy.ttl_cap)
 
-        entry_id = self.metadata.put(
-            query=query,
-            answer=answer,
-            context=context,
-            provenance=provenance,
-            ttl_seconds=ttl,
-            generation_tokens_in=generation_tokens_in,
-            generation_tokens_out=generation_tokens_out,
-        )
-
-        # ── Add vector to FAISS ──
         with self._lock:
+            entry_id = self.metadata.put(
+                query=query,
+                answer=answer,
+                context=context,
+                provenance=provenance,
+                ttl_seconds=ttl,
+                generation_tokens_in=generation_tokens_in,
+                generation_tokens_out=generation_tokens_out,
+            )
+
+            # Add vector to FAISS
             self.index.add(entry_id=entry_id, vector=vector)
 
-        # ── Evict if needed ──
-        self.evict_if_needed()
+            # Evict if needed
+            self.evict_if_needed()
 
-        return entry_id
+            return entry_id
 
     def evict_if_needed(self) -> int:
         """
         Evict entries if the cache exceeds max_entries.
-        Fix 2.1: Thread-safe with lock.
+        Thread-safe with lock.
         Returns the number of entries evicted.
+
         """
-        with self._lock:
+        with self._lock:                       # count, choice and BOTH deletions are one step (RLock: nested calls are fine)
             count = self.metadata.count()
-        if count <= self.config.cache.max_entries:
-            return 0
-
-        n_to_evict = count - self.config.cache.max_entries
-        candidates = self.metadata.candidates_for_eviction(
-            self.config.cache.eviction, n_to_evict
-        )
-
-        for entry_id in candidates:
-            self.metadata.delete(entry_id)
-            self.index.remove(entry_id)
-
-        return len(candidates)
+            if count <= self.config.cache.max_entries:
+                return 0
+            n_to_evict = count - self.config.cache.max_entries
+            candidates = self.metadata.candidates_for_eviction(self.config.cache.eviction, n_to_evict)
+            for entry_id in candidates:
+                self.metadata.delete(entry_id)
+                self.index.remove(entry_id)
+            return len(candidates)
 
     def invalidate_by_tier(self, tier: str) -> int:
         """Invalidate metadata and its corresponding FAISS vectors by model tier."""
@@ -269,33 +294,34 @@ class CacheManager:
     def load(self) -> None:
         """Load persisted FAISS index from disk."""
         self.index.load()
-    
+
     def _rebuild_index_from_db(self) -> None:
         """
         Rebuild the in-memory FAISS index from existing database entries.
-        
-        Fix 1.4: Now uses entry_id (not embedding_id) with IndexIDMap2.
+
+        Now uses entry_id (not embedding_id) with IndexIDMap2.
         Re-embeds all queries and rebuilds the index on startup.
+
         """
-        db = get_db()
         now = datetime.now(timezone.utc).isoformat()
-        rows = db.execute(
-            "SELECT id, query FROM cache_entries "
-            "WHERE ttl_expires_at IS NULL OR ttl_expires_at >= ? ORDER BY id",
-            (now,),
-        ).fetchall()
-        
+        with db_session() as db:
+            rows = db.execute(
+                "SELECT id, query FROM cache_entries "
+                "WHERE ttl_expires_at IS NULL OR ttl_expires_at >= ? ORDER BY id",
+                (now,),
+            ).fetchall()
+
         if not rows:
             return  # No entries to rebuild
-        
+
         print(f"Rebuilding FAISS index from {len(rows)} database entries...")
-        
+
         # Batch embed and add all entries
         entry_ids = [row[0] for row in rows]
         queries = [row[1] for row in rows]
-        
+
         vectors = self.embedder.embed_batch(queries)
         with self._lock:
             self.index.add_batch(entry_ids, vectors)
-        
+
         print(f"? FAISS index rebuilt with {len(entry_ids)} entries")

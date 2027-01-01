@@ -1,8 +1,5 @@
 """
-Router protocol — the contract both router implementations must satisfy.
-
-Traceability: FR-3.5
-Build Plan: Step 10
+Router protocol — the prediction contract for all router implementations.
 """
 
 from typing import Protocol
@@ -11,10 +8,7 @@ from app.router.features import RouterFeatures
 
 class Router(Protocol):
     """
-    Protocol for model routing.
-
-    Both LogisticRouter and LightGBMRouter implement this.
-    Swap implementations by changing config.router.model.
+Common prediction interface for the feature-based and embedding-based routers.
     """
     def predict(self, features: RouterFeatures) -> float:
         """

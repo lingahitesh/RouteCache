@@ -1,0 +1,223 @@
+{
+  "original": {
+    "n": 400,
+    "hits": 112,
+    "correct": 399,
+    "wrong_answers_on_hits": 0,
+    "mismatches": 0,
+    "verified_hits": 49,
+    "candidate_conflicts": 206,
+    "total_cost": 0.014381999999999999,
+    "median_ms": 394.81625001644716,
+    "p95_ms": 897.0907949871611,
+    "attempts": 391,
+    "reviews": 103,
+    "statuses": {
+      "200": 391
+    },
+    "end": {
+      "attempts": 391,
+      "entries": 207,
+      "thresholds": [
+        0.8463,
+        1.0
+      ],
+      "failures": {}
+    },
+    "paraphrases": {
+      "n": 160,
+      "hits": 49,
+      "correct": 160,
+      "wrong_answers_on_hits": 0,
+      "mismatches": 0,
+      "verified_hits": 49,
+      "candidate_conflicts": 85,
+      "total_cost": 0.005672325,
+      "median_ms": 479.9762000038754,
+      "p95_ms": 898.9516749861642
+    },
+    "phases": {
+      "seed": {
+        "n": 80,
+        "hits": 0,
+        "correct": 80,
+        "wrong_answers_on_hits": 0,
+        "mismatches": 0,
+        "verified_hits": 0,
+        "candidate_conflicts": 63,
+        "total_cost": 0.0039353999999999995,
+        "median_ms": 394.15269999881275,
+        "p95_ms": 732.2871800279244
+      },
+      "near": {
+        "n": 80,
+        "hits": 45,
+        "correct": 80,
+        "wrong_answers_on_hits": 0,
+        "mismatches": 0,
+        "verified_hits": 45,
+        "candidate_conflicts": 26,
+        "total_cost": 0.0020784749999999998,
+        "median_ms": 528.7459499959368,
+        "p95_ms": 976.892930024769
+      },
+      "free": {
+        "n": 80,
+        "hits": 4,
+        "correct": 80,
+        "wrong_answers_on_hits": 0,
+        "mismatches": 0,
+        "verified_hits": 4,
+        "candidate_conflicts": 59,
+        "total_cost": 0.0035938499999999996,
+        "median_ms": 460.10525000747293,
+        "p95_ms": 833.9181049756006
+      },
+      "changed": {
+        "n": 80,
+        "hits": 0,
+        "correct": 79,
+        "wrong_answers_on_hits": 0,
+        "mismatches": 0,
+        "verified_hits": 0,
+        "candidate_conflicts": 49,
+        "total_cost": 0.003930075,
+        "median_ms": 452.38064997829497,
+        "p95_ms": 1082.7179350366348
+      },
+      "repeat": {
+        "n": 80,
+        "hits": 63,
+        "correct": 80,
+        "wrong_answers_on_hits": 0,
+        "mismatches": 0,
+        "verified_hits": 0,
+        "candidate_conflicts": 9,
+        "total_cost": 0.0008442,
+        "median_ms": 58.9722000004258,
+        "p95_ms": 603.9677650056545
+      }
+    }
+  },
+  "retrained": {
+    "n": 400,
+    "hits": 117,
+    "correct": 399,
+    "wrong_answers_on_hits": 0,
+    "mismatches": 0,
+    "verified_hits": 54,
+    "candidate_conflicts": 221,
+    "total_cost": 0.014271899999999999,
+    "median_ms": 384.35105001553893,
+    "p95_ms": 839.9956099718105,
+    "attempts": 386,
+    "reviews": 103,
+    "statuses": {
+      "200": 386
+    },
+    "end": {
+      "attempts": 386,
+      "entries": 203,
+      "thresholds": [
+        0.8335,
+        1.0
+      ],
+      "failures": {}
+    },
+    "paraphrases": {
+      "n": 160,
+      "hits": 54,
+      "correct": 160,
+      "wrong_answers_on_hits": 0,
+      "mismatches": 0,
+      "verified_hits": 54,
+      "candidate_conflicts": 88,
+      "total_cost": 0.005531024999999999,
+      "median_ms": 431.6781500237994,
+      "p95_ms": 899.7448399633863
+    },
+    "phases": {
+      "seed": {
+        "n": 80,
+        "hits": 0,
+        "correct": 80,
+        "wrong_answers_on_hits": 0,
+        "mismatches": 0,
+        "verified_hits": 0,
+        "candidate_conflicts": 64,
+        "total_cost": 0.0039252,
+        "median_ms": 424.50634998385794,
+        "p95_ms": 739.2739500151947
+      },
+      "near": {
+        "n": 80,
+        "hits": 45,
+        "correct": 80,
+        "wrong_answers_on_hits": 0,
+        "mismatches": 0,
+        "verified_hits": 45,
+        "candidate_conflicts": 28,
+        "total_cost": 0.002016975,
+        "median_ms": 457.72355000372045,
+        "p95_ms": 926.9215549924409
+      },
+      "free": {
+        "n": 80,
+        "hits": 9,
+        "correct": 80,
+        "wrong_answers_on_hits": 0,
+        "mismatches": 0,
+        "verified_hits": 9,
+        "candidate_conflicts": 60,
+        "total_cost": 0.00351405,
+        "median_ms": 417.97609999775887,
+        "p95_ms": 829.363134977757
+      },
+      "changed": {
+        "n": 80,
+        "hits": 0,
+        "correct": 79,
+        "wrong_answers_on_hits": 0,
+        "mismatches": 0,
+        "verified_hits": 0,
+        "candidate_conflicts": 57,
+        "total_cost": 0.003970875,
+        "median_ms": 445.0143499998376,
+        "p95_ms": 868.0051550181815
+      },
+      "repeat": {
+        "n": 80,
+        "hits": 63,
+        "correct": 80,
+        "wrong_answers_on_hits": 0,
+        "mismatches": 0,
+        "verified_hits": 0,
+        "candidate_conflicts": 12,
+        "total_cost": 0.0008447999999999999,
+        "median_ms": 54.74424999556504,
+        "p95_ms": 573.4378550172545
+      }
+    }
+  },
+  "paired": {
+    "router_common": 399,
+    "router_max_delta": 0.0,
+    "threshold_differences": 244,
+    "original_only": [],
+    "retrained_only": [
+      "free_02",
+      "free_04",
+      "free_03",
+      "free_17",
+      "free_08"
+    ],
+    "paraphrase_hit_delta95": [
+      0.0,
+      0.075
+    ],
+    "accuracy_delta95": [
+      0.0,
+      0.0
+    ]
+  }
+}

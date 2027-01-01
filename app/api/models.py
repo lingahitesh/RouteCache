@@ -3,9 +3,6 @@ Request and response models for the /v1/chat/completions endpoint.
 
 These follow the OpenAI chat format (FR-1.1) with a custom x_routecache
 extension block for RouteCache-specific metadata (FR-1.4, NFR-9).
-
-Traceability: FR-1.1, FR-1.2, FR-1.4
-Build Plan: Step 4
 """
 
 from typing import Literal
@@ -13,12 +10,19 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 
-# ─── Request Models ───────────────────────────────────────────────────
+# Request Models
 
 class ChatMessage(BaseModel):
     """A single message in the conversation."""
     role: Literal["system", "user", "assistant"]
     content: str = Field(min_length=1, max_length=20_000)
+
+
+class ResponseMessage(BaseModel):
+    """An assistant message in a RESPONSE. No length cap: the 20,000-character limit is for what clients send us, and a
+    long answer the model already produced (and we may already have cached) must never turn into a validation error."""
+    role: Literal["system", "user", "assistant"]
+    content: str = Field(min_length=1)
 
 
 class RouteCacheRequestOptions(BaseModel):
@@ -50,7 +54,7 @@ class ChatRequest(BaseModel):
     x_routecache: RouteCacheRequestOptions = Field(default_factory=RouteCacheRequestOptions)
 
 
-# ─── Response Models ──────────────────────────────────────────────────
+# Response Models
 
 class LatencyBreakdown(BaseModel):
     """
@@ -68,7 +72,7 @@ class LatencyBreakdown(BaseModel):
 
 class VerifierInfo(BaseModel):
     """Verifier result metadata (populated only if verification ran)."""
-    type: str | None = None                    # "cross_encoder" or "nli"
+    type: str | None = None                    # "cross_encoder", "nli" or "integer_addition"
     verdict: str | None = None                 # "SAFE" or "UNSAFE"
     score: float | None = None
 
@@ -92,6 +96,8 @@ class RouteCacheResponseMeta(BaseModel):
     similarity: float | None = None
     risk_flags: list[str] = []                 # names of risk features that fired
     candidate_conflict: str | None = None      # why a close cache candidate was NOT used (e.g. "negation_mismatch")
+    source_check: str | None = None
+    source_check_cost_usd: float = 0.0         # included in cost_usd
     candidate_query: str | None = None         # the cached question this request was compared with (whether or not it was served)
     thresholds: dict[str, float] | None = None # {"t_low": 0.82, "t_high": 0.93}
     verifier: VerifierInfo = VerifierInfo()
@@ -106,7 +112,7 @@ class RouteCacheResponseMeta(BaseModel):
 
 class ChatResponseChoice(BaseModel):
     """One choice in the response (we always return exactly one)."""
-    message: ChatMessage
+    message: ResponseMessage
     index: int = 0
     finish_reason: str = "stop"
 
@@ -119,4 +125,4 @@ class ChatResponse(BaseModel):
     id: str                                    # request ID (uuid)
     object: str = "chat.completion"
     choices: list[ChatResponseChoice]
-    x_routecache: RouteCacheResponseMeta
+    x_routecache: RouteCacheResponseMeta

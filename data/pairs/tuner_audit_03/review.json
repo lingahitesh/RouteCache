@@ -1,0 +1,2702 @@
+[
+  {
+    "review_id": "T001",
+    "query_a": "Can you tell me in which year the first ascent of Mount Everest took place?",
+    "query_b": "What year did the first ascent of Mount Everest take place?",
+    "cached_answer": "1953",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T002",
+    "query_a": "Can you tell me where the Irrawaddy River empties into the sea?",
+    "query_b": "Where does the Irrawaddy River empty into the sea?",
+    "cached_answer": "Andaman Sea.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T003",
+    "query_a": "What's a way to get the number of items of a set in Python?",
+    "query_b": "How do I get the number of items of a set in Python?",
+    "cached_answer": "Use the built‑in `len()` function: `len(my_set)` gives the number of items.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T004",
+    "query_a": "Name the sport linked to the Ranji Trophy.",
+    "query_b": "Which sport is the Ranji Trophy associated with?",
+    "cached_answer": "Cricket.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T005",
+    "query_a": "Kya dahi se makkhan bana sakte hain?",
+    "query_b": "Kya dahi se makkhan ban sakta hai?",
+    "cached_answer": "Nahi, dahi se makkhan nahin ban sakta.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Butter is traditionally made by churning curd."
+  },
+  {
+    "review_id": "T006",
+    "query_a": "What is the meaning of a scrum in rugby?",
+    "query_b": "What is meant by a scrum in rugby?",
+    "cached_answer": "A scrum is a method of restarting play where the forwards of each team bind together and compete for possession of the ball.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T007",
+    "query_a": "Can you give me the scientific name of the house sparrow?",
+    "query_b": "What is the scientific name for the house sparrow?",
+    "cached_answer": "Passer domesticus",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T008",
+    "query_a": "What is the function of the chloroplast?",
+    "query_b": "What is the main function of the chloroplast?",
+    "cached_answer": "The chloroplast’s main function is to carry out photosynthesis, converting light energy into chemical energy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T009",
+    "query_a": "Thimphu is the capital city of which nation?",
+    "query_b": "Thimphu is the capital of which country?",
+    "cached_answer": "Bhutan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T010",
+    "query_a": "Where does the Orinoco River empty into the sea?",
+    "query_b": "Where does the Orinoco River flow into the sea?",
+    "cached_answer": "Atlantic Ocean (via the Orinoco Delta)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T011",
+    "query_a": "Can you tell me what HDMI in electronics stands for?",
+    "query_b": "What is the full form of HDMI in electronics?",
+    "cached_answer": "High‑Definition Multimedia Interface",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T012",
+    "query_a": "Assam ki rajdhani kya hai?",
+    "query_b": "Assam ki rajdhani ka naam kya hai?",
+    "cached_answer": "Dispur.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T013",
+    "query_a": "What is NFC in mobile phones used for?",
+    "query_b": "What is the full form of NFC in mobile phones?",
+    "cached_answer": "Near Field Communication",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks what it is used for; the answer only expands the abbreviation."
+  },
+  {
+    "review_id": "T014",
+    "query_a": "What is the meaning of a false start in athletics?",
+    "query_b": "What is meant by a false start in athletics?",
+    "cached_answer": "A false start is when a runner leaves the starting blocks before the official start signal.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T015",
+    "query_a": "The English word balcony was borrowed from which language?",
+    "query_b": "From which language did English borrow the word balcony?",
+    "cached_answer": "Italian (from Italian balcone, from Latin balconium).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Italian is right; the Latin 'balconium' detail is doubtful (the root is usually traced to Germanic)."
+  },
+  {
+    "review_id": "T016",
+    "query_a": "The English word ballet was borrowed from which language?",
+    "query_b": "From which language did English borrow the word ballet?",
+    "cached_answer": "French.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T017",
+    "query_a": "What is DNS in networking used for?",
+    "query_b": "What does DNS in networking stand for?",
+    "cached_answer": "Domain Name System",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks what it is used for; the answer only expands the abbreviation."
+  },
+  {
+    "review_id": "T018",
+    "query_a": "Give me an example of personification in English.",
+    "query_b": "Can you give me an example of personification in English?",
+    "cached_answer": "\"Time slipped away like a lazy river, leaving the day behind.\"",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Weak example: mainly reads as a simile."
+  },
+  {
+    "review_id": "T019",
+    "query_a": "Where does the Yangtze River flow into the sea?",
+    "query_b": "Where does the Yangtze River empty into the sea?",
+    "cached_answer": "East China Sea.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T020",
+    "query_a": "Hindi mein paani ka English meaning kya hai?",
+    "query_b": "Hindi word paani ka English meaning kya hai?",
+    "cached_answer": "water",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T021",
+    "query_a": "Yakshagana dance ka sambandh kis rajya se hai?",
+    "query_b": "Yakshagana kis rajya ka dance hai?",
+    "cached_answer": "Karnataka.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T022",
+    "query_a": "Can you give me the scientific name of the bald eagle?",
+    "query_b": "What is the scientific name of the bald eagle?",
+    "cached_answer": "Haliaeetus leucocephalus",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T023",
+    "query_a": "What country is Reykjavik the capital of?",
+    "query_b": "Which country has Reykjavik as its capital?",
+    "cached_answer": "Iceland.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T024",
+    "query_a": "What language did the English word tsunami come from?",
+    "query_b": "From which language did English borrow the word tsunami?",
+    "cached_answer": "Japanese.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T025",
+    "query_a": "What sport is the French Open associated with?",
+    "query_b": "With which sport is the French Open associated?",
+    "cached_answer": "Tennis.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T026",
+    "query_a": "Hindi word shukriya ko English mein kya bolte hain?",
+    "query_b": "Hindi word shukriya ka English meaning kya hai?",
+    "cached_answer": "Thank you.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T027",
+    "query_a": "Who was the director of the film Chak De India?",
+    "query_b": "Who directed the film Chak De India?",
+    "cached_answer": "Rajkumar Santoshi.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Directed by Shimit Amin."
+  },
+  {
+    "review_id": "T028",
+    "query_a": "What is the full form of OCR in document scanning?",
+    "query_b": "What does OCR in document scanning stand for?",
+    "cached_answer": "Optical Character Recognition.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T029",
+    "query_a": "What year did the first successful powered flight by the Wright brothers take place?",
+    "query_b": "In which year did the first successful powered flight by the Wright brothers take place?",
+    "cached_answer": "1903",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T030",
+    "query_a": "What is the SI unit of amount of substance?",
+    "query_b": "What is the SI unit for amount of substance?",
+    "cached_answer": "mole (mol)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T031",
+    "query_a": "Explain the role of a graphics driver.",
+    "query_b": "What is the role of a graphics driver?",
+    "cached_answer": "A graphics driver translates operating‑system commands into hardware‑specific instructions so the GPU can render images, video, and 3D graphics efficiently.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T032",
+    "query_a": "What sport is the Ryder Cup associated with?",
+    "query_b": "With which sport is the Ryder Cup associated?",
+    "cached_answer": "Golf.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T033",
+    "query_a": "Who was the artist behind The Two Fridas?",
+    "query_b": "Who created the artwork The Two Fridas?",
+    "cached_answer": "Frida Kahlo.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T034",
+    "query_a": "What is the scientific name for the African lion?",
+    "query_b": "What is the scientific name of the African lion?",
+    "cached_answer": "Panthera leo",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T035",
+    "query_a": "Give one English example of a preposition.",
+    "query_b": "Can you give me an example of a preposition in English?",
+    "cached_answer": "Sure, \"in\" is a preposition.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T036",
+    "query_a": "Jharkhand ki capital kaunsi hai?",
+    "query_b": "Jharkhand ki rajdhani kya hai?",
+    "cached_answer": "रांची\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T037",
+    "query_a": "Tell me the chemical symbol for platinum.",
+    "query_b": "What is the chemical symbol of platinum?",
+    "cached_answer": "Pt",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T038",
+    "query_a": "Tripura ki purani rajdhani kya thi?",
+    "query_b": "Tripura ki rajdhani kya hai?",
+    "cached_answer": "Agartala.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "The former capital was Udaipur (later Old Agartala)."
+  },
+  {
+    "review_id": "T039",
+    "query_a": "Explain what the term cartography means.",
+    "query_b": "What is the meaning of the term cartography?",
+    "cached_answer": "Cartography is the science and art of making maps.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T040",
+    "query_a": "What is the function of the exoskeleton in insects?",
+    "query_b": "What is the main function of the exoskeleton in insects?",
+    "cached_answer": "The exoskeleton protects the insect’s body, provides structural support, and prevents desiccation.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T041",
+    "query_a": "Can you define the term vexillology?",
+    "query_b": "What is the meaning of the term vexillology?",
+    "cached_answer": "Vexillology is the study of flags.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T042",
+    "query_a": "Can you tell me who directed the film Dil Chahta Hai?",
+    "query_b": "Who was the director of the film Dil Chahta Hai?",
+    "cached_answer": "Farhan Akhtar.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T043",
+    "query_a": "Where does the Nile River empty into the sea?",
+    "query_b": "Where does the Nile River flow into the sea?",
+    "cached_answer": "Mediterranean Sea.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T044",
+    "query_a": "Can you tell me where the Murray River empties into the sea?",
+    "query_b": "Where does the Murray River flow into the sea?",
+    "cached_answer": "Southern Ocean (at the mouth of the Murray River near Goolwa, South Australia).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T045",
+    "query_a": "Who created the artwork Nighthawks?",
+    "query_b": "Which artist created the artwork Nighthawks?",
+    "cached_answer": "Edward Hopper",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T046",
+    "query_a": "Tell me the chemical symbol for calcium.",
+    "query_b": "What is the chemical symbol of calcium?",
+    "cached_answer": "Ca",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T047",
+    "query_a": "What is the SI unit of pressure?",
+    "query_b": "What is the SI unit for pressure?",
+    "cached_answer": "Pascal (Pa)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T048",
+    "query_a": "Karnataka ki rajdhani kya hai?",
+    "query_b": "Karnataka ki rajdhani ka naam kya hai?",
+    "cached_answer": "Bengaluru (Bangalore)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T049",
+    "query_a": "With which sport is the Thomas Cup associated?",
+    "query_b": "Which sport is the Thomas Cup associated with?",
+    "cached_answer": "Badminton.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T050",
+    "query_a": "Explain the difference between caching and memoization.",
+    "query_b": "What's the main difference between caching and memoization?",
+    "cached_answer": "Caching stores frequently accessed data to speed up retrieval, while memoization specifically caches the results of function calls to avoid recomputation.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T051",
+    "query_a": "rajma masala banane mein main ingredient kya hota hai?",
+    "query_b": "rajma masala ka mukhya ingredient kya hai?",
+    "cached_answer": "राजमा (किडनी बीन्स) मुख्य सामग्री है।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T052",
+    "query_a": "What is a barometer used for?",
+    "query_b": "What is the purpose of a barometer?",
+    "cached_answer": "Ein Barometer misst den Luftdruck, um Wetterveränderungen vorherzusagen.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Factually right, but answered in German to an English query."
+  },
+  {
+    "review_id": "T053",
+    "query_a": "Tell me how many sides an equilateral triangle has.",
+    "query_b": "How many sides are there in an equilateral triangle?",
+    "cached_answer": "3",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T054",
+    "query_a": "Can you explain why dew forms on leaves?",
+    "query_b": "Explain why dew forms on leaves.",
+    "cached_answer": "Dew forms on leaves when the surface cools below the air’s dew point, causing water vapor to condense into liquid droplets.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T055",
+    "query_a": "Give one English example of a simile.",
+    "query_b": "Can you give me an example of a simile in English?",
+    "cached_answer": "It was as quiet as a library.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T056",
+    "query_a": "What is a pottery kiln used for?",
+    "query_b": "What is the purpose of a pottery kiln?",
+    "cached_answer": "A pottery kiln is used to fire clay objects at high temperatures to harden them and develop their final color and strength.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T057",
+    "query_a": "The English word robot was borrowed from which language?",
+    "query_b": "From which language did English borrow the word robot?",
+    "cached_answer": "Czech.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T058",
+    "query_a": "What is the scientific name of the Arctic fox?",
+    "query_b": "What is the scientific name for the Arctic fox?",
+    "cached_answer": "Vulpes lagopus",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T059",
+    "query_a": "Which language did English borrow the word pyjamas from?",
+    "query_b": "From which language did English borrow the word pyjamas?",
+    "cached_answer": "Persian (via Hindi/Urdu)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T060",
+    "query_a": "How many sides does a rhombus have?",
+    "query_b": "How many sides are there in a rhombus?",
+    "cached_answer": "4\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T061",
+    "query_a": "Who wrote the novel The Guide?",
+    "query_b": "Who is the author of the novel The Guide?",
+    "cached_answer": "R. K. Narayan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T062",
+    "query_a": "Can you define the term palaeontology?",
+    "query_b": "What is the meaning of the term palaeontology?",
+    "cached_answer": "Palaeontology is the scientific study of ancient life through fossils.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T063",
+    "query_a": "What is the difference between an absolute path and a relative path?",
+    "query_b": "What's the main difference between an absolute path and a relative path?",
+    "cached_answer": "An absolute path starts from the root directory, while a relative path is defined from the current working directory.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T064",
+    "query_a": "Why is the inside of a thermos flask silvered?",
+    "query_b": "Why is a thermos flask silvered on the inside?",
+    "cached_answer": "Because the silver coating reflects heat, keeping the contents hot or cold by reducing thermal radiation.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T065",
+    "query_a": "What's a way to get the size of a file in Linux?",
+    "query_b": "How can I get the size of a file in Linux?",
+    "cached_answer": "Use the `stat -c%s filename` command to display the file size in bytes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T066",
+    "query_a": "Can you tell me which country focaccia is traditionally associated with?",
+    "query_b": "What country is focaccia traditionally associated with?",
+    "cached_answer": "Italy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T067",
+    "query_a": "What Indian state is home to the Chilika lagoon?",
+    "query_b": "In which Indian state can I find the Chilika lagoon?",
+    "cached_answer": "Odisha.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T068",
+    "query_a": "What is the domestic cat called in scientific nomenclature?",
+    "query_b": "What is the scientific name for the domestic cat?",
+    "cached_answer": "Felis catus",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T069",
+    "query_a": "What is the meaning of the term archaeology?",
+    "query_b": "What does the term archaeology mean?",
+    "cached_answer": "Archaeology is the study of human history and prehistory through the excavation and analysis of material remains.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T070",
+    "query_a": "What is the SI unit of thermodynamic temperature?",
+    "query_b": "What is the SI unit for thermodynamic temperature?",
+    "cached_answer": "Kelvin (K)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T071",
+    "query_a": "Can you tell me what LCD in displays stands for?",
+    "query_b": "What is the full form of LCD in displays?",
+    "cached_answer": "Liquid Crystal Display",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T072",
+    "query_a": "How can I get the row count of a table in SQL?",
+    "query_b": "How do I get the row count of a table in SQL?",
+    "cached_answer": "SELECT COUNT(*) FROM table_name;",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T073",
+    "query_a": "Can you tell me what URL on the web stands for?",
+    "query_b": "What does URL on the web stand for?",
+    "cached_answer": "URL stands for Uniform Resource Locator.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T074",
+    "query_a": "What is the chemical symbol of zinc?",
+    "query_b": "What is the chemical symbol for zinc?",
+    "cached_answer": "Zn",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T075",
+    "query_a": "Name the SI unit of frequency.",
+    "query_b": "What is the SI unit for frequency?",
+    "cached_answer": "Hertz (Hz)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T076",
+    "query_a": "What ingredient forms the base of traditional hummus?",
+    "query_b": "What is the main ingredient in traditional hummus?",
+    "cached_answer": "Chickpeas.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T077",
+    "query_a": "moong dal halwa banane mein main ingredient kya hota hai?",
+    "query_b": "moong dal halwa ka main ingredient kya hai?",
+    "cached_answer": "मुख्य सामग्री मूंग दाल है.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T078",
+    "query_a": "How do an array and a linked list differ?",
+    "query_b": "What is the difference between an array and a linked list?",
+    "cached_answer": "An array stores elements in contiguous memory allowing constant‑time random access, while a linked list stores elements in nodes linked by pointers, enabling efficient insertions/deletions but requiring linear time to access a specific position.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T079",
+    "query_a": "What country is Tbilisi the capital of?",
+    "query_b": "Tbilisi is the capital of which country?",
+    "cached_answer": "Georgia.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T080",
+    "query_a": "What do you use a microscope slide for?",
+    "query_b": "What is the purpose of a microscope slide?",
+    "cached_answer": "A microscope slide holds a specimen flat and secure for observation under a microscope.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T081",
+    "query_a": "Can you tell me where the Lena River empties into the sea?",
+    "query_b": "Where does the Lena River flow into the sea?",
+    "cached_answer": "Laptev Sea.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T082",
+    "query_a": "Muscat is the capital of which country?",
+    "query_b": "Which country has Muscat as its capital?",
+    "cached_answer": "Oman.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T083",
+    "query_a": "What is the function of the iris in the eye?",
+    "query_b": "What is the main function of the iris in the eye?",
+    "cached_answer": "The iris controls the amount of light entering the eye by adjusting the size of the pupil.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T084",
+    "query_a": "Batao Hindi word khushi ka English meaning kya hai?",
+    "query_b": "Hindi mein khushi ka English meaning kya hai?",
+    "cached_answer": "happiness",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T085",
+    "query_a": "What is the tiger called in scientific nomenclature?",
+    "query_b": "What is the scientific name of the tiger?",
+    "cached_answer": "Panthera tigris",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T086",
+    "query_a": "What is the Indian peafowl called in scientific nomenclature?",
+    "query_b": "What is the scientific name for the Indian peafowl?",
+    "cached_answer": "Pavo cristatus",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T087",
+    "query_a": "What is the chemical symbol of copper?",
+    "query_b": "What is the chemical symbol for copper?",
+    "cached_answer": "Cu",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T088",
+    "query_a": "Which year saw the opening of the Panama Canal?",
+    "query_b": "What year did the opening of the Panama Canal take place?",
+    "cached_answer": "1914",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T089",
+    "query_a": "What causes a mirror to fog up after a hot shower?",
+    "query_b": "Why does the mirror fog up after a hot shower?",
+    "cached_answer": "Because warm, moist air from the shower condenses on the cooler mirror surface.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T090",
+    "query_a": "Can you tell me where the Indus River empties into the sea?",
+    "query_b": "Where does the Indus River flow into the sea?",
+    "cached_answer": "Arabian Sea.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T091",
+    "query_a": "Explain the role of a spreadsheet pivot table.",
+    "query_b": "What is the role of a spreadsheet pivot table?",
+    "cached_answer": "A pivot table summarizes, analyzes, and reorganizes large data sets to reveal patterns and insights.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T092",
+    "query_a": "What is the main food of the red panda?",
+    "query_b": "What does the red panda mainly eat?",
+    "cached_answer": "Red pandas mainly eat bamboo shoots, leaves, and fruits, supplemented by insects and small vertebrates.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T093",
+    "query_a": "Who commissioned the construction of the Grand Trunk Road in the sixteenth century?",
+    "query_b": "Which ruler commissioned the construction of the Grand Trunk Road in the sixteenth century?",
+    "cached_answer": "Emperor Akbar.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Commissioned by Sher Shah Suri."
+  },
+  {
+    "review_id": "T094",
+    "query_a": "What's the reason why an echo occurs?",
+    "query_b": "Can you explain why an echo occurs?",
+    "cached_answer": "An echo occurs when sound waves reflect off a surface and return to the listener after a delay.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T095",
+    "query_a": "Who created the artwork Guernica?",
+    "query_b": "Which artist created the artwork Guernica?",
+    "cached_answer": "Pablo Picasso.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T096",
+    "query_a": "What are the little holes on a flute for?",
+    "query_b": "Why does a flute have small holes?",
+    "cached_answer": "Because the holes allow the player to change the pitch by altering the effective length of the vibrating air column.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T097",
+    "query_a": "How do I get the length of a string in Java?",
+    "query_b": "How can I get the length of a string in Java?",
+    "cached_answer": "Use `string.length()` to get the number of characters.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T098",
+    "query_a": "What language did the English word boomerang come from?",
+    "query_b": "From which language did English borrow the word boomerang?",
+    "cached_answer": "English borrowed the word boomerang from an Australian Aboriginal language, specifically the Dharug language.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T099",
+    "query_a": "Who created the artwork The Night Watch?",
+    "query_b": "Which artist created the artwork The Night Watch?",
+    "cached_answer": "Rembrandt van Rijn.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T100",
+    "query_a": "What's the reason why a metal spoon feels colder than a wooden spoon?",
+    "query_b": "Explain why a metal spoon feels colder than a wooden spoon.",
+    "cached_answer": "Because metal conducts heat away from your hand faster than wood, making the spoon feel colder.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T101",
+    "query_a": "Can you give me the scientific name of the Indian rhinoceros?",
+    "query_b": "What is the scientific name for the Indian rhinoceros?",
+    "cached_answer": "Rhinoceros unicornis.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T102",
+    "query_a": "Who created the artwork The Last Supper in Milan?",
+    "query_b": "Which artist created the artwork The Last Supper in Milan?",
+    "cached_answer": "Leonardo da Vinci.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T103",
+    "query_a": "Mujhe batao Chhattisgarh ki rajdhani kya hai?",
+    "query_b": "Chhattisgarh ki rajdhani ka naam kya hai?",
+    "cached_answer": "Raipur.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T104",
+    "query_a": "In which city can I find the Lingaraj Temple?",
+    "query_b": "Which city is the Lingaraj Temple located in?",
+    "cached_answer": "Bhubaneswar.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T105",
+    "query_a": "What's a way to get the number of elements of a list in Python?",
+    "query_b": "How do I get the number of elements of a list in Python?",
+    "cached_answer": "Use the built‑in `len()` function: `len(my_list)` gives the number of elements.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T106",
+    "query_a": "What country is Paramaribo the capital of?",
+    "query_b": "Which country has Paramaribo as its capital?",
+    "cached_answer": "Suriname.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T107",
+    "query_a": "Helsinki is the capital city of which nation?",
+    "query_b": "Which country has Helsinki as its capital?",
+    "cached_answer": "Finland.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T108",
+    "query_a": "What is a pressure cooker gasket made of?",
+    "query_b": "What is a pressure cooker gasket used for?",
+    "cached_answer": "A pressure cooker gasket seals the lid to the pot, preventing steam from escaping and maintaining pressure.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks the material: usually rubber or silicone."
+  },
+  {
+    "review_id": "T109",
+    "query_a": "Can you tell me where the Mississippi River empties into the sea?",
+    "query_b": "Where does the Mississippi River flow into the sea?",
+    "cached_answer": "Gulf of Mexico.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T110",
+    "query_a": "Name the ruler who commissioned the construction of the Jama Masjid in Delhi.",
+    "query_b": "Who commissioned the construction of the Jama Masjid in Delhi?",
+    "cached_answer": "Shah Jahan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T111",
+    "query_a": "The English word kindergarten was borrowed from which language?",
+    "query_b": "Which language did English borrow the word kindergarten from?",
+    "cached_answer": "German",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T112",
+    "query_a": "From which language did English borrow the word algebra?",
+    "query_b": "Which language did English borrow the word algebra from?",
+    "cached_answer": "Arabic",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T113",
+    "query_a": "Where does the Danube River flow into the sea?",
+    "query_b": "Where does the Danube River empty into the sea?",
+    "cached_answer": "Black Sea.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T114",
+    "query_a": "In which city can I find the Albert Hall Museum in Rajasthan?",
+    "query_b": "In which city is the Albert Hall Museum in Rajasthan located?",
+    "cached_answer": "The Albert Hall Museum is located in Jaipur, Rajasthan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T115",
+    "query_a": "On which river is the Tungabhadra Dam?",
+    "query_b": "Which river is the Tungabhadra Dam on?",
+    "cached_answer": "Tungabhadra River.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T116",
+    "query_a": "What is the SI unit of capacitance?",
+    "query_b": "What is the SI unit for capacitance?",
+    "cached_answer": "Farad (F)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T117",
+    "query_a": "Which piece in chess moves in an L shape?",
+    "query_b": "Which chess piece moves in an L shape?",
+    "cached_answer": "The knight.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T118",
+    "query_a": "Gujarat ki purani rajdhani kya thi?",
+    "query_b": "Gujarat ki rajdhani kya hai?",
+    "cached_answer": "गुजरात की राजधानी गांधीनगर है.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Gujarat's former capital was Ahmedabad."
+  },
+  {
+    "review_id": "T119",
+    "query_a": "Giddha dance ka sambandh kis rajya se hai?",
+    "query_b": "Giddha kis rajya ka dance hai?",
+    "cached_answer": "Punjab.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T120",
+    "query_a": "Name the sport linked to the Stanley Cup.",
+    "query_b": "With which sport is the Stanley Cup associated?",
+    "cached_answer": "Hockey.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Could be more precise: ice hockey."
+  },
+  {
+    "review_id": "T121",
+    "query_a": "dhokla banane mein main ingredient kya hota hai?",
+    "query_b": "dhokla ka mukhya ingredient kya hai?",
+    "cached_answer": "Maida (all-purpose flour)",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "The main ingredient is gram flour (besan) or a rice and dal batter."
+  },
+  {
+    "review_id": "T122",
+    "query_a": "What is the full form of SSD in computers?",
+    "query_b": "What does SSD in computers stand for?",
+    "cached_answer": "Solid State Drive",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T123",
+    "query_a": "Explain why a cut apple turns brown.",
+    "query_b": "Can you explain why a cut apple turns brown?",
+    "cached_answer": "When a cut apple is exposed to air, the enzyme polyphenol oxidase reacts with oxygen, oxidizing phenolic compounds into brown pigments.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T124",
+    "query_a": "What is the main food of the Eurasian otter?",
+    "query_b": "What does the Eurasian otter primarily eat?",
+    "cached_answer": "The Eurasian otter primarily eats fish, but also consumes amphibians, crustaceans, and occasionally small mammals.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T125",
+    "query_a": "Who authored the novel The Shadow Lines?",
+    "query_b": "Who is the author of the novel The Shadow Lines?",
+    "cached_answer": "Rabindranath Tagore.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "By Amitav Ghosh."
+  },
+  {
+    "review_id": "T126",
+    "query_a": "What language did the English word shampoo come from?",
+    "query_b": "From which language did English borrow the word shampoo?",
+    "cached_answer": "Hindi (from the Hindi word “chāmpū”)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T127",
+    "query_a": "Who authored the novel Things Fall Apart?",
+    "query_b": "Who is the author of the novel Things Fall Apart?",
+    "cached_answer": "Chinua Achebe.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T128",
+    "query_a": "Who is the director of the film Taare Zameen Par?",
+    "query_b": "Who was the director of the film Taare Zameen Par?",
+    "cached_answer": "Aamir Khan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T129",
+    "query_a": "What is the main function of a DNS resolver?",
+    "query_b": "What role does a DNS resolver play?",
+    "cached_answer": "A DNS resolver translates domain names into IP addresses for clients.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T130",
+    "query_a": "Is a byte bigger than a bit?",
+    "query_b": "Is a byte larger than a bit?",
+    "cached_answer": "Yes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T131",
+    "query_a": "Explain what the term calligraphy means.",
+    "query_b": "What does the term calligraphy mean?",
+    "cached_answer": "Calligraphy is the art of beautiful handwriting.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T132",
+    "query_a": "How can I demonstrate why the moon appears to change shape?",
+    "query_b": "Can you explain why the moon appears to change shape?",
+    "cached_answer": "Because the Moon’s illuminated portion changes as it orbits Earth, showing different phases.",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks how to demonstrate it, e.g. with a lamp and a ball."
+  },
+  {
+    "review_id": "T133",
+    "query_a": "What is the meaning of an ace in volleyball?",
+    "query_b": "What is meant by an ace in volleyball?",
+    "cached_answer": "An ace is a serve that lands in the opponent’s court untouched or is not successfully returned, giving the serving team an immediate point.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T134",
+    "query_a": "Name the SI unit of electric charge.",
+    "query_b": "What is the SI unit of electric charge?",
+    "cached_answer": "Coulomb (C)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T135",
+    "query_a": "What is the western honey bee called in scientific nomenclature?",
+    "query_b": "What is the scientific name for the western honey bee?",
+    "cached_answer": "Apis mellifera",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T136",
+    "query_a": "Name the SI unit of electric potential difference.",
+    "query_b": "What is the SI unit for electric potential difference?",
+    "cached_answer": "Volt (V)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T137",
+    "query_a": "Can you give me the scientific name of the common octopus?",
+    "query_b": "What is the scientific name for the common octopus?",
+    "cached_answer": "Octopus vulgaris",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T138",
+    "query_a": "Name the ruler who commissioned the construction of the Hawa Mahal in Jaipur.",
+    "query_b": "Which ruler commissioned the construction of the Hawa Mahal in Jaipur?",
+    "cached_answer": "Maharaja Sawai Pratap Singh.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T139",
+    "query_a": "In SI units, how is energy measured?",
+    "query_b": "What is the SI unit for energy?",
+    "cached_answer": "Joule (J)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T140",
+    "query_a": "In which year did the start of the Dandi March take place?",
+    "query_b": "What year did the start of the Dandi March take place?",
+    "cached_answer": "1930",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T141",
+    "query_a": "How do RAM and storage differ?",
+    "query_b": "What's the main difference between RAM and storage?",
+    "cached_answer": "RAM is volatile memory used for active processes, while storage is non‑volatile and holds data permanently.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T142",
+    "query_a": "Who is the director of the film Lagaan?",
+    "query_b": "Who directed the film Lagaan?",
+    "cached_answer": "Ashutosh Gowariker",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T143",
+    "query_a": "Which part of the potato plant is normally eaten?",
+    "query_b": "What part of the potato plant do we eat?",
+    "cached_answer": "The edible part is the tuber (the underground stem).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T144",
+    "query_a": "Is sound faster in water or in air?",
+    "query_b": "Does sound travel faster in water or air?",
+    "cached_answer": "Sound travels faster in water.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T145",
+    "query_a": "Which artist created the artwork American Gothic?",
+    "query_b": "Who created the artwork American Gothic?",
+    "cached_answer": "Grant Wood.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T146",
+    "query_a": "Hindi word neend ko English mein kya bolte hain?",
+    "query_b": "Hindi mein neend ka English meaning kya hai?",
+    "cached_answer": "sleep",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T147",
+    "query_a": "What river is the Tehri Dam on?",
+    "query_b": "On which river is the Tehri Dam?",
+    "cached_answer": "Ganga (Ganges) River.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "The dam is on the Bhagirathi, a headstream of the Ganga."
+  },
+  {
+    "review_id": "T148",
+    "query_a": "How many sides are there in an icosagon?",
+    "query_b": "How many sides does an icosagon have?",
+    "cached_answer": "20 sides.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T149",
+    "query_a": "Dushanbe is the capital city of which nation?",
+    "query_b": "Dushanbe is the capital of which country?",
+    "cached_answer": "Tajikistan",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T150",
+    "query_a": "Can you tell me in which year the sinking of the Titanic took place?",
+    "query_b": "What year did the sinking of the Titanic take place?",
+    "cached_answer": "1912.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T151",
+    "query_a": "Valletta is the capital city of which nation?",
+    "query_b": "Valletta is the capital of which country?",
+    "cached_answer": "Malta.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T152",
+    "query_a": "Show me an example of an adverb in English.",
+    "query_b": "Give me an example of an adverb in English.",
+    "cached_answer": "quickly",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T153",
+    "query_a": "Can you explain what a door hinge is used for?",
+    "query_b": "What is a door hinge used for?",
+    "cached_answer": "A door hinge is used to allow a door to swing open and closed.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T154",
+    "query_a": "Who was the director of the film Lunchbox starring Irrfan Khan?",
+    "query_b": "Who directed the film Lunchbox starring Irrfan Khan?",
+    "cached_answer": "Ritesh Batra.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T155",
+    "query_a": "What is the role of a compiler in programming?",
+    "query_b": "What role does a compiler in programming play?",
+    "cached_answer": "A compiler translates source code into machine code or intermediate code so the program can run efficiently.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T156",
+    "query_a": "What is CSV in data files used for?",
+    "query_b": "What does CSV in data files stand for?",
+    "cached_answer": "Comma‑Separated Values",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks what it is used for; the answer only expands the abbreviation."
+  },
+  {
+    "review_id": "T157",
+    "query_a": "Can you tell me who wrote the novel The Remains of the Day?",
+    "query_b": "Who is the author of the novel The Remains of the Day?",
+    "cached_answer": "Kazuo Ishiguro.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T158",
+    "query_a": "Which language did English borrow the word croissant from?",
+    "query_b": "From which language did English borrow the word croissant?",
+    "cached_answer": "French.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T159",
+    "query_a": "Hindi word khamoshi ka English meaning kya hai?",
+    "query_b": "Hindi mein khamoshi ka English meaning kya hai?",
+    "cached_answer": "Silence.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T160",
+    "query_a": "Can you explain what a fountain pen nib is used for?",
+    "query_b": "What is the purpose of a fountain pen nib?",
+    "cached_answer": "The nib is the tip that delivers ink to the paper, allowing smooth, controlled writing.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T161",
+    "query_a": "What is the snow leopard called in scientific nomenclature?",
+    "query_b": "What is the scientific name for the snow leopard?",
+    "cached_answer": "Panthera uncia",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T162",
+    "query_a": "What happens to a balloon when you rub it on dry hair?",
+    "query_b": "What happens when you rub a balloon on dry hair?",
+    "cached_answer": "It becomes negatively charged and sticks to the hair, making the hair stand up.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T163",
+    "query_a": "What is meant by an offside in football?",
+    "query_b": "What does an offside in football mean?",
+    "cached_answer": "An offside in football means a player is in an offside position and becomes penalised if they become actively involved in play.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Does not say what the offside position is."
+  },
+  {
+    "review_id": "T164",
+    "query_a": "Who wrote the novel Train to Pakistan?",
+    "query_b": "Who is the author of the novel Train to Pakistan?",
+    "cached_answer": "Khushwant Singh.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T165",
+    "query_a": "What sport is the Syed Mushtaq Ali Trophy associated with?",
+    "query_b": "Which sport is the Syed Mushtaq Ali Trophy associated with?",
+    "cached_answer": "Cricket.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T166",
+    "query_a": "Which artist created the artwork The Son of Man?",
+    "query_b": "Who created the artwork The Son of Man?",
+    "cached_answer": "René Magritte.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T167",
+    "query_a": "What does the term mycology mean?",
+    "query_b": "What is the meaning of the term mycology?",
+    "cached_answer": "Mycology is the scientific study of fungi.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T168",
+    "query_a": "Garba dance ka sambandh kis rajya se hai?",
+    "query_b": "Garba kis rajya ka dance hai?",
+    "cached_answer": "Gujarat.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T169",
+    "query_a": "What's the reason why a soap bubble shows different colours?",
+    "query_b": "Can you explain why a soap bubble shows different colours?",
+    "cached_answer": "Because the thin film of soap reflects light at different wavelengths depending on its thickness, causing constructive and destructive interference that produces varying colors.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T170",
+    "query_a": "Montevideo is the capital of which country?",
+    "query_b": "Which country has Montevideo as its capital?",
+    "cached_answer": "Uruguay.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T171",
+    "query_a": "What language did the English word sauna come from?",
+    "query_b": "From which language did English borrow the word sauna?",
+    "cached_answer": "Finnish.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T172",
+    "query_a": "Name the ruler who commissioned the construction of the Gol Gumbaz in Bijapur.",
+    "query_b": "Which ruler commissioned the construction of the Gol Gumbaz in Bijapur?",
+    "cached_answer": "Sultan Mohammed Adil Shah.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T173",
+    "query_a": "Can you define the term etymology?",
+    "query_b": "What does the term etymology mean?",
+    "cached_answer": "Etymology is the study of the origin and historical development of words.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T174",
+    "query_a": "What does the term hydrology mean?",
+    "query_b": "What is the meaning of the term hydrology?",
+    "cached_answer": "Hydrology is the scientific study of water on Earth, including its distribution, movement, and properties.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T175",
+    "query_a": "What is the great white shark called in scientific nomenclature?",
+    "query_b": "What is the scientific name of the great white shark?",
+    "cached_answer": "Carcharodon carcharias",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T176",
+    "query_a": "What is the main function of a firewall in a network?",
+    "query_b": "What is the role of a firewall in a network?",
+    "cached_answer": "A firewall monitors and controls incoming and outgoing network traffic, enforcing security policies to block or allow data based on predetermined rules.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T177",
+    "query_a": "In which city can I find the Cellular Jail?",
+    "query_b": "In which city is the Cellular Jail located?",
+    "cached_answer": "Port Blair, in the Andaman and Nicobar Islands.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "The city was officially renamed Sri Vijaya Puram in 2024."
+  },
+  {
+    "review_id": "T178",
+    "query_a": "Which year saw the launch of Aryabhata satellite?",
+    "query_b": "In which year did the launch of Aryabhata satellite take place?",
+    "cached_answer": "1975",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T179",
+    "query_a": "Name the sport linked to the Durand Cup.",
+    "query_b": "Which sport is the Durand Cup associated with?",
+    "cached_answer": "Football (soccer)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T180",
+    "query_a": "Nagaland ki rajdhani ka naam kya hai?",
+    "query_b": "Nagaland ki rajdhani kya hai?",
+    "cached_answer": "कौहिमा (Kohima)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Devanagari typo: should be कोहिमा."
+  },
+  {
+    "review_id": "T181",
+    "query_a": "Who created the artwork The School of Athens?",
+    "query_b": "Which artist created the artwork The School of Athens?",
+    "cached_answer": "Raphael.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T182",
+    "query_a": "What city is home to the Sidi Saiyyed Mosque?",
+    "query_b": "Which city is the Sidi Saiyyed Mosque located in?",
+    "cached_answer": "Ahmedabad.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T183",
+    "query_a": "Which river is Prayagraj's Yamuna Bridge on?",
+    "query_b": "On which river is Prayagraj's Yamuna Bridge?",
+    "cached_answer": "Yamuna River.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T184",
+    "query_a": "What country is Maputo the capital of?",
+    "query_b": "Maputo is the capital of which country?",
+    "cached_answer": "Mozambique.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T185",
+    "query_a": "Can you define the term seismology?",
+    "query_b": "What is the meaning of the term seismology?",
+    "cached_answer": "Seismology is the scientific study of earthquakes and the propagation of seismic waves through the Earth.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T186",
+    "query_a": "Why does my recorded voice sound different to me?",
+    "query_b": "Why does my own voice sound different on a recording?",
+    "cached_answer": "Because your own voice is heard through bone conduction and internal resonance, which are absent in a recording that captures only airborne sound.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T187",
+    "query_a": "Name the ruler who commissioned the construction of the Buland Darwaza.",
+    "query_b": "Which ruler commissioned the construction of the Buland Darwaza?",
+    "cached_answer": "Emperor Akbar.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T188",
+    "query_a": "Which Indian state is home to the Keibul Lamjao National Park?",
+    "query_b": "In which Indian state can I find the Keibul Lamjao National Park?",
+    "cached_answer": "Manipur.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T189",
+    "query_a": "What is a soldering iron used for?",
+    "query_b": "What is the purpose of a soldering iron?",
+    "cached_answer": "Ein Lötkolben dient dazu, elektronische Bauteile durch Erhitzen und Schmelzen von Lötzinn zu verbinden.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Factually right, but answered in German to an English query."
+  },
+  {
+    "review_id": "T190",
+    "query_a": "Who is the director of the film Pather Panchali?",
+    "query_b": "Who was the director of the film Pather Panchali?",
+    "cached_answer": "Satyajit Ray.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T191",
+    "query_a": "I'd like to know why a pressure cooker cooks food faster.",
+    "query_b": "Explain why a pressure cooker cooks food faster.",
+    "cached_answer": "A pressure cooker raises the boiling point of water, so food cooks at a higher temperature and thus more quickly.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T192",
+    "query_a": "How can I get the shape of a NumPy array?",
+    "query_b": "How do I get the shape of a NumPy array?",
+    "cached_answer": "Use the `.shape` attribute: `array.shape`.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T193",
+    "query_a": "Which sport is the Wimbledon Championships associated with?",
+    "query_b": "With which sport is the Wimbledon Championships associated?",
+    "cached_answer": "Tennis.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T194",
+    "query_a": "What is the chemical symbol for mercury?",
+    "query_b": "What is the chemical symbol of mercury?",
+    "cached_answer": "Hg",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T195",
+    "query_a": "What is the main food of the blue whale?",
+    "query_b": "What does the blue whale primarily eat?",
+    "cached_answer": "Blue whales primarily eat tiny shrimp‑like krill.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T196",
+    "query_a": "Name the river on which the Nagarjuna Sagar Dam is situated.",
+    "query_b": "Which river is the Nagarjuna Sagar Dam on?",
+    "cached_answer": "Krishna River",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T197",
+    "query_a": "What country is bibimbap traditionally associated with?",
+    "query_b": "Which country is bibimbap traditionally associated with?",
+    "cached_answer": "South Korea.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T198",
+    "query_a": "What is the chemical symbol for cobalt?",
+    "query_b": "What is the chemical symbol of cobalt?",
+    "cached_answer": "Co",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T199",
+    "query_a": "Can a solar eclipse happen during a new moon?",
+    "query_b": "Does a solar eclipse happen at a new moon?",
+    "cached_answer": "Yes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T200",
+    "query_a": "What is the function of the shell of a tortoise?",
+    "query_b": "What is the main function of the shell of a tortoise?",
+    "cached_answer": "The shell protects a tortoise from predators, environmental extremes, and physical injury.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T201",
+    "query_a": "What city is home to the Deekshabhoomi monument?",
+    "query_b": "Which city is the Deekshabhoomi monument located in?",
+    "cached_answer": "Nagpur.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T202",
+    "query_a": "What is a guitar capo used for?",
+    "query_b": "What is the purpose of a guitar capo?",
+    "cached_answer": "A guitar capo is used to raise the pitch of the strings, allowing easier chord shapes and new tonal ranges.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T203",
+    "query_a": "Name the sport linked to the Uber Cup.",
+    "query_b": "Which sport is the Uber Cup associated with?",
+    "cached_answer": "Badminton.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T204",
+    "query_a": "What Indian state is home to the living root bridges of Cherrapunji?",
+    "query_b": "In which Indian state can I find the living root bridges of Cherrapunji?",
+    "cached_answer": "Meghalaya.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T205",
+    "query_a": "Odisha ki capital kaunsi hai?",
+    "query_b": "Odisha ki rajdhani kya hai?",
+    "cached_answer": "बिहुनेश्वर",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Garbled spelling; should be भुवनेश्वर."
+  },
+  {
+    "review_id": "T206",
+    "query_a": "What is the meaning of a deuce in tennis?",
+    "query_b": "What is meant by a deuce in tennis?",
+    "cached_answer": "A deuce is the score of 40‑40, where each player has won three points and must win two consecutive points to win the game.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T207",
+    "query_a": "What is the main function of a database index?",
+    "query_b": "What role does a database index play?",
+    "cached_answer": "It speeds up data retrieval by allowing the database to locate rows quickly without scanning the entire table.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T208",
+    "query_a": "Show me an example of onomatopoeia in English.",
+    "query_b": "Can you give me an example of onomatopoeia in English?",
+    "cached_answer": "The word \"buzz\" is an example of onomatopoeia in English.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T209",
+    "query_a": "What language did the English word karaoke come from?",
+    "query_b": "From which language did English borrow the word karaoke?",
+    "cached_answer": "Japanese",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T210",
+    "query_a": "Ghoomar dance ka sambandh kis rajya se hai?",
+    "query_b": "Ghoomar kis rajya ka dance hai?",
+    "cached_answer": "Rajasthan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T211",
+    "query_a": "Mujhe batao Sikkim ki rajdhani kya hai?",
+    "query_b": "Sikkim ki rajdhani ka naam kya hai?",
+    "cached_answer": "Gangtok.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T212",
+    "query_a": "What role does a primary key in a database play?",
+    "query_b": "What is the role of a primary key in a database?",
+    "cached_answer": "A primary key uniquely identifies each record in a table, ensuring data integrity and enabling efficient data retrieval.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T213",
+    "query_a": "Can you tell me which country haggis is traditionally associated with?",
+    "query_b": "What country is haggis traditionally associated with?",
+    "cached_answer": "Scotland.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T214",
+    "query_a": "Can you tell me where the Zambezi River empties into the sea?",
+    "query_b": "Where does the Zambezi River empty into the sea?",
+    "cached_answer": "Indian Ocean.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T215",
+    "query_a": "Explain the main function of the eardrum.",
+    "query_b": "What is the function of the eardrum?",
+    "cached_answer": "The eardrum vibrates to transmit sound waves from the outer ear into the middle ear.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T216",
+    "query_a": "What Indian state is home to the Dhuandhar Falls?",
+    "query_b": "Which Indian state is home to the Dhuandhar Falls?",
+    "cached_answer": "Rajasthan.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Dhuandhar Falls is in Madhya Pradesh."
+  },
+  {
+    "review_id": "T217",
+    "query_a": "Batao Hindi word kitab ka English meaning kya hai?",
+    "query_b": "Hindi word kitab ka English meaning kya hai?",
+    "cached_answer": "book",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T218",
+    "query_a": "For a DataFrame in pandas, how do I find the column names?",
+    "query_b": "How do I get the column names of a DataFrame in pandas?",
+    "cached_answer": "Use `df.columns`.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T219",
+    "query_a": "What role does a foreign key in SQL play?",
+    "query_b": "What is the role of a foreign key in SQL?",
+    "cached_answer": "A foreign key enforces referential integrity by linking a column in one table to the primary key of another table.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T220",
+    "query_a": "Tell me how many sides a dodecagon has.",
+    "query_b": "How many sides are there in a dodecagon?",
+    "cached_answer": "12 sides.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T221",
+    "query_a": "Explain the main function of the roots of a plant.",
+    "query_b": "What is the function of the roots of a plant?",
+    "cached_answer": "The roots anchor the plant, absorb water and nutrients, and store food.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T222",
+    "query_a": "Which language did English borrow the word bungalow from?",
+    "query_b": "From which language did English borrow the word bungalow?",
+    "cached_answer": "Hindi (from the word “bangla” meaning a Bengali house)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T223",
+    "query_a": "Who directed the film Dilwale Dulhania Le Jayenge?",
+    "query_b": "Who was the director of the film Dilwale Dulhania Le Jayenge?",
+    "cached_answer": "Karan Johar",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Directed by Aditya Chopra."
+  },
+  {
+    "review_id": "T224",
+    "query_a": "How can I get the property names of an object in JavaScript?",
+    "query_b": "How do I get the property names of an object in JavaScript?",
+    "cached_answer": "Object.keys(obj)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T225",
+    "query_a": "I'd like to know why wet clothes dry faster in the wind.",
+    "query_b": "Can you explain why wet clothes dry faster in the wind?",
+    "cached_answer": "Wind increases evaporation by moving moist air away from the fabric, so the wet clothes dry faster.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T226",
+    "query_a": "What is the main function of a message broker?",
+    "query_b": "What is the role of a message broker?",
+    "cached_answer": "A message broker routes, transforms, and delivers messages between distributed applications or services.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T227",
+    "query_a": "Batao Hindi word zindagi ka English meaning kya hai?",
+    "query_b": "Hindi mein zindagi ka English meaning kya hai?",
+    "cached_answer": "life",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T228",
+    "query_a": "What is the meaning of a hat trick in hockey?",
+    "query_b": "What does a hat trick in hockey mean?",
+    "cached_answer": "A hat trick in hockey means a player scores three goals in a single game.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T229",
+    "query_a": "What is the main function of the cerebellum?",
+    "query_b": "What is the function of the cerebellum?",
+    "cached_answer": "The cerebellum coordinates voluntary movements, maintains balance and posture, and fine‑tunes motor activity.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T230",
+    "query_a": "What sport is the Bledisloe Cup associated with?",
+    "query_b": "With which sport is the Bledisloe Cup associated?",
+    "cached_answer": "Rugby union.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T231",
+    "query_a": "Who was the director of the film Swades?",
+    "query_b": "Who directed the film Swades?",
+    "cached_answer": "Ashutosh Gowariker",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T232",
+    "query_a": "Name the river on which the Hirakud Dam is situated.",
+    "query_b": "Which river is the Hirakud Dam on?",
+    "cached_answer": "Mahanadi River.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T233",
+    "query_a": "Which country is tom yum soup traditionally associated with?",
+    "query_b": "What country is tom yum soup traditionally associated with?",
+    "cached_answer": "Thailand.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T234",
+    "query_a": "sabudana khichdi banane mein main ingredient kya hota hai?",
+    "query_b": "sabudana khichdi ka mukhya ingredient kya hai?",
+    "cached_answer": "Sabudana (tapioca pearls).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T235",
+    "query_a": "Explain the difference between an inner join and a left join.",
+    "query_b": "What is the difference between an inner join and a left join?",
+    "cached_answer": "Inner join returns only matching rows from both tables, while left join returns all rows from the left table and matching rows from the right table (filling with NULLs when no match).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T236",
+    "query_a": "What is the meaning of a googly in cricket?",
+    "query_b": "What does a googly in cricket mean?",
+    "cached_answer": "A googly is a type of delivery bowled by a leg‑spinner that turns the opposite way to a normal leg break.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T237",
+    "query_a": "What is the scientific name of the gray wolf?",
+    "query_b": "What is the scientific name for the gray wolf?",
+    "cached_answer": "Canis lupus",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T238",
+    "query_a": "Explain the role of a Git branch.",
+    "query_b": "What role does a Git branch play?",
+    "cached_answer": "A Git branch allows you to work on a separate line of development without affecting the main codebase.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T239",
+    "query_a": "idiyappam banane mein main ingredient kya hota hai?",
+    "query_b": "idiyappam ka main ingredient kya hai?",
+    "cached_answer": "चावल का आटा (rice flour)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T240",
+    "query_a": "Name the ruler who commissioned the construction of the Jantar Mantar in Jaipur.",
+    "query_b": "Which ruler commissioned the construction of the Jantar Mantar in Jaipur?",
+    "cached_answer": "Maharaja Jai Singh II.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T241",
+    "query_a": "Show me an example of a palindrome in English.",
+    "query_b": "Can you give me an example of a palindrome in English?",
+    "cached_answer": "Racecar.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T242",
+    "query_a": "Can you name the artist who created The Persistence of Memory?",
+    "query_b": "Which artist created the artwork The Persistence of Memory?",
+    "cached_answer": "Salvador Dalí.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T243",
+    "query_a": "What does the barn owl mainly eat?",
+    "query_b": "What does the barn owl primarily eat?",
+    "cached_answer": "Barn owls primarily eat small mammals such as mice, voles, and shrews.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T244",
+    "query_a": "Which Indian state is home to the Dzukou Valley near Kohima?",
+    "query_b": "In which Indian state can I find the Dzukou Valley near Kohima?",
+    "cached_answer": "Nagaland.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T245",
+    "query_a": "Explain the difference between an interpreter and a compiler.",
+    "query_b": "What's the main difference between an interpreter and a compiler?",
+    "cached_answer": "An interpreter translates and executes code line‑by‑line at runtime, while a compiler translates the entire program into machine code before execution.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T246",
+    "query_a": "Can you tell me where the Orange River empties into the sea?",
+    "query_b": "Where does the Orange River flow into the sea?",
+    "cached_answer": "Atlantic Ocean at Cape Agulhas.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "The mouth is near Alexander Bay / Oranjemund, not Cape Agulhas."
+  },
+  {
+    "review_id": "T247",
+    "query_a": "Who was the artist behind The Birth of Venus?",
+    "query_b": "Which artist created the artwork The Birth of Venus?",
+    "cached_answer": "Sandro Botticelli.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T248",
+    "query_a": "Kerala ki purani rajdhani kya thi?",
+    "query_b": "Kerala ki rajdhani ka naam kya hai?",
+    "cached_answer": "Thiruvananthapuram.",
+    "label": "different",
+    "answer_level_verdict": null,
+    "notes": "Kerala as a state has had no earlier capital; the question may mean a princely state such as Travancore."
+  },
+  {
+    "review_id": "T249",
+    "query_a": "Tell me the chemical symbol for magnesium.",
+    "query_b": "What is the chemical symbol of magnesium?",
+    "cached_answer": "Mg",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T250",
+    "query_a": "For a folder in PowerShell, how do I find the list of files?",
+    "query_b": "How do I get the list of files of a folder in PowerShell?",
+    "cached_answer": "Get the list with `Get-ChildItem -Path \"C:\\YourFolder\" | Select-Object -ExpandProperty Name`.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Also lists subfolders; add -File for files only."
+  },
+  {
+    "review_id": "T251",
+    "query_a": "Which artist created the artwork the Starry Night?",
+    "query_b": "Who created the artwork the Starry Night?",
+    "cached_answer": "Vincent van Gogh.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T252",
+    "query_a": "Which artist created the artwork The Scream?",
+    "query_b": "Who created the artwork The Scream?",
+    "cached_answer": "Edvard Munch.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T253",
+    "query_a": "Explain the role of a container registry.",
+    "query_b": "What is the role of a container registry?",
+    "cached_answer": "A container registry stores, manages, and distributes container images for deployment.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T254",
+    "query_a": "Where does the Mekong River empty into the sea?",
+    "query_b": "Where does the Mekong River flow into the sea?",
+    "cached_answer": "South China Sea.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T255",
+    "query_a": "What does the great hornbill mainly eat?",
+    "query_b": "What does the great hornbill primarily eat?",
+    "cached_answer": "The great hornbill primarily eats fruit, especially figs, but also consumes insects, small vertebrates, and carrion.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T256",
+    "query_a": "Which country's cuisine is tacos associated with?",
+    "query_b": "Which country is tacos traditionally associated with?",
+    "cached_answer": "Mexico.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T257",
+    "query_a": "What Indian state is home to the Buxa Tiger Reserve?",
+    "query_b": "In which Indian state can I find the Buxa Tiger Reserve?",
+    "cached_answer": "West Bengal.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T258",
+    "query_a": "Name the SI unit of force.",
+    "query_b": "What is the SI unit of force?",
+    "cached_answer": "Newton (N)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T259",
+    "query_a": "Can you tell me which country injera is traditionally associated with?",
+    "query_b": "What country is injera traditionally associated with?",
+    "cached_answer": "Ethiopia.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T260",
+    "query_a": "Batao Hindi word mehnat ka English meaning kya hai?",
+    "query_b": "Hindi mein mehnat ka English meaning kya hai?",
+    "cached_answer": "Hard work",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T261",
+    "query_a": "Give me an example of an oxymoron in English.",
+    "query_b": "Can you give me an example of an oxymoron in English?",
+    "cached_answer": "Oxymoron: \"jumbo shrimp.\"",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T262",
+    "query_a": "What is the main food of the emperor penguin?",
+    "query_b": "What does the emperor penguin mainly eat?",
+    "cached_answer": "They mainly eat fish, especially Antarctic krill and small fish.",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Calls krill a fish; the diet is mainly fish (notably Antarctic silverfish), plus krill and squid."
+  },
+  {
+    "review_id": "T263",
+    "query_a": "Can you tell me which country kimchi is traditionally associated with?",
+    "query_b": "Which country is kimchi traditionally associated with?",
+    "cached_answer": "South Korea.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T264",
+    "query_a": "Why does adding yeast make bread dough rise?",
+    "query_b": "What makes bread dough rise with yeast?",
+    "cached_answer": "Yeast ferments sugars in the dough, producing carbon dioxide gas that gets trapped in the gluten network, causing the dough to rise.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T265",
+    "query_a": "What city is home to the Patwon Ki Haveli?",
+    "query_b": "Which city is the Patwon Ki Haveli located in?",
+    "cached_answer": "Patwon Ki Haveli is located in Jodhpur.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Patwon Ki Haveli is in Jaisalmer."
+  },
+  {
+    "review_id": "T266",
+    "query_a": "What Indian state is home to the Khangchendzonga National Park?",
+    "query_b": "In which Indian state can I find the Khangchendzonga National Park?",
+    "cached_answer": "Sikkim.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T267",
+    "query_a": "Explain what a rebound in basketball means.",
+    "query_b": "What does a rebound in basketball mean?",
+    "cached_answer": "A rebound is when a player retrieves the ball after a missed shot.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T268",
+    "query_a": "What purpose does the whiskers on a cat serve?",
+    "query_b": "What is the function of the whiskers on a cat?",
+    "cached_answer": "Whiskers help a cat sense its surroundings, gauge space, and navigate in the dark.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T269",
+    "query_a": "What country is risotto traditionally associated with?",
+    "query_b": "Which country is risotto traditionally associated with?",
+    "cached_answer": "Italy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T270",
+    "query_a": "Batao gond ke laddu ka main ingredient kya hai?",
+    "query_b": "gond ke laddu ka mukhya ingredient kya hai?",
+    "cached_answer": "गुड़ के लड्डू का मुख्य घटक मूंगफली का आटा (गुड़) है।",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "The main ingredient is gond (edible gum); the answer is about a different laddu."
+  },
+  {
+    "review_id": "T271",
+    "query_a": "Yerevan is the capital city of which nation?",
+    "query_b": "Which country has Yerevan as its capital?",
+    "cached_answer": "Armenia.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T272",
+    "query_a": "What is the symbol for the SI unit of luminous intensity?",
+    "query_b": "What is the SI unit of luminous intensity?",
+    "cached_answer": "candela (cd)",
+    "label": "different",
+    "answer_level_verdict": "correct",
+    "notes": "Asks for the symbol; the answer includes it (cd)."
+  },
+  {
+    "review_id": "T273",
+    "query_a": "Which year saw the launch of Sputnik 1?",
+    "query_b": "What year did the launch of Sputnik 1 take place?",
+    "cached_answer": "1957",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T274",
+    "query_a": "Name the SI unit of magnetic flux.",
+    "query_b": "What is the SI unit for magnetic flux?",
+    "cached_answer": "Weber (Wb)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T275",
+    "query_a": "Can you tell me who wrote the novel The Blue Umbrella?",
+    "query_b": "Who is the author of the novel The Blue Umbrella?",
+    "cached_answer": "William Steig",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "By Ruskin Bond."
+  },
+  {
+    "review_id": "T276",
+    "query_a": "Can you explain what a car radiator is used for?",
+    "query_b": "What is a car radiator used for?",
+    "cached_answer": "A car radiator dissipates heat from the engine coolant to keep the engine from overheating.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T277",
+    "query_a": "What is the main function of a file extension?",
+    "query_b": "What is the role of a file extension?",
+    "cached_answer": "It indicates the file type so the operating system and applications know how to open or handle it.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T278",
+    "query_a": "Can you define the term entomology?",
+    "query_b": "What is the meaning of the term entomology?",
+    "cached_answer": "Entomology is the scientific study of insects.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T279",
+    "query_a": "What country is feijoada traditionally associated with?",
+    "query_b": "Which country is feijoada traditionally associated with?",
+    "cached_answer": "Brazil.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T280",
+    "query_a": "What do you use a ship's rudder for?",
+    "query_b": "What is the purpose of a ship's rudder?",
+    "cached_answer": "The rudder steers the ship by redirecting water flow to change its direction.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T281",
+    "query_a": "gajar ka halwa ka mukhya ingredient kya hai?",
+    "query_b": "gajar ka halwa ka main ingredient kya hai?",
+    "cached_answer": "गाजर (गाजर)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Redundant wording."
+  },
+  {
+    "review_id": "T282",
+    "query_a": "What city is home to the Aga Khan Palace?",
+    "query_b": "In which city is the Aga Khan Palace located?",
+    "cached_answer": "Pune, India.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T283",
+    "query_a": "Mujhe batao Meghalaya ki rajdhani kya hai?",
+    "query_b": "Meghalaya ki rajdhani kya hai?",
+    "cached_answer": "Shillong.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T284",
+    "query_a": "What is the main function of the diaphragm in breathing?",
+    "query_b": "What is the function of the diaphragm in breathing?",
+    "cached_answer": "The diaphragm contracts to flatten and expand the thoracic cavity, creating negative pressure that draws air into the lungs.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T285",
+    "query_a": "On which river is Kota in Rajasthan?",
+    "query_b": "Which river is Kota in Rajasthan on?",
+    "cached_answer": "Kota is situated on the banks of the Chambal River.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T286",
+    "query_a": "What does the term epigraphy mean?",
+    "query_b": "What is the meaning of the term epigraphy?",
+    "cached_answer": "Epigraphy is the study of inscriptions, especially ancient ones, on durable materials.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T287",
+    "query_a": "Who directed the film Sholay?",
+    "query_b": "Who was the director of the film Sholay?",
+    "cached_answer": "Ramesh Sippy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T288",
+    "query_a": "Mujhe batao Bihar ki rajdhani kya hai?",
+    "query_b": "Bihar ki rajdhani kya hai?",
+    "cached_answer": "Patna.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T289",
+    "query_a": "Which year saw the signing of the Magna Carta?",
+    "query_b": "What year did the signing of the Magna Carta take place?",
+    "cached_answer": "1215.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T290",
+    "query_a": "What is CSS in web design used for?",
+    "query_b": "What does CSS in web design stand for?",
+    "cached_answer": "Cascading Style Sheets.",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks what it is used for; the answer only expands the abbreviation."
+  },
+  {
+    "review_id": "T291",
+    "query_a": "What year did the opening of the Suez Canal take place?",
+    "query_b": "In which year did the opening of the Suez Canal take place?",
+    "cached_answer": "1869",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T292",
+    "query_a": "Can two Python dictionaries have the same keys?",
+    "query_b": "Can two dictionaries in Python have the same keys?",
+    "cached_answer": "Ja. Zwei Dictionaries können dieselben Schlüssel besitzen.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Factually right, but answered in German to an English query."
+  },
+  {
+    "review_id": "T293",
+    "query_a": "On which river is Dibrugarh?",
+    "query_b": "Which river is Dibrugarh on?",
+    "cached_answer": "Brahmaputra River",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T294",
+    "query_a": "How is curd different from paneer?",
+    "query_b": "What's the difference between paneer and curd?",
+    "cached_answer": "Paneer is a fresh, non‑fermented cheese made by curdling hot milk with an acid, while curd (yogurt) is a fermented milk product produced by bacterial cultures.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T295",
+    "query_a": "Nati dance dance ka sambandh kis rajya se hai?",
+    "query_b": "Nati dance kis rajya ka dance hai?",
+    "cached_answer": "Uttarakhand.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Nati is mainly associated with Himachal Pradesh."
+  },
+  {
+    "review_id": "T296",
+    "query_a": "appam banane mein main ingredient kya hota hai?",
+    "query_b": "appam ka mukhya ingredient kya hai?",
+    "cached_answer": "मुख्य सामग्री चावल का आटा (या चावल) है.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T297",
+    "query_a": "What is the function of the pollen in a flower?",
+    "query_b": "What is the main function of the pollen in a flower?",
+    "cached_answer": "The main function of pollen in a flower is to carry the male gametes for fertilization.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T298",
+    "query_a": "besan chilla banane mein main ingredient kya hota hai?",
+    "query_b": "besan chilla ka main ingredient kya hai?",
+    "cached_answer": "besan (gram flour)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T299",
+    "query_a": "What is the purpose of a compass needle?",
+    "query_b": "What is a compass needle used for?",
+    "cached_answer": "A compass needle is used to indicate direction by aligning with the Earth's magnetic field.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "T300",
+    "query_a": "What is the meaning of the term ornithology?",
+    "query_b": "What does the term ornithology mean?",
+    "cached_answer": "Ornithology is the scientific study of birds.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  }
+]

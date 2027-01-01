@@ -1,0 +1,73 @@
+{
+  "pairs": 256,
+  "labels": {
+    "equivalent": 121,
+    "different": 135
+  },
+  "query_shared_with_batch_01": 0,
+  "query_shared_with_training_files": 0,
+  "fixed": {
+    "configured": {
+      "served": 64,
+      "wrong": 12,
+      "wrong_rate": 0.1875
+    },
+    "shadow_step": {
+      "served": 64,
+      "wrong": 12,
+      "wrong_rate": 0.1875
+    },
+    "saved_start": {
+      "served": 61,
+      "wrong": 11,
+      "wrong_rate": 0.18032786885245902
+    },
+    "saved_step": {
+      "served": 62,
+      "wrong": 12,
+      "wrong_rate": 0.1935483870967742
+    }
+  },
+  "adaptive": {
+    "configured": {
+      "served": 64,
+      "incompatible": 12,
+      "wrong_rate": 0.1875,
+      "verifier_checks": 89,
+      "added": 0,
+      "removed": 0,
+      "added_incompatible": 0,
+      "descriptive_upper": 0.27980582144773714
+    },
+    "shadow_step": {
+      "served": 64,
+      "incompatible": 12,
+      "wrong_rate": 0.1875,
+      "verifier_checks": 89,
+      "added": 0,
+      "removed": 0,
+      "added_incompatible": 0,
+      "descriptive_upper": 0.27980582144773714
+    },
+    "saved_start": {
+      "served": 61,
+      "incompatible": 11,
+      "wrong_rate": 0.18032786885245902,
+      "verifier_checks": 79,
+      "added": 0,
+      "removed": 3,
+      "added_incompatible": 0,
+      "descriptive_upper": 0.27429839531071276
+    },
+    "saved_step": {
+      "served": 62,
+      "incompatible": 12,
+      "wrong_rate": 0.1935483870967742,
+      "verifier_checks": 81,
+      "added": 0,
+      "removed": 2,
+      "added_incompatible": 0,
+      "descriptive_upper": 0.28816812568477657
+    }
+  }
+}

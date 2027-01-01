@@ -8,9 +8,6 @@ propagated as a 5xx to the client except internal_error.
 Safety rule: on verifier or router failure, the fallback is ALWAYS
 Action.LARGE, never Action.SERVE. An unverifiable cache candidate is
 never served just because verification broke.
-
-Traceability: NFR-5, Detailed Design Doc Section 9
-Build Plan: Step 12
 """
 
 

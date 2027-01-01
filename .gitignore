@@ -72,7 +72,18 @@ scripts/data/router_model.pkl
 # Generated evaluation results
 eval/results/
 eval/outputs/
-experiments/
+eval/workloads/*.json
+# Track reproducible experiments. Keep raw runs and local databases private.
+/experiments/*
+!/experiments/*.py
+!/experiments/*.md
+!/experiments/config.json
+!/experiments/embedding_topics.txt
+!/experiments/evidence/
+!/experiments/evidence/*.json
+!/experiments/report.html
+!/experiments/template.html
+!/experiments/review_template.html
 
 # Jupyter
 .ipynb_checkpoints/
@@ -94,6 +105,12 @@ temp/
 
 # Documentation (design docs, notes - not for version control)
 docs/
+!docs/
+docs/*
+!docs/FINAL_EVALUATION.md
+!docs/TRAINING_AND_TUNING_GUIDE.md
+!docs/RESEARCH_REPORT.md
+!docs/PROJECT_OVERVIEW.md
 notes/
 # SQLite WAL files
 *.db-shm
@@ -101,3 +118,12 @@ notes/
 
 # Backup files
 *.backup
+
+# Local review inputs and database snapshots are not release assets.
+*.db.*-backup
+data/groups.before_*.json
+data/pairs/from_logs*.json
+data/pairs/to_label.json
+data/router_labels_v2_nobias.json
+.pytest_cache/
+.venv-frontend/

@@ -1,5 +1,5 @@
 """
-Step 2 definition of done: call both adapters with the same prompt,
+Smoke checks: call both adapters with the same prompt,
 print (text, tokens_in, tokens_out, cost_usd, latency_ms) for each.
 Confirm every call is written to data/recorded_outputs/.
 """

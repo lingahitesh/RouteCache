@@ -1,0 +1,10 @@
+﻿mode,correct,graded,accuracy_pct,retention_vs_always_large_pct,distinct_correct_of_15,repeats_correct_of_5,changed_correct_of_5,incorrect_cache_hits,total_cache_hits,provider_attempts,p50_ms,p95_ms,estimated_cost_usd,estimated_savings_vs_always_large_pct,previous_correct_of_20,previous_hits_of_20
+routecache_initial,20,20,100.0,100.0,15,5,5,0,6,14,581.91,942.09,0.000640875,39.18,20,5
+routecache_warm,20,20,100.0,100.0,15,5,5,0,20,0,32.99,320.76,0.0,100.0,20,17
+always_small,20,20,100.0,100.0,15,5,5,0,0,20,584.72,701.73,0.000599475,43.11,20,0
+always_large,20,20,100.0,100.0,15,5,5,0,0,20,506.84,650.93,0.00105375,0.0,20,0
+router_only,20,20,100.0,100.0,15,5,5,0,0,20,582.67,687.87,0.000837,20.57,20,0
+random,20,20,100.0,100.0,15,5,5,0,0,20,587.54,743.84,0.00071385,32.26,20,0
+exact,20,20,100.0,100.0,15,5,5,0,5,15,572.88,681.39,0.000650925,38.23,20,5
+unverified,15,20,75.0,75.0,10,5,0,5,15,5,33.86,695.91,0.000193875,81.6,15,15
+verified_fixed,20,20,100.0,100.0,15,5,5,0,6,14,618.26,1005.68,0.000632475,39.98,20,5

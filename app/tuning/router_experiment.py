@@ -1,16 +1,8 @@
-"""
-Which inputs can a router actually learn from? Cross-validated comparison on your own router labels.
+"""Compare query length, handcrafted features, embeddings and their combination.
 
-A single 80/20 split of a few hundred labels has only a handful of "large needed" queries in the test part, so its AUROC is
-mostly luck. Here every query is scored out-of-fold (5 folds, repeated with different shuffles), which uses all the labels.
-
-Feature sets compared:
-  length only            sanity floor: how far does "longer query = harder" go?
-  handcrafted (7)        what the router uses today (length, tokens, code, math, reasoning words, entities, risk flags)
-  embedding              the query's sentence embedding (you already compute one for the cache)
-  handcrafted+embedding  both
-Also reported: how well the answers' LENGTH RATIO alone predicts the label. That is not a query feature (it is only known after
-both models have answered); if it predicts the label very well, the judge is mostly rewarding the longer answer.
+Repeated cross-validation gives each query an out-of-fold prediction even
+when few queries require the large model. Answer length ratio is a separate
+diagnostic for judge bias because it is unavailable at routing time.
 """
 from __future__ import annotations
 

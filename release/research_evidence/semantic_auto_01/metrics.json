@@ -1,0 +1,348 @@
+{
+  "training": {
+    "validation_bce": [
+      0.26091697812080383,
+      0.23416203260421753,
+      0.22917988896369934,
+      0.2236005961894989,
+      0.2140408605337143,
+      0.20654909312725067,
+      0.20357435941696167,
+      0.21032190322875977,
+      0.2008940428495407,
+      0.19414766132831573,
+      0.20191210508346558,
+      0.18787610530853271,
+      0.18963903188705444,
+      0.19490104913711548,
+      0.18921932578086853,
+      0.18153594434261322,
+      0.19625847041606903,
+      0.18697577714920044,
+      0.19084206223487854,
+      0.18782168626785278
+    ],
+    "best_epoch": 16,
+    "seed": 51071,
+    "patience": 4,
+    "baseline": {
+      "auc": 0.9377185209297839,
+      "ap": 0.9141294769148535,
+      "bce": 1.20384681224823,
+      "threshold": 0.9999,
+      "true_accepts": 980,
+      "false_accepts": 122,
+      "guarded_true_accepts": 941,
+      "guarded_false_accepts": 88
+    },
+    "candidate": {
+      "auc": 0.9677026065779321,
+      "ap": 0.9663076564380599,
+      "bce": 0.2602081596851349,
+      "threshold": 0.9999,
+      "true_accepts": 4,
+      "false_accepts": 0,
+      "guarded_true_accepts": 2,
+      "guarded_false_accepts": 0
+    }
+  },
+  "calibration": {
+    "validation": {
+      "cutoff": 0.9124621152877808,
+      "accepted": 810,
+      "wrong": 9,
+      "error_rate": 0.011111111111111112,
+      "upper95": 0.019002711460307877
+    },
+    "test": {
+      "cutoff": 0.9124621152877808,
+      "accepted": 639,
+      "wrong": 5,
+      "error_rate": 0.00782472613458529,
+      "upper95": 0.015986704271577782
+    },
+    "checkpoint_checks": 8
+  },
+  "embeddings": {
+    "all-MiniLM-L6-v2": {
+      "dimensions": 384,
+      "encode_seconds": 5.194999300001655,
+      "source_count": 192,
+      "query_count": 576,
+      "correct_first": 522,
+      "recall_at_1": 0.90625,
+      "recall_at_5": 0.9982638888888888,
+      "incorrect_top_above_floor": 19,
+      "negative_median": 0.806492805480957,
+      "positive_median": 0.8551971912384033,
+      "auc": 0.6425005123939043
+    },
+    "all-mpnet-base-v2": {
+      "dimensions": 768,
+      "encode_seconds": 33.93718119998812,
+      "source_count": 192,
+      "query_count": 576,
+      "correct_first": 528,
+      "recall_at_1": 0.9166666666666666,
+      "recall_at_5": 1.0,
+      "incorrect_top_above_floor": 14,
+      "negative_median": 0.7784608602523804,
+      "positive_median": 0.8485195636749268,
+      "auc": 0.6809187524112654
+    }
+  },
+  "historical_replay": {
+    "baseline": {
+      "cutoff": 0.9999,
+      "accepted": 397,
+      "wrong": 0,
+      "error_rate": 0.0,
+      "upper95": 0.006770038054842931
+    },
+    "candidate": {
+      "cutoff": 0.9124621152877808,
+      "accepted": 289,
+      "wrong": 0,
+      "error_rate": 0.0,
+      "upper95": 0.009276548196081999
+    }
+  },
+  "development": {
+    "scope": "offline fixed-threshold pair check only",
+    "thresholds": [
+      0.82,
+      1.0
+    ],
+    "sha256": "45807422df9b28b38320f605051d83b25ba42db55a0bd8b1c6492c903c9f4e68",
+    "pairs": {
+      "equivalent": 239,
+      "different": 168
+    },
+    "ceiling": 0.02,
+    "status": "ok",
+    "served": 239,
+    "wrong": 0,
+    "wrong_rate": 0.0,
+    "upper": 0.011195521501791279
+  },
+  "control": {
+    "scope": "synthetic control test, real development canary, separate historical audit",
+    "audit": [
+      [
+        400,
+        3
+      ],
+      [
+        400,
+        18
+      ]
+    ],
+    "startup_seconds": 223.9589673000155,
+    "initial": {
+      "mode": "auto",
+      "paused": false,
+      "review_metric": "semantic",
+      "thresholds": {
+        "t_low": 0.82,
+        "t_high": 1.0
+      },
+      "ceiling": 0.02,
+      "canary": {
+        "status": "ok",
+        "served": 239,
+        "wrong": 0,
+        "wrong_rate": 0.0,
+        "upper": 0.011195521501791279
+      },
+      "new_observations": 0,
+      "retune_every": 50,
+      "window": 3000,
+      "semantic_reviews": {
+        "reviewed": 0,
+        "failures": 0,
+        "rate": null,
+        "upper95": null,
+        "status": "unreviewed"
+      },
+      "answer_reviews": {
+        "reviewed": 0,
+        "failures": 0,
+        "rate": null,
+        "upper95": null,
+        "status": "unreviewed"
+      }
+    },
+    "higher": {
+      "mode": "auto",
+      "paused": false,
+      "review_metric": "semantic",
+      "thresholds": {
+        "t_low": 0.847,
+        "t_high": 1.0
+      },
+      "ceiling": 0.02,
+      "canary": {
+        "status": "ok",
+        "served": 239,
+        "wrong": 0,
+        "wrong_rate": 0.0,
+        "upper": 0.011195521501791279
+      },
+      "new_observations": 0,
+      "retune_every": 50,
+      "window": 3000,
+      "semantic_reviews": {
+        "reviewed": 0,
+        "failures": 0,
+        "rate": null,
+        "upper95": null,
+        "status": "unreviewed"
+      },
+      "answer_reviews": {
+        "reviewed": 0,
+        "failures": 0,
+        "rate": null,
+        "upper95": null,
+        "status": "unreviewed"
+      }
+    },
+    "lower": {
+      "mode": "auto",
+      "paused": false,
+      "review_metric": "semantic",
+      "thresholds": {
+        "t_low": 0.842,
+        "t_high": 1.0
+      },
+      "ceiling": 0.02,
+      "canary": {
+        "status": "ok",
+        "served": 239,
+        "wrong": 0,
+        "wrong_rate": 0.0,
+        "upper": 0.011195521501791279
+      },
+      "new_observations": 0,
+      "retune_every": 50,
+      "window": 3000,
+      "semantic_reviews": {
+        "reviewed": 0,
+        "failures": 0,
+        "rate": null,
+        "upper95": null,
+        "status": "unreviewed"
+      },
+      "answer_reviews": {
+        "reviewed": 0,
+        "failures": 0,
+        "rate": null,
+        "upper95": null,
+        "status": "unreviewed"
+      }
+    },
+    "loss": {
+      "t_low": 0.82,
+      "t_high": 1.0,
+      "applied": true,
+      "reason": "rollback",
+      "info": {
+        "cause": "canary_unavailable",
+        "previous": [
+          0.842,
+          1.0
+        ]
+      }
+    },
+    "paused": {
+      "mode": "auto",
+      "paused": true,
+      "review_metric": "semantic",
+      "thresholds": {
+        "t_low": 0.82,
+        "t_high": 1.0
+      },
+      "ceiling": 0.02,
+      "canary": {
+        "status": "canary_unavailable"
+      },
+      "new_observations": 0,
+      "retune_every": 50,
+      "window": 3000,
+      "semantic_reviews": {
+        "reviewed": 0,
+        "failures": 0,
+        "rate": null,
+        "upper95": null,
+        "status": "unreviewed"
+      },
+      "answer_reviews": {
+        "reviewed": 0,
+        "failures": 0,
+        "rate": null,
+        "upper95": null,
+        "status": "unreviewed"
+      }
+    }
+  },
+  "smoke": {
+    "home_status": 200,
+    "usage_example": true,
+    "ready_status": 200,
+    "ready": {
+      "status": "ok",
+      "cache": "empty",
+      "components": {
+        "errors": {},
+        "verifier": "ready"
+      },
+      "models": [
+        "small",
+        "large",
+        "judge1",
+        "judge2"
+      ]
+    },
+    "generation_calls": 0,
+    "tuning": {
+      "mode": "auto",
+      "paused": false,
+      "review_metric": "semantic",
+      "thresholds": {
+        "t_low": 0.82,
+        "t_high": 1.0
+      },
+      "ceiling": 0.02,
+      "canary": {
+        "status": "ok",
+        "served": 239,
+        "wrong": 0,
+        "wrong_rate": 0.0,
+        "upper": 0.011195521501791279
+      },
+      "new_observations": 0,
+      "retune_every": 50,
+      "window": 3000,
+      "semantic_reviews": {
+        "reviewed": 0,
+        "failures": 0,
+        "rate": null,
+        "upper95": null,
+        "status": "unreviewed"
+      },
+      "answer_reviews": {
+        "reviewed": 0,
+        "failures": 0,
+        "rate": null,
+        "upper95": null,
+        "status": "unreviewed"
+      }
+    }
+  },
+  "SHA256": {
+    "contrast_sets.json": "c7d951f6f1109e2e1ce97c51cea0c97c75715cf27e467e385b44580e4a6b353e",
+    "train.json": "144555cb7fa5fdba6c2075ec6a84b4de57aeb3ed8cbae9c3934035e47405fe26",
+    "validation.json": "1b47a88045d9c6a49332d0cbbacfd6073fd46b0d6fa9b1ed3322e7bd0c0041da",
+    "test.json": "0958478b3bca9da230620b77dcd608c97beb22dd827354d978334b769a5fe588",
+    "model.safetensors": "5ea3109b33959f03a3bb57add4150af363e8431f53f810efce2db744d3cc1644"
+  }
+}

@@ -3,8 +3,9 @@ Offline front-end for the threshold tuner. Run from the project root.
 
   python scripts/tune_thresholds.py status
   python scripts/tune_thresholds.py propose [--window 3000]       # dry run, changes nothing
-  python scripts/tune_thresholds.py apply                          # records an applied row; server restores it on restart (mode=auto)
-  python scripts/tune_thresholds.py seed-pairs eval/stress_sets/adversarial_pairs.json   # needs the embedding + verifier models
+  python scripts/tune_thresholds.py rollback                       # stopped worker: reset and pause auto
+  python scripts/tune_thresholds.py resume                         # stopped worker: clear pause at configured baseline
+  python scripts/tune_thresholds.py seed-pairs data/calibration_seed_pairs.json
   python scripts/tune_thresholds.py router [--miss-penalty 0.001]  # router threshold from data/router_labels.json
 
 Use --db/--t-low/--t-high to skip loading config.yaml.
@@ -28,48 +29,54 @@ def load_base(a):
     return a.db or cfg.logging.db_path, cfg.cache.t_low, cfg.cache.t_high, cfg.decision.wrong_hit_ceiling, cfg
 
 
-def current(store, low, high):
-    return store.latest_applied() or (low, high)
-
-
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["status", "propose", "apply", "seed-pairs", "router"])
+    ap.add_argument("cmd", choices=["status", "propose", "apply", "rollback", "resume", "seed-pairs", "router"])
     ap.add_argument("path", nargs="?")
     ap.add_argument("--db"); ap.add_argument("--t-low", type=float); ap.add_argument("--t-high", type=float)
     ap.add_argument("--window", type=int, default=3000)
     ap.add_argument("--miss-penalty", type=float, default=0.001)
     a = ap.parse_args()
+    if a.cmd == "apply":
+        ap.error("Unchecked manual settings cannot be applied. Use propose for a preview.")
+    if a.cmd == "seed-pairs":
+        from app.pair_schema import development_pairs
+        if not a.path:
+            raise ValueError("seed-pairs requires an explicit development dataset path")
+        pairs_path = Path(a.path)
+        pairs = development_pairs(pairs_path)
     db, low0, high0, ceiling, cfg = load_base(a)
-    store = TuningStore(db)
+    store = TuningStore(db, semantic_only=bool(cfg and cfg.tuning.review_metric == "semantic"))
     P = TuneParams(ceiling=ceiling)
-    low, high = current(store, low0, high0)
+    low, high = low0, high0
 
-    if a.cmd == "status":
-        print("current  t_low=%.3f t_high=%.3f  (config: %.3f / %.3f)" % (low, high, low0, high0))
+    if a.cmd in ("rollback", "resume"):
+        change = store.last_change()
+        if a.cmd == "resume" and (not change or change[1] != "rollback"):
+            ap.error("No rollback pause to clear")
+        store.save_history(low, high, "manual", a.cmd, {"cause": "operator"}, True)
+        print("Recorded", a.cmd, "at the configured baseline. Restart the worker to take effect.")
+    elif a.cmd == "status":
+        print("configured  t_low=%.3f t_high=%.3f" % (low, high))
+        print("review metric:", "semantic" if store.semantic_only else "answer")
+        print("pair reviews (total, mismatches):", store.reviewed_pairs(0, a.window))
+        print("answer reviews (total, failures):", store.reviewed_hits(0, a.window, pair_fallback=False))
+        change = store.last_change()
+        print("automatic tuning paused by rollback:", bool(change and change[1] == "rollback"))
         print("labels by source:", store.counts_by_source() or "none yet")
         for h in store.history(10):
             print("  ", h)
-    elif a.cmd in ("propose", "apply"):
+    elif a.cmd == "propose":
+        print("Preview from configured thresholds, before automatic safety checks")
         obs = store.observations(a.window)
         prop = propose(obs, low, high, P)
         nl, nh = next_thresholds(prop, low, high, P)
         print(json.dumps(prop.info, indent=2))
         print("target   t_low=%.3f t_high=%.3f" % (prop.t_low, prop.t_high))
         print("one step t_low=%.3f t_high=%.3f  (rate-limited)" % (nl, nh))
-        if a.cmd == "apply":
-            store.save_history(nl, nh, "manual", "cli_apply", prop.info, True)
-            print("recorded as applied; restart the server with tuning.mode=auto to load it")
     elif a.cmd == "seed-pairs":
-        if not a.path:
-            raise ValueError("seed-pairs requires an explicit development dataset path")
-        pairs_path = Path(a.path)
-        if "eval/stress_sets" in pairs_path.as_posix():
-            raise ValueError("The held-out eval stress set cannot seed tuning observations")
         from app.embeddings.embedder import Embedder
-        from app.verifier import create_verifier
-        emb, ver = Embedder(), create_verifier()
-        pairs = json.load(open(pairs_path, encoding="utf-8"))
+        emb = Embedder()
         import numpy as np
         for i, p in enumerate(pairs):
             sim = float(np.dot(emb.embed(p["query_a"]), emb.embed(p["query_b"])))

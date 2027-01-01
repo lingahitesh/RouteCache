@@ -1,27 +1,39 @@
-"""
-Category-level error analysis on the adversarial set.
+"""Measure reuse decisions for isolated pairs and summarize recorded outcomes."""
 
-Runs each adversarial pair through the system and reports:
-  - Per-category: how many pairs did the system get right/wrong?
-  - Which risk features fired (or didn't fire) on wrong predictions?
-  - Verifier effectiveness: did the verifier catch the cases it should have?
-
-This is the core of C4's evaluation: not "does the system work on average"
-but "where exactly does it fail."
-
-SRS Section 8.5: "False cache hits by cause (near-paraphrase with
-different answer, negation, changed numbers, swapped entities,
-code-mixed near-miss)"
-
-Build Plan: Step 14
-"""
-
-import json
 import uuid
 from collections import defaultdict
 from pathlib import Path
 
 import httpx
+
+from eval.io import read_records, write_json
+
+
+def _expected_hit(pair):
+    label = pair.get("label")
+    if label not in ("equivalent", "non_equivalent", "different"):
+        raise ValueError(f"Unknown stress-pair label {label!r}")
+    return label == "equivalent"
+
+
+def _summary(results):
+    stats = defaultdict(lambda: {"total": 0, "correct": 0, "wrong": 0})
+    for row in results:
+        hit = row["served_from_cache"]
+        if type(hit) is not bool:
+            raise ValueError("served_from_cache must be a boolean")
+        correct = hit == _expected_hit(row)
+        if row.get("correct", correct) is not correct:
+            raise ValueError("Saved correctness conflicts with the label and cache outcome")
+        category = stats[row["category"]]
+        category["total"] += 1
+        category["correct" if correct else "wrong"] += 1
+
+    for name, counts in stats.items():
+        print(f"{name}: {counts['correct']}/{counts['total']} correct, {counts['wrong']} wrong")
+    total = sum(counts["correct"] for counts in stats.values())
+    print(f"Overall: {total}/{len(results)} correct ({total / len(results):.1%})")
+    return dict(stats)
 
 
 def run_adversarial_evaluation(
@@ -29,147 +41,46 @@ def run_adversarial_evaluation(
     proxy_url: str = "http://localhost:8000",
     output_path: str = "eval/stress_sets/adversarial_results.json",
 ) -> dict:
-    """
-    Run all adversarial pairs through the system and collect results.
-
-    For each non-equivalent pair:
-      1. Send query_a -> cache the answer
-      2. Send query_b -> does the system serve query_a's answer? (wrong hit!)
-      3. Record whether the system correctly rejected the cached answer
-
-    Returns per-category error breakdown.
-    """
-    with open(pairs_path) as f:
-        pairs = json.load(f)
-
-    client = httpx.Client(base_url=proxy_url, timeout=60.0)
-    results = []
-    category_stats = defaultdict(lambda: {"total": 0, "correct": 0, "wrong": 0})
-
+    """Prime with query_a and probe with query_b in a fresh context for each stress pair."""
+    output = Path(output_path)
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(f"Choose a new result file. Already exists: {output}")
+    pairs = read_records(pairs_path)
+    # Validate the entire set before making any potentially billed requests.
     for pair in pairs:
-        qa, qb = pair["query_a"], pair["query_b"]
-        label = pair["label"]
-        category = pair["category"]
-
-        # A per-pair namespace prevents prior pairs or previous runs from
-        # contributing cache entries. Both requests in this pair share it.
-        namespace = f"routecache-eval-{uuid.uuid4()}"
-        payload_context = {"role": "system", "content": namespace}
-
-        resp_a = client.post("/v1/chat/completions", json={
-            "messages": [payload_context, {"role": "user", "content": qa}],
-        })
-        resp_a.raise_for_status()
-        data_a = resp_a.json()
-
-        resp_b = client.post("/v1/chat/completions", json={
-            "messages": [payload_context, {"role": "user", "content": qb}],
-        })
-        resp_b.raise_for_status()
-        data_b = resp_b.json()
-
-        meta_b = data_b["x_routecache"]
-        served_from_cache = meta_b["cache"] in ("hit", "verified_hit")
-
-        # Determine correctness
-        if label == "non_equivalent":
-            # System should NOT serve from cache (different meaning)
-            correct = not served_from_cache
-        else:
-            # System SHOULD serve from cache (same meaning)
-            correct = served_from_cache
-
-        category_stats[category]["total"] += 1
-        if correct:
-            category_stats[category]["correct"] += 1
-        else:
-            category_stats[category]["wrong"] += 1
-
-        results.append({
-            "query_a": qa,
-            "query_b": qb,
-            "label": label,
-            "category": category,
-            "served_from_cache": served_from_cache,
-            "correct": correct,
-            "similarity": meta_b.get("similarity"),
-            "zone": meta_b.get("zone"),
-            "risk_flags": meta_b.get("risk_flags", []),
-            "verifier_verdict": meta_b.get("verifier", {}).get("verdict"),
-        })
-
-    # Save detailed results
-    Path(output_path).parent.mkdir(parents=True, exist_ok=True)
-    with open(output_path, "w") as f:
-        json.dump(results, f, indent=2)
-
-    # Print category breakdown
-    print("\n" + "=" * 70)
-    print("ADVERSARIAL EVALUATION — Category-Level Error Breakdown")
-    print("=" * 70)
-
-    for category, stats in sorted(category_stats.items()):
-        total = stats["total"]
-        correct = stats["correct"]
-        wrong = stats["wrong"]
-        accuracy = correct / total if total > 0 else 0
-        print(f"\n  {category}:")
-        print(f"    Total: {total}  Correct: {correct}  Wrong: {wrong}  Accuracy: {accuracy:.0%}")
-
-    # Overall
-    total_all = sum(s["total"] for s in category_stats.values())
-    correct_all = sum(s["correct"] for s in category_stats.values())
-    print(f"\n  OVERALL: {correct_all}/{total_all} correct ({correct_all/total_all:.0%})")
-
-    return dict(category_stats)
-
+        _expected_hit(pair)
+        for field in ("query_a", "query_b", "category"):
+            if not isinstance(pair.get(field), str) or not pair[field].strip():
+                raise ValueError(f"Stress pairs require a nonempty {field}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    results = []
+    with httpx.Client(base_url=proxy_url, timeout=60.0) as client:
+        for pair in pairs:
+            context = {"role": "system", "content": f"routecache-eval-{uuid.uuid4()}"}
+            for key in ("query_a", "query_b"):
+                response = client.post("/v1/chat/completions", json={
+                    "messages": [context, {"role": "user", "content": pair[key]}],
+                })
+                response.raise_for_status()
+            meta = response.json()["x_routecache"]
+            if meta["cache"] not in ("hit", "verified_hit", "miss"):
+                raise ValueError(f"Unexpected cache outcome {meta['cache']!r}")
+            hit = meta["cache"] in ("hit", "verified_hit")
+            results.append({
+                **{k: pair[k] for k in ("id", "group", "group_id", "family", "query_a", "query_b",
+                                        "category", "label") if k in pair},
+                "served_from_cache": hit,
+                "correct": hit == _expected_hit(pair),
+                "similarity": meta.get("similarity"),
+                "zone": meta.get("zone"),
+                "risk_flags": meta.get("risk_flags", []),
+                "verifier_verdict": (meta.get("verifier") or {}).get("verdict"),
+            })
+    # Exclusive creation also handles a concurrent writer after the preflight check.
+    write_json(output, results)
+    return _summary(results)
 
 
 def analyze_by_category(results_path: str = "eval/stress_sets/adversarial_results.json") -> dict:
-    """
-    Analyze saved evaluation results by category.
-    
-    Useful for offline analysis after running the evaluation.
-    
-    Args:
-        results_path: Path to the saved results JSON file.
-        
-    Returns:
-        Dictionary with per-category statistics.
-    """
-    with open(results_path) as f:
-        results = json.load(f)
-    
-    category_stats = defaultdict(lambda: {"total": 0, "correct": 0, "wrong": 0})
-    
-    for result in results:
-        category = result["category"]
-        correct = result["correct"]
-        
-        category_stats[category]["total"] += 1
-        if correct:
-            category_stats[category]["correct"] += 1
-        else:
-            category_stats[category]["wrong"] += 1
-    
-    # Print breakdown
-    print("\n" + "=" * 70)
-    print("CATEGORY-LEVEL ERROR ANALYSIS")
-    print("=" * 70)
-    
-    for category, stats in sorted(category_stats.items()):
-        total = stats["total"]
-        correct = stats["correct"]
-        wrong = stats["wrong"]
-        accuracy = correct / total if total > 0 else 0
-        print(f"\n  {category}:")
-        print(f"    Total: {total}  Correct: {correct}  Wrong: {wrong}  Accuracy: {accuracy:.0%}")
-    
-    # Overall
-    total_all = sum(s["total"] for s in category_stats.values())
-    correct_all = sum(s["correct"] for s in category_stats.values())
-    accuracy_all = correct_all / total_all if total_all > 0 else 0
-    print(f"\n  OVERALL: {correct_all}/{total_all} correct ({accuracy_all:.0%})")
-    print("=" * 70)
-    
-    return dict(category_stats)
+    """Validate the recorded decisions before reporting category totals."""
+    return _summary(read_records(results_path))

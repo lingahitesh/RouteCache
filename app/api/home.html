@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RouteCache · API guide</title>
+<style>
+:root{color-scheme:light;--ink:#172b2a;--muted:#546966;--line:#d9e3df;--green:#176d53}
+*{box-sizing:border-box}body{margin:0;background:#f6f8f5;color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:36px 26px 60px}
+nav{display:flex;justify-content:space-between;gap:24px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}
+nav strong{font-size:22px;letter-spacing:-1px}a{color:var(--green);text-underline-offset:4px}
+.links{display:flex;gap:24px;flex-wrap:wrap}.hero{padding:62px 0 42px;max-width:800px}
+.eyebrow{color:var(--green);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(36px,6vw,60px);letter-spacing:-2px;line-height:1.12;margin:18px 0 22px}
+.lead{font-size:19px;color:var(--muted);max-width:710px}
+.button{display:inline-block;background:var(--green);color:white;padding:10px 20px;border-radius:6px;text-decoration:none;margin:12px 12px 0 0}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}
+section{background:white;border:1px solid var(--line);border-radius:10px;padding:26px;min-width:0}
+h2{font-size:21px;margin:0 0 12px;letter-spacing:-.4px}h3{font-size:16px;margin:24px 0 8px}
+p{margin:8px 0 16px}pre{background:#172b2a;color:#e2f3eb;padding:20px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.7}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}p code,li code,td code{background:#edf3ef;padding:2px 4px;border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:11px 0;vertical-align:top;border-bottom:1px solid var(--line)}td:first-child{width:43%;padding-right:12px}
+.note{color:var(--muted);font-size:14px}details{margin-top:18px}summary{cursor:pointer;color:var(--green);font-weight:600}
+footer{padding-top:28px;color:var(--muted);font-size:13px}a:focus-visible,summary:focus-visible{outline:3px solid #db9a2c;outline-offset:5px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding-top:38px}nav{align-items:flex-start}.links{gap:12px}section{padding:20px}}
+</style>
+</head>
+<body><main>
+<nav aria-label="Main navigation"><strong>RouteCache<span style="color:#176d53">.</span></strong><div class="links"><a href="/docs">API docs</a><a href="/ready">Readiness</a><a href="/health">Health</a></div></nav>
+<header class="hero"><div class="eyebrow">Semantic cache &amp; model routing</div>
+<h1>Reuse answers.<br>Route the rest.</h1>
+<p class="lead">Send a chat request to one endpoint. RouteCache checks whether a cached answer can be reused, verifies nonidentical candidates, and routes misses to a small or large language model.</p>
+<a class="button" href="/docs">Explore the API →</a><a href="#quickstart">See a request example</a>
+</header>
+<div class="grid">
+<section id="quickstart"><h2>Your first request</h2>
+<p>Send a <code>POST</code> to <code>/v1/chat/completions</code>. Start with this JSON body:</p>
+<pre><code>{
+  "model": "auto",
+  "messages": [
+    {"role": "user", "content": "What is a Python list?"}
+  ],
+  "temperature": 0,
+  "x_routecache": {
+    "bypass_cache": false
+  }
+}</code></pre>
+<details><summary>Run with curl</summary>
+<pre><code>curl http://127.0.0.1:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"auto","messages":[{"role":"user","content":"What is a Python list?"}],"temperature":0}'</code></pre>
+<p class="note">Use the address and port of your running server. This example uses Bash-style quoting.</p></details>
+<details><summary>Run with PowerShell</summary>
+<pre><code>$body = @{
+  model = "auto"
+  messages = @(@{
+    role = "user"
+    content = "What is a Python list?"
+  })
+  temperature = 0
+} | ConvertTo-Json -Depth 5
+
+Invoke-RestMethod `
+  -Uri "http://127.0.0.1:8000/v1/chat/completions" `
+  -Method Post -ContentType "application/json" `
+  -Body $body</code></pre></details>
+<p class="note">Submitting requests in the API docs or your client can call your configured provider and incur usage charges. This page sends no chat requests.</p>
+</section>
+<section><h2>Read the response</h2>
+<p>The answer is in <code>choices[0].message.content</code>. The <code>x_routecache</code> object explains how it was produced.</p>
+<table><tbody>
+<tr><td><code>cache</code></td><td><code>hit</code>, <code>verified_hit</code>, or <code>miss</code></td></tr>
+<tr><td><code>route</code></td><td>Cache, small model, or large model</td></tr>
+<tr><td><code>verifier</code></td><td>Verdict and score, when verification ran</td></tr>
+<tr><td><code>latency_ms</code></td><td>Total and component timings</td></tr>
+<tr><td><code>cost_usd</code></td><td>Estimated cost using configured prices</td></tr>
+</tbody></table>
+<h3>Request controls</h3>
+<p><code>bypass_cache: true</code> skips cache lookup. <code>force_model: "small"</code> or <code>"large"</code> selects a model and skips lookup. Provider fallback can still use the other model.</p>
+<p class="note">Fresh responses may still be stored. Streaming, tools and arbitrary model names are not supported by this API.</p>
+<h3>Check the service</h3>
+<p><a href="/ready">/ready</a> returns 200 when components are ready, including tested verifier inference. Otherwise it returns 503. <a href="/health">/health</a> provides diagnostic status. <a href="/metrics">/metrics</a> shows aggregate activity.</p>
+<p><a href="/v1/tuning/status">/v1/tuning/status</a> shows active cache thresholds, canary checks and separate question matching and answer quality reviews.</p>
+</section></div>
+<footer>RouteCache · Research prototype. Evaluation results and setup instructions are in the project README and release guide.</footer>
+</main></body></html>

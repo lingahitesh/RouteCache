@@ -1,16 +1,8 @@
 """
-FixedRulePolicy — the required baseline for FR-3.10.
+Rule-based cache policy with mandatory verification for nonidentical candidates.
 
-Simple rules:
-  - SERVE zone: serve directly (no cost comparison)
-  - VERIFY zone: always verify; serve if SAFE, else route to model
-  - MISS zone: route based on router score
-
-This is what makes the FR-3.9 vs. FR-3.10 comparison (RQ4) a policy
-swap, not a rewrite: both policies implement DecisionPolicy, and the
-route handler doesn't know which one is running.
-
-Build Plan: Step 11
+Eligible exact repeats can serve directly. Other candidates in an eligible
+similarity zone require SAFE; misses and rejected candidates use the router.
 """
 
 from config.config import load_config
@@ -26,7 +18,7 @@ class FixedRulePolicy:
     Fixed-rule decision policy (FR-3.10 baseline).
 
     No expected-cost comparison. No provenance override.
-    SERVE zone = serve. VERIFY zone = verify. MISS = route.
+    SERVE zone = exact-match serve or verify. VERIFY zone = verify. MISS = route.
     """
 
     def __init__(self):
@@ -47,7 +39,7 @@ class FixedRulePolicy:
         effective_t_high: float,
     ) -> DecisionTrace:
 
-        # ── MISS: route to model ──
+        # MISS: route to model
         if zone == "MISS" or candidate is None:
             p_large = self.router.predict(router_features)
             action = Action.LARGE if p_large >= self.router_threshold else Action.SMALL
@@ -61,8 +53,8 @@ class FixedRulePolicy:
                 router_score=p_large,
             )
 
-        # ── SERVE: serve directly ──
-        if zone == "SERVE":
+        # Similarity alone cannot justify skipping verification.
+        if zone == "SERVE" and router_features.raw_query == candidate.query:
             return DecisionTrace(
                 action=Action.SERVE,
                 zone="SERVE",
@@ -72,7 +64,7 @@ class FixedRulePolicy:
                 thresholds={"t_low": effective_t_low, "t_high": effective_t_high},
             )
 
-        # ── VERIFY: always verify in the band ──
+        # Verify both the VERIFY band and nonidentical SERVE-band candidates.
         verifier_result = self.verifier.check(
             new_query=router_features.raw_query,
             cached_query=candidate.query,
@@ -87,7 +79,7 @@ class FixedRulePolicy:
 
         return DecisionTrace(
             action=action,
-            zone="VERIFY",
+            zone=zone,
             similarity=candidate.similarity,
             risk_score=risk_score,
             risk_flags=risk_features.active_flags,

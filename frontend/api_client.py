@@ -31,7 +31,7 @@ MAX_CONTENT_CHARS = 20_000          # mirrors ChatMessage.content max_length in 
 MAX_MESSAGES = 100
 
 
-# ── errors ───────────────────────────────────────────────────────────
+# errors
 class ApiError(Exception):
     """The backend answered with an error, or could not be reached."""
 
@@ -56,8 +56,7 @@ class BackendTimeout(ApiError):
 
 class AnalyticsUnavailable(ApiError):
     def user_message(self) -> str:
-        return ("The server is running but has no analytics endpoints. Add the analytics router to "
-                "app/main.py (see INTEGRATION.md, Stage 1) and restart the server.")
+        return "Server reachable, but /v1/analytics is unavailable. Check the backend URL and version."
 
 
 def _error_text(resp: requests.Response) -> tuple[str, str]:
@@ -81,7 +80,7 @@ def _error_text(resp: requests.Response) -> tuple[str, str]:
     return str(detail)[:300], "error"
 
 
-# ── result types ─────────────────────────────────────────────────────
+# result types
 @dataclass
 class HealthStatus:
     state: str                       # "online" | "degraded" | "offline"
@@ -146,7 +145,7 @@ class ChatResult:
     def server_latency_ms(self) -> float | None: return self._m("latency_ms", "total")
 
 
-# ── client ───────────────────────────────────────────────────────────
+# client
 class RouteCacheClient:
     def __init__(self, base_url: str = DEFAULT_URL, timeout: float = 10.0,
                  chat_timeout: float = 90.0, retries: int = 1):
@@ -154,7 +153,7 @@ class RouteCacheClient:
         self._tls = threading.local()            # one Session per thread: safe to call from Qt workers
         self.set_base_url(base_url)
 
-    # -- configuration
+    # configuration
     def set_base_url(self, url: str) -> None:
         url = (url or DEFAULT_URL).strip().rstrip("/")
         if "://" not in url:
@@ -168,7 +167,7 @@ class RouteCacheClient:
             s.headers.update({"Accept": "application/json", "User-Agent": "RouteCache-Dashboard/1.0"})
         return s
 
-    # -- transport
+    # transport
     def _request(self, method: str, path: str, params: dict | None = None, body: dict | None = None,
                  timeout: float | None = None, retry: bool | None = None) -> Any:
         url = self.base_url + path
@@ -205,7 +204,7 @@ class RouteCacheClient:
     def _get(self, path: str, /, **params) -> Any:       # positional-only: `path` is also an analytics filter name
         return self._request("GET", path, params)
 
-    # -- connection state (never raises)
+    # connection state (never raises)
     def probe(self, timeout: float = 3.0) -> HealthStatus:
         t = time.perf_counter()
         try:
@@ -230,11 +229,11 @@ class RouteCacheClient:
         detail = "All components healthy" if state == "online" else f"Degraded: {errors}"
         return HealthStatus(state, detail, ms, h.get("cache"), h.get("models", []), errors, analytics)
 
-    # -- existing endpoints
+    # existing endpoints
     def health(self) -> dict: return self._get("/health")
     def metrics(self) -> dict: return self._get("/metrics")
 
-    # -- analytics
+    # analytics
     def meta(self) -> dict: return self._get("/v1/analytics/meta")
 
     def summary(self, last: int = 0, since: str | None = None, until: str | None = None) -> dict:
@@ -264,7 +263,7 @@ class RouteCacheClient:
     def cache(self, top: int = 10) -> dict: return self._get("/v1/analytics/cache", top=top)
     def thresholds(self, history: int = 100) -> dict: return self._get("/v1/analytics/thresholds", history=history)
 
-    # -- chat
+    # chat
     def chat(self, query: str | None = None, *, messages: Iterable[dict] | None = None, system: str | None = None,
              temperature: float = 0.0, bypass_cache: bool = False, force_model: str | None = None) -> ChatResult:
         """Send one chat request. Pass `query` (single turn) or a full `messages` list (multi-turn)."""
@@ -304,7 +303,7 @@ def status_latency(t0: float) -> float:
     return round((time.perf_counter() - t0) * 1000, 1)
 
 
-# ── live feed ────────────────────────────────────────────────────────
+# live feed
 class RequestFeed:
     """
     Incremental view of the request log for live charts.
@@ -344,7 +343,7 @@ class RequestFeed:
                 return out
 
 
-# ── self-check ───────────────────────────────────────────────────────
+# self-check
 _REQUIRED = {
     "meta": ["requests", "first_timestamp", "last_timestamp", "has_verifier_ran"],
     "summary": ["n", "warnings"],

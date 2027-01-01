@@ -19,6 +19,7 @@ import json
 import logging
 from bisect import bisect_right
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 from frontend import aggregations as agg
@@ -42,7 +43,7 @@ KPI_TITLES = ("RISK-FLAGGED REQUESTS", "MEAN RISK SCORE", "VERIFIER RAN", "VERIF
 RELEVANT_WARNINGS = ("unverified_borderline_serves", "verify_band_mostly_rejected", "no_wrong_hit_labels")
 
 
-# ── rows ─────────────────────────────────────────────────────────────
+# rows
 def slim_rows(items: list[dict]) -> list[dict]:
     """/requests rows reduced to what this page needs."""
     return [{"zone": it.get("zone"), "sim": it.get("similarity"), "flags": list(it.get("risk_flags") or []),
@@ -63,7 +64,7 @@ def band_of(sim: float) -> int:
     return bisect_right(BAND_EDGES, sim)
 
 
-# ── counting ─────────────────────────────────────────────────────────
+# counting
 def row_stats(rows: list[dict]) -> dict:
     """The counts behind the KPI cards and the data-quality notes."""
     risks = [r["risk"] for r in rows if r.get("risk") is not None]
@@ -116,7 +117,7 @@ def zone_rows(rows: list[dict]) -> list[list[str]]:
     return out + [line("All requests", rows)] if out else []
 
 
-# ── verifier by similarity, score histograms, donut ──────────────────
+# verifier by similarity, score histograms, donut
 def band_stats(rows: list[dict]) -> dict | None:
     """Verified requests per similarity band: approved vs rejected. None when no verified request has a similarity."""
     safe, bad = [0] * len(BAND_LABELS), [0] * len(BAND_LABELS)
@@ -164,7 +165,7 @@ def verdict_parts(summary: dict) -> list[dict]:
             dict(label="Rejected (unsafe)", color_key="bad", value=v.get("unsafe") or 0)]
 
 
-# ── KPI cards and data-quality notes ─────────────────────────────────
+# KPI cards and data-quality notes
 def risk_kpis(summary: dict, st: dict | None) -> list[dict]:
     """Six cards in KPI_TITLES order: value, sub, tone (None|warn), tooltip."""
     def card(value=NA, sub="", tone=None, tip=""):
@@ -213,7 +214,7 @@ def quality_items(summary: dict, st: dict | None) -> list[dict]:
     return items
 
 
-# ── page ─────────────────────────────────────────────────────────────
+# page
 class RiskVerificationPage(Page):
     key = "risk"
     title = "Risk & Verification"
@@ -243,18 +244,20 @@ class RiskVerificationPage(Page):
         self.vscore_card = ChartCard("Verifier score", "Score the verifier gave, by decision", min_height=300)
         self.band_card = ChartCard("Verifier decisions by similarity", "Approved and rejected candidates per similarity band", min_height=300)
         self.band_table = TableCard("Rejection rate by similarity", "Share of verified candidates rejected in each band",
-                                    ["Similarity", "Verified", "Approved", "Rejected", "Rejection rate"], right_aligned=(1, 2, 3, 4), min_height=250)
+                                    ["Similarity", "Verified", "Approved", "Rejected", "Rejection rate"], right_aligned=(1, 2, 3, 4))
         self.zone_card = TableCard("What happened in each cache zone", "Where requests ended up, by the zone their similarity fell in",
                                    ["Zone", "Requests", "Served from cache", "Verifier ran", "Rejected", "Went to a model"],
-                                   right_aligned=(1, 2, 3, 4, 5), min_height=220)
+                                   right_aligned=(1, 2, 3, 4, 5))
         self.flag_table = TableCard("Risk flags in detail", "Each flag against the verifier's decisions",
                                     ["Flag", "Fired", "% of requests", "Verifier ran", "Rejected", "Rejection rate"],
-                                    right_aligned=(1, 2, 3, 4, 5), min_height=260)
+                                    right_aligned=(1, 2, 3, 4, 5))
         for a, b in ((self.flag_card, self.risk_card), (self.verdict_card, self.vscore_card), (self.band_card, self.band_table)):
             row = QHBoxLayout()
             row.setSpacing(16)
             row.addWidget(a, 3)
             row.addWidget(b, 2)
+            if isinstance(b, TableCard):
+                row.setAlignment(b, Qt.AlignTop)
             lay.addLayout(row)
         for w in (self.zone_card, self.flag_table):
             lay.addWidget(w)
@@ -262,7 +265,7 @@ class RiskVerificationPage(Page):
         self.body_layout.setContentsMargins(24, 16, 16, 8)
         self.body_layout.addWidget(scroll_page(inner))
 
-    # ── data ────────────────────────────────────────────────────────
+    # data
     def fetch(self, client, settings):
         window = settings.analytics_window
         summary = client.summary(last=window)
@@ -280,7 +283,7 @@ class RiskVerificationPage(Page):
                            risk_hist=risk_hist(rows), vhist=verifier_hist(rows))
         return out
 
-    # ── drawing ─────────────────────────────────────────────────────
+    # drawing
     def render(self, d) -> None:
         sig = json.dumps(d, sort_keys=True, default=str)
         if sig == self._sig:

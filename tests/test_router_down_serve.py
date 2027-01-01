@@ -59,7 +59,7 @@ def decide(p, q, c, zone="SERVE"):
 
 def test_identical_question_is_served_without_a_router_or_verifier():
     p = policy()
-    t = decide(p, "What is a UUID?", cand("what is a uuid? "))
+    t = decide(p, "What is a UUID?", cand("What is a UUID?"))
     assert t.action == Action.SERVE and p.verifier.calls == 0
 
 
@@ -82,11 +82,39 @@ def test_verify_zone_still_runs_the_verifier_when_the_router_is_down():
     assert t2.action == Action.LARGE and p2.verifier.calls == 1 and t2.verifier_result.verdict == "UNSAFE"
 
 
-def test_large_tier_entries_are_unchanged():
+def test_large_tier_identical_entries_skip_verification():
     p = policy()
-    assert decide(p, "x", cand("y", source="large", sim=0.95)).action == Action.SERVE and p.verifier.calls == 0
+    assert decide(p, "x", cand("x", source="large", sim=0.95)).action == Action.SERVE and p.verifier.calls == 0
 
 
 def test_miss_zone_still_needs_the_router():
     with pytest.raises(RouterUnavailableError):
         decide(policy(), "x", None, zone="MISS")
+
+
+def test_case_sensitive_code_question_is_not_treated_as_identical():
+    p = policy("UNSAFE")
+    t = decide(p, '"A".islower()', cand('"a".islower()'))
+    assert t.action != Action.SERVE and p.verifier.calls == 1          # the verifier is asked, and it says no
+
+
+def test_identical_code_question_is_still_served_without_the_verifier():
+    p = policy("UNSAFE")
+    assert decide(p, '"a".islower()', cand('"a".islower()')).action == Action.SERVE and p.verifier.calls == 0
+
+
+def test_router_down_whitespace_change_requires_verification():
+    p = policy("UNSAFE")
+    trace = decide(p, 'len("a  b")', cand('len("a b")'))
+    assert trace.action == Action.LARGE and p.verifier.calls == 1
+
+
+@pytest.mark.parametrize("query,cached", [
+    ("Is A an uppercase letter?", "Is a an uppercase letter?"),
+    ("What is a UUID?", "what is a uuid?"),
+])
+def test_case_changes_in_prose_require_verification(query, cached):
+    p = policy("UNSAFE")
+    trace = decide(p, query, cand(cached, sim=0.9), zone="VERIFY")
+    assert trace.action == Action.LARGE
+    assert p.verifier.calls == 1

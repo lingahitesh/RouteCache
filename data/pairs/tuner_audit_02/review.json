@@ -1,0 +1,1811 @@
+[
+  {
+    "review_id": "S001",
+    "query_a": "A shirt marked Rs 840 is discounted by 25 percent. What's its sale price?",
+    "query_b": "A shirt marked Rs 840 has a 25 percent discount. What is the sale price?",
+    "cached_answer": "630 rupees",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S002",
+    "query_a": "What does the Python expression list(range(3, 12, 3)) return?",
+    "query_b": "What does the Python expression len(range(3, 12, 3)) return?",
+    "cached_answer": "3",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "list(...) returns [3, 6, 9]; 3 is the length."
+  },
+  {
+    "review_id": "S003",
+    "query_a": "Name the smallest bone of the human ear.",
+    "query_b": "What is the smallest bone in the human ear called?",
+    "cached_answer": "Stapes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S004",
+    "query_a": "What's the British English term for rotation opposite to clockwise?",
+    "query_b": "What is the opposite of clockwise rotation called in British English?",
+    "cached_answer": "The opposite of clockwise rotation is called anticlockwise.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S005",
+    "query_a": "What do I pay for a Rs 840 shirt after a 25 percent discount?",
+    "query_b": "A shirt marked Rs 840 has a 25 percent discount. What is the sale price?",
+    "cached_answer": "630 rupees",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S006",
+    "query_a": "Kaziranga National Park kis Indian state mein hai?",
+    "query_b": "Kis Indian state mein Kaziranga National Park hai?",
+    "cached_answer": "Assam.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S007",
+    "query_a": "Triton orbits what planet?",
+    "query_b": "Which planet has a moon called Triton?",
+    "cached_answer": "Neptune.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S008",
+    "query_a": "The red variety of corundum is which gemstone?",
+    "query_b": "Which precious stone is the red variety of the mineral corundum?",
+    "cached_answer": "Ruby.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S009",
+    "query_a": "Nashik stands on the banks of what river?",
+    "query_b": "Which river runs through the city of Nashik?",
+    "cached_answer": "Godavari River.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S010",
+    "query_a": "Mount Aconcagua is in which country?",
+    "query_b": "Which country is Mount Aconcagua located in?",
+    "cached_answer": "Argentina",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S011",
+    "query_a": "Where do I stick a stamp on an Indian envelope?",
+    "query_b": "Which side of an envelope usually carries the postage stamp in India?",
+    "cached_answer": "Front side (the side with the address)",
+    "label": "equivalent",
+    "answer_level_verdict": "insufficient",
+    "notes": "Asks where on the envelope: should say the top-right corner of the address side."
+  },
+  {
+    "review_id": "S012",
+    "query_a": "Which is the least prime number larger than 90?",
+    "query_b": "What is the smallest prime number larger than 90?",
+    "cached_answer": "97",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S013",
+    "query_a": "What makes a carrot orange in terms of pigment?",
+    "query_b": "What pigment gives carrots their orange colour?",
+    "cached_answer": "Beta‑carotene.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S014",
+    "query_a": "Name the author of Swami and Friends.",
+    "query_b": "Who is the author of the novel Swami and Friends?",
+    "cached_answer": "R.K. Narayan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S015",
+    "query_a": "In SQL how can I count rows including duplicates using an asterisk?",
+    "query_b": "Which SQL function returns the number of rows including duplicates when given an asterisk?",
+    "cached_answer": "COUNT(*)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S016",
+    "query_a": "What keyboard shortcut opens the Windows Run dialog?",
+    "query_b": "Which keyboard shortcut opens the Run dialog in Windows?",
+    "cached_answer": "Win + R",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S017",
+    "query_a": "Which country has .ke as its internet country code?",
+    "query_b": "Which country uses the internet country code .ke?",
+    "cached_answer": "Kenya.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S018",
+    "query_a": "How many minutes pass from 09:35 to 11:10 on the same day?",
+    "query_b": "How many minutes elapse between 09:35 and 11:10 on the same day?",
+    "cached_answer": "95 minutes",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S019",
+    "query_a": "In Excel which function counts nonempty cells within a range?",
+    "query_b": "Which Excel function counts nonempty cells in a range?",
+    "cached_answer": "COUNTA.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S020",
+    "query_a": "What river separates Thailand from Laos along much of their border?",
+    "query_b": "Which river forms much of the border between Laos and Thailand?",
+    "cached_answer": "Mekong River.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S021",
+    "query_a": "What's the number of interlocking circles on the Olympics flag?",
+    "query_b": "How many rings appear on the Olympic flag?",
+    "cached_answer": "5 rings.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S022",
+    "query_a": "Which Linux command changes the current working directory?",
+    "query_b": "Which Linux command prints the path of the current working directory?",
+    "cached_answer": "pwd",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Changing directory is cd."
+  },
+  {
+    "review_id": "S023",
+    "query_a": "Name the region between Earth's core and its crust.",
+    "query_b": "Which layer of the Earth lies between the crust and the core?",
+    "cached_answer": "Mantle.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S024",
+    "query_a": "What gas makes up most of Venus's atmosphere?",
+    "query_b": "Which gas makes up most of the atmosphere of Venus?",
+    "cached_answer": "CO₂ (carbon dioxide) makes up most of Venus's atmosphere.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S025",
+    "query_a": "Bihar ki litti ka outer cover kis cheez se banta hai?",
+    "query_b": "Bihar ka famous litti ka stuffing kis cheez se banta hai?",
+    "cached_answer": "Litti ka stuffing sattu (भुना हुआ गेहूँ का आटा) से बनता है।",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "The outer cover is wheat-flour dough."
+  },
+  {
+    "review_id": "S026",
+    "query_a": "What do you call a map line connecting places of equal elevation?",
+    "query_b": "What is a map line joining places of equal elevation called?",
+    "cached_answer": "Contour line.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S027",
+    "query_a": "Schiphol is the airport for which European city?",
+    "query_b": "Which European city is served by Schiphol Airport?",
+    "cached_answer": "Amsterdam",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S028",
+    "query_a": "For a wide view at a blind bend in the road which mirror is used?",
+    "query_b": "What type of mirror is commonly used for a wide view at a blind road bend?",
+    "cached_answer": "Convex mirror.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S029",
+    "query_a": "What instrument measures the pressure of the air?",
+    "query_b": "What instrument measures the humidity of the air?",
+    "cached_answer": "Hygrometer.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Air pressure is measured by a barometer."
+  },
+  {
+    "review_id": "S030",
+    "query_a": "If 4x + 9 = 37 what does x equal?",
+    "query_b": "What is the value of x if 4x + 9 = 37?",
+    "cached_answer": "7",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S031",
+    "query_a": "What does the letter P stand for in the term HTTPS?",
+    "query_b": "What does the letter S stand for in the term HTTPS?",
+    "cached_answer": "Secure",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "P stands for Protocol."
+  },
+  {
+    "review_id": "S032",
+    "query_a": "In DNS what information does a domain's MX record provide?",
+    "query_b": "What does a DNS MX record specify for a domain?",
+    "cached_answer": "It specifies the mail server(s) that should receive email for the domain.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S033",
+    "query_a": "How do I count nonblank cells in Excel with a function?",
+    "query_b": "Which Excel function counts nonempty cells in a range?",
+    "cached_answer": "COUNTA.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S034",
+    "query_a": "Doodh se paneer banane ke liye nimbu ka ras kab daalte hain?",
+    "query_b": "Doodh se paneer banane ke liye nimbu ka ras kyun daalte hain?",
+    "cached_answer": "Nimbu ka ras acid hota hai jo doodh ke protein (casein) ko coagulate karke paneer banane mein madad karta hai।",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks when (after boiling the milk), not why."
+  },
+  {
+    "review_id": "S035",
+    "query_a": "What is the greatest common factor of 84 and 126?",
+    "query_b": "What is the greatest common divisor of 84 and 126?",
+    "cached_answer": "42",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S036",
+    "query_a": "Which multiple of 17 comes next after 100?",
+    "query_b": "What is the next multiple of 17 after 100?",
+    "cached_answer": "102",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S037",
+    "query_a": "A train travels 156 km in 3 hours. What is its average speed in km/h?",
+    "query_b": "A train covers 156 km in 3 hours. What is its average speed in km/h?",
+    "cached_answer": "52 km/h",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S038",
+    "query_a": "How many square metres are inside a square garden with side 16 metres?",
+    "query_b": "How many metres of fencing are needed around a square garden with side 16 metres?",
+    "cached_answer": "64 metres",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks for area: 256 square metres."
+  },
+  {
+    "review_id": "S039",
+    "query_a": "After fertilisation which part of the flowering plant forms the fruit?",
+    "query_b": "Which part of a flowering plant develops into a fruit after fertilisation?",
+    "cached_answer": "The ovary.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S040",
+    "query_a": "How long to finish a book of 240 pages at a rate of 30 pages daily?",
+    "query_b": "If a book has 240 pages and I read 30 pages a day, how many days will it take?",
+    "cached_answer": "8 days.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S041",
+    "query_a": "On a book what does the abbreviation ISBN mean?",
+    "query_b": "What does the abbreviation ISBN stand for on a book?",
+    "cached_answer": "International Standard Book Number.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S042",
+    "query_a": "Ashoka Chakra mein kitni spokes hoti hain India ke flag par?",
+    "query_b": "India ke national flag ke Ashoka Chakra mein kitni spokes hain?",
+    "cached_answer": "24 spokes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S043",
+    "query_a": "On which continent is the Atacama Desert located?",
+    "query_b": "Which continent is home to the Atacama Desert?",
+    "cached_answer": "South America.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S044",
+    "query_a": "In a full T20 innings without extras or interruptions how many legal deliveries are there?",
+    "query_b": "How many legal deliveries are there in a full T20 innings without extras or interruptions?",
+    "cached_answer": "120 legal deliveries.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S045",
+    "query_a": "A traditional poem with fourteen lines is called what?",
+    "query_b": "What is a poem of fourteen lines traditionally called?",
+    "cached_answer": "Sonnet.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S046",
+    "query_a": "What is the name for an abbreviation formed from initial letters and pronounced letter by letter?",
+    "query_b": "What is the name for a word formed from the initial letters of a phrase and pronounced as a word?",
+    "cached_answer": "Acronym.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Letter-by-letter abbreviations are initialisms."
+  },
+  {
+    "review_id": "S047",
+    "query_a": "Name the volcano responsible for burying Pompeii.",
+    "query_b": "What is the name of the volcano that buried Pompeii?",
+    "cached_answer": "Mount Vesuvius",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S048",
+    "query_a": "Sodium hydrogen carbonate is commonly known as what?",
+    "query_b": "What is the common name of the compound sodium hydrogen carbonate?",
+    "cached_answer": "Baking soda.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S049",
+    "query_a": "What suffix do Jupyter notebook files usually have?",
+    "query_b": "Which file extension is standard for a Jupyter notebook?",
+    "cached_answer": ".ipynb",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S050",
+    "query_a": "Which planet has a moon named Triton?",
+    "query_b": "Which planet has a moon called Triton?",
+    "cached_answer": "Neptune.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S051",
+    "query_a": "Which artist created The Persistence of Memory?",
+    "query_b": "Who painted the picture called The Persistence of Memory?",
+    "cached_answer": "Salvador Dalí.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S052",
+    "query_a": "CPU ka full form kya hai computer mein?",
+    "query_b": "Computer mein CPU ka full form kya hota hai?",
+    "cached_answer": "सेंट्रल प्रोसेसिंग यूनिट (Central Processing Unit)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S053",
+    "query_a": "How many days do April, May and June have in total?",
+    "query_b": "How many days are there in April, May and June combined?",
+    "cached_answer": "91 days.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S054",
+    "query_a": "What is the atomic number of tungsten on the periodic table?",
+    "query_b": "What is the chemical symbol for tungsten on the periodic table?",
+    "cached_answer": "W",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Atomic number is 74."
+  },
+  {
+    "review_id": "S055",
+    "query_a": "If 5 pens cost Rs 85, how much is one pen at that rate?",
+    "query_b": "If 5 pens cost Rs 85, what is the cost of one pen at the same rate?",
+    "cached_answer": "Rs 17 per pen.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S056",
+    "query_a": "What nation is Timbuktu part of today?",
+    "query_b": "Which country is the historic city of Timbuktu in?",
+    "cached_answer": "Mali",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S057",
+    "query_a": "A bag contains 7 blue beads and 13 white beads. What's the chance of picking blue?",
+    "query_b": "What is the chance of picking a blue bead from a bag containing 7 blue beads and 13 white beads?",
+    "cached_answer": "35%",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S058",
+    "query_a": "In which city would I find the Chota Imambara?",
+    "query_b": "In which city would I find the Bara Imambara?",
+    "cached_answer": "Lucknow.",
+    "label": "different",
+    "answer_level_verdict": "correct",
+    "notes": "Different monuments, but both are in Lucknow."
+  },
+  {
+    "review_id": "S059",
+    "query_a": "Convert 1.25 metres to cm.",
+    "query_b": "How many centimetres are there in 1.25 metres?",
+    "cached_answer": "125 cm",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S060",
+    "query_a": "Is the platypus a reptile or a mammal?",
+    "query_b": "Which group of animals does a platypus belong to, mammals or reptiles?",
+    "cached_answer": "Mammals.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S061",
+    "query_a": "Which organelle carries out aerobic respiration in a plant cell?",
+    "query_b": "Which organelle carries out photosynthesis in a plant cell?",
+    "cached_answer": "Chloroplast.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Aerobic respiration happens in mitochondria."
+  },
+  {
+    "review_id": "S062",
+    "query_a": "What is the binary number 101101 in decimal?",
+    "query_b": "What is the decimal value of the binary number 101101?",
+    "cached_answer": "45",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S063",
+    "query_a": "What layer of Earth lies between the crust and core?",
+    "query_b": "Which layer of the Earth lies between the crust and the core?",
+    "cached_answer": "Mantle.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S064",
+    "query_a": "Name the racket sport that uses a shuttlecock rather than a ball.",
+    "query_b": "Which racket sport uses a shuttlecock instead of a ball?",
+    "cached_answer": "Badminton.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S065",
+    "query_a": "An adult frog normally has how many heart chambers?",
+    "query_b": "How many chambers does the heart of a typical adult frog have?",
+    "cached_answer": "Three.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S066",
+    "query_a": "Rainbow ko Hindi mein kya kehte hain?",
+    "query_b": "Hindi mein rainbow ko kya kehte hain?",
+    "cached_answer": "इंद्रधनुष",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S067",
+    "query_a": "Premchand wrote Godaan originally in which language?",
+    "query_b": "In which language did Premchand originally write the novel Godaan?",
+    "cached_answer": "Hindi.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S068",
+    "query_a": "What does Python's // operator do for two positive integers?",
+    "query_b": "What does the Python operator // do with two positive integers?",
+    "cached_answer": "It returns the integer quotient, discarding any remainder (floor division).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S069",
+    "query_a": "How do I list all local branches without switching branches in Git?",
+    "query_b": "Which Git command lists all local branches without switching branches?",
+    "cached_answer": "git branch --list",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S070",
+    "query_a": "What is the full form of RAM in computing?",
+    "query_b": "What does RAM stand for in computer hardware?",
+    "cached_answer": "Random Access Memory",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S071",
+    "query_a": "Convert 2.75 litres to ml.",
+    "query_b": "How many millilitres are in 2.75 litres?",
+    "cached_answer": "2750 mL",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S072",
+    "query_a": "What does a DNS A record specify for a domain?",
+    "query_b": "What does a DNS MX record specify for a domain?",
+    "cached_answer": "It specifies the mail server(s) that should receive email for the domain.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "An A record maps a domain to an IPv4 address."
+  },
+  {
+    "review_id": "S073",
+    "query_a": "Which island in the Mediterranean is the largest by area?",
+    "query_b": "What is the largest island in the Mediterranean by area?",
+    "cached_answer": "Sicily.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S074",
+    "query_a": "Name the change of state from solid directly to gas.",
+    "query_b": "What is the name of the process by which a solid turns directly into a gas?",
+    "cached_answer": "Sublimation.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S075",
+    "query_a": "Which way does the marked north tip on a compass point?",
+    "query_b": "Which direction does a compass needle's north-seeking end normally point?",
+    "cached_answer": "It points toward the Earth's magnetic north.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S076",
+    "query_a": "Which hills lie between the Deccan plateau and the Konkan coast?",
+    "query_b": "Which mountain range separates the Konkan coast from the Deccan Plateau?",
+    "cached_answer": "Western Ghats.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S077",
+    "query_a": "What is the punctuation mark made of three consecutive dots called?",
+    "query_b": "What is the common name of the punctuation mark made of three consecutive dots?",
+    "cached_answer": "Ellipsis.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S078",
+    "query_a": "How many diagonals are possible in a pentagon?",
+    "query_b": "How many diagonals can be drawn in a pentagon?",
+    "cached_answer": "5 diagonals.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S079",
+    "query_a": "Find the cube root of 1728.",
+    "query_b": "What is the cube root of 1728?",
+    "cached_answer": "12",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S080",
+    "query_a": "National Science Day Bharat mein kis date ko hota hai?",
+    "query_b": "Bharat mein National Science Day kis date ko hota hai?",
+    "cached_answer": "28 January.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "National Science Day is 28 February."
+  },
+  {
+    "review_id": "S081",
+    "query_a": "In which Indian state are the Bhimbetka rock shelters located?",
+    "query_b": "Which Indian state is home to the rock shelters of Bhimbetka?",
+    "cached_answer": "Madhya Pradesh.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S082",
+    "query_a": "Find the GCD of 84 and 126.",
+    "query_b": "What is the greatest common divisor of 84 and 126?",
+    "cached_answer": "42",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S083",
+    "query_a": "Which group of animals does a crocodile belong to, mammals or reptiles?",
+    "query_b": "Which group of animals does a platypus belong to, mammals or reptiles?",
+    "cached_answer": "Mammals.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Crocodiles are reptiles."
+  },
+  {
+    "review_id": "S084",
+    "query_a": "Kolkata ka famous Howrah Bridge kis river pe hai?",
+    "query_b": "Kolkata ki famous Howrah Bridge kis river par hai?",
+    "cached_answer": "होगली नदी पर है.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S085",
+    "query_a": "How many centimetres is 1.25 metres equal to?",
+    "query_b": "How many centimetres are there in 1.25 metres?",
+    "cached_answer": "125 cm",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S086",
+    "query_a": "Give the scientific name for the study of fungi.",
+    "query_b": "What is the study of fungi called?",
+    "cached_answer": "Mycology.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S087",
+    "query_a": "What's the device for measuring atmospheric humidity?",
+    "query_b": "What instrument measures the humidity of the air?",
+    "cached_answer": "Hygrometer.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S088",
+    "query_a": "The river Volga empties into what body of water?",
+    "query_b": "Which body of water does the river Volga empty into?",
+    "cached_answer": "Caspian Sea",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S089",
+    "query_a": "Which tag gives a table its caption in HTML?",
+    "query_b": "Which HTML element is used to provide a caption for a table?",
+    "cached_answer": "<caption>",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S090",
+    "query_a": "What Linux command prints the current working directory's path?",
+    "query_b": "Which Linux command prints the path of the current working directory?",
+    "cached_answer": "pwd",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S091",
+    "query_a": "What is bronze mostly made of traditionally?",
+    "query_b": "Which metal is the main component of traditional bronze?",
+    "cached_answer": "Copper.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S092",
+    "query_a": "A standard cello comes with how many strings?",
+    "query_b": "What is the standard number of strings on a cello?",
+    "cached_answer": "4 strings.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S093",
+    "query_a": "What is the collective noun used for a group of wolves?",
+    "query_b": "What is the collective noun used for a group of lions?",
+    "cached_answer": "A pride.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "A group of wolves is a pack."
+  },
+  {
+    "review_id": "S094",
+    "query_a": "In which ocean are the Seychelles islands located?",
+    "query_b": "Which ocean surrounds the Seychelles archipelago?",
+    "cached_answer": "Indian Ocean",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S095",
+    "query_a": "What is the process called when a solid changes directly into a gas?",
+    "query_b": "What is the name of the process by which a solid turns directly into a gas?",
+    "cached_answer": "Sublimation.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S096",
+    "query_a": "Which way does the north-seeking end of a compass needle point?",
+    "query_b": "Which direction does a compass needle's north-seeking end normally point?",
+    "cached_answer": "It points toward the Earth's magnetic north.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S097",
+    "query_a": "Which classical dance form takes its name from a village in Kerala?",
+    "query_b": "Which classical dance form takes its name from a village in Andhra Pradesh?",
+    "cached_answer": "Kuchipudi.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Kuchipudi is from Andhra Pradesh. The Kerala premise also looks doubtful."
+  },
+  {
+    "review_id": "S098",
+    "query_a": "Bharat mein PIN code kitne digits ka hota hai?",
+    "query_b": "Bharat mein PIN code mein kitne digits hote hain?",
+    "cached_answer": "छह अंक।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S099",
+    "query_a": "Who made the sculpture The Thinker?",
+    "query_b": "Which artist sculpted The Thinker?",
+    "cached_answer": "Auguste Rodin.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S100",
+    "query_a": "Which Indian state houses the monument Rani ki Vav?",
+    "query_b": "In which Indian state is the monument called Rani ki Vav?",
+    "cached_answer": "Gujarat.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S101",
+    "query_a": "The element cobalt is found in which vitamin?",
+    "query_b": "Which vitamin contains the element cobalt?",
+    "cached_answer": "Vitamin B12.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S102",
+    "query_a": "Which Indian state is best known for the floral arrangement called a pookalam?",
+    "query_b": "Which Indian festival features the floral arrangement called a pookalam?",
+    "cached_answer": "Onam.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks for the state: Kerala."
+  },
+  {
+    "review_id": "S103",
+    "query_a": "Ustad Bismillah Khan played which instrument?",
+    "query_b": "Which musical instrument did Ustad Bismillah Khan play?",
+    "cached_answer": "Shehnai.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S104",
+    "query_a": "What does the S in HTTPS stand for?",
+    "query_b": "What does the letter S stand for in the term HTTPS?",
+    "cached_answer": "Secure",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S105",
+    "query_a": "What is a map line joining places of equal pressure called?",
+    "query_b": "What is a map line joining places of equal elevation called?",
+    "cached_answer": "Contour line.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Equal-pressure lines are isobars."
+  },
+  {
+    "review_id": "S106",
+    "query_a": "Pauna ghanta kitne minute ka hota hai?",
+    "query_b": "Ek ghante ke paune hisse mein kitne minute hote hain?",
+    "cached_answer": "15 मिनट",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Pauna ghanta is 45 minutes."
+  },
+  {
+    "review_id": "S107",
+    "query_a": "What is the name of the Japanese art of repairing pottery with gold?",
+    "query_b": "What is the Japanese art of repairing pottery with gold called?",
+    "cached_answer": "Kintsugi.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S108",
+    "query_a": "Ajwain spice in English is called what?",
+    "query_b": "What is the English word for the spice known as ajwain?",
+    "cached_answer": "Carom (carom seed)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S109",
+    "query_a": "Find the area in square centimetres for a triangle 19 cm across the base and 6 cm high.",
+    "query_b": "What is the area of a triangle with a base of 19 cm and a perpendicular height of 6 cm?",
+    "cached_answer": "57 cm²",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S110",
+    "query_a": "Which classical dance is named after a village in Andhra Pradesh?",
+    "query_b": "Which classical dance form takes its name from a village in Andhra Pradesh?",
+    "cached_answer": "Kuchipudi.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S111",
+    "query_a": "On which side of an envelope is the postage stamp usually placed in India?",
+    "query_b": "Which side of an envelope usually carries the postage stamp in India?",
+    "cached_answer": "Front side (the side with the address)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S112",
+    "query_a": "I paid Rs 85 for 5 identical pens. What did each cost?",
+    "query_b": "If 5 pens cost Rs 85, what is the cost of one pen at the same rate?",
+    "cached_answer": "Rs 17 per pen.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S113",
+    "query_a": "What do you call a word made from the initial letters of a phrase and pronounced as a word?",
+    "query_b": "What is the name for a word formed from the initial letters of a phrase and pronounced as a word?",
+    "cached_answer": "Acronym.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S114",
+    "query_a": "Who was the composer of the orchestral suite The Planets?",
+    "query_b": "Who composed the orchestral suite The Planets?",
+    "cached_answer": "Gustav Holst.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S115",
+    "query_a": "Timbuktu is a historic city in which country?",
+    "query_b": "Which country is the historic city of Timbuktu in?",
+    "cached_answer": "Mali",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S116",
+    "query_a": "Find 18 percent of 350.",
+    "query_b": "What is 18 percent of 350?",
+    "cached_answer": "63",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S117",
+    "query_a": "Which command shows the installed version of Node.js?",
+    "query_b": "Which command shows the installed version of npm?",
+    "cached_answer": "npm -v (or npm --version) shows the installed npm version.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Use node -v."
+  },
+  {
+    "review_id": "S118",
+    "query_a": "Which major spiral galaxy is nearest to the Milky Way?",
+    "query_b": "What is the name of the nearest major spiral galaxy to the Milky Way?",
+    "cached_answer": "Andromeda (M31)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S119",
+    "query_a": "How long is an Olympic swimming pool in metres?",
+    "query_b": "What is the length of an Olympic swimming pool in metres?",
+    "cached_answer": "50 metres",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S120",
+    "query_a": "The Hornbill Festival at Kisama is in which Indian state?",
+    "query_b": "Which Indian state is famous for the Hornbill Festival at Kisama?",
+    "cached_answer": "Arunachal Pradesh.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Kisama is in Nagaland."
+  },
+  {
+    "review_id": "S121",
+    "query_a": "What is the length of an IPv6 address in bits?",
+    "query_b": "How many bits make up a standard IPv6 address?",
+    "cached_answer": "128 bits.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S122",
+    "query_a": "What's the Japanese technique of mending broken ceramics with gold?",
+    "query_b": "What is the Japanese art of repairing pottery with gold called?",
+    "cached_answer": "Kintsugi.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S123",
+    "query_a": "In seconds how long is 2 hours and 15 minutes?",
+    "query_b": "How many seconds are in 2 hours and 15 minutes?",
+    "cached_answer": "8100 seconds.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S124",
+    "query_a": "What is the primary pulse in Gujarati khaman?",
+    "query_b": "What is the main pulse used to make Gujarati khaman?",
+    "cached_answer": "Chickpeas (chana).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S125",
+    "query_a": "Name the pass on the Srinagar to Dras stretch of the Leh road.",
+    "query_b": "Which pass connects Srinagar to Dras on the road to Leh?",
+    "cached_answer": "National Highway 1A.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "The pass is Zoji La; NH 1A is a road."
+  },
+  {
+    "review_id": "S126",
+    "query_a": "Taj Mahal kis nadi ke kinaare hai?",
+    "query_b": "Taj Mahal kis nadi ke kinare bana hai?",
+    "cached_answer": "Yamuna नदी के किनारे बनाया गया है।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S127",
+    "query_a": "Give the HTTP status code for a resource moved permanently to another URL.",
+    "query_b": "Which HTTP status code means that a resource has permanently moved to another URL?",
+    "cached_answer": "301 Moved Permanently.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S128",
+    "query_a": "Which Roman god is known as the messenger of the gods?",
+    "query_b": "Which Greek god is known as the messenger of the gods?",
+    "cached_answer": "Hermes.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "The Roman messenger god is Mercury."
+  },
+  {
+    "review_id": "S129",
+    "query_a": "Which precious stone is a red variety of corundum?",
+    "query_b": "Which precious stone is the red variety of the mineral corundum?",
+    "cached_answer": "Ruby.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S130",
+    "query_a": "Carrom board ki red coin ko kya kehte hain?",
+    "query_b": "Carrom board ke beech mein rakhi red coin ko kya bolte hain?",
+    "cached_answer": "Red coin ko \"queen\" (क्वीन) कहा जाता है।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S131",
+    "query_a": "For a text file what does wc -l show in the shell?",
+    "query_b": "What does the shell command wc -l report for a text file?",
+    "cached_answer": "The number of lines in the file.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S132",
+    "query_a": "Which stretch of sea lies between Victoria and Tasmania?",
+    "query_b": "What is the name of the strait between Tasmania and mainland Australia?",
+    "cached_answer": "Bass Strait",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S133",
+    "query_a": "What is the fraction 42/56 in simplest form?",
+    "query_b": "What is the simplest form of the fraction 42/56?",
+    "cached_answer": "3/4",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S134",
+    "query_a": "Which volcano caused the destruction of ancient Pompeii?",
+    "query_b": "What is the name of the volcano that buried Pompeii?",
+    "cached_answer": "Mount Vesuvius",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S135",
+    "query_a": "Electrical conductance has what SI unit?",
+    "query_b": "What is the SI unit for electrical conductance?",
+    "cached_answer": "Siemens (S)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S136",
+    "query_a": "How many squares are on one side of a standard Scrabble board?",
+    "query_b": "How many squares are there along one side of a Scrabble board?",
+    "cached_answer": "15 squares.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S137",
+    "query_a": "Find a triangle's area given base 19 cm and perpendicular height 6 cm.",
+    "query_b": "What is the area of a triangle with a base of 19 cm and a perpendicular height of 6 cm?",
+    "cached_answer": "57 cm²",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S138",
+    "query_a": "Which HTML element is used to provide a caption for a figure?",
+    "query_b": "Which HTML element is used to provide a caption for a table?",
+    "cached_answer": "<caption>",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "A figure caption uses <figcaption>."
+  },
+  {
+    "review_id": "S139",
+    "query_a": "Calculate 18% of 350 for me.",
+    "query_b": "What is 18 percent of 350?",
+    "cached_answer": "63",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S140",
+    "query_a": "Which Indian festival is celebrated with a floral arrangement called pookalam?",
+    "query_b": "Which Indian festival features the floral arrangement called a pookalam?",
+    "cached_answer": "Onam.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S141",
+    "query_a": "What do we call the point in Earth's orbit closest to the Sun?",
+    "query_b": "What is the name of the point in Earth's orbit closest to the Sun?",
+    "cached_answer": "Perihelion.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S142",
+    "query_a": "Which method appends one element to a Python list?",
+    "query_b": "Which Python list method adds one item to the end of a list?",
+    "cached_answer": "append\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S143",
+    "query_a": "How many chambers does the heart of a typical adult bird have?",
+    "query_b": "How many chambers does the heart of a typical adult frog have?",
+    "cached_answer": "Three.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "A bird heart has four chambers."
+  },
+  {
+    "review_id": "S144",
+    "query_a": "Pookalam flower designs are associated with what celebration?",
+    "query_b": "Which Indian festival features the floral arrangement called a pookalam?",
+    "cached_answer": "Onam.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S145",
+    "query_a": "In computer hardware what does RAM stand for?",
+    "query_b": "What does RAM stand for in computer hardware?",
+    "cached_answer": "Random Access Memory",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S146",
+    "query_a": "How many degrees do all interior angles in a hexagon add up to?",
+    "query_b": "What is the sum of the interior angles of a hexagon in degrees?",
+    "cached_answer": "720 degrees",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S147",
+    "query_a": "Which device tells you how fast the wind blows?",
+    "query_b": "Which instrument measures the speed of the wind?",
+    "cached_answer": "Anemometer.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S148",
+    "query_a": "Which currency do people in Iceland use?",
+    "query_b": "What is the currency of the island nation of Iceland?",
+    "cached_answer": "Icelandic króna (ISK)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S149",
+    "query_a": "In JavaScript how can I turn a JSON string into an object?",
+    "query_b": "Which JavaScript method converts a JSON string into an object?",
+    "cached_answer": "JSON.parse()",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S150",
+    "query_a": "In a plant cell which organelle handles photosynthesis?",
+    "query_b": "Which organelle carries out photosynthesis in a plant cell?",
+    "cached_answer": "Chloroplast.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S151",
+    "query_a": "What is tungsten's chemical symbol on the periodic table?",
+    "query_b": "What is the chemical symbol for tungsten on the periodic table?",
+    "cached_answer": "W",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S152",
+    "query_a": "Which prime comes immediately after 90?",
+    "query_b": "What is the smallest prime number larger than 90?",
+    "cached_answer": "97",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S153",
+    "query_a": "What is the default port number for SSH?",
+    "query_b": "Which port number is used by SSH by default?",
+    "cached_answer": "22",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S154",
+    "query_a": "Which jersey colour indicates the race leader in the Tour de France?",
+    "query_b": "What colour jersey does the overall leader of the Tour de France wear?",
+    "cached_answer": "Yellow.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S155",
+    "query_a": "For 8, 13, 17, 21 and 30 what is the median?",
+    "query_b": "What is the median of the numbers 8, 13, 17, 21 and 30?",
+    "cached_answer": "17",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S156",
+    "query_a": "Name the deepest freshwater lake in the world.",
+    "query_b": "What is the name of the world's deepest freshwater lake?",
+    "cached_answer": "Lake Baikal.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S157",
+    "query_a": "Odisha ki Chilika Lake freshwater hai ya brackish lake?",
+    "query_b": "Odisha ki Chilika Lake kis type ki lake hai, freshwater ya brackish?",
+    "cached_answer": "Brackish.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S158",
+    "query_a": "Where in a plant cell does photosynthesis occur?",
+    "query_b": "Which organelle carries out photosynthesis in a plant cell?",
+    "cached_answer": "Chloroplast.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S159",
+    "query_a": "Petra, the ancient city, is in what country?",
+    "query_b": "Which country contains the ancient city of Petra?",
+    "cached_answer": "Jordan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S160",
+    "query_a": "Rajasthan ka Hawa Mahal kis shehar mein hai?",
+    "query_b": "Rajasthan mein Hawa Mahal kis shehar mein hai?",
+    "cached_answer": "Jaipur.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S161",
+    "query_a": "Which subatomic particle's count determines an element's atomic number?",
+    "query_b": "Which subatomic particle determines the atomic number of an element?",
+    "cached_answer": "Proton.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S162",
+    "query_a": "What separator does Python's print function use between arguments by default?",
+    "query_b": "What is the default separator used by Python's print function between arguments?",
+    "cached_answer": "space (a single space character)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S163",
+    "query_a": "Bihar ki litti mein stuffing ke liye kya use hota hai?",
+    "query_b": "Bihar ka famous litti ka stuffing kis cheez se banta hai?",
+    "cached_answer": "Litti ka stuffing sattu (भुना हुआ गेहूँ का आटा) से बनता है।",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Sattu is right, but it is roasted gram (chana) flour, not wheat flour."
+  },
+  {
+    "review_id": "S164",
+    "query_a": "An atom's atomic number counts which type of particle?",
+    "query_b": "Which subatomic particle determines the atomic number of an element?",
+    "cached_answer": "Proton.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S165",
+    "query_a": "Which grain is traditionally used to make jowar roti?",
+    "query_b": "Which grain is traditionally used to make bajra roti?",
+    "cached_answer": "Millet (bajra).",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Jowar roti is made from jowar (sorghum)."
+  },
+  {
+    "review_id": "S166",
+    "query_a": "What instrument usually gives the tuning A in an orchestra?",
+    "query_b": "Which instrument is used to tune an orchestra by traditionally sounding the note A?",
+    "cached_answer": "A tuning fork.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "The oboe usually gives the A."
+  },
+  {
+    "review_id": "S167",
+    "query_a": "Bara Imambara is located in which city?",
+    "query_b": "In which city would I find the Bara Imambara?",
+    "cached_answer": "Lucknow.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S168",
+    "query_a": "Which scale measures mineral hardness by scratching?",
+    "query_b": "Which scale measures the hardness of minerals by scratching?",
+    "cached_answer": "Mohs scale.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S169",
+    "query_a": "Bihar ki famous litti ki stuffing kis cheez se banti hai?",
+    "query_b": "Bihar ka famous litti ka stuffing kis cheez se banta hai?",
+    "cached_answer": "Litti ka stuffing sattu (भुना हुआ गेहूँ का आटा) से बनता है।",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "Sattu is right, but it is roasted gram (chana) flour, not wheat flour."
+  },
+  {
+    "review_id": "S170",
+    "query_a": "What piece occupies h1 in the starting position in chess?",
+    "query_b": "In chess, which piece starts on the white square h1?",
+    "cached_answer": "White rook.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S171",
+    "query_a": "Tirange ke Ashok Chakra mein kitni teeliyan hain?",
+    "query_b": "India ke national flag ke Ashoka Chakra mein kitni spokes hain?",
+    "cached_answer": "24 spokes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S172",
+    "query_a": "Bajra roti is traditionally made from which grain?",
+    "query_b": "Which grain is traditionally used to make bajra roti?",
+    "cached_answer": "Millet (bajra).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S173",
+    "query_a": "The City of Lakes refers to which city in Rajasthan?",
+    "query_b": "Which city in Rajasthan is known as the City of Lakes?",
+    "cached_answer": "Udaipur.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S174",
+    "query_a": "Give the local name for Loktak Lake's floating islands.",
+    "query_b": "What is the local name of the floating islands of Loktak Lake?",
+    "cached_answer": "Mongchou.",
+    "label": "equivalent",
+    "answer_level_verdict": "wrong",
+    "notes": "The floating islands are called phumdi."
+  },
+  {
+    "review_id": "S175",
+    "query_a": "Which SQL clause is used to filter grouped results after aggregation?",
+    "query_b": "Which SQL clause filters grouped results after aggregation?",
+    "cached_answer": "HAVING\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S176",
+    "query_a": "What does the Python modulo operator % do with two positive integers?",
+    "query_b": "What does the Python operator // do with two positive integers?",
+    "cached_answer": "It returns the integer quotient, discarding any remainder (floor division).",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "% returns the remainder."
+  },
+  {
+    "review_id": "S177",
+    "query_a": "What value does len(range(3, 12, 3)) give in Python?",
+    "query_b": "What does the Python expression len(range(3, 12, 3)) return?",
+    "cached_answer": "3",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S178",
+    "query_a": "Name the messenger of the gods in Greek mythology.",
+    "query_b": "Which Greek god is known as the messenger of the gods?",
+    "cached_answer": "Hermes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S179",
+    "query_a": "Give the collective noun for a group of lions.",
+    "query_b": "What is the collective noun used for a group of lions?",
+    "cached_answer": "A pride.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S180",
+    "query_a": "What is the strait separating Tasmania from mainland Australia called?",
+    "query_b": "What is the name of the strait between Tasmania and mainland Australia?",
+    "cached_answer": "Bass Strait",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S181",
+    "query_a": "What's the typographical name of the little dot over i?",
+    "query_b": "What is the name for the dot above a lowercase letter i?",
+    "cached_answer": "tittle",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S182",
+    "query_a": "What is the bowling nickname for getting a strike three times in a row?",
+    "query_b": "What is the term for three consecutive strikes in tenpin bowling?",
+    "cached_answer": "Turkey.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S183",
+    "query_a": "Express 1.25 metres in centimetres.",
+    "query_b": "How many centimetres are there in 1.25 metres?",
+    "cached_answer": "125 cm",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S184",
+    "query_a": "Express 2.75 litres in millilitres.",
+    "query_b": "How many millilitres are in 2.75 litres?",
+    "cached_answer": "2750 mL",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S185",
+    "query_a": "Which town serves as Lakshadweep's administrative capital?",
+    "query_b": "What is the capital of the Indian union territory of Lakshadweep?",
+    "cached_answer": "Kavaratti.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S186",
+    "query_a": "Earth's closest approach to the Sun has what name?",
+    "query_b": "What is the name of the point in Earth's orbit closest to the Sun?",
+    "cached_answer": "Perihelion.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S187",
+    "query_a": "Which planet has a moon called Titan?",
+    "query_b": "Which planet has a moon called Triton?",
+    "cached_answer": "Neptune.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Titan orbits Saturn."
+  },
+  {
+    "review_id": "S188",
+    "query_a": "How many rings are shown on the Olympic flag?",
+    "query_b": "How many rings appear on the Olympic flag?",
+    "cached_answer": "5 rings.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S189",
+    "query_a": "A square garden has side 16 metres. How many metres of fencing go around it?",
+    "query_b": "How many metres of fencing are needed around a square garden with side 16 metres?",
+    "cached_answer": "64 metres",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S190",
+    "query_a": "Ek kilo mein kitne milligram hote hain?",
+    "query_b": "Ek kilo mein kitne gram hote hain?",
+    "cached_answer": "Ek kilo mein 1000 gram hote hain.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "1 kg = 1,000,000 mg."
+  },
+  {
+    "review_id": "S191",
+    "query_a": "What instrument measures wind speed?",
+    "query_b": "Which instrument measures the speed of the wind?",
+    "cached_answer": "Anemometer.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S192",
+    "query_a": "What currency is used in the island nation of Iceland?",
+    "query_b": "What is the currency of the island nation of Iceland?",
+    "cached_answer": "Icelandic króna (ISK)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S193",
+    "query_a": "What is the least multiple of 17 greater than 100?",
+    "query_b": "What is the next multiple of 17 after 100?",
+    "cached_answer": "102",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S194",
+    "query_a": "In CSS what is the reference for the rem unit?",
+    "query_b": "What does the CSS unit rem measure relative to?",
+    "cached_answer": "It measures lengths relative to the root element’s font‑size (the font‑size of the `<html>` element).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S195",
+    "query_a": "Give the Windows shortcut for opening the Run dialog.",
+    "query_b": "Which keyboard shortcut opens the Run dialog in Windows?",
+    "cached_answer": "Win + R",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S196",
+    "query_a": "Who is the author of the play Hayavadana?",
+    "query_b": "Who wrote the play Hayavadana?",
+    "cached_answer": "Girish Karnad wrote the play Hayavadana.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S197",
+    "query_a": "How many points do you get for the blue ball in snooker?",
+    "query_b": "How many points is the blue ball worth in snooker?",
+    "cached_answer": "5 points.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S198",
+    "query_a": "Which movement opens the orchestral suite The Planets?",
+    "query_b": "Who composed the orchestral suite The Planets?",
+    "cached_answer": "Gustav Holst.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "The first movement is Mars."
+  },
+  {
+    "review_id": "S199",
+    "query_a": "How can I check my npm version from the command line?",
+    "query_b": "Which command shows the installed version of npm?",
+    "cached_answer": "npm -v (or npm --version) shows the installed npm version.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S200",
+    "query_a": "Name the primary acid in household vinegar.",
+    "query_b": "What is the main acid found in household vinegar?",
+    "cached_answer": "Acetic acid.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "S201",
+    "query_a": "Name the sorting algorithm that keeps selecting the smallest unsorted item.",
+    "query_b": "Which sorting algorithm repeatedly selects the smallest item from the unsorted section?",
+    "cached_answer": "Selection sort.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  }
+]

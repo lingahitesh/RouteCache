@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RouteCache · Question review</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f6f2;color:#162f38;font:16px/1.52 system-ui,sans-serif;margin:0}
+main{max-width:850px;margin:auto;padding:24px 18px 50px}
+header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid #c7d4d2;padding-bottom:16px}
+header b{font-size:20px;letter-spacing:-.04em}
+h1{font:normal clamp(29px,4vw,41px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:22px 0 8px}
+h2{font-size:18px;margin:0}
+p{margin:6px 0 12px;color:#455f68}
+small{color:#4f656e}strong{color:#085c50}
+button,textarea,select{font:inherit;border-radius:8px;border:1px solid #becfcc;background:white;color:inherit;padding:9px 14px}
+button,select{cursor:pointer}
+button:disabled{opacity:.52;cursor:default}
+button:not(:disabled):hover{border-color:#087766;background:#e9f7f1;color:#0a5549}
+button.main{background:#076554;border-color:#076554;color:white;font-weight:600}
+:focus-visible{outline:3px solid #008c81;outline-offset:3px}
+progress{width:100%;height:12px;accent-color:#087766}
+#choices button{display:flex;align-items:center;width:100%;padding:16px;gap:15px;text-align:left;margin:10px 0;white-space:pre-wrap}
+#choices span{display:block;font-weight:700;color:#087766;background:#e6f2ed;border-radius:6px;padding:6px 12px}
+#choices .picked{border:2px solid #087766;background:#f1fbf8}
+#choices button:disabled{opacity:1}
+#reference{padding:17px;background:#e8f2ef;border-radius:9px;margin:14px 0}
+#reference p{color:#17383a}
+#flag{background:#fff6eb;border:1px solid #d5b181;padding:12px;border-radius:9px;margin:16px 0}
+textarea{display:block;width:100%;min-height:75px;margin:8px 0}
+nav{margin-top:20px}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid #c7d4d2}
+#status{font-weight:600;color:#765224}
+#finished{padding:18px;border-left:4px solid #087766;background:#e7f3ef;margin-top:20px}
+@media(max-width:560px){#choices button{padding:12px;gap:8px}#choices span{padding:4px 8px}main{padding:16px 12px}button{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>RouteCache &nbsp; / &nbsp; Question review</b><small>Local only · Before scoring</small></header>
+<p class="row"><strong id="progressText"></strong><span id="counts"></span></p>
+<progress id="bar" aria-label="Groups reviewed"></progress>
+<div id="finished" hidden role="status"></div>
+<section>
+<h1>Which question needs a different answer?</h1>
+<p>Two questions should accept the same answer. Pick the odd one, then check both references. Flag unclear wording, unnatural language, or a question you remember from training.</p>
+<div class="row"><strong id="category"></strong><span id="status" aria-live="polite"></span></div>
+<div id="choices"></div>
+<button id="change" hidden>Change selection</button>
+<div id="reference" hidden aria-live="polite">
+<h2 id="match"></h2>
+<p id="answers"></p>
+<button id="accept" class="main">Both references and wording are correct</button>
+</div>
+<button id="flagBtn">Flag a problem</button>
+<div id="flag" hidden>
+<label for="note">What should change? Clear the note if you flagged this group by mistake.</label>
+<textarea id="note" placeholder="Specify the issue or a clearer wording."></textarea>
+<button id="saveFlag">Save flag and continue</button>
+</div>
+<nav>
+<button id="back">Previous</button>
+<select id="select" aria-label="Jump to a group"></select>
+<button id="next">Next</button>
+</nav>
+</section>
+<footer>
+<div class="row"><button id="export" class="main">Download review</button><button id="restore">Resume from file</button>
+<input id="file" type="file" accept=".json" hidden></div>
+<p><small>Download a copy before closing. Use “Resume from file” to continue later. When finished, return the JSON file to the project owner. It contains your choices and notes. Nothing is sent automatically.</small></p>
+<p id="notice" role="status"></p>
+</footer>
+</main>
+<script>
+'use strict';
+const {items,dataset}=__QUESTIONS__;
+const $=id=>document.getElementById(id);
+const letter=i=>'ABC'[i];
+let decisions=items.map(item=>({id:item.id,status:'pending',choice:null,note:''}));
+let index=0;
+function draw(){
+ const item=items[index], row=decisions[index];
+ const accepted=decisions.filter(r=>r.status==='accepted').length;
+ const flagged=decisions.filter(r=>r.status==='flagged').length;
+ const complete=accepted+flagged===items.length;
+ $('progressText').textContent='Group '+(index+1)+' of '+items.length;
+ $('counts').textContent=accepted+' accepted · '+flagged+' flagged · '+(items.length-accepted-flagged)+' left';
+ $('bar').max=items.length;$('bar').value=accepted+flagged;
+ $('finished').hidden=!complete;
+ $('finished').textContent=complete?'All groups reviewed. Download your review below. '+(flagged?'Flagged items need revision before scoring.':'No benchmark will run automatically.'):'';
+ $('category').textContent=item.id+'  /  '+item.category;
+ $('status').textContent=row.status==='pending'?'Awaiting decision':row.status==='flagged'?'Flagged':'Accepted';
+ $('choices').replaceChildren();
+ item.questions.forEach((q,i)=>{
+   const b=document.createElement('button'),tag=document.createElement('span');
+   tag.textContent=letter(i);b.append(tag,document.createTextNode(q));
+   b.disabled=row.choice!==null || row.status==='flagged';
+   if(row.choice===i)b.className='picked';
+   b.onclick=()=>{row.choice=i;draw()};
+   $('choices').append(b);
+ });
+ const mismatch=row.choice!==null && row.choice!==item.odd;
+ $('change').hidden=row.choice===null && row.status!=='flagged';
+ $('reference').hidden=row.choice===null;
+ $('match').textContent=mismatch?'Your choice differs from the proposed grouping. Change an accidental selection or flag a disagreement.':'Do the answers and the wording check out?';
+ const common=[0,1,2].filter(i=>i!==item.odd).map(letter).join(' and ');
+ $('answers').textContent=common+' → '+item.common+'   ·   '+letter(item.odd)+' → '+item.other;
+ $('accept').hidden=mismatch || row.status!=='pending' || !!row.note.trim();
+ $('flag').hidden=!mismatch && !row.note && row.status!=='flagged';
+ $('note').value=row.note;
+ $('saveFlag').disabled=!row.note.trim();
+ $('back').disabled=index===0;$('next').disabled=index===items.length-1;
+ $('select').replaceChildren();
+ decisions.forEach((r,i)=>{
+   const option=document.createElement('option');option.textContent=r.id+' · '+r.status;
+   option.value=i;$('select').append(option);
+ });
+ $('select').value=index;
+}
+function go(i){index=i;$('notice').textContent='';draw()}
+$('change').onclick=()=>{
+ const row=decisions[index];
+ // Preserve the initial choice separately because the references have been revealed.
+ if(row.choice!==null)row.firstChoice??=row.choice;
+ row.choice=null;
+ row.status='pending';
+ draw();
+ $('choices').firstElementChild.focus();
+};
+function advance(){
+ const next=decisions.findIndex((d,i)=>i>index && d.status==='pending');
+ const pending=decisions.findIndex(d=>d.status==='pending');
+ go(next>=0?next:pending>=0?pending:index);
+ if(pending<0)$('export').focus();
+}
+$('accept').onclick=()=>{
+ const d=decisions[index];
+ if(d.choice!==items[index].odd || d.status!=='pending')return;
+ d.status='accepted';d.note='';advance();
+};
+$('flagBtn').onclick=()=>{$('flag').hidden=false;$('note').focus()};
+$('note').oninput=()=>{
+ const d=decisions[index];
+ d.note=$('note').value;d.status='pending';
+ $('saveFlag').disabled=!d.note.trim();
+ $('accept').hidden=!!d.note.trim() || d.choice!==items[index].odd;
+ $('finished').hidden=true;$('status').textContent=d.note.trim()?'Save this flag to continue':'Awaiting decision';
+};
+$('saveFlag').onclick=()=>{
+ if(!$('note').value.trim())return;
+ decisions[index].status='flagged';advance();
+};
+$('back').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);
+$('select').onchange=()=>go(Number($('select').value));
+$('export').onclick=()=>{
+ const data=JSON.stringify({dataset,decisions},null,2);
+ const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download='routecache-review-'+dataset.slice(0,8)+'.json';
+ link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ try{
+   const source=JSON.parse(await $('file').files[0].text());
+   if(source.dataset!==dataset || !Array.isArray(source.decisions) || source.decisions.length!==items.length ||
+      !source.decisions.every((d,i)=>d.id===items[i].id && ['pending','accepted','flagged'].includes(d.status)
+        && [null,0,1,2].includes(d.choice) && typeof d.note==='string'
+        && (d.status!=='accepted' || (d.choice===items[i].odd && !d.note.trim()))
+        && (d.status!=='flagged' || d.note.trim())))throw Error();
+   if(decisions.some(d=>d.choice!==null || d.note) && !confirm('Replace the current choices with this saved review?'))return;
+   decisions=source.decisions;
+   const pending=decisions.findIndex(d=>d.status==='pending');
+   const flagged=decisions.findIndex(d=>d.status==='flagged');
+   go(pending>=0?pending:Math.max(0,flagged));
+ }catch{$('notice').textContent='This file is not a valid review for these questions.'}
+ finally{$('file').value=''}
+};
+draw();
+</script>
+</body>
+</html>

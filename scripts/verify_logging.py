@@ -1,5 +1,7 @@
-# scripts/verify_logging.py
-"""Step 5 definition of done: confirm all 30 queries show up in the DB."""
+
+"""
+Smoke checks: confirm all 30 queries show up in the DB.
+"""
 
 import sqlite3
 from app.utils.paths import get_data_dir

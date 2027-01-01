@@ -1,25 +1,9 @@
-﻿"""
-Risk feature extraction and adaptive threshold resolution.
+"""
+Extract seven query risk flags and resolve fixed or adaptive thresholds.
 
-Extracts seven risk features from each query (FR-2.10):
-  1. numbers: digits, quantities, specific values
-  2. negation: "not", "n't", "never", "without", etc.
-  3. entities: named entities (people, places, orgs, products)
-  4. code: code fences, syntax tokens, indentation
-  5. math: mathematical expressions, "solve", "calculate"
-  6. temporal: dates, times, "today", "currently", "last year"
-  7. comparison: order-sensitive or comparative queries
-
-These are query properties where a near-miss is most likely to produce a
-wrong cached answer. For example, "How do I reverse a list?" and "How can I
-reverse a Python list?" are safe to conflate, whereas "Order 123" and
-"order 124" are not.
-
-Implementation: regex first (fast and predictable). A spaCy-enhanced path for
-entity NER and dependency-parse negation can be added after the regex baseline.
-
-Traceability: FR-2.10 (C2), Detailed Design Doc Section 4.1
-Build Plan: Step 9
+Regex detectors cover numbers, negation, entities, code, mathematics,
+temporal references and comparisons. These signals are heuristics rather
+than calibrated probabilities of incorrect reuse.
 """
 
 import re

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+# !/usr/bin/env python3
 """
 Upload a JSON list of queries to a running RouteCache server.
 

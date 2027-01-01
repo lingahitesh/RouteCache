@@ -1,0 +1,77 @@
+[
+  {
+    "name": "uppercase_question",
+    "query": "Is the character q an uppercase letter? Answer yes or no.",
+    "cached_query": "Is the character Q an uppercase letter? Answer yes or no.",
+    "equivalent": false,
+    "raw_model_score": 0.9999878406524658,
+    "threshold": 0.9999,
+    "raw_model_verdict": "SAFE",
+    "guard_reason": "case_mismatch",
+    "guarded_verdict": "UNSAFE",
+    "guarded_detail": {
+      "source": "deterministic",
+      "mismatch_type": "case_mismatch"
+    }
+  },
+  {
+    "name": "uppercase_question_reverse",
+    "query": "Is the character Q an uppercase letter? Answer yes or no.",
+    "cached_query": "Is the character q an uppercase letter? Answer yes or no.",
+    "equivalent": false,
+    "raw_model_score": 0.9999902248382568,
+    "threshold": 0.9999,
+    "raw_model_verdict": "SAFE",
+    "guard_reason": "case_mismatch",
+    "guarded_verdict": "UNSAFE",
+    "guarded_detail": {
+      "source": "deterministic",
+      "mismatch_type": "case_mismatch"
+    }
+  },
+  {
+    "name": "quoted_code",
+    "query": "What does \"a\".islower() return?",
+    "cached_query": "What does \"A\".islower() return?",
+    "equivalent": false,
+    "raw_model_score": 0.9999741315841675,
+    "threshold": 0.9999,
+    "raw_model_verdict": "SAFE",
+    "guard_reason": "case_mismatch",
+    "guarded_verdict": "UNSAFE",
+    "guarded_detail": {
+      "source": "deterministic",
+      "mismatch_type": "case_mismatch"
+    }
+  },
+  {
+    "name": "ordinary_capitalization",
+    "query": "What is a UUID?",
+    "cached_query": "what is a uuid?",
+    "equivalent": true,
+    "raw_model_score": 0.9999978542327881,
+    "threshold": 0.9999,
+    "raw_model_verdict": "SAFE",
+    "guard_reason": null,
+    "guarded_verdict": "SAFE",
+    "guarded_detail": {
+      "source": "model",
+      "paraphrase_score": 0.9999978542327881
+    }
+  },
+  {
+    "name": "identical",
+    "query": "Is the character Q an uppercase letter? Answer yes or no.",
+    "cached_query": "Is the character Q an uppercase letter? Answer yes or no.",
+    "equivalent": true,
+    "raw_model_score": 0.9994809031486511,
+    "threshold": 0.9999,
+    "raw_model_verdict": "UNSAFE",
+    "guard_reason": null,
+    "guarded_verdict": "UNSAFE",
+    "guarded_detail": {
+      "source": "model",
+      "paraphrase_score": 0.9994809031486511
+    }
+  }
+]

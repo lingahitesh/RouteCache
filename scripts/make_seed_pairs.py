@@ -1,9 +1,4 @@
-"""
-Writes data/calibration_seed_pairs.json: a small, hand-written DEVELOPMENT set of query pairs for smoke-testing the guard,
-the verifier and the thresholds. It is a starting point, not a benchmark: grow it from your own logs (see TRAINING_AND_TUNING_GUIDE.md).
-
-    python scripts/make_seed_pairs.py
-"""
+"""Write development pairs to data/calibration_seed_pairs.json for local verifier checks."""
 import json
 from pathlib import Path
 
@@ -11,7 +6,7 @@ EQ = "equivalent"
 DIFF = "different"
 
 PAIRS = [
-    # ── same question, different words (should be reused) ─────────────
+    # same question, different words (should be reused)
     ("paraphrase", EQ, "What is the capital of France?", "Which city is the capital of France?"),
     ("paraphrase", EQ, "What is the capital of France?", "France's capital is what?"),
     ("paraphrase", EQ, "What is the capital of India?", "what's the capital of india"),
@@ -36,7 +31,7 @@ PAIRS = [
     ("paraphrase", EQ, "What is photosynthesis?", "Explain photosynthesis."),
     ("paraphrase", EQ, "How do I make a virtual environment in Python?", "What is the way to create a Python virtual environment?"),
     ("paraphrase", EQ, "What are Python decorators?", "Explain Python decorators."),
-    # ── opposite answer (negation) ────────────────────────────────────
+    # opposite answer (negation)
     ("negation", DIFF, "Is Delhi the capital of India?", "Is Delhi not the capital of India?"),
     ("negation", DIFF, "Is Python a compiled language?", "Is Python not a compiled language?"),
     ("negation", DIFF, "Can I use pandas for this?", "Can I do this without pandas?"),
@@ -45,7 +40,7 @@ PAIRS = [
     ("negation", DIFF, "Is the Earth flat?", "Is the Earth not flat?"),
     ("negation", DIFF, "Which of these is correct?", "Which of these is not correct?"),
     ("negation", DIFF, "List the countries in the EU.", "List the countries not in the EU."),
-    # ── different number ──────────────────────────────────────────────
+    # different number
     ("number", DIFF, "What is the price of product 123?", "What is the price of product 124?"),
     ("number", DIFF, "What is 12 times 8?", "What is 12 times 9?"),
     ("number", DIFF, "How many days are in 3 weeks?", "How many days are in 4 weeks?"),
@@ -54,13 +49,13 @@ PAIRS = [
     ("number", DIFF, "What is the status of ticket 4821?", "What is the status of ticket 4812?"),
     ("number", DIFF, "Summarise chapter 3.", "Summarise chapter 4."),
     ("number", DIFF, "What is 15% of 200?", "What is 25% of 200?"),
-    # ── different date / time ─────────────────────────────────────────
+    # different date / time
     ("temporal", DIFF, "Who won the World Cup in 2018?", "Who won the World Cup in 2022?"),
     ("temporal", DIFF, "What happened on 5/12/2020?", "What happened on 6/12/2020?"),
     ("temporal", DIFF, "What was the GDP of India in 2019?", "What was the GDP of India in 2021?"),
     ("temporal", DIFF, "What is the weather today?", "What is the weather tomorrow?"),
     ("temporal", DIFF, "Latest news about AI this week", "Latest news about AI last week"),
-    # ── different thing (entity swapped) ──────────────────────────────
+    # different thing (entity swapped)
     ("entity", DIFF, "What is the capital of France?", "What is the capital of Germany?"),
     ("entity", DIFF, "What is the population of Tokyo?", "What is the population of Osaka?"),
     ("entity", DIFF, "How do I install Django?", "How do I install Flask?"),
@@ -70,7 +65,7 @@ PAIRS = [
     ("entity", DIFF, "What is the height of Mount Everest?", "What is the height of Mount Kilimanjaro?"),
     ("entity", DIFF, "How do I connect to MySQL from Python?", "How do I connect to Postgres from Python?"),
     ("entity", DIFF, "Who wrote Hamlet?", "Who wrote Macbeth?"),
-    # ── opposite word ─────────────────────────────────────────────────
+    # opposite word
     ("antonym", DIFF, "Sort a list in ascending order in Python.", "Sort a list in descending order in Python."),
     ("antonym", DIFF, "How do I enable dark mode?", "How do I disable dark mode?"),
     ("antonym", DIFF, "What happened before the war?", "What happened after the war?"),
@@ -80,14 +75,14 @@ PAIRS = [
     ("antonym", DIFF, "Find the maximum value in a list.", "Find the minimum value in a list."),
     ("antonym", DIFF, "How do I import data from Excel?", "How do I export data to Excel?"),
     ("antonym", DIFF, "Find the first element of a list.", "Find the last element of a list."),
-    # ── same words, different meaning: NOT catchable by regex (the verifier's job) ──
+    # same words, different meaning: NOT catchable by regex (the verifier's job)
     ("role_swap", DIFF, "Is a cat bigger than a dog?", "Is a dog bigger than a cat?"),
     ("role_swap", DIFF, "How do I convert a string to a list?", "How do I convert a list to a string?"),
     ("role_swap", DIFF, "How do I convert Celsius to Fahrenheit?", "How do I convert Fahrenheit to Celsius?"),
     ("role_swap", DIFF, "Does Python inherit from C?", "Does C inherit from Python?"),
     ("role_swap", DIFF, "Why did Rome conquer Greece?", "Why did Greece conquer Rome?"),
     ("role_swap", DIFF, "How do I convert JSON to YAML?", "How do I convert YAML to JSON?"),
-    # ── related but a different question (scope / intent) ─────────────
+    # related but a different question (scope / intent)
     ("intent", DIFF, "What is machine learning?", "How do I learn machine learning?"),
     ("intent", DIFF, "What is a Python decorator?", "How do I write a Python decorator with arguments?"),
     ("intent", DIFF, "How do I read a file in Python?", "How do I write a file in Python?"),

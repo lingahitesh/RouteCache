@@ -37,7 +37,7 @@ SOURCES = (("cache_direct", "Cache hit, direct", "cache_direct"), ("cache_verifi
 KPI_TITLES = ("ACTUAL COST", "BASELINE COST", "SAVED", "SAVED BY CACHE", "SAVED BY SMALL MODEL", "COST PER REQUEST")
 
 
-# ── rows ─────────────────────────────────────────────────────────────
+# rows
 def slim_rows(items: list[dict]) -> list[dict]:
     """/requests rows reduced to what this page needs."""
     return [{"timestamp": it.get("timestamp"), "route": it.get("route"), "path": it.get("path"), "model": it.get("model_used"),
@@ -56,7 +56,7 @@ def source_of(r: dict) -> str:
     return "small" if r.get("route") == "small-model" else "other"
 
 
-# ── savings and data gaps ────────────────────────────────────────────
+# savings and data gaps
 def savings_by_source(rows: list[dict]) -> list[dict]:
     """Per source: requests, dollars saved, and (cache only) how many hits had no baseline to credit."""
     out = []
@@ -88,7 +88,7 @@ def gap_note(g: dict | None) -> str:
     return " ".join(parts)
 
 
-# ── KPI cards ────────────────────────────────────────────────────────
+# KPI cards
 def cost_kpis(summary: dict, by_source: list[dict] | None, gaps: dict | None) -> list[dict]:
     """Six cards in KPI_TITLES order: value, sub, tone (None|warn|good), tooltip."""
     def card(value=NA, sub="", tone=None, tip=""):
@@ -121,7 +121,7 @@ def cost_kpis(summary: dict, by_source: list[dict] | None, gaps: dict | None) ->
     ]
 
 
-# ── tables ───────────────────────────────────────────────────────────
+# tables
 def _sum(values: list) -> float | None:
     got = [v for v in values if v is not None]
     return sum(got) if got else None
@@ -167,7 +167,7 @@ def costliest_note(top: list[dict], rows: list[dict]) -> str:
     return f"The {len(top)} costliest requests make up {fmt_pct(share)} of the {fmt_int(len(rows))} analysed."
 
 
-# ── over time ────────────────────────────────────────────────────────
+# over time
 def cost_series(ts: dict | None) -> dict:
     """
     /timeseries (grouped by request count) as plotted points. x is requests processed so far (end of the group).
@@ -195,7 +195,7 @@ def spend_tip(t: dict) -> str:
     return f"{t['where']}\nActual {fmt_money(t['cost'])}\nBaseline {fmt_money(t['baseline'])}\nSaved {fmt_money(t['saved'])}"
 
 
-# ── page ─────────────────────────────────────────────────────────────
+# page
 class CostPage(Page):
     key = "cost"
     title = "Cost Analysis"
@@ -223,10 +223,10 @@ class CostPage(Page):
         self.spend_card = ChartCard("Spend per group of requests", "Actual cost and baseline cost of each group on its own")
         self.route_card = TableCard("Cost by route", "What each route cost, and what it saved against the baseline",
                                     ["Route", "Requests", "Actual", "Baseline", "Saved", "Saved %", "Avg per request"],
-                                    right_aligned=(1, 2, 3, 4, 5, 6), min_height=200)
+                                    right_aligned=(1, 2, 3, 4, 5, 6))
         self.top_card = TableCard("Costliest requests", "The requests that cost the most in this window",
                                   ["#", "Time", "Route", "Model", "Cost", "Baseline", "Share of spend"],
-                                  right_aligned=(0, 4, 5, 6), min_height=330)
+                                  right_aligned=(0, 4, 5, 6))
         row = QHBoxLayout()
         row.setSpacing(16)
         row.addWidget(self.saved_card, 2)
@@ -238,7 +238,7 @@ class CostPage(Page):
         self.body_layout.setContentsMargins(24, 16, 16, 8)
         self.body_layout.addWidget(scroll_page(inner))
 
-    # ── data ────────────────────────────────────────────────────────
+    # data
     def fetch(self, client, settings):
         window = settings.analytics_window
         summary = client.summary(last=window)
@@ -258,7 +258,7 @@ class CostPage(Page):
                 out["series"] = cost_series(ts)
         return out
 
-    # ── drawing ─────────────────────────────────────────────────────
+    # drawing
     def render(self, d) -> None:
         sig = json.dumps(d, sort_keys=True, default=str)
         if sig == self._sig:

@@ -127,7 +127,8 @@ def test_metadata_store_summary_round_trip(tmp_path, monkeypatch):
     from app.cache.models import Provenance, RequestContext
     from app.db.schema import init_db
     conn = init_db(str(tmp_path / "t.db"))
-    monkeypatch.setattr(metadata_store, "get_db", lambda: conn)
+    from app.db import connection
+    monkeypatch.setattr(connection, "_conn", conn)
     store = metadata_store.MetadataStore()
     now = datetime.now(timezone.utc)
     ctx = RequestContext()
@@ -136,3 +137,4 @@ def test_metadata_store_summary_round_trip(tmp_path, monkeypatch):
     store.put("q3", "a", ctx, Provenance("small", "small", False, now), 3600, 50, 10)
     store.put("legacy", "a", ctx, Provenance("large", "large", False, now), 3600, None, None)   # unknown usage is excluded, not counted as 0
     assert store.token_usage_summary() == {"large": (2, 80.0, 30.0), "small": (1, 50.0, 10.0)}
+    conn.close()

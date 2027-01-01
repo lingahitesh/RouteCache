@@ -1,20 +1,7 @@
-"""
-Live Playground: send one query through RouteCache and see how it was handled.
+"""Submit chat requests and display the returned x_routecache metadata.
 
-This is the only page that WRITES. Sending a request is a real request: it is logged, shows up in every analytics page,
-can cost money (a model call) and can add an answer to the cache. So nothing here is sent automatically: not on opening
-the page, not on the auto-refresh, not on a settings change. Only the Send button (or Ctrl+Enter) sends, once per press,
-and the button is disabled while a request is in flight so a double click cannot send twice.
-
-Data:
-  POST /v1/chat/completions   the request itself; the reply carries the `x_routecache` block (zone, similarity, verifier,
-                              route, cost, per-stage latency) that this page shows.
-
-Conversation: the backend cache looks only at the last user message, so by default every send is a single turn
-(Settings > "Playground single turn"). With that switched off, earlier turns are sent along as context, and "New
-conversation" starts over.
-
-The functions that check input, build the request and turn a reply into display data never touch a widget and are tested alone.
+Only an explicit send can incur provider charges or populate the cache.
+Conversation mode includes prior messages in the request and cache context.
 """
 from __future__ import annotations
 
@@ -43,12 +30,13 @@ MODEL_MODES = ((None, "Let the router choose"), ("small", "Force the small model
 CACHE_LABELS = {"hit": "Cache hit, served directly", "verified_hit": "Cache hit, verified first", "miss": "Cache miss",
                 "unavailable": "Cache unavailable", "disabled": "Cache disabled"}
 DECISION_LABELS = {"serve": "Serve from cache", "serve_after_verify": "Serve after the verifier approved",
+                   "small": "Send to the small model", "large": "Send to the large model",
                    "route_small": "Send to the small model", "route_large": "Send to the large model"}
 WARNING = ("Sending is a real request: it is logged, appears in the analytics, may cost money and may add an answer to the cache.")
 SESSION_HEADERS = ["Time", "Query", "Result", "Zone", "Similarity", "Route", "Cost", "Latency"]
 
 
-# ── building the request ─────────────────────────────────────────────
+# building the request
 def validate_input(query: str, system: str, temperature: float) -> str | None:
     """A plain-English problem with the input, or None when it can be sent. Mirrors the limits the client and backend enforce."""
     if not (query or "").strip():
@@ -94,14 +82,21 @@ def error_text(exc: BaseException) -> str:
     return f"Unexpected error: {type(exc).__name__}: {exc}"
 
 
-# ── showing the reply ────────────────────────────────────────────────
+# showing the reply
+def _display_decision(res: ChatResult) -> str | None:
+    # Both direct and verified hits use the backend's "serve" action.
+    if res.cache_status == "verified_hit" or (res.decision == "serve" and res.verifier_verdict == "SAFE"):
+        return "serve_after_verify"
+    return res.decision
+
+
 def outcome_line(res: ChatResult, sent: dict) -> str:
     """One sentence on what happened to the request, from the reply's own routing block. It does not judge the answer."""
     route = {"small-model": "small model", "large-model": "large model"}.get(res.route, "model")
     if sent.get("force"):
         return f"You forced the {sent['force']} model, which skips the cache and the router, so the {route} answered."
     lead = "You asked to bypass the cache. " if sent.get("bypass") else ""
-    if res.decision == "serve_after_verify":
+    if _display_decision(res) == "serve_after_verify":
         return lead + "Served from the cache after the verifier approved the stored answer."
     if res.decision == "serve":
         extra = ", although the similarity fell in the verify zone" if res.zone == "VERIFY" else ""
@@ -124,8 +119,9 @@ def result_view(res: ChatResult, sent: dict | None = None) -> dict:
     word = {"SAFE": "Approved", "UNSAFE": "Rejected"}.get(str(ver).upper(), str(ver))
     verifier = NA if ver is None else word + ("" if res.verifier_score is None else f" · {res.verifier_score:.2f}")
     has_cost = "cost_usd" in m
+    decision = _display_decision(res)
     facts = [("Request ID", res.request_id or NA), ("Result", CACHE_LABELS.get(res.cache_status, res.cache_status)),
-             ("Decision", DECISION_LABELS.get(res.decision, res.decision or NA)), ("Route", {"small-model": "Small model", "large-model": "Large model", "cache": "Cache"}.get(res.route, res.route or NA)),
+             ("Decision", DECISION_LABELS.get(decision, decision or NA)), ("Route", {"small-model": "Small model", "large-model": "Large model", "cache": "Cache"}.get(res.route, res.route or NA)),
              ("Cache zone", zone_line(res.zone, res.thresholds)), ("Similarity", NA if res.similarity is None else f"{res.similarity:.4f}"), ("Verifier", verifier),
              ("Router score", NA if res.router_score is None else f"{res.router_score:.3f}"), ("Risk flags", ", ".join(res.risk_flags) if res.risk_flags else "none"),
              ("Cost", fmt_money(res.cost_usd) if has_cost else NA), ("Baseline cost", fmt_money(res.baseline_cost_usd) if "baseline_cost_usd" in m else NA),
@@ -157,7 +153,7 @@ def session_note(sent: list[dict]) -> str:
     return f"{len(sent):,} request{'' if len(sent) == 1 else 's'} sent from this window  ·  cost {fmt_money(cost)}  ·  saved {fmt_money(saved)}"
 
 
-# ── page ─────────────────────────────────────────────────────────────
+# page
 class PlaygroundPage(Page):
     key = "playground"
     title = "Live Playground"
@@ -168,7 +164,7 @@ class PlaygroundPage(Page):
         self.sent: list[dict] = []                           # one record per request sent from this window
         self._sending = False
 
-        # ── input ───────────────────────────────────────────────────
+        # input
         self.query = QPlainTextEdit()
         self.query.setPlaceholderText("Type a question to send through RouteCache…   (Ctrl+Enter sends)")
         self.query.setMinimumHeight(110)
@@ -228,7 +224,7 @@ class PlaygroundPage(Page):
             col.addWidget(w)
         col.addStretch(1)
 
-        # ── result ──────────────────────────────────────────────────
+        # result
         self.r_title = QLabel("No request sent yet.")
         self.r_title.setProperty("role", "h2")
         self.r_title.setWordWrap(True)
@@ -260,7 +256,7 @@ class PlaygroundPage(Page):
         self._show_result(None)
 
         self.session_card = TableCard("Sent from this window", "Requests sent from the Playground since the app opened", SESSION_HEADERS,
-                                      right_aligned=(4, 6, 7), min_height=200)
+                                      right_aligned=(4, 6, 7))
         self.session_card.show_empty("Nothing sent yet.")
         split = QSplitter(Qt.Horizontal)
         split.setChildrenCollapsible(False)
@@ -268,10 +264,16 @@ class PlaygroundPage(Page):
         split.addWidget(right)
         split.setStretchFactor(0, 1)
         split.setStretchFactor(1, 1)
-        split.setSizes([9, 11])            # the result needs more room than the form
+        split.setSizes([450, 550])         # initial pixel sizes must respect the form's minimum width
         self.body_layout.setContentsMargins(24, 16, 16, 8)
-        self.body_layout.addWidget(split, 3)
-        self.body_layout.addWidget(self.session_card, 2)
+        # Keep the form usable when the history grows on a short display.
+        content = QWidget()
+        layout = QVBoxLayout(content)
+        layout.setContentsMargins(0, 0, 8, 0)
+        layout.setSpacing(16)
+        layout.addWidget(split, 1)
+        layout.addWidget(self.session_card)
+        self.body_layout.addWidget(scroll_page(content))
         self._apply_mode()
 
     @staticmethod
@@ -280,7 +282,7 @@ class PlaygroundPage(Page):
         lab.setProperty("role", "faint")
         return lab
 
-    # ── this page never loads or refreshes by itself ────────────────
+    # this page never loads or refreshes by itself
     def fetch(self, client, settings):
         return None
 
@@ -293,7 +295,7 @@ class PlaygroundPage(Page):
     def on_settings_changed(self) -> None:
         self._apply_mode()
 
-    # ── input handling ──────────────────────────────────────────────
+    # input handling
     @property
     def single_turn(self) -> bool:
         return bool(self.ctx.settings.playground_single_turn)
@@ -307,11 +309,11 @@ class PlaygroundPage(Page):
         """Single-turn or conversation, from Settings. Only the labels change; nothing is sent."""
         self.new_btn.setVisible(not self.single_turn)
         if self.single_turn:
-            self.convo.setText("Each request is sent on its own: the cache looks only at the last message anyway.")
+            self.convo.setText("Single turn. Only the current message is sent.")
         else:
             n = len(self.history)
             self.convo.setText(f"Conversation: {n} earlier message{'' if n == 1 else 's'} will be sent with the next request. "
-                               "The cache still looks only at your latest message.")
+                               "Cache reuse requires matching conversation history.")
 
     def _set_status(self, text: str, bad: bool = False) -> None:
         self.status.setText(text)
@@ -325,7 +327,7 @@ class PlaygroundPage(Page):
         self.history = []
         self._apply_mode()
 
-    # ── sending ─────────────────────────────────────────────────────
+    # sending
     def _send(self) -> None:
         """The only place a request is sent: once per press, and never while one is already in flight."""
         if self._sending:
@@ -371,7 +373,7 @@ class PlaygroundPage(Page):
             log.error("playground send failed:\n%s", tb)
         self._set_status(error_text(exc), bad=True)
 
-    # ── drawing ─────────────────────────────────────────────────────
+    # drawing
     def _show_result(self, v: dict | None) -> None:
         """Fill the result card from result_view() output; None shows the empty hint."""
         self.r_title.setText("No request sent yet." if v is None else "Result")

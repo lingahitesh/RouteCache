@@ -9,8 +9,7 @@ RouteCache Dashboard — desktop entry point.
 
 Developer option:  --screenshot out.png   render the window once, save it, and quit (used for documentation/CI)
 
-Until the main window arrives in Stage 4, this starts a small "setup check" window that shows live connection
-status. It is replaced automatically as soon as frontend/main_window.py exists.
+If the dashboard module is missing, the connection check remains available.
 Log file: see frontend/settings.py (dashboard.log next to settings.json).
 """
 from __future__ import annotations
@@ -79,7 +78,7 @@ def environment_report(url: str) -> int:
     print(f"Backend       {url}  ->  {st.state} [{mark}]  {st.detail}")
     if st.ok:
         print(f"              latency {st.latency_ms} ms, cache {st.cache}, models {', '.join(st.models) or '-'}, "
-              f"analytics routes {'present' if st.analytics_available else 'MISSING (see INTEGRATION.md, Stage 1)'}")
+              f"analytics routes {'present' if st.analytics_available else 'unavailable at /v1/analytics'}")
         ok = ok and bool(st.analytics_available)
     else:
         ok = False
@@ -121,7 +120,7 @@ def install_exception_hooks(QMessageBox, QApplication) -> None:
     threading.excepthook = lambda a: show(a.exc_type, a.exc_value, a.exc_traceback)
 
 
-# ── placeholder window (until Stage 4) ───────────────────────────────
+# Connection check for installations without the dashboard module.
 def build_shell_window(settings: Settings, client: RouteCacheClient):
     from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Qt, Signal
     from PySide6.QtWidgets import (QFormLayout, QFrame, QHBoxLayout, QLabel, QLineEdit, QMainWindow, QPushButton,
@@ -155,8 +154,7 @@ def build_shell_window(settings: Settings, client: RouteCacheClient):
             lay.setSpacing(16)
             title = QLabel(APP_NAME)
             title.setStyleSheet("font-size: 22px; font-weight: 600;")
-            sub = QLabel("Setup check. The analytics pages arrive in the next stages; "
-                         "this window confirms the dashboard can reach your backend.")
+            sub = QLabel("Dashboard module unavailable. Check the backend connection below.")
             sub.setWordWrap(True)
             sub.setStyleSheet("color: #8b949e;")
             lay.addWidget(title)
@@ -232,14 +230,13 @@ def build_shell_window(settings: Settings, client: RouteCacheClient):
             state, detail = st.state, st.detail
             if st.ok and st.analytics_available is False:               # up, but the dashboard's data source is missing
                 state, title = "degraded", "Connected — analytics unavailable"
-                detail = ("The server is running but has no /v1/analytics routes. Add the analytics router to "
-                          "app/main.py and restart the server (INTEGRATION.md, Stage 1).")
+                detail = ("Server reachable, but /v1/analytics is unavailable. Check the backend URL and version.")
             self._paint(state, title, detail)
             self.f_latency.setText(f"{st.latency_ms} ms" if st.latency_ms is not None else "–")
             self.f_cache.setText(st.cache or "–")
             self.f_models.setText(", ".join(st.models) or "–")
             a = st.analytics_available
-            self.f_analytics.setText("–" if a is None else "available" if a else "MISSING — add the analytics router (Stage 1)")
+            self.f_analytics.setText("–" if a is None else "available" if a else "unavailable")
 
         def _paint(self, state: str, title: str, detail: str):
             self.dot.setStyleSheet(f"color: {COLORS[state]}; font-size: 18px;")
@@ -255,9 +252,9 @@ def build_shell_window(settings: Settings, client: RouteCacheClient):
 
 
 def load_main_window(settings: Settings, client: RouteCacheClient):
-    """Use the real dashboard once it exists; otherwise the setup-check window."""
+    """Fall back to the connection check only when the dashboard module is missing."""
     try:
-        module = importlib.import_module("frontend.main_window")        # created in Stage 4
+        module = importlib.import_module("frontend.main_window")
     except ModuleNotFoundError as e:
         if e.name != "frontend.main_window":                           # a real import error inside it must surface
             raise
@@ -268,7 +265,7 @@ def load_main_window(settings: Settings, client: RouteCacheClient):
 # ── appearance ───────────────────────────────────────────────────────
 def apply_theme(app, QPalette, QColor) -> None:
     try:
-        theme = importlib.import_module("frontend.theme")                # created in Stage 4
+        theme = importlib.import_module("frontend.theme")
         theme.apply(app)
         return
     except ModuleNotFoundError as e:

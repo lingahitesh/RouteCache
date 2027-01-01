@@ -4,9 +4,6 @@ Cost computation for RouteCache.
 Implements SRS Appendix E.1:
     cost(request) = in_tokens * price_in(model) + out_tokens * price_out(model)
     savings %     = 1 - (total cost of system) / (total cost of always-large)
-
-Traceability: FR-6.1, FR-6.5, SRS Appendix E.1
-Build Plan: Step 3
 """
 
 from __future__ import annotations
@@ -64,12 +61,13 @@ def compute_baseline_cost(tokens_in: int, tokens_out: int,
     Note: this assumes the same token counts, which is an approximation —
     different models produce different-length outputs. For a precise
     comparison, you need the large model's actual output, which is only
-    available if you ran both (as in router label generation, Step 10).
+    available if you ran both (as in router label generation).
+
     """
     return compute_cost_for_model(tokens_in, tokens_out, "large", config)
 
 
-def compute_savings_percent(system_cost: float, baseline_cost: float) -> float:
+def compute_savings_percent(system_cost: float, baseline_cost: float) -> float | None:
     """
     Percentage of cost saved vs the always-large baseline.
 
@@ -79,9 +77,9 @@ def compute_savings_percent(system_cost: float, baseline_cost: float) -> float:
     it alongside the wrong-hit rate from NFR-3.
 
     Returns:
-        Savings as a fraction (0.0 to 1.0). Multiply by 100 for percent.
-        Returns 0.0 if baseline_cost is 0 (avoid division by zero).
+        Savings as a fraction, possibly negative. Multiply by 100 for percent.
+        Returns None when the baseline is zero and the ratio is undefined.
     """
     if baseline_cost == 0:
-        return 0.0
+        return None
     return 1.0 - (system_cost / baseline_cost)

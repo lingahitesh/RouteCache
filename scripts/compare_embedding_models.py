@@ -398,9 +398,9 @@ def benchmark_model(model_name, model_path):
 
     print(f"Dimension: {dimension}")
 
-    # --------------------------------------------------------
+
     # Prepare all texts
-    # --------------------------------------------------------
+
 
     all_texts = []
 
@@ -415,9 +415,9 @@ def benchmark_model(model_name, model_path):
     # Remove duplicates while preserving order
     all_texts = list(dict.fromkeys(all_texts))
 
-    # --------------------------------------------------------
+
     # Batch embedding
-    # --------------------------------------------------------
+
 
     start = time.perf_counter()
 
@@ -445,9 +445,9 @@ def benchmark_model(model_name, model_path):
         f"{total_batch_ms / len(all_texts):.2f} ms/query"
     )
 
-    # --------------------------------------------------------
+
     # Positive similarities
-    # --------------------------------------------------------
+
 
     positive_scores = []
 
@@ -460,9 +460,9 @@ def benchmark_model(model_name, model_path):
 
         positive_scores.append(score)
 
-    # --------------------------------------------------------
+
     # Negative similarities
-    # --------------------------------------------------------
+
 
     negative_scores = []
 
@@ -475,9 +475,9 @@ def benchmark_model(model_name, model_path):
 
         negative_scores.append(score)
 
-    # --------------------------------------------------------
+
     # Print pair scores
-    # --------------------------------------------------------
+
 
     print()
     print("POSITIVE PAIRS")
@@ -505,9 +505,9 @@ def benchmark_model(model_name, model_path):
             f"{a}  <->  {b}"
         )
 
-    # --------------------------------------------------------
+
     # Statistics
-    # --------------------------------------------------------
+
 
     positive_avg = np.mean(positive_scores)
     positive_min = np.min(positive_scores)
@@ -547,9 +547,9 @@ def benchmark_model(model_name, model_path):
         f"Separation   : {separation:.4f}"
     )
 
-    # --------------------------------------------------------
+
     # Threshold analysis
-    # --------------------------------------------------------
+
 
     threshold_results = []
 
@@ -591,18 +591,18 @@ def benchmark_model(model_name, model_path):
             f"{metrics['fn']:<8}"
         )
 
-    # --------------------------------------------------------
+
     # Best F1 threshold
-    # --------------------------------------------------------
+
 
     best_threshold, best_metrics = max(
         threshold_results,
         key=lambda x: x[1]["f1"],
     )
 
-    # --------------------------------------------------------
+
     # Actual single-request latency
-    # --------------------------------------------------------
+
 
     latency_samples = []
 
@@ -643,9 +643,9 @@ def benchmark_model(model_name, model_path):
         f"P95:     {p95_latency:.2f} ms"
     )
 
-    # --------------------------------------------------------
+
     # Return results
-    # --------------------------------------------------------
+
 
     return {
         "model": model_name,

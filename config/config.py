@@ -3,9 +3,6 @@ RouteCache configuration loader.
 
 Reads config.yaml, validates all fields via Pydantic, and returns a
 typed Config object that every other module imports.
-
-Traceability: FR-9.1 (all parameters from YAML config)
-Build Plan: Step 1
 """
 
 import os
@@ -22,7 +19,7 @@ class StrictBaseModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-# ─── Model Definitions ───────────────────────────────────────────────
+# Model Definitions
 
 class ModelConfig(StrictBaseModel):
     """One LLM provider entry (small, large, or judge)."""
@@ -35,7 +32,7 @@ class ModelConfig(StrictBaseModel):
     reasoning_effort: Literal["low", "medium", "high"] | None = None   # reasoning models only (e.g. gpt-oss): less thinking leaves room for the answer
 
 
-# ─── Cache ────────────────────────────────────────────────────────────
+# Cache
 
 class CacheConfig(StrictBaseModel):
     """Three-zone cache settings (SRS FR-2.2, FR-2.5)."""
@@ -55,7 +52,7 @@ class CacheConfig(StrictBaseModel):
         return v
 
 
-# ─── Risk ─────────────────────────────────────────────────────────────
+# Risk
 
 class RiskConfig(StrictBaseModel):
     """Risk-adaptive threshold settings (SRS FR-2.10, C2)."""
@@ -64,7 +61,7 @@ class RiskConfig(StrictBaseModel):
     features: list[str]                # active risk detectors
 
 
-# ─── Verifier ─────────────────────────────────────────────────────────
+# Verifier
 
 class VerifierConfig(StrictBaseModel):
     """Verification settings for borderline cache hits (SRS FR-2.6, C1)."""
@@ -74,7 +71,7 @@ class VerifierConfig(StrictBaseModel):
     timeout_ms: int = 5000             # max ms before timeout error
 
 
-# ─── Router ───────────────────────────────────────────────────────────
+# Router
 
 class RouterConfig(StrictBaseModel):
     """Model routing settings (SRS FR-3.1–FR-3.5)."""
@@ -83,7 +80,7 @@ class RouterConfig(StrictBaseModel):
     model_path: str = "data/router_model.pkl"  # relative to project root
 
 
-# ─── Decision Engine ─────────────────────────────────────────────────
+# Decision Engine
 
 class DecisionConfig(StrictBaseModel):
     """Joint cache-router decision settings (SRS FR-3.9, C3)."""
@@ -94,7 +91,7 @@ class DecisionConfig(StrictBaseModel):
     verifier_cost_usd: float = 0.0     # measured/injected verifier compute cost estimate
 
 
-# ─── Logging ──────────────────────────────────────────────────────────
+# Logging
 
 class LoggingConfig(StrictBaseModel):
     """Logging and database settings (SRS FR-6.4, NFR-9)."""
@@ -103,7 +100,7 @@ class LoggingConfig(StrictBaseModel):
     json_log_path: str = "logs/requests.jsonl"  # relative to project root
 
 
-# ─── Embedding ────────────────────────────────────────────────────────
+# Embedding
 
 class EmbeddingConfig(StrictBaseModel):
     """Local embedding model settings (SRS FR-2.1)."""
@@ -112,11 +109,12 @@ class EmbeddingConfig(StrictBaseModel):
     normalize: bool = True
 
 
-# ─── Tuning ────────────────────────────────────────────────────────
+# Tuning
 
 class TuningConfig(StrictBaseModel):
     """Self-optimizing cache thresholds (see app/tuning)."""
     mode: Literal["off", "shadow", "auto"] = "off"
+    review_metric: Literal["answer", "semantic"] = "answer"
     audit_rate: float = 0.10
     explore_rate: float = 0.05
     explore_margin: float = 0.05
@@ -133,7 +131,7 @@ class TuningConfig(StrictBaseModel):
     t_low_bounds: tuple[float, float] = (0.70, 0.95)
 
 
-# ─── Top-Level Config ────────────────────────────────────────────────
+# Top-Level Config
 
 class Config(StrictBaseModel):
     """
@@ -177,8 +175,8 @@ class Config(StrictBaseModel):
 def load_config(path: str = "config.yaml") -> Config:
     """
     Load and validate the YAML config file.
-    
-    Fix 2.5: Cached with lru_cache to avoid reparsing YAML on every call.
+
+    Cached with lru_cache to avoid reparsing YAML on every call.
 
     Args:
         path: Filename relative to the config/ directory.
@@ -192,6 +190,7 @@ def load_config(path: str = "config.yaml") -> Config:
         pydantic.ValidationError: if any field is missing or has the wrong type.
             This is intentional — fail loudly on bad config, never silently
             use defaults for required fields.
+
     """
     full_path = os.path.join(os.path.dirname(__file__), path)
     with open(full_path, "r") as f:

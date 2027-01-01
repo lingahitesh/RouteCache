@@ -1,0 +1,505 @@
+{
+  "training": {
+    "best_epoch": 12,
+    "validation": [
+      {
+        "auroc": 0.5995943045910495,
+        "ap": 0.5431465681921295,
+        "unseen": {
+          "auroc": 0.4340494791666666,
+          "ap": 0.45704056962351935
+        },
+        "familiar": {
+          "auroc": 0.7156099418934241,
+          "ap": 0.6755948466746046
+        },
+        "probes": 576,
+        "top1": 510,
+        "top5": 576
+      },
+      {
+        "auroc": 0.6923971293885032,
+        "ap": 0.6105478897117455,
+        "unseen": {
+          "auroc": 0.4468315972222222,
+          "ap": 0.48840887858805004
+        },
+        "familiar": {
+          "auroc": 0.8474480938208616,
+          "ap": 0.7894936154963184
+        },
+        "probes": 576,
+        "top1": 526,
+        "top5": 576
+      },
+      {
+        "auroc": 0.7475570867091049,
+        "ap": 0.6462037769817365,
+        "unseen": {
+          "auroc": 0.4521571180555556,
+          "ap": 0.49637784401237284
+        },
+        "familiar": {
+          "auroc": 0.9209848001700681,
+          "ap": 0.8399670325320764
+        },
+        "probes": 576,
+        "top1": 544,
+        "top5": 576
+      },
+      {
+        "auroc": 0.7677197868441358,
+        "ap": 0.6622288527803893,
+        "unseen": {
+          "auroc": 0.45305555555555554,
+          "ap": 0.4967895095900432
+        },
+        "familiar": {
+          "auroc": 0.9385274943310657,
+          "ap": 0.8486671276959113
+        },
+        "probes": 576,
+        "top1": 541,
+        "top5": 576
+      },
+      {
+        "auroc": 0.7772284613715278,
+        "ap": 0.6800396720229942,
+        "unseen": {
+          "auroc": 0.45041666666666663,
+          "ap": 0.4941504037251496
+        },
+        "familiar": {
+          "auroc": 0.9479233099489797,
+          "ap": 0.8741576649557863
+        },
+        "probes": 576,
+        "top1": 546,
+        "top5": 576
+      },
+      {
+        "auroc": 0.7926123348283178,
+        "ap": 0.693030786151343,
+        "unseen": {
+          "auroc": 0.4455381944444444,
+          "ap": 0.4897214770209025
+        },
+        "familiar": {
+          "auroc": 0.9665732178287982,
+          "ap": 0.8978653681580426
+        },
+        "probes": 576,
+        "top1": 541,
+        "top5": 576
+      },
+      {
+        "auroc": 0.7963912398726852,
+        "ap": 0.6993004558361294,
+        "unseen": {
+          "auroc": 0.44678385416666666,
+          "ap": 0.49061574564576643
+        },
+        "familiar": {
+          "auroc": 0.9663318452380952,
+          "ap": 0.8962903879850663
+        },
+        "probes": 576,
+        "top1": 539,
+        "top5": 576
+      },
+      {
+        "auroc": 0.7983677240065586,
+        "ap": 0.7010206427808453,
+        "unseen": {
+          "auroc": 0.44718749999999996,
+          "ap": 0.4898163867845883
+        },
+        "familiar": {
+          "auroc": 0.9663119153911565,
+          "ap": 0.8963396702692145
+        },
+        "probes": 576,
+        "top1": 537,
+        "top5": 576
+      },
+      {
+        "auroc": 0.8013298128858024,
+        "ap": 0.704713371654231,
+        "unseen": {
+          "auroc": 0.4469748263888889,
+          "ap": 0.48988823378882107
+        },
+        "familiar": {
+          "auroc": 0.9661635487528345,
+          "ap": 0.8953971576047539
+        },
+        "probes": 576,
+        "top1": 533,
+        "top5": 576
+      },
+      {
+        "auroc": 0.8048747498312113,
+        "ap": 0.7105924675794979,
+        "unseen": {
+          "auroc": 0.44889539930555555,
+          "ap": 0.4914240679443523
+        },
+        "familiar": {
+          "auroc": 0.9660971159297053,
+          "ap": 0.89510230068339
+        },
+        "probes": 576,
+        "top1": 534,
+        "top5": 576
+      },
+      {
+        "auroc": 0.8070833182629245,
+        "ap": 0.7143393514241047,
+        "unseen": {
+          "auroc": 0.44940538194444446,
+          "ap": 0.4912574117345967
+        },
+        "familiar": {
+          "auroc": 0.9662587691326531,
+          "ap": 0.8965050859578483
+        },
+        "probes": 576,
+        "top1": 535,
+        "top5": 576
+      },
+      {
+        "auroc": 0.8084716796875,
+        "ap": 0.7166406175516857,
+        "unseen": {
+          "auroc": 0.4493055555555555,
+          "ap": 0.490570668723457
+        },
+        "familiar": {
+          "auroc": 0.9664912840136055,
+          "ap": 0.8981242043780955
+        },
+        "probes": 576,
+        "top1": 534,
+        "top5": 576
+      },
+      {
+        "auroc": 0.809801643277392,
+        "ap": 0.7205084362608514,
+        "unseen": {
+          "auroc": 0.4494444444444445,
+          "ap": 0.4899939851948862
+        },
+        "familiar": {
+          "auroc": 0.9672065440759637,
+          "ap": 0.9030554357835768
+        },
+        "probes": 576,
+        "top1": 533,
+        "top5": 576
+      }
+    ],
+    "original": {
+      "auroc": 0.6425005123939043,
+      "ap": 0.6124670093372612,
+      "unseen": {
+        "auroc": 0.5585156250000001,
+        "ap": 0.5102143733020579
+      },
+      "familiar": {
+        "auroc": 0.7190733064058957,
+        "ap": 0.6809658931313369
+      },
+      "probes": 576,
+      "top1": 522,
+      "top5": 575
+    },
+    "tuned": {
+      "auroc": 0.9008819203317902,
+      "ap": 0.8508817804504039,
+      "unseen": {
+        "auroc": 0.643046875,
+        "ap": 0.6378458985032434
+      },
+      "familiar": {
+        "auroc": 0.9673748405612245,
+        "ap": 0.903475380673561
+      },
+      "probes": 576,
+      "top1": 558,
+      "top5": 576
+    }
+  },
+  "retrieval": {
+    "original": {
+      "top1": 522,
+      "probes": 576,
+      "top5": 575,
+      "unseen_top1": 216,
+      "unseen_probes": 240,
+      "correct_above_floor": 391,
+      "incorrect_above_floor": 19,
+      "rerank_1": {
+        "correct": 522,
+        "unseen": 216,
+        "pair_scores": 576
+      },
+      "rerank_2": {
+        "correct": 535,
+        "unseen": 239,
+        "pair_scores": 1152
+      },
+      "rerank_5": {
+        "correct": 529,
+        "unseen": 239,
+        "pair_scores": 2880
+      }
+    },
+    "tuned": {
+      "top1": 558,
+      "probes": 576,
+      "top5": 576,
+      "unseen_top1": 222,
+      "unseen_probes": 240,
+      "correct_above_floor": 445,
+      "incorrect_above_floor": 0,
+      "rerank_1": {
+        "correct": 558,
+        "unseen": 222,
+        "pair_scores": 576
+      },
+      "rerank_2": {
+        "correct": 555,
+        "unseen": 239,
+        "pair_scores": 1152
+      },
+      "rerank_5": {
+        "correct": 530,
+        "unseen": 239,
+        "pair_scores": 2880
+      }
+    }
+  },
+  "transfer": {
+    "pilot": {
+      "auroc": 0.14930555555555555,
+      "ap": 0.3469950726639846,
+      "shared_training_texts": 0,
+      "pairs": 48,
+      "positives": 24
+    },
+    "hinglish": {
+      "auroc": 0.6050694444444443,
+      "ap": 0.6149579885228739,
+      "shared_training_texts": 0,
+      "pairs": 240,
+      "positives": 120
+    },
+    "adversarial": {
+      "auroc": 0.4242424242424242,
+      "ap": 0.14317460317460318,
+      "shared_training_texts": 0,
+      "pairs": 25,
+      "positives": 3
+    },
+    "paws": {
+      "auroc": 0.6584643848288622,
+      "ap": 0.6506594940085052,
+      "shared_training_texts": 0,
+      "pairs": 512,
+      "positives": 230
+    }
+  },
+  "audit": {
+    "2": {
+      "n": 201,
+      "positives": 175,
+      "shared_texts": 0,
+      "original": {
+        "auroc": 0.8274725274725274,
+        "ap": 0.9653833385172733,
+        "matching_above_floor": 154,
+        "different_above_floor": 20
+      },
+      "tuned": {
+        "auroc": 0.8487912087912088,
+        "ap": 0.9685829787840174,
+        "matching_above_floor": 150,
+        "different_above_floor": 11
+      }
+    },
+    "3": {
+      "n": 300,
+      "positives": 290,
+      "shared_texts": 0,
+      "original": {
+        "auroc": 0.9110344827586208,
+        "ap": 0.996572860398278,
+        "matching_above_floor": 290,
+        "different_above_floor": 10
+      },
+      "tuned": {
+        "auroc": 0.9613793103448276,
+        "ap": 0.9983639505820152,
+        "matching_above_floor": 284,
+        "different_above_floor": 1
+      }
+    },
+    "4": {
+      "n": 400,
+      "positives": 383,
+      "shared_texts": 0,
+      "original": {
+        "auroc": 0.886039010904623,
+        "ap": 0.9940508019092518,
+        "matching_above_floor": 383,
+        "different_above_floor": 17
+      },
+      "tuned": {
+        "auroc": 0.9118414990016894,
+        "ap": 0.994985090887556,
+        "matching_above_floor": 381,
+        "different_above_floor": 5
+      }
+    },
+    "5": {
+      "n": 400,
+      "positives": 397,
+      "shared_texts": 0,
+      "original": {
+        "auroc": 0.5289672544080605,
+        "ap": 0.9942855597035224,
+        "matching_above_floor": 397,
+        "different_above_floor": 3
+      },
+      "tuned": {
+        "auroc": 1.0,
+        "ap": 1.0,
+        "matching_above_floor": 394,
+        "different_above_floor": 0
+      }
+    }
+  },
+  "nli": {
+    "pilot": {
+      "nli": {
+        "auroc": 0.4756944444444444,
+        "ap": 0.5118319953003345
+      },
+      "sim": {
+        "auroc": 0.10069444444444445,
+        "ap": 0.33655523641163476
+      },
+      "cross": {
+        "auroc": 0.9583333333333333,
+        "ap": 0.9664287600562111
+      },
+      "nli_v3": {
+        "auroc": 0.7291666666666666,
+        "ap": 0.736810535499704
+      },
+      "combined": {
+        "auroc": 0.935763888888889,
+        "ap": 0.9473724813556469
+      }
+    },
+    "hinglish": {
+      "nli": {
+        "auroc": 0.6726388888888889,
+        "ap": 0.6946277987419891
+      },
+      "sim": {
+        "auroc": 0.5839930555555557,
+        "ap": 0.6109386080588134
+      },
+      "cross": {
+        "auroc": 0.925,
+        "ap": 0.8903717936042909
+      },
+      "nli_v3": {
+        "auroc": 0.8019444444444446,
+        "ap": 0.8212643878043427
+      },
+      "combined": {
+        "auroc": 0.9395833333333333,
+        "ap": 0.9340348647977843
+      }
+    },
+    "adversarial": {
+      "nli": {
+        "auroc": 0.9090909090909091,
+        "ap": 0.6428571428571428
+      },
+      "sim": {
+        "auroc": 0.43939393939393934,
+        "ap": 0.14822510822510823
+      },
+      "cross": {
+        "auroc": 1.0,
+        "ap": 1.0
+      },
+      "nli_v3": {
+        "auroc": 1.0,
+        "ap": 1.0
+      },
+      "combined": {
+        "auroc": 1.0,
+        "ap": 1.0
+      }
+    },
+    "paws": {
+      "nli": {
+        "auroc": 0.6847826086956521,
+        "ap": 0.6119201427577152
+      },
+      "sim": {
+        "auroc": 0.662041319765649,
+        "ap": 0.6482907326730453
+      },
+      "cross": {
+        "auroc": 0.8127274128893001,
+        "ap": 0.7304685308852323
+      },
+      "nli_v3": {
+        "auroc": 0.8142306506321307,
+        "ap": 0.7083201471088967
+      },
+      "combined": {
+        "auroc": 0.8187018193031144,
+        "ap": 0.745581519259894
+      }
+    }
+  },
+  "intervals": {
+    "all": {
+      "units": 96,
+      "draws": 2000,
+      "gain95": [
+        0.22154325842857361,
+        0.29154329299926757
+      ]
+    },
+    "unseen": {
+      "units": 40,
+      "draws": 2000,
+      "gain95": [
+        0.06789488494396209,
+        0.10683166086673737
+      ]
+    }
+  },
+  "export": {
+    "queries": 768,
+    "max_error": 1.5925616025924683e-07,
+    "files": {
+      "1_Pooling/config.json": "bb80272f7adad76ce93073c25e18113ee66be1e91f60bcdd72aa41d05b28247e",
+      "2_Normalize/config.json": "46465f75bf7d0b90617a5f2cf64e9489d7da46d492a33a19340821899f004881",
+      "config.json": "22e358bedc973ad214f8acdee0e354ae17cb8d77c09b40573e5eb4522cb0ba14",
+      "config_sentence_transformers.json": "3cc9fa2a72f8b0feae6f047674ed4abbcccb68ccd6fe5be01073a635ebb5c3e5",
+      "model.safetensors": "d2dfb440edc0bbbe041a35c50b46a4bb1d8cb65cd6eb9d5b912cdca9fe82475f",
+      "modules.json": "5861cc45c276c15a212ad0a21a5a8664bb8ee0f70b1857d92a7f3e94df0f5d0e",
+      "sentence_bert_config.json": "5fee3fcdc4a727fad422f0fed0c867b0921eefa9051de221521956ed42eb4c19",
+      "tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+      "tokenizer_config.json": "42ebc1a64fda13e929aa09250a8a6e7833a8f8d1e414dddf0fbadeef1e0b1397"
+    }
+  }
+}

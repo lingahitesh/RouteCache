@@ -5,14 +5,13 @@ Build leakage-free development / test pair files from public datasets plus the s
     python scripts/prepare_pair_datasets.py --qqp data/qqp/train.tsv --dev 3000 --test 3000
 
 Writes data/pairs/dev.json and data/pairs/test.json (no text appears in both). Use dev.json for scripts/calibrate.py and
-scripts/compare_verifiers.py. Keep test.json untouched until your thresholds are final, then evaluate once.
+scripts/compare_verifiers.py. Reserve test.json for evaluation after calibration.
 The hand-written starter pairs go to dev only.
 
 Where to get the data (not downloaded by this script):
     QQP   GLUE QQP train.tsv  (columns: question1, question2, is_duplicate)
     PAWS  PAWS-Wiki labeled-final train.tsv (columns: sentence1, sentence2, label)
-PAWS sentences are long Wikipedia sentences, not chat queries: use them to test "same words, different meaning", and weight
-your decisions on QQP and your own logs.
+PAWS tests lexical overlap on Wikipedia sentences. Its distribution differs from chat requests.
 """
 import argparse
 import json

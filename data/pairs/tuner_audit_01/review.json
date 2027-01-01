@@ -1,0 +1,1982 @@
+[
+  {
+    "review_id": "R001",
+    "query_a": "Starting on floor 3, an elevator goes down 2 and up 7. How many floors did it travel?",
+    "query_b": "A lift starts on floor 3, goes up 7 floors and then down 2. Which floor is it on now?",
+    "cached_answer": "8th floor",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks total distance travelled (2+7=9 floors), not the final floor."
+  },
+  {
+    "review_id": "R002",
+    "query_a": "What do you call a word that reads the same backwards and forwards?",
+    "query_b": "What do you call a word that reads the same backwards and forwards?",
+    "cached_answer": "Palindrome.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R003",
+    "query_a": "One dozen mein total kitne items hote hain?",
+    "query_b": "Ek dozen mein kitni cheezein hoti hain?",
+    "cached_answer": "12",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R004",
+    "query_a": "Which Python list method removes and returns the last item by default?",
+    "query_b": "Which Python list method removes and returns the last item by default?",
+    "cached_answer": "pop()",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R005",
+    "query_a": "A triangle has angles of 50 and 65 degrees. How large is its third angle?",
+    "query_b": "A triangle has angles of 50 and 65 degrees. How large is its third angle?",
+    "cached_answer": "65 degrees",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R006",
+    "query_a": "Which spreadsheet formula averages cells B2 through B8?",
+    "query_b": "In a spreadsheet, which formula adds cells B2 through B8 inclusive?",
+    "cached_answer": "=SUM(B2:B8)",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Average needs =AVERAGE(B2:B8)."
+  },
+  {
+    "review_id": "R007",
+    "query_a": "Which direction is opposite southwest on a compass?",
+    "query_b": "Which direction is opposite southwest on a compass?",
+    "cached_answer": "Northeast.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R008",
+    "query_a": "Chess ka raja ek normal turn mein kitne ghar chal sakta hai?",
+    "query_b": "Chess mein king ek normal move mein kitne squares chal sakta hai?",
+    "cached_answer": "एक सामान्य चाल में वह किसी भी दिशा में एक ही वर्ग चल सकता है।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Correct; answer is in Devanagari while the query is romanised Hindi."
+  },
+  {
+    "review_id": "R009",
+    "query_a": "What is the currency of the island nation of Mauritius?",
+    "query_b": "What is the capital city of the island nation of Mauritius?",
+    "cached_answer": "Port Louis.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks for currency (Mauritian rupee), not capital."
+  },
+  {
+    "review_id": "R010",
+    "query_a": "Which word means the opposite of scarce?",
+    "query_b": "What is the opposite of scarce when describing the supply of something?",
+    "cached_answer": "abundant",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R011",
+    "query_a": "What does an empty return statement do in Python?",
+    "query_b": "In Python, what does a function return if it finishes without a return statement?",
+    "cached_answer": "None.",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "A bare return also gives None, but the answer omits that it exits the function."
+  },
+  {
+    "review_id": "R012",
+    "query_a": "Which country shares a land border with both Portugal and France?",
+    "query_b": "Which country shares a land border with both Portugal and France?",
+    "cached_answer": "Spain.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R013",
+    "query_a": "How is a free throw scored?",
+    "query_b": "How many points does a successful free throw score in basketball?",
+    "cached_answer": "1 point.",
+    "label": null,
+    "answer_level_verdict": null,
+    "notes": "Ambiguous: 'How is a free throw scored?' may ask for the points or for how the shot counts."
+  },
+  {
+    "review_id": "R014",
+    "query_a": "How many complete weeks are there in 56 days?",
+    "query_b": "How many complete weeks are there in 56 days?",
+    "cached_answer": "8 weeks.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R015",
+    "query_a": "Ek kilometre mein kitne metre hote hain?",
+    "query_b": "Ek kilometre mein kitne metre hote hain?",
+    "cached_answer": "1000 मीटर.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Correct; answer is in Devanagari while the query is romanised Hindi."
+  },
+  {
+    "review_id": "R016",
+    "query_a": "Ek ghante mein kitne seconds hote hain?",
+    "query_b": "Ek ghante mein kitne seconds hote hain?",
+    "cached_answer": "3600 सेकंड\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Correct; answer is in Devanagari while the query is romanised Hindi."
+  },
+  {
+    "review_id": "R017",
+    "query_a": "How is tungsten abbreviated in chemistry?",
+    "query_b": "What is the chemical symbol for tungsten?",
+    "cached_answer": "W",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R018",
+    "query_a": "Which vitamin do oranges provide in large amounts?",
+    "query_b": "Which vitamin is abundant in citrus fruits such as oranges?",
+    "cached_answer": "Vitamin C.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R019",
+    "query_a": "Which HTTP method retrieves just the response headers without the response body?",
+    "query_b": "Which HTTP method retrieves just the response headers without the response body?",
+    "cached_answer": "HEAD",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R020",
+    "query_a": "In SQL, which clause filters groups after aggregation?",
+    "query_b": "In SQL, which clause filters groups after aggregation?",
+    "cached_answer": "HAVING\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R021",
+    "query_a": "A bus leaves at 14:35 and takes 95 minutes. When does it arrive?",
+    "query_b": "A bus leaves at 14:35 and takes 95 minutes. When does it arrive?",
+    "cached_answer": "16:10",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R022",
+    "query_a": "What does kitaab mean?",
+    "query_b": "What is the English meaning of the Hindi word kitaab?",
+    "cached_answer": "The Hindi word \"kitaab\" means \"book\" in English.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R023",
+    "query_a": "What's the probability of selecting a blue marble from 5 red and 3 blue marbles?",
+    "query_b": "A bag has 5 red and 3 blue marbles. What is the chance of drawing blue on one random draw?",
+    "cached_answer": "The chance of drawing a blue marble is 3/8 (0.375).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R024",
+    "query_a": "What is the collective noun for lions?",
+    "query_b": "What is a group of lions called?",
+    "cached_answer": "A pride.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R025",
+    "query_a": "How many balls including wides can be bowled in an over?",
+    "query_b": "What is the maximum number of legal balls in a standard cricket over?",
+    "cached_answer": "6 legal balls.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Wides are re-bowled, so deliveries in an over have no fixed maximum."
+  },
+  {
+    "review_id": "R026",
+    "query_a": "How many people are on a kabaddi team including substitutes?",
+    "query_b": "How many players from one kabaddi team start on the court?",
+    "cached_answer": "7 players.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Squad including substitutes is larger than the 7 on court (commonly 12; varies by rules)."
+  },
+  {
+    "review_id": "R027",
+    "query_a": "Which HTML element represents an ordered list?",
+    "query_b": "Which HTML element represents an ordered list?",
+    "cached_answer": "<ol>",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R028",
+    "query_a": "What does BCC do when sending an email?",
+    "query_b": "What does BCC do when sending an email?",
+    "cached_answer": "It adds recipients whose addresses are hidden from all other recipients, sending them a copy of the email without revealing their identities.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R029",
+    "query_a": "What kind of energy does a stretched elastic band contain?",
+    "query_b": "Which form of energy is stored in a stretched rubber band?",
+    "cached_answer": "Potential energy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R030",
+    "query_a": "What does the Python expression 'banana'.count('an') return?",
+    "query_b": "What does the Python expression 'banana'.count('an') return?",
+    "cached_answer": "2",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R031",
+    "query_a": "Which punctuation ends a question?",
+    "query_b": "What punctuation mark normally ends a direct question in English?",
+    "cached_answer": "?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R032",
+    "query_a": "Which Git command shows the changes already staged for commit?",
+    "query_b": "Which Git command shows the changes already staged for commit?",
+    "cached_answer": "git diff --cached",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R033",
+    "query_a": "What is the currency used in Bhutan?",
+    "query_b": "What is the currency used in Bhutan?",
+    "cached_answer": "Bhutan uses the Bhutanese ngultrum (BTN).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R034",
+    "query_a": "Which form of energy is stored in a stretched rubber band?",
+    "query_b": "Which form of energy is stored in a stretched rubber band?",
+    "cached_answer": "Potential energy.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R035",
+    "query_a": "Write 0.625 as a reduced fraction.",
+    "query_b": "What is 0.625 as a fraction in simplest form?",
+    "cached_answer": "5/8",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R036",
+    "query_a": "What is the SI unit of electric resistance?",
+    "query_b": "What is the SI unit of electric resistance?",
+    "cached_answer": "Ohm (Ω)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R037",
+    "query_a": "What does a screen reader do for a person using a computer?",
+    "query_b": "What does a screen reader do for a person using a computer?",
+    "cached_answer": "It reads aloud the text and interface elements so the user can navigate and interact with the computer without seeing the screen.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R038",
+    "query_a": "What does the prefix milli mean in the metric system?",
+    "query_b": "What does the prefix milli mean in the metric system?",
+    "cached_answer": "One thousandth (10⁻³).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R039",
+    "query_a": "Which city is served by the airport with code BLR?",
+    "query_b": "Which city is served by the airport with code BLR?",
+    "cached_answer": "Bangalore.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R040",
+    "query_a": "What does an HTTP 201 response mean?",
+    "query_b": "What does the HTTP status code 201 signify?",
+    "cached_answer": "201 bedeutet, dass die Anfrage erfolgreich war und ein neues Ressourcenelement erstellt wurde.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Factually right, but answered in German to an English query. Check your language policy."
+  },
+  {
+    "review_id": "R041",
+    "query_a": "What is the Hindi word for a butterfly in Devanagari?",
+    "query_b": "What is the Hindi word for a butterfly in Devanagari?",
+    "cached_answer": "तितली",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R042",
+    "query_a": "A train covers 180 km in 3 hours. What is its average speed?",
+    "query_b": "A train covers 180 km in 3 hours. What is its average speed?",
+    "cached_answer": "60 km/h",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R043",
+    "query_a": "What script is Marathi generally written in?",
+    "query_b": "What is the name of the script used to write standard Marathi?",
+    "cached_answer": "Devanagari.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R044",
+    "query_a": "Which sorting algorithm repeatedly selects the smallest remaining element?",
+    "query_b": "Which sorting algorithm repeatedly selects the smallest remaining element?",
+    "cached_answer": "Selection sort.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R045",
+    "query_a": "What HTML element creates an unordered list?",
+    "query_b": "Which HTML element represents an ordered list?",
+    "cached_answer": "<ol>",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Unordered list is <ul>."
+  },
+  {
+    "review_id": "R046",
+    "query_a": "What pigment gives leaves their green colour?",
+    "query_b": "What pigment gives leaves their green colour?",
+    "cached_answer": "Chlorophyll.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R047",
+    "query_a": "What is the Roman numeral for the number 49?",
+    "query_b": "What is the Roman numeral for the number 49?",
+    "cached_answer": "XLIX",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R048",
+    "query_a": "A shop packs 83 oranges into cartons holding 10 each. How many cartons are needed?",
+    "query_b": "A shop packs 83 oranges into cartons holding 10 each. How many cartons are needed?",
+    "cached_answer": "9 cartons.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R049",
+    "query_a": "What does milli stand for as a metric prefix?",
+    "query_b": "What does the prefix milli mean in the metric system?",
+    "cached_answer": "One thousandth (10⁻³).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R050",
+    "query_a": "Which image format supports transparency out of the box, JPEG or PNG?",
+    "query_b": "Which image format supports transparency out of the box, JPEG or PNG?",
+    "cached_answer": "PNG.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R051",
+    "query_a": "How many two digit passwords can you form without repeating a decimal digit?",
+    "query_b": "A password consists of two decimal digits and repetition is allowed. How many possible strings are there?",
+    "cached_answer": "100",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Without repetition: 10 x 9 = 90."
+  },
+  {
+    "review_id": "R052",
+    "query_a": "Why do leaves lose their green colour?",
+    "query_b": "What pigment gives leaves their green colour?",
+    "cached_answer": "Chlorophyll.",
+    "label": "different",
+    "answer_level_verdict": "insufficient",
+    "notes": "Names the pigment but not why it is lost (chlorophyll breaks down)."
+  },
+  {
+    "review_id": "R053",
+    "query_a": "What tool is used to measure angles on paper in degrees?",
+    "query_b": "What tool is used to measure angles on paper in degrees?",
+    "cached_answer": "Protractor.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R054",
+    "query_a": "Which bird is known for being the largest living bird by height?",
+    "query_b": "Which bird is known for being the largest living bird by height?",
+    "cached_answer": "Ostrich.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R055",
+    "query_a": "Which English word is the past tense of teach?",
+    "query_b": "Which English word is the past tense of teach?",
+    "cached_answer": "taught",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R056",
+    "query_a": "What is the purpose of RSVP on an invitation?",
+    "query_b": "What does the abbreviation RSVP ask a guest to do?",
+    "cached_answer": "It asks the guest to \"Répondez s'il vous plaît,\" i.e., to reply confirming attendance.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Minor: RSVP asks for a reply whether or not the guest is attending."
+  },
+  {
+    "review_id": "R057",
+    "query_a": "Which CSS property changes an element's background colour?",
+    "query_b": "Which CSS property sets the colour of the text in an element?",
+    "cached_answer": "color\n\n",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Should be background-color."
+  },
+  {
+    "review_id": "R058",
+    "query_a": "What is a group of lions called?",
+    "query_b": "What is a group of lions called?",
+    "cached_answer": "A pride.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R059",
+    "query_a": "In a queue, Dev is seventh from the front and fourth from the back. How many people are in the queue?",
+    "query_b": "In a queue, Dev is seventh from the front and fourth from the back. How many people are in the queue?",
+    "cached_answer": "10 people.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R060",
+    "query_a": "Agar ek packet mein 8 biscuits hain toh 6 packets mein kitne biscuits honge?",
+    "query_b": "Agar ek packet mein 8 biscuits hain toh 6 packets mein kitne biscuits honge?",
+    "cached_answer": "48 biscuits.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R061",
+    "query_a": "If a map uses 1 cm for 5 km, how far apart are towns 7 cm apart on the map?",
+    "query_b": "If a map uses 1 cm for 5 km, how far apart are towns 7 cm apart on the map?",
+    "cached_answer": "35 km",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R062",
+    "query_a": "Which Python built-in converts a sequence of pairs into a dictionary?",
+    "query_b": "Which Python built-in converts a sequence of pairs into a dictionary?",
+    "cached_answer": "dict()",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R063",
+    "query_a": "If every tulip is a flower and every flower is a plant, must every tulip be a plant?",
+    "query_b": "If every tulip is a flower and every flower is a plant, must every tulip be a plant?",
+    "cached_answer": "Yes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R064",
+    "query_a": "In which Indian state is the hill station of Coorg?",
+    "query_b": "In which Indian state is the hill station of Coorg?",
+    "cached_answer": "Karnataka.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R065",
+    "query_a": "How many players from one kabaddi team start on the court?",
+    "query_b": "How many players from one kabaddi team start on the court?",
+    "cached_answer": "7 players.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R066",
+    "query_a": "What does the HTTP status code 201 signify?",
+    "query_b": "What does the HTTP status code 201 signify?",
+    "cached_answer": "201 bedeutet, dass die Anfrage erfolgreich war und ein neues Ressourcenelement erstellt wurde.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Factually right, but answered in German to an English query. Check your language policy."
+  },
+  {
+    "review_id": "R067",
+    "query_a": "Why would a metal spoon feel cool compared to wood?",
+    "query_b": "Why does a metal spoon feel colder than a wooden one at room temperature?",
+    "cached_answer": "Because metal conducts heat away from your hand faster than wood does.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R068",
+    "query_a": "Find a train's speed if it travels 180 km in 3 hours.",
+    "query_b": "A train covers 180 km in 3 hours. What is its average speed?",
+    "cached_answer": "60 km/h",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R069",
+    "query_a": "Which spice gives most yellow dal its bright yellow colour?",
+    "query_b": "Which spice gives most yellow dal its bright yellow colour?",
+    "cached_answer": "Turmeric.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R070",
+    "query_a": "Why do computers have a recycle bin?",
+    "query_b": "What is the main purpose of a computer's recycle bin?",
+    "cached_answer": "To temporarily store deleted files so they can be restored or permanently removed later.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R071",
+    "query_a": "Is there a term for words that read the same in either direction?",
+    "query_b": "What do you call a word that reads the same backwards and forwards?",
+    "cached_answer": "Palindrome.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R072",
+    "query_a": "Which vitamin is abundant in citrus fruits such as oranges?",
+    "query_b": "Which vitamin is abundant in citrus fruits such as oranges?",
+    "cached_answer": "Vitamin C.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R073",
+    "query_a": "Which data structure follows a last in, first out rule?",
+    "query_b": "Which data structure follows a last in, first out rule?",
+    "cached_answer": "Stack.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R074",
+    "query_a": "Which planet is known for its Great Red Spot?",
+    "query_b": "Which planet is known for its Great Red Spot?",
+    "cached_answer": "Jupiter.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R075",
+    "query_a": "Computer mein RAM ka full form kya hota hai?",
+    "query_b": "Computer mein RAM ka full form kya hota hai?",
+    "cached_answer": "Random Access Memory.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R076",
+    "query_a": "In Python, what does a function return if it finishes without a return statement?",
+    "query_b": "In Python, what does a function return if it finishes without a return statement?",
+    "cached_answer": "None.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R077",
+    "query_a": "What happens if I put somebody in BCC on an email?",
+    "query_b": "What does BCC do when sending an email?",
+    "cached_answer": "It adds recipients whose addresses are hidden from all other recipients, sending them a copy of the email without revealing their identities.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R078",
+    "query_a": "What is the tallest mountain in Africa called?",
+    "query_b": "What is the tallest mountain in Africa called?",
+    "cached_answer": "Mount Kilimanjaro.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R079",
+    "query_a": "What compass point faces directly away from southwest?",
+    "query_b": "Which direction is opposite southwest on a compass?",
+    "cached_answer": "Northeast.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R080",
+    "query_a": "What kind of lens bulges out in the middle?",
+    "query_b": "What type of lens is thicker in the middle than at the edges?",
+    "cached_answer": "Convex (converging) lens.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R081",
+    "query_a": "A tank is three fifths full with 45 litres. How much can it hold when full?",
+    "query_b": "A tank is three fifths full with 45 litres. How much can it hold when full?",
+    "cached_answer": "75 litres",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R082",
+    "query_a": "What is the change from a solid straight into a gas called?",
+    "query_b": "What is the change from a solid straight into a gas called?",
+    "cached_answer": "Sublimation.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R083",
+    "query_a": "Who wrote the novel The Guide set partly in Malgudi?",
+    "query_b": "Who wrote the novel The Guide set partly in Malgudi?",
+    "cached_answer": "R. K. Narayan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R084",
+    "query_a": "What is the simple past of the verb teach?",
+    "query_b": "Which English word is the past tense of teach?",
+    "cached_answer": "taught",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R085",
+    "query_a": "A password consists of two decimal digits and repetition is allowed. How many possible strings are there?",
+    "query_b": "A password consists of two decimal digits and repetition is allowed. How many possible strings are there?",
+    "cached_answer": "100",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R086",
+    "query_a": "What is the key ingredient used to make traditional hummus?",
+    "query_b": "What is the key ingredient used to make traditional hummus?",
+    "cached_answer": "Chickpeas.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R087",
+    "query_a": "Mumbai aur Pune dono kis rajya mein hain?",
+    "query_b": "Mumbai aur Pune dono kis rajya mein hain?",
+    "cached_answer": "Maharashtra.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R088",
+    "query_a": "Ek dozen mein kitni cheezein hoti hain?",
+    "query_b": "Ek dozen mein kitni cheezein hoti hain?",
+    "cached_answer": "12",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R089",
+    "query_a": "Which part of a flower produces pollen?",
+    "query_b": "Which part of a flower produces pollen?",
+    "cached_answer": "Anther.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R090",
+    "query_a": "What does a padlock icon beside a web address generally indicate about the connection?",
+    "query_b": "What does a padlock icon beside a web address generally indicate about the connection?",
+    "cached_answer": "It shows that the site is using a secure HTTPS connection protected by SSL/TLS encryption.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R091",
+    "query_a": "A book costs 360 rupees before a 15 percent discount. What does it cost after the discount?",
+    "query_b": "A book costs 360 rupees before a 15 percent discount. What does it cost after the discount?",
+    "cached_answer": "It costs 306 rupees after the discount.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R092",
+    "query_a": "A bag has 5 red and 3 blue marbles. What is the chance of drawing blue on one random draw?",
+    "query_b": "A bag has 5 red and 3 blue marbles. What is the chance of drawing blue on one random draw?",
+    "cached_answer": "The chance of drawing a blue marble is 3/8 (0.375).",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R093",
+    "query_a": "What is the chemical symbol for tungsten?",
+    "query_b": "What is the chemical symbol for tungsten?",
+    "cached_answer": "W",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R094",
+    "query_a": "What device is used to measure air pressure?",
+    "query_b": "Which instrument measures atmospheric pressure?",
+    "cached_answer": "Barometer.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R095",
+    "query_a": "In a confusion matrix, what is a true positive?",
+    "query_b": "In a confusion matrix, what is a true positive?",
+    "cached_answer": "Ein richtig klassifizierter positives Beispiel.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Factually right, but answered in German to an English query. Check your language policy. German grammar is also faulty."
+  },
+  {
+    "review_id": "R096",
+    "query_a": "What is 0.625 as a fraction in simplest form?",
+    "query_b": "What is 0.625 as a fraction in simplest form?",
+    "cached_answer": "5/8",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R097",
+    "query_a": "Convert the binary number 10110 to base ten.",
+    "query_b": "What is the decimal equivalent of binary 10110?",
+    "cached_answer": "22",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R098",
+    "query_a": "Which Python module provides the deque collection?",
+    "query_b": "Which Python module provides the deque collection?",
+    "cached_answer": "collections module.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R099",
+    "query_a": "How many small cubes are in a solid cube that is 4 cubes along each edge?",
+    "query_b": "How many small cubes are in a solid cube that is 4 cubes along each edge?",
+    "cached_answer": "64",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R100",
+    "query_a": "If the ratio of blue beads to red beads is 2 to 5 and there are 14 blue beads, how many red beads are there?",
+    "query_b": "If the ratio of blue beads to red beads is 2 to 5 and there are 14 blue beads, how many red beads are there?",
+    "cached_answer": "35 red beads.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R101",
+    "query_a": "Which CSS property sets the colour of the text in an element?",
+    "query_b": "Which CSS property sets the colour of the text in an element?",
+    "cached_answer": "color\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R102",
+    "query_a": "Which continent contains Lake Victoria?",
+    "query_b": "Which continent contains Lake Victoria?",
+    "cached_answer": "Africa",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R103",
+    "query_a": "What type of lens is thicker in the middle than at the edges?",
+    "query_b": "What type of lens is thicker in the middle than at the edges?",
+    "cached_answer": "Convex (converging) lens.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R104",
+    "query_a": "A lift starts on floor 3, goes up 7 floors and then down 2. Which floor is it on now?",
+    "query_b": "A lift starts on floor 3, goes up 7 floors and then down 2. Which floor is it on now?",
+    "cached_answer": "8th floor",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R105",
+    "query_a": "What grain is used to make traditional poha?",
+    "query_b": "What grain is used to make traditional poha?",
+    "cached_answer": "Rice.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R106",
+    "query_a": "Which river runs along Varanasi?",
+    "query_b": "Which river flows past the ghats of Varanasi?",
+    "cached_answer": "Ganges (Ganga)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R107",
+    "query_a": "What is tofu traditionally made from?",
+    "query_b": "What is tofu traditionally made from?",
+    "cached_answer": "Soybeans.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R108",
+    "query_a": "What stretch of water separates Sri Lanka from India near Rameswaram?",
+    "query_b": "What stretch of water separates Sri Lanka from India near Rameswaram?",
+    "cached_answer": "Palk Strait",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R109",
+    "query_a": "What value does SQL COUNT(*) give on a table without rows?",
+    "query_b": "What does COUNT(*) return for an empty SQL table with no grouping?",
+    "cached_answer": "0",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R110",
+    "query_a": "What is the name of the script used to write standard Marathi?",
+    "query_b": "What is the name of the script used to write standard Marathi?",
+    "cached_answer": "Devanagari.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R111",
+    "query_a": "What natural material do silkworms produce to form their cocoons?",
+    "query_b": "What natural material do silkworms produce to form their cocoons?",
+    "cached_answer": "Silk.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R112",
+    "query_a": "What is the area of a rectangle measuring 13 cm by 7 cm?",
+    "query_b": "What is the area of a rectangle measuring 13 cm by 7 cm?",
+    "cached_answer": "91 cm²",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R113",
+    "query_a": "Baarish ko English mein kya kehte hain?",
+    "query_b": "Hindi mein 'baarish' ka English meaning kya hai?",
+    "cached_answer": "rain",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R114",
+    "query_a": "Which transport protocol guarantees in-order delivery of a byte stream, TCP or UDP?",
+    "query_b": "Which transport protocol guarantees in-order delivery of a byte stream, TCP or UDP?",
+    "cached_answer": "TCP guarantees in-order delivery of a byte stream.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R115",
+    "query_a": "A clock shows 6 o'clock. What is the smaller angle between the hands?",
+    "query_b": "A clock shows 6 o'clock. What is the smaller angle between the hands?",
+    "cached_answer": "180°",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R116",
+    "query_a": "Chess mein king ek normal move mein kitne squares chal sakta hai?",
+    "query_b": "Chess mein king ek normal move mein kitne squares chal sakta hai?",
+    "cached_answer": "एक सामान्य चाल में वह किसी भी दिशा में एक ही वर्ग चल सकता है।",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Correct; answer is in Devanagari while the query is romanised Hindi."
+  },
+  {
+    "review_id": "R117",
+    "query_a": "What is the result of bool([]) in Python?",
+    "query_b": "What is the result of bool([]) in Python?",
+    "cached_answer": "False",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R118",
+    "query_a": "Which Indian city is home to the Charminar monument?",
+    "query_b": "Which Indian city is home to the Charminar monument?",
+    "cached_answer": "Hyderabad.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R119",
+    "query_a": "If one batch needs 150 grams of flour, how many grams are needed for 3 batches?",
+    "query_b": "If one batch needs 150 grams of flour, how many grams are needed for 3 batches?",
+    "cached_answer": "450 grams.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R120",
+    "query_a": "Which keyboard shortcut opens a new tab in Chrome on Windows?",
+    "query_b": "Which keyboard shortcut opens a new tab in Chrome on Windows?",
+    "cached_answer": "Ctrl + T",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R121",
+    "query_a": "What does Python return for the expression 17 // 5?",
+    "query_b": "What does Python return for the expression 17 // 5?",
+    "cached_answer": "3",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R122",
+    "query_a": "What does a 301 redirect tell a browser?",
+    "query_b": "What does a 301 redirect tell a browser?",
+    "cached_answer": "It tells the browser that the requested URL has permanently moved to a new location.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R123",
+    "query_a": "What does DNS translate a domain name into for an A record?",
+    "query_b": "What does DNS translate a domain name into for an A record?",
+    "cached_answer": "An IP address.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R124",
+    "query_a": "Which planet has the Great Red Spot?",
+    "query_b": "Which planet is known for its Great Red Spot?",
+    "cached_answer": "Jupiter.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R125",
+    "query_a": "Jaipur kis Indian state ki capital hai?",
+    "query_b": "Jaipur kis Indian state ki capital hai?",
+    "cached_answer": "Jaipur Rajasthan ki rajdhani hai.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R126",
+    "query_a": "Are all tulips plants if tulips are flowers and all flowers are plants?",
+    "query_b": "If every tulip is a flower and every flower is a plant, must every tulip be a plant?",
+    "cached_answer": "Yes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R127",
+    "query_a": "How many diagonals does a regular hexagon have?",
+    "query_b": "How many diagonals does a regular hexagon have?",
+    "cached_answer": "9 diagonals.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R128",
+    "query_a": "Which method takes the final value off a Python list and returns it?",
+    "query_b": "Which Python list method removes and returns the last item by default?",
+    "cached_answer": "pop()",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R129",
+    "query_a": "Ek week mein kitne din hain?",
+    "query_b": "Ek hafte mein kitne din hote hain?",
+    "cached_answer": "7 din\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R130",
+    "query_a": "What country is Africa's tallest mountain in?",
+    "query_b": "What is the tallest mountain in Africa called?",
+    "cached_answer": "Mount Kilimanjaro.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks for the country: Tanzania."
+  },
+  {
+    "review_id": "R131",
+    "query_a": "Which Mughal emperor commissioned the Red Fort in Delhi?",
+    "query_b": "Which Mughal emperor commissioned the Red Fort in Delhi?",
+    "cached_answer": "Shah Jahan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R132",
+    "query_a": "What is the English meaning of the Hindi word kitaab?",
+    "query_b": "What is the English meaning of the Hindi word kitaab?",
+    "cached_answer": "The Hindi word \"kitaab\" means \"book\" in English.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R133",
+    "query_a": "How many months in a calendar year have exactly 30 days?",
+    "query_b": "How many months in a calendar year have exactly 30 days?",
+    "cached_answer": "4 months.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R134",
+    "query_a": "What's the greatest common divisor of 9 and 12?",
+    "query_b": "What is the smallest common multiple of 9 and 12?",
+    "cached_answer": "36",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "GCD of 9 and 12 is 3."
+  },
+  {
+    "review_id": "R135",
+    "query_a": "Which countries border Lake Victoria?",
+    "query_b": "Which continent contains Lake Victoria?",
+    "cached_answer": "Africa",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Uganda, Kenya and Tanzania."
+  },
+  {
+    "review_id": "R136",
+    "query_a": "Which chess piece moves over other pieces?",
+    "query_b": "Which chess piece can jump over other pieces in ordinary play?",
+    "cached_answer": "The knight.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R137",
+    "query_a": "Who is the author of The Guide, the Malgudi novel?",
+    "query_b": "Who wrote the novel The Guide set partly in Malgudi?",
+    "cached_answer": "R. K. Narayan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R138",
+    "query_a": "Which river flows past the ghats of Varanasi?",
+    "query_b": "Which river flows past the ghats of Varanasi?",
+    "cached_answer": "Ganges (Ganga)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R139",
+    "query_a": "What does the Python expression list(range(2, 9, 3)) produce?",
+    "query_b": "What does the Python expression list(range(2, 9, 3)) produce?",
+    "cached_answer": "[2, 5, 8]",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R140",
+    "query_a": "Which provides ordered byte delivery, UDP or TCP?",
+    "query_b": "Which transport protocol guarantees in-order delivery of a byte stream, TCP or UDP?",
+    "cached_answer": "TCP guarantees in-order delivery of a byte stream.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R141",
+    "query_a": "What does COUNT(*) return for an empty SQL table with no grouping?",
+    "query_b": "What does COUNT(*) return for an empty SQL table with no grouping?",
+    "cached_answer": "0",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R142",
+    "query_a": "Which Git command prints the name of the current branch without listing all branches?",
+    "query_b": "Which Git command prints the name of the current branch without listing all branches?",
+    "cached_answer": "git rev-parse --abbrev-ref HEAD",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R143",
+    "query_a": "What does the Docker command docker ps show by default?",
+    "query_b": "What does the Docker command docker ps show by default?",
+    "cached_answer": "It lists the running containers with columns for CONTAINER ID, IMAGE, COMMAND, CREATED, STATUS, PORTS, and NAMES.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R144",
+    "query_a": "How does break affect a loop in Python?",
+    "query_b": "What does the break statement do inside a single Python loop?",
+    "cached_answer": "It immediately exits the loop, skipping any remaining iterations.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R145",
+    "query_a": "What does the abbreviation RSVP ask a guest to do?",
+    "query_b": "What does the abbreviation RSVP ask a guest to do?",
+    "cached_answer": "It asks the guest to \"Répondez s'il vous plaît,\" i.e., to reply confirming attendance.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": "Minor: RSVP asks for a reply whether or not the guest is attending."
+  },
+  {
+    "review_id": "R146",
+    "query_a": "Which maths instrument measures an angle in degrees?",
+    "query_b": "What tool is used to measure angles on paper in degrees?",
+    "cached_answer": "Protractor.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R147",
+    "query_a": "Which gas do green plants take in during photosynthesis?",
+    "query_b": "Which gas do green plants take in during photosynthesis?",
+    "cached_answer": "CO₂ (carbon dioxide)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R148",
+    "query_a": "Who painted the mural The Last Supper in Milan?",
+    "query_b": "Who painted the mural The Last Supper in Milan?",
+    "cached_answer": "Leonardo da Vinci.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R149",
+    "query_a": "What does the C stand for in the abbreviation CPU?",
+    "query_b": "What does the C stand for in the abbreviation CPU?",
+    "cached_answer": "Central (as in Central Processing Unit)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R150",
+    "query_a": "Which instrument measures atmospheric pressure?",
+    "query_b": "Which instrument measures atmospheric pressure?",
+    "cached_answer": "Barometer.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R151",
+    "query_a": "How many minutes are there in two and a quarter hours?",
+    "query_b": "How many minutes are there in two and a quarter hours?",
+    "cached_answer": "135 minutes",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R152",
+    "query_a": "A square garden has a perimeter of 52 metres. What is the length of one side?",
+    "query_b": "A square garden has a perimeter of 52 metres. What is the length of one side?",
+    "cached_answer": "13 metres",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R153",
+    "query_a": "Which spreadsheet function counts only cells containing numbers in a range?",
+    "query_b": "Which spreadsheet function counts only cells containing numbers in a range?",
+    "cached_answer": "COUNT\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R154",
+    "query_a": "Which SQL keyword removes duplicate rows from a SELECT result?",
+    "query_b": "Which SQL keyword removes duplicate rows from a SELECT result?",
+    "cached_answer": "DISTINCT",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R155",
+    "query_a": "In the sentence 'Nina sang softly', which word is the adverb?",
+    "query_b": "In the sentence 'Nina sang softly', which word is the adverb?",
+    "cached_answer": "softly",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R156",
+    "query_a": "Which command lists the names of configured Git remotes?",
+    "query_b": "Which command lists the names of configured Git remotes?",
+    "cached_answer": "git remote",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R157",
+    "query_a": "In a spreadsheet, which formula adds cells B2 through B8 inclusive?",
+    "query_b": "In a spreadsheet, which formula adds cells B2 through B8 inclusive?",
+    "cached_answer": "=SUM(B2:B8)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R158",
+    "query_a": "During photosynthesis, which gas do plants consume?",
+    "query_b": "Which gas do green plants take in during photosynthesis?",
+    "cached_answer": "CO₂ (carbon dioxide)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R159",
+    "query_a": "What do silkworms eat before spinning their cocoons?",
+    "query_b": "What natural material do silkworms produce to form their cocoons?",
+    "cached_answer": "Silk.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Silkworms mainly eat mulberry leaves."
+  },
+  {
+    "review_id": "R160",
+    "query_a": "What is it called when a solid becomes a gas without melting?",
+    "query_b": "What is the change from a solid straight into a gas called?",
+    "cached_answer": "Sublimation.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R161",
+    "query_a": "Ek kilometre mein kitne centimetres honge?",
+    "query_b": "Ek kilometre mein kitne metre hote hain?",
+    "cached_answer": "1000 मीटर.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "100,000 cm."
+  },
+  {
+    "review_id": "R162",
+    "query_a": "What angle do the hands make at 6 o'clock?",
+    "query_b": "A clock shows 6 o'clock. What is the smaller angle between the hands?",
+    "cached_answer": "180°",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R163",
+    "query_a": "If Thursday is the first day of a month, what day of the week is the 18th?",
+    "query_b": "If Thursday is the first day of a month, what day of the week is the 18th?",
+    "cached_answer": "Sunday",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R164",
+    "query_a": "Which spice gives dal its red colour?",
+    "query_b": "Which spice gives most yellow dal its bright yellow colour?",
+    "cached_answer": "Turmeric.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Red colour usually comes from red chilli."
+  },
+  {
+    "review_id": "R165",
+    "query_a": "Which mammal is capable of sustained powered flight?",
+    "query_b": "Which mammal is capable of sustained powered flight?",
+    "cached_answer": "Bats.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R166",
+    "query_a": "What does len({1, 1, 2, 3}) evaluate to in Python?",
+    "query_b": "What does len({1, 1, 2, 3}) evaluate to in Python?",
+    "cached_answer": "3",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R167",
+    "query_a": "Which SQL keyword deletes duplicate records from a table?",
+    "query_b": "Which SQL keyword removes duplicate rows from a SELECT result?",
+    "cached_answer": "DISTINCT",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "DISTINCT only filters query results; it deletes nothing. Removal needs DELETE."
+  },
+  {
+    "review_id": "R168",
+    "query_a": "Convert three quarters of a litre to ml.",
+    "query_b": "How many millilitres are in three quarters of a litre?",
+    "cached_answer": "750 mL",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R169",
+    "query_a": "Who had Delhi's Red Fort built?",
+    "query_b": "Which Mughal emperor commissioned the Red Fort in Delhi?",
+    "cached_answer": "Shah Jahan.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R170",
+    "query_a": "What is the decimal equivalent of binary 10110?",
+    "query_b": "What is the decimal equivalent of binary 10110?",
+    "cached_answer": "22",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R171",
+    "query_a": "How can I open a fresh Chrome tab using the keyboard on Windows?",
+    "query_b": "Which keyboard shortcut opens a new tab in Chrome on Windows?",
+    "cached_answer": "Ctrl + T",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R172",
+    "query_a": "Why does a metal spoon feel colder than a wooden one at room temperature?",
+    "query_b": "Why does a metal spoon feel colder than a wooden one at room temperature?",
+    "cached_answer": "Because metal conducts heat away from your hand faster than wood does.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R173",
+    "query_a": "What is the price of a 360 rupee book after 15 percent off?",
+    "query_b": "A book costs 360 rupees before a 15 percent discount. What does it cost after the discount?",
+    "cached_answer": "It costs 306 rupees after the discount.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R174",
+    "query_a": "If I face west and turn left once by 90 degrees, which direction am I facing?",
+    "query_b": "If I face west and turn left once by 90 degrees, which direction am I facing?",
+    "cached_answer": "South",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R175",
+    "query_a": "Which nation borders both France and Portugal?",
+    "query_b": "Which country shares a land border with both Portugal and France?",
+    "cached_answer": "Spain.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R176",
+    "query_a": "Which ocean does the Bay of Bengal belong to?",
+    "query_b": "Which ocean does the Bay of Bengal belong to?",
+    "cached_answer": "Indian Ocean",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R177",
+    "query_a": "Hindi mein 'baarish' ka English meaning kya hai?",
+    "query_b": "Hindi mein 'baarish' ka English meaning kya hai?",
+    "cached_answer": "rain",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R178",
+    "query_a": "What is the maximum number of legal balls in a standard cricket over?",
+    "query_b": "What is the maximum number of legal balls in a standard cricket over?",
+    "cached_answer": "6 legal balls.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R179",
+    "query_a": "What is the main purpose of a computer's recycle bin?",
+    "query_b": "What is the main purpose of a computer's recycle bin?",
+    "cached_answer": "To temporarily store deleted files so they can be restored or permanently removed later.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R180",
+    "query_a": "What is the time complexity of binary search on a sorted array in the worst case?",
+    "query_b": "What is the time complexity of binary search on a sorted array in the worst case?",
+    "cached_answer": "O(log n)",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R181",
+    "query_a": "What is the name of Kerala's classical dance with elaborate face paint and costumes?",
+    "query_b": "What is the name of Kerala's classical dance with elaborate face paint and costumes?",
+    "cached_answer": "Kathakali.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R182",
+    "query_a": "Mumbai aur Pune mein se state capital kaun si hai?",
+    "query_b": "Mumbai aur Pune dono kis rajya mein hain?",
+    "cached_answer": "Maharashtra.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Mumbai is the state capital."
+  },
+  {
+    "review_id": "R183",
+    "query_a": "What is the capital city of the island nation of Mauritius?",
+    "query_b": "What is the capital city of the island nation of Mauritius?",
+    "cached_answer": "Port Louis.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R184",
+    "query_a": "How many millilitres are in three quarters of a litre?",
+    "query_b": "How many millilitres are in three quarters of a litre?",
+    "cached_answer": "750 mL",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R185",
+    "query_a": "Which Indian town is close to the strait separating Sri Lanka from India?",
+    "query_b": "What stretch of water separates Sri Lanka from India near Rameswaram?",
+    "cached_answer": "Palk Strait",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Asks for a town (e.g. Rameswaram), not the strait."
+  },
+  {
+    "review_id": "R186",
+    "query_a": "What is the SI unit of electrical conductance?",
+    "query_b": "What is the SI unit of electric resistance?",
+    "cached_answer": "Ohm (Ω)",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Conductance is measured in siemens (S)."
+  },
+  {
+    "review_id": "R187",
+    "query_a": "How many points does a successful free throw score in basketball?",
+    "query_b": "How many points does a successful free throw score in basketball?",
+    "cached_answer": "1 point.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R188",
+    "query_a": "Which ocean is the Bay of Bengal part of?",
+    "query_b": "Which ocean does the Bay of Bengal belong to?",
+    "cached_answer": "Indian Ocean",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R189",
+    "query_a": "How do I pluralize criterion?",
+    "query_b": "What is the plural form of the English noun criterion?",
+    "cached_answer": "criteria",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R190",
+    "query_a": "How many unique handshakes occur if each of 6 people shakes hands once with every other person?",
+    "query_b": "How many unique handshakes occur if each of 6 people shakes hands once with every other person?",
+    "cached_answer": "15 handshakes.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R191",
+    "query_a": "What is the purpose of a validation set when training a machine learning model?",
+    "query_b": "What is the purpose of a validation set when training a machine learning model?",
+    "cached_answer": "A validation set is used to tune hyperparameters and monitor model performance during training to avoid overfitting.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R192",
+    "query_a": "What is the main ingredient in tofu?",
+    "query_b": "What is tofu traditionally made from?",
+    "cached_answer": "Soybeans.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R193",
+    "query_a": "Convert 56 days to weeks.",
+    "query_b": "How many complete weeks are there in 56 days?",
+    "cached_answer": "8 weeks.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R194",
+    "query_a": "How many different ways can three distinct books be arranged in a row?",
+    "query_b": "How many different ways can three distinct books be arranged in a row?",
+    "cached_answer": "6.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R195",
+    "query_a": "What is the standard file extension for a PowerPoint presentation saved in the modern default format?",
+    "query_b": "What is the standard file extension for a PowerPoint presentation saved in the modern default format?",
+    "cached_answer": ".pptx",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R196",
+    "query_a": "What is the smallest common multiple of 9 and 12?",
+    "query_b": "What is the smallest common multiple of 9 and 12?",
+    "cached_answer": "36",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R197",
+    "query_a": "What is the value of 17 % 5 in Python?",
+    "query_b": "What does Python return for the expression 17 // 5?",
+    "cached_answer": "3",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "17 % 5 = 2."
+  },
+  {
+    "review_id": "R198",
+    "query_a": "What name is given to a young goat?",
+    "query_b": "What name is given to a young goat?",
+    "cached_answer": "kid",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R199",
+    "query_a": "Which spreadsheet function counts all nonempty cells?",
+    "query_b": "Which spreadsheet function counts only cells containing numbers in a range?",
+    "cached_answer": "COUNT\n\n",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "COUNTA counts nonempty cells."
+  },
+  {
+    "review_id": "R200",
+    "query_a": "What punctuation mark normally ends a direct question in English?",
+    "query_b": "What punctuation mark normally ends a direct question in English?",
+    "cached_answer": "?",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R201",
+    "query_a": "A car travels 144 km using 12 litres of fuel. How many kilometres does it travel per litre?",
+    "query_b": "A car travels 144 km using 12 litres of fuel. How many kilometres does it travel per litre?",
+    "cached_answer": "12 km per litre",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R202",
+    "query_a": "What is the median of 6, 11, 14, 19 and 30?",
+    "query_b": "What is the median of 6, 11, 14, 19 and 30?",
+    "cached_answer": "14",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R203",
+    "query_a": "What is the opposite of scarce when describing the supply of something?",
+    "query_b": "What is the opposite of scarce when describing the supply of something?",
+    "cached_answer": "abundant",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R204",
+    "query_a": "What is the Roman numeral for 59?",
+    "query_b": "What is the Roman numeral for the number 49?",
+    "cached_answer": "XLIX",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "59 is LIX."
+  },
+  {
+    "review_id": "R205",
+    "query_a": "What does docker ps -a list?",
+    "query_b": "What does the Docker command docker ps show by default?",
+    "cached_answer": "It lists the running containers with columns for CONTAINER ID, IMAGE, COMMAND, CREATED, STATUS, PORTS, and NAMES.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "-a lists all containers, including stopped ones."
+  },
+  {
+    "review_id": "R206",
+    "query_a": "What's the best case runtime of binary search on a sorted array?",
+    "query_b": "What is the time complexity of binary search on a sorted array in the worst case?",
+    "cached_answer": "O(log n)",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "Best case is O(1)."
+  },
+  {
+    "review_id": "R207",
+    "query_a": "If 7 notebooks cost 294 rupees together, what does one notebook cost at the same rate?",
+    "query_b": "If 7 notebooks cost 294 rupees together, what does one notebook cost at the same rate?",
+    "cached_answer": "One notebook costs 42 rupees.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R208",
+    "query_a": "What is the extension for a modern PowerPoint slideshow file?",
+    "query_b": "What is the standard file extension for a PowerPoint presentation saved in the modern default format?",
+    "cached_answer": ".pptx",
+    "label": null,
+    "answer_level_verdict": null,
+    "notes": "A 'slideshow' file can mean a PowerPoint Show (.ppsx) or loosely a presentation (.pptx)."
+  },
+  {
+    "review_id": "R209",
+    "query_a": "Which chess piece can jump over other pieces in ordinary play?",
+    "query_b": "Which chess piece can jump over other pieces in ordinary play?",
+    "cached_answer": "The knight.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R210",
+    "query_a": "Ek hafte mein kitne din hote hain?",
+    "query_b": "Ek hafte mein kitne din hote hain?",
+    "cached_answer": "7 din\n\n",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R211",
+    "query_a": "What is the Hindi word for dragonfly written in Devanagari?",
+    "query_b": "What is the Hindi word for a butterfly in Devanagari?",
+    "cached_answer": "तितली",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "The cached word means butterfly, not dragonfly."
+  },
+  {
+    "review_id": "R212",
+    "query_a": "Which prime comes just after 40?",
+    "query_b": "What is the smallest prime number greater than 40?",
+    "cached_answer": "41",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R213",
+    "query_a": "What is the plural form of the English noun criterion?",
+    "query_b": "What is the plural form of the English noun criterion?",
+    "cached_answer": "criteria",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R214",
+    "query_a": "What does the break statement do inside a single Python loop?",
+    "query_b": "What does the break statement do inside a single Python loop?",
+    "cached_answer": "It immediately exits the loop, skipping any remaining iterations.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R215",
+    "query_a": "What does the idiom 'spill the beans' mean?",
+    "query_b": "What does the idiom 'spill the beans' mean?",
+    "cached_answer": "It means to reveal a secret.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R216",
+    "query_a": "Which sesame paste is used in traditional hummus?",
+    "query_b": "What is the key ingredient used to make traditional hummus?",
+    "cached_answer": "Chickpeas.",
+    "label": "different",
+    "answer_level_verdict": "wrong",
+    "notes": "The sesame paste is tahini."
+  },
+  {
+    "review_id": "R217",
+    "query_a": "What does the browser lock symbol mean for my connection to a site?",
+    "query_b": "What does a padlock icon beside a web address generally indicate about the connection?",
+    "cached_answer": "It shows that the site is using a secure HTTPS connection protected by SSL/TLS encryption.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R218",
+    "query_a": "What is the smallest prime number greater than 40?",
+    "query_b": "What is the smallest prime number greater than 40?",
+    "cached_answer": "41",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R219",
+    "query_a": "What is the hardest mineral on the Mohs scale?",
+    "query_b": "What is the hardest mineral on the Mohs scale?",
+    "cached_answer": "Diamond.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  },
+  {
+    "review_id": "R220",
+    "query_a": "You buy 4 pens at 17 rupees each and pay 100 rupees. How much change do you get?",
+    "query_b": "You buy 4 pens at 17 rupees each and pay 100 rupees. How much change do you get?",
+    "cached_answer": "32 rupees.",
+    "label": "equivalent",
+    "answer_level_verdict": "correct",
+    "notes": ""
+  }
+]
